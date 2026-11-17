@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Intent.Metadata.Models;
 using Intent.Modules.Common;
-using Intent.Modules.Common.Types.Api;
 using Intent.RoslynWeaver.Attributes;
 
 [assembly: DefaultIntentManaged(Mode.Fully)]
@@ -12,7 +11,8 @@ using Intent.RoslynWeaver.Attributes;
 namespace Intent.Modelers.UI.Api
 {
     [IntentManaged(Mode.Fully, Signature = Mode.Merge)]
-    public class ComponentOperationModel : IMetadataModel, IHasStereotypes, IHasName, IElementWrapper, IHasTypeReference, IProcessingHandlerModel
+    public class ComponentOperationModel : IMetadataModel, IHasStereotypes, IHasName, IElementWrapper, IServiceCallerModel
+, IProcessingHandlerModel
     {
         public const string SpecializationType = "Component Operation";
         public const string SpecializationTypeId = "e030c97a-e066-40a7-8188-808c275df3cb";
@@ -38,26 +38,7 @@ namespace Intent.Modelers.UI.Api
 
         public IEnumerable<string> GenericTypes => _element.GenericTypes.Select(x => x.Name);
 
-        public ITypeReference TypeReference => _element.TypeReference;
-
-        public ITypeReference ReturnType => TypeReference?.Element != null ? TypeReference : null;
-
         public IElement InternalElement => _element;
-
-        public IList<ParameterModel> Parameters => _element.ChildElements
-            .GetElementsOfType(ParameterModel.SpecializationTypeId)
-            .Select(x => new ParameterModel(x))
-            .ToList();
-
-        public IList<InvocationModel> Invocations => _element.ChildElements
-            .GetElementsOfType(InvocationModel.SpecializationTypeId)
-            .Select(x => new InvocationModel(x))
-            .ToList();
-
-        public ReturnModel Return => _element.ChildElements
-            .GetElementsOfType(ReturnModel.SpecializationTypeId)
-            .Select(x => new ReturnModel(x))
-            .SingleOrDefault();
 
         public override string ToString()
         {

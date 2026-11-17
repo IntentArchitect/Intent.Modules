@@ -1,3 +1,32 @@
+### Version 2.0.0
+
+#### Breaking change
+
+The User Interface designer now models a frontend's intention and structure only, using concepts common to every frontend stack; framework-specific concepts move to framework modules that extend it. Existing models need converting: see "Upgrading from 1.x" in the module's README.
+
+- New: Page, Dialog and Component are separate element types, with Convert to type between them; Page carries the Page stereotype automatically.
+- New: Region, a named placement point in a Layout, Page, Dialog or Component, which can compose Components and (unlike any other element) Pages and Dialogs.
+- New: Store, UI Service and Utility client modules, with a Uses association. A UI Service is reusable client logic (a composable, hook or injectable service), distinct from a Proxy, which is an API client.
+- New: A Store can hold Properties describing the state it keeps, listed on its diagram shape.
+- New: Persisted stereotype, which marks a Store whose state is saved and restored across restarts.
+- New: Entry stereotype on Composition (Label, Icon, Shortcut, Key), for how a placed element is presented as a tab, activity bar item or menu entry.
+- New: View Model, a stateful class one element creates for its own use (a view model, presenter, tree node or the state behind a control), reached with Uses. It can hold Properties for the state other elements read, call services, and publish and subscribe to App Events.
+- New: Behaviour, reusable behaviour attached to an existing element with no UI of its own (a directive, Svelte action, React hook bound to a ref or attached behaviour), applied with Uses from the element it attaches to.
+- New: App Event, an app-wide message with an optional payload, with Publishes and Subscribes associations from any `[Event Participant]`.
+- New: Background Process, code that runs in its own execution context and exchanges messages with the UI through App Events (a Web or Service Worker, an Electron main process, a Tauri backend, an extension host), which can also call services and use client modules.
+- New: Proxy and Proxy Operation API clients, which call backend operations or describe an external API with the HTTP Request and Base URL stereotypes.
+- New: Implementation stereotype (Path, Owned Files), Enums creatable from the package and Folder menus, and Show Dialog defined in this module with new ids and no mapping.
+- New: Every element type, including Layouts, Pages, Dialogs, Components, Stores, View Models, UI Services, Utilities, Background Processes, Proxies and Contracts, can be created directly under the package as well as in folders.
+- New: `[UI Element]`, `[Region Host]`, `[Placeable]`, `[Service Caller]`, `[Dependent]`, `[Usable]`, `[Event Participant]` and `[Implementable]` traits, which every association end and the Implementation and Secured stereotypes target, so framework modules' element types can take part.
+- Changed: Layouts, Pages, Dialogs and Components are drawn as cards with a coloured header (and the Page's Route under its name). Composed Components, Pages and Dialogs appear as tiles inside the element or Region that composes them, and Regions appear as dashed containers.
+- New: Contracts can be added to a diagram, drawn as a card listing their properties.
+- New: Regions are drawn side by side in their order in the host, sharing its width and resizing with it, or stacked vertically when the host is too narrow for them to fit side by side. The order can be changed by hand on Pages, Dialogs and Components, and the order of the Compositions in a Region likewise.
+- Changed: Model Definition is renamed Contract (`ContractModel`) and holds properties only; Layout is the app shell only; Component Operations are named actions with no signature.
+- Changed: A Page's Route is optional, uses `{param}` placeholders and is never rewritten by the designer.
+- Changed: The AI modelling rules are rewritten for this model and ask for a behavioural comment on every Layout, Page, Dialog and Component.
+- Removed: Component View, Display Component, Invocation, Return, the fixed Layout regions, the Layout, Dialog and Composable stereotypes, every mapping and mappable package, and Command and Query as Property types, with their API models and accessors. There is no migration; their data stays in existing models until removed.
+- Removed: Installing this module no longer installs Intent.Modelers.UI.Core and Intent.Modelers.UI.ServiceProxies, neither of which is updated for this release.
+
 ### Version 1.1.6
 
 - Fixed: The duplicate Component Operation check ignored collections, value-type nullability and generic type arguments, so valid overloads such as `Load(ids: int[*])` and `Load(id: int)` were reported as duplicates.

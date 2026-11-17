@@ -130,6 +130,14 @@
     </FileLog>
     <FileLog>
       <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModel#3c41bfca-3db8-4c27-8b44-6ef1261c2a4f</CorrelationId>
+      <OverwriteBehaviour>always</OverwriteBehaviour>
+      <ApplicationRelativeFilePath>Api/AppEventModel.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>AppEventModel.cs</ProjectRelativeFilePath>
+      <IsIgnored>false</IsIgnored>
+    </FileLog>
+    <FileLog>
+      <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
       <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions#c4c61fdc-464d-41d2-8e0e-5a734d588302</CorrelationId>
       <OverwriteBehaviour>always</OverwriteBehaviour>
       <ApplicationRelativeFilePath>Api/AssociationDestinationEndSettingsModelStereotypeExtensions.cs</ApplicationRelativeFilePath>
@@ -143,6 +151,22 @@
       <ApplicationRelativeFilePath>Api/AutoCompleteModelStereotypeExtensions.cs</ApplicationRelativeFilePath>
       <ProjectRelativeFilePath>AutoCompleteModelStereotypeExtensions.cs</ProjectRelativeFilePath>
       <IsIgnored>true</IsIgnored>
+    </FileLog>
+    <FileLog>
+      <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModel#697142ec-c49c-4f20-91a1-d4a91a2ad90b</CorrelationId>
+      <OverwriteBehaviour>always</OverwriteBehaviour>
+      <ApplicationRelativeFilePath>Api/BackgroundProcessModel.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>BackgroundProcessModel.cs</ProjectRelativeFilePath>
+      <IsIgnored>false</IsIgnored>
+    </FileLog>
+    <FileLog>
+      <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModel#3c489f95-16ba-46d9-b572-4534960eb50e</CorrelationId>
+      <OverwriteBehaviour>always</OverwriteBehaviour>
+      <ApplicationRelativeFilePath>Api/BehaviourModel.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>BehaviourModel.cs</ProjectRelativeFilePath>
+      <IsIgnored>false</IsIgnored>
     </FileLog>
     <FileLog>
       <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
@@ -186,26 +210,10 @@
     </FileLog>
     <FileLog>
       <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
-      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions#b1c481e1-e91e-4c29-9817-00ab9cad4b6b</CorrelationId>
-      <OverwriteBehaviour>always</OverwriteBehaviour>
-      <ApplicationRelativeFilePath>Api/ComponentModelStereotypeExtensions.cs</ApplicationRelativeFilePath>
-      <ProjectRelativeFilePath>ComponentModelStereotypeExtensions.cs</ProjectRelativeFilePath>
-      <IsIgnored>false</IsIgnored>
-    </FileLog>
-    <FileLog>
-      <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
       <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModel#e030c97a-e066-40a7-8188-808c275df3cb</CorrelationId>
       <OverwriteBehaviour>always</OverwriteBehaviour>
       <ApplicationRelativeFilePath>Api/ComponentOperationModel.cs</ApplicationRelativeFilePath>
       <ProjectRelativeFilePath>ComponentOperationModel.cs</ProjectRelativeFilePath>
-      <IsIgnored>false</IsIgnored>
-    </FileLog>
-    <FileLog>
-      <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
-      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModel#624513a6-cba8-4dde-8ebe-6b19f00f0364</CorrelationId>
-      <OverwriteBehaviour>always</OverwriteBehaviour>
-      <ApplicationRelativeFilePath>Api/ComponentViewModel.cs</ApplicationRelativeFilePath>
-      <ProjectRelativeFilePath>ComponentViewModel.cs</ProjectRelativeFilePath>
       <IsIgnored>false</IsIgnored>
     </FileLog>
     <FileLog>
@@ -226,6 +234,22 @@
     </FileLog>
     <FileLog>
       <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions#15131ce2-31a6-461a-9889-42ec0f8f980b</CorrelationId>
+      <OverwriteBehaviour>always</OverwriteBehaviour>
+      <ApplicationRelativeFilePath>Api/CompositionTargetEndModelStereotypeExtensions.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>CompositionTargetEndModelStereotypeExtensions.cs</ProjectRelativeFilePath>
+      <IsIgnored>false</IsIgnored>
+    </FileLog>
+    <FileLog>
+      <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModel#bd3941b5-e3b3-4a40-96e6-b9c87cea0101</CorrelationId>
+      <OverwriteBehaviour>always</OverwriteBehaviour>
+      <ApplicationRelativeFilePath>Api/ContractModel.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>ContractModel.cs</ProjectRelativeFilePath>
+      <IsIgnored>false</IsIgnored>
+    </FileLog>
+    <FileLog>
+      <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
       <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModel#4912c89a-77eb-497e-a3f4-7408b6a20886</CorrelationId>
       <OverwriteBehaviour>always</OverwriteBehaviour>
       <ApplicationRelativeFilePath>Api/DiagramModel.cs</ApplicationRelativeFilePath>
@@ -234,10 +258,10 @@
     </FileLog>
     <FileLog>
       <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
-      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModel#866a90f7-4044-43b9-bb05-7270c7889796</CorrelationId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModel#bc977ede-0660-4fa1-ae56-bac572b2808a</CorrelationId>
       <OverwriteBehaviour>always</OverwriteBehaviour>
-      <ApplicationRelativeFilePath>Api/DisplayComponentModel.cs</ApplicationRelativeFilePath>
-      <ProjectRelativeFilePath>DisplayComponentModel.cs</ProjectRelativeFilePath>
+      <ApplicationRelativeFilePath>Api/DialogModel.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>DialogModel.cs</ProjectRelativeFilePath>
       <IsIgnored>false</IsIgnored>
     </FileLog>
     <FileLog>
@@ -290,18 +314,26 @@
     </FileLog>
     <FileLog>
       <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
-      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiTraitModel#5a2ba6fc-8512-4801-8b14-9d532c9c2616</CorrelationId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiTraitModel#37921643-6cad-4b1d-9a62-34864d172123</CorrelationId>
       <OverwriteBehaviour>always</OverwriteBehaviour>
-      <ApplicationRelativeFilePath>Api/IComposableModel.cs</ApplicationRelativeFilePath>
-      <ProjectRelativeFilePath>IComposableModel.cs</ProjectRelativeFilePath>
+      <ApplicationRelativeFilePath>Api/IDependentModel.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>IDependentModel.cs</ProjectRelativeFilePath>
       <IsIgnored>false</IsIgnored>
     </FileLog>
     <FileLog>
       <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
-      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiTraitModel#1f4165ee-41a0-4520-a193-9ae4d3413d1f</CorrelationId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiTraitModel#241fd747-0227-4a3e-9864-ec96778c89a7</CorrelationId>
       <OverwriteBehaviour>always</OverwriteBehaviour>
-      <ApplicationRelativeFilePath>Api/IDialogModel.cs</ApplicationRelativeFilePath>
-      <ProjectRelativeFilePath>IDialogModel.cs</ProjectRelativeFilePath>
+      <ApplicationRelativeFilePath>Api/IEventParticipantModel.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>IEventParticipantModel.cs</ProjectRelativeFilePath>
+      <IsIgnored>false</IsIgnored>
+    </FileLog>
+    <FileLog>
+      <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiTraitModel#00ac2054-4103-4899-a741-09cbf76fa2d9</CorrelationId>
+      <OverwriteBehaviour>always</OverwriteBehaviour>
+      <ApplicationRelativeFilePath>Api/IImplementableModel.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>IImplementableModel.cs</ProjectRelativeFilePath>
       <IsIgnored>false</IsIgnored>
     </FileLog>
     <FileLog>
@@ -322,42 +354,42 @@
     </FileLog>
     <FileLog>
       <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
-      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModel#18f87cd6-d8d8-4518-8931-58653d537467</CorrelationId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiTraitModel#b8ae39c0-a37d-4a69-a0df-aa8ce968306f</CorrelationId>
       <OverwriteBehaviour>always</OverwriteBehaviour>
-      <ApplicationRelativeFilePath>Api/InvocationModel.cs</ApplicationRelativeFilePath>
-      <ProjectRelativeFilePath>InvocationModel.cs</ProjectRelativeFilePath>
+      <ApplicationRelativeFilePath>Api/IPlaceableModel.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>IPlaceableModel.cs</ProjectRelativeFilePath>
       <IsIgnored>false</IsIgnored>
     </FileLog>
     <FileLog>
       <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
-      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiTraitModel#ea4adc09-8978-4ede-ba5f-265debb2b60c</CorrelationId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiTraitModel#bcd4d9aa-cfbc-439c-b226-caf8b1960e79</CorrelationId>
       <OverwriteBehaviour>always</OverwriteBehaviour>
-      <ApplicationRelativeFilePath>Api/IPageModel.cs</ApplicationRelativeFilePath>
-      <ProjectRelativeFilePath>IPageModel.cs</ProjectRelativeFilePath>
+      <ApplicationRelativeFilePath>Api/IRegionHostModel.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>IRegionHostModel.cs</ProjectRelativeFilePath>
       <IsIgnored>false</IsIgnored>
     </FileLog>
     <FileLog>
       <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
-      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModel#11636699-8bad-4693-8c15-8141bd66d04f</CorrelationId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiTraitModel#db466463-0be5-4f0c-a5c6-545150f817b2</CorrelationId>
       <OverwriteBehaviour>always</OverwriteBehaviour>
-      <ApplicationRelativeFilePath>Api/LayoutBodyModel.cs</ApplicationRelativeFilePath>
-      <ProjectRelativeFilePath>LayoutBodyModel.cs</ProjectRelativeFilePath>
+      <ApplicationRelativeFilePath>Api/IServiceCallerModel.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>IServiceCallerModel.cs</ProjectRelativeFilePath>
       <IsIgnored>false</IsIgnored>
     </FileLog>
     <FileLog>
       <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
-      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModel#5d4fe8e9-2ccf-42ea-af60-04c6970c9ecb</CorrelationId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiTraitModel#908afcec-e151-4e66-8f0c-9cd841db59d2</CorrelationId>
       <OverwriteBehaviour>always</OverwriteBehaviour>
-      <ApplicationRelativeFilePath>Api/LayoutFooterModel.cs</ApplicationRelativeFilePath>
-      <ProjectRelativeFilePath>LayoutFooterModel.cs</ProjectRelativeFilePath>
+      <ApplicationRelativeFilePath>Api/IUIElementModel.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>IUIElementModel.cs</ProjectRelativeFilePath>
       <IsIgnored>false</IsIgnored>
     </FileLog>
     <FileLog>
       <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
-      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModel#a6c3a89e-5932-4ab6-a406-75444f05beee</CorrelationId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiTraitModel#1a8ec31e-4d33-40ce-a7d4-e459f2121932</CorrelationId>
       <OverwriteBehaviour>always</OverwriteBehaviour>
-      <ApplicationRelativeFilePath>Api/LayoutHeaderModel.cs</ApplicationRelativeFilePath>
-      <ProjectRelativeFilePath>LayoutHeaderModel.cs</ProjectRelativeFilePath>
+      <ApplicationRelativeFilePath>Api/IUsableModel.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>IUsableModel.cs</ProjectRelativeFilePath>
       <IsIgnored>false</IsIgnored>
     </FileLog>
     <FileLog>
@@ -366,22 +398,6 @@
       <OverwriteBehaviour>always</OverwriteBehaviour>
       <ApplicationRelativeFilePath>Api/LayoutModel.cs</ApplicationRelativeFilePath>
       <ProjectRelativeFilePath>LayoutModel.cs</ProjectRelativeFilePath>
-      <IsIgnored>false</IsIgnored>
-    </FileLog>
-    <FileLog>
-      <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
-      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModel#2362db31-5a1f-4db1-b437-4b3b5a193ea4</CorrelationId>
-      <OverwriteBehaviour>always</OverwriteBehaviour>
-      <ApplicationRelativeFilePath>Api/LayoutProfileMenuModel.cs</ApplicationRelativeFilePath>
-      <ProjectRelativeFilePath>LayoutProfileMenuModel.cs</ProjectRelativeFilePath>
-      <IsIgnored>false</IsIgnored>
-    </FileLog>
-    <FileLog>
-      <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
-      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModel#c505f35f-7148-46a3-a812-d9f53a174490</CorrelationId>
-      <OverwriteBehaviour>always</OverwriteBehaviour>
-      <ApplicationRelativeFilePath>Api/LayoutSiderModel.cs</ApplicationRelativeFilePath>
-      <ProjectRelativeFilePath>LayoutSiderModel.cs</ProjectRelativeFilePath>
       <IsIgnored>false</IsIgnored>
     </FileLog>
     <FileLog>
@@ -402,14 +418,6 @@
     </FileLog>
     <FileLog>
       <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
-      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModel#bd3941b5-e3b3-4a40-96e6-b9c87cea0101</CorrelationId>
-      <OverwriteBehaviour>always</OverwriteBehaviour>
-      <ApplicationRelativeFilePath>Api/ModelDefinitionModel.cs</ApplicationRelativeFilePath>
-      <ProjectRelativeFilePath>ModelDefinitionModel.cs</ProjectRelativeFilePath>
-      <IsIgnored>false</IsIgnored>
-    </FileLog>
-    <FileLog>
-      <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
       <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiAssociationModel#6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e</CorrelationId>
       <OverwriteBehaviour>always</OverwriteBehaviour>
       <ApplicationRelativeFilePath>Api/NavigationModel.cs</ApplicationRelativeFilePath>
@@ -422,6 +430,22 @@
       <OverwriteBehaviour>always</OverwriteBehaviour>
       <ApplicationRelativeFilePath>Api/NavigationModelAssociationExtensions.cs</ApplicationRelativeFilePath>
       <ProjectRelativeFilePath>NavigationModelAssociationExtensions.cs</ProjectRelativeFilePath>
+      <IsIgnored>false</IsIgnored>
+    </FileLog>
+    <FileLog>
+      <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModel#52a93994-676d-4eee-af93-8ec3522a2684</CorrelationId>
+      <OverwriteBehaviour>always</OverwriteBehaviour>
+      <ApplicationRelativeFilePath>Api/PageModel.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>PageModel.cs</ProjectRelativeFilePath>
+      <IsIgnored>false</IsIgnored>
+    </FileLog>
+    <FileLog>
+      <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions#52a93994-676d-4eee-af93-8ec3522a2684</CorrelationId>
+      <OverwriteBehaviour>always</OverwriteBehaviour>
+      <ApplicationRelativeFilePath>Api/PageModelStereotypeExtensions.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>PageModelStereotypeExtensions.cs</ProjectRelativeFilePath>
       <IsIgnored>false</IsIgnored>
     </FileLog>
     <FileLog>
@@ -442,6 +466,54 @@
     </FileLog>
     <FileLog>
       <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModel#5da54fe1-4fcc-4103-b44b-9ec78b5115c7</CorrelationId>
+      <OverwriteBehaviour>always</OverwriteBehaviour>
+      <ApplicationRelativeFilePath>Api/ProxyModel.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>ProxyModel.cs</ProjectRelativeFilePath>
+      <IsIgnored>false</IsIgnored>
+    </FileLog>
+    <FileLog>
+      <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions#5da54fe1-4fcc-4103-b44b-9ec78b5115c7</CorrelationId>
+      <OverwriteBehaviour>always</OverwriteBehaviour>
+      <ApplicationRelativeFilePath>Api/ProxyModelStereotypeExtensions.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>ProxyModelStereotypeExtensions.cs</ProjectRelativeFilePath>
+      <IsIgnored>false</IsIgnored>
+    </FileLog>
+    <FileLog>
+      <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModel#240c07ea-70a8-4479-b5ee-b2f5476212d3</CorrelationId>
+      <OverwriteBehaviour>always</OverwriteBehaviour>
+      <ApplicationRelativeFilePath>Api/ProxyOperationModel.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>ProxyOperationModel.cs</ProjectRelativeFilePath>
+      <IsIgnored>false</IsIgnored>
+    </FileLog>
+    <FileLog>
+      <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions#240c07ea-70a8-4479-b5ee-b2f5476212d3</CorrelationId>
+      <OverwriteBehaviour>always</OverwriteBehaviour>
+      <ApplicationRelativeFilePath>Api/ProxyOperationModelStereotypeExtensions.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>ProxyOperationModelStereotypeExtensions.cs</ProjectRelativeFilePath>
+      <IsIgnored>false</IsIgnored>
+    </FileLog>
+    <FileLog>
+      <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiAssociationModel#c8afd24d-773e-4a0f-ab4c-0ef1cf403b21</CorrelationId>
+      <OverwriteBehaviour>always</OverwriteBehaviour>
+      <ApplicationRelativeFilePath>Api/PublishesModel.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>PublishesModel.cs</ProjectRelativeFilePath>
+      <IsIgnored>false</IsIgnored>
+    </FileLog>
+    <FileLog>
+      <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions#c8afd24d-773e-4a0f-ab4c-0ef1cf403b21</CorrelationId>
+      <OverwriteBehaviour>always</OverwriteBehaviour>
+      <ApplicationRelativeFilePath>Api/PublishesModelAssociationExtensions.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>PublishesModelAssociationExtensions.cs</ProjectRelativeFilePath>
+      <IsIgnored>false</IsIgnored>
+    </FileLog>
+    <FileLog>
+      <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
       <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions#4af9a7f0-ca24-4681-8e32-2a8d3dacb6ed</CorrelationId>
       <OverwriteBehaviour>always</OverwriteBehaviour>
       <ApplicationRelativeFilePath>Api/RadioGroupModelStereotypeExtensions.cs</ApplicationRelativeFilePath>
@@ -450,10 +522,10 @@
     </FileLog>
     <FileLog>
       <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
-      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModel#415ffab7-9865-4200-89a0-b592d24919dd</CorrelationId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModel#22f52bfb-fbbe-47b4-87a5-914d51baf331</CorrelationId>
       <OverwriteBehaviour>always</OverwriteBehaviour>
-      <ApplicationRelativeFilePath>Api/ReturnModel.cs</ApplicationRelativeFilePath>
-      <ProjectRelativeFilePath>ReturnModel.cs</ProjectRelativeFilePath>
+      <ApplicationRelativeFilePath>Api/RegionModel.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>RegionModel.cs</ProjectRelativeFilePath>
       <IsIgnored>false</IsIgnored>
     </FileLog>
     <FileLog>
@@ -463,6 +535,54 @@
       <ApplicationRelativeFilePath>Api/SelectModelStereotypeExtensions.cs</ApplicationRelativeFilePath>
       <ProjectRelativeFilePath>SelectModelStereotypeExtensions.cs</ProjectRelativeFilePath>
       <IsIgnored>true</IsIgnored>
+    </FileLog>
+    <FileLog>
+      <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiAssociationModel#b2246a4c-5c87-4d9d-ab88-28837bb7c8d5</CorrelationId>
+      <OverwriteBehaviour>always</OverwriteBehaviour>
+      <ApplicationRelativeFilePath>Api/ShowDialogModel.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>ShowDialogModel.cs</ProjectRelativeFilePath>
+      <IsIgnored>false</IsIgnored>
+    </FileLog>
+    <FileLog>
+      <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions#b2246a4c-5c87-4d9d-ab88-28837bb7c8d5</CorrelationId>
+      <OverwriteBehaviour>always</OverwriteBehaviour>
+      <ApplicationRelativeFilePath>Api/ShowDialogModelAssociationExtensions.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>ShowDialogModelAssociationExtensions.cs</ProjectRelativeFilePath>
+      <IsIgnored>false</IsIgnored>
+    </FileLog>
+    <FileLog>
+      <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModel#e8505dd1-1f4c-401b-a845-f1dfe4b9d965</CorrelationId>
+      <OverwriteBehaviour>always</OverwriteBehaviour>
+      <ApplicationRelativeFilePath>Api/StoreModel.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>StoreModel.cs</ProjectRelativeFilePath>
+      <IsIgnored>false</IsIgnored>
+    </FileLog>
+    <FileLog>
+      <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions#e8505dd1-1f4c-401b-a845-f1dfe4b9d965</CorrelationId>
+      <OverwriteBehaviour>always</OverwriteBehaviour>
+      <ApplicationRelativeFilePath>Api/StoreModelStereotypeExtensions.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>StoreModelStereotypeExtensions.cs</ProjectRelativeFilePath>
+      <IsIgnored>false</IsIgnored>
+    </FileLog>
+    <FileLog>
+      <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiAssociationModel#5934beb3-a9e5-4140-8ffb-9318551bc3a2</CorrelationId>
+      <OverwriteBehaviour>always</OverwriteBehaviour>
+      <ApplicationRelativeFilePath>Api/SubscribesModel.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>SubscribesModel.cs</ProjectRelativeFilePath>
+      <IsIgnored>false</IsIgnored>
+    </FileLog>
+    <FileLog>
+      <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions#5934beb3-a9e5-4140-8ffb-9318551bc3a2</CorrelationId>
+      <OverwriteBehaviour>always</OverwriteBehaviour>
+      <ApplicationRelativeFilePath>Api/SubscribesModelAssociationExtensions.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>SubscribesModelAssociationExtensions.cs</ProjectRelativeFilePath>
+      <IsIgnored>false</IsIgnored>
     </FileLog>
     <FileLog>
       <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
@@ -482,6 +602,14 @@
     </FileLog>
     <FileLog>
       <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModel#759b1202-e9e0-4a2e-ae28-36675db147ca</CorrelationId>
+      <OverwriteBehaviour>always</OverwriteBehaviour>
+      <ApplicationRelativeFilePath>Api/UIServiceModel.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>UIServiceModel.cs</ProjectRelativeFilePath>
+      <IsIgnored>false</IsIgnored>
+    </FileLog>
+    <FileLog>
+      <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
       <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiPackageExtensionModel#b1027cb6-c33b-4579-b15f-1c535cc48b9e</CorrelationId>
       <OverwriteBehaviour>always</OverwriteBehaviour>
       <ApplicationRelativeFilePath>Api/UserInterfacePackageExtensionModel.cs</ApplicationRelativeFilePath>
@@ -494,6 +622,38 @@
       <OverwriteBehaviour>always</OverwriteBehaviour>
       <ApplicationRelativeFilePath>Api/UserInterfacePackageModel.cs</ApplicationRelativeFilePath>
       <ProjectRelativeFilePath>UserInterfacePackageModel.cs</ProjectRelativeFilePath>
+      <IsIgnored>false</IsIgnored>
+    </FileLog>
+    <FileLog>
+      <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiAssociationModel#1011d2dc-9257-420e-a4a2-420fb828260f</CorrelationId>
+      <OverwriteBehaviour>always</OverwriteBehaviour>
+      <ApplicationRelativeFilePath>Api/UsesModel.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>UsesModel.cs</ProjectRelativeFilePath>
+      <IsIgnored>false</IsIgnored>
+    </FileLog>
+    <FileLog>
+      <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions#1011d2dc-9257-420e-a4a2-420fb828260f</CorrelationId>
+      <OverwriteBehaviour>always</OverwriteBehaviour>
+      <ApplicationRelativeFilePath>Api/UsesModelAssociationExtensions.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>UsesModelAssociationExtensions.cs</ProjectRelativeFilePath>
+      <IsIgnored>false</IsIgnored>
+    </FileLog>
+    <FileLog>
+      <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModel#e692847b-30eb-43c0-bc66-1b6ff9ef8baf</CorrelationId>
+      <OverwriteBehaviour>always</OverwriteBehaviour>
+      <ApplicationRelativeFilePath>Api/UtilityModel.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>UtilityModel.cs</ProjectRelativeFilePath>
+      <IsIgnored>false</IsIgnored>
+    </FileLog>
+    <FileLog>
+      <ProjectId>b1753956-3903-4822-9673-1c90d13257a0</ProjectId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Api.ApiElementModel#edaecf4a-d3c9-4a38-9907-24b49a340961</CorrelationId>
+      <OverwriteBehaviour>always</OverwriteBehaviour>
+      <ApplicationRelativeFilePath>Api/ViewModelModel.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>ViewModelModel.cs</ProjectRelativeFilePath>
       <IsIgnored>false</IsIgnored>
     </FileLog>
     <FileLog>
@@ -615,14 +775,6 @@
       <OverwriteBehaviour>once-off</OverwriteBehaviour>
       <ApplicationRelativeFilePath>Intent.Modules.Modelers.UI/release-notes.md</ApplicationRelativeFilePath>
       <IsIgnored>true</IsIgnored>
-    </FileLog>
-    <FileLog>
-      <ProjectId>becb43bf-4a01-47f5-a23f-a52d942998b8</ProjectId>
-      <CorrelationId>Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration#344fcb9b-13d3-4c1d-ac5c-2a8569c2289a</CorrelationId>
-      <OverwriteBehaviour>always</OverwriteBehaviour>
-      <ApplicationRelativeFilePath>Migrations/Migration_01_01_03_Pre_01.cs</ApplicationRelativeFilePath>
-      <ProjectRelativeFilePath>Migration_01_01_03_Pre_01.cs</ProjectRelativeFilePath>
-      <IsIgnored>false</IsIgnored>
     </FileLog>
     <FileLog>
       <ProjectId>f282b9df-dd59-4c1f-845d-1f13fc75ff65</ProjectId>

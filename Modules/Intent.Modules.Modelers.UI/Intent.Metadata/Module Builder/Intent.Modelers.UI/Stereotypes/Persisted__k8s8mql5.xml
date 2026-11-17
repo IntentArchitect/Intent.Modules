@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<stereotypeDefinition id="183213fa-e9e5-4575-b57d-57b1efad6090" version="3.1.0">
+  <comment>The Store's state is saved and restored across restarts (local storage, a settings file, a user-preferences API). Say in the Store's comment where it is saved and at what scope.</comment>
+  <name>Persisted</name>
+  <targetMode>of-type</targetMode>
+  <targetTypes>
+    <type id="e8505dd1-1f4c-401b-a845-f1dfe4b9d965">Store</type>
+  </targetTypes>
+  <targetReferenceTypes />
+  <traitStorage>package</traitStorage>
+  <applyMode>manually</applyMode>
+  <icon type="UrlImagePath" source="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDUwIDUwIj4KICA8cGF0aCBkPSJNOCw2SDM2TDQ0LDE0VjQ0SDhaIiBmaWxsPSIjNDc1NTY5IiBzdHJva2U9IiMxZTI5M2IiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTE0LDZIMzNWMThIMTRaIiBmaWxsPSIjZTJlOGYwIi8+CiAgPHBhdGggZD0iTTI3LDguNUgzMVYxNS41SDI3WiIgZmlsbD0iIzQ3NTU2OSIvPgogIDxwYXRoIGQ9Ik0xMywyNkgzOVY0NEgxM1oiIGZpbGw9IiNmOGZhZmMiLz4KICA8cGF0aCBkPSJNMTcsMzFIMzVNMTcsMzUuNUgzNU0xNyw0MEgzMCIgc3Ryb2tlPSIjOTRhM2I4IiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=" />
+  <displayIcon>false</displayIcon>
+  <displayIconFunction>return false;</displayIconFunction>
+  <displayAsAnnotation>false</displayAsAnnotation>
+  <displayAsText>true</displayAsText>
+  <autoAdd>false</autoAdd>
+  <allowMultipleApplies>false</allowMultipleApplies>
+  <parentFolderId>5c4628ec-679e-4f3d-afda-137c978deae0</parentFolderId>
+  <order>0</order>
+  <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
+  <packageName>Intent.Modelers.UI</packageName>
+  <properties />
+</stereotypeDefinition>

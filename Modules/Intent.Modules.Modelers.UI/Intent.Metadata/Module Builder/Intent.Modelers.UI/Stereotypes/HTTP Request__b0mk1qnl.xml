@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<stereotypeDefinition id="9d5dfc90-2c1f-429c-8327-781b5d4cebac" version="3.1.0">
+  <comment>The HTTP call a Proxy Operation makes. Required only when the Proxy Operation doesn't call a backend operation modelled in Intent.</comment>
+  <name>HTTP Request</name>
+  <targetMode>of-type</targetMode>
+  <targetTypes>
+    <type id="240c07ea-70a8-4479-b5ee-b2f5476212d3">Proxy Operation</type>
+  </targetTypes>
+  <targetReferenceTypes />
+  <traitStorage>package</traitStorage>
+  <applyMode>manually</applyMode>
+  <icon type="UrlImagePath" source="./img/icons/common/StereotypeDef_256x.png" />
+  <displayIcon>false</displayIcon>
+  <displayIconFunction>return false;</displayIconFunction>
+  <displayAsAnnotation>false</displayAsAnnotation>
+  <displayAsText>true</displayAsText>
+  <autoAdd>false</autoAdd>
+  <allowMultipleApplies>false</allowMultipleApplies>
+  <parentFolderId>5c4628ec-679e-4f3d-afda-137c978deae0</parentFolderId>
+  <order>0</order>
+  <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
+  <packageName>Intent.Modelers.UI</packageName>
+  <properties>
+    <property id="9db3e7aa-6d39-4b80-8e99-5a750ea68110">
+      <name>Verb</name>
+      <type>string</type>
+      <controlType>select</controlType>
+      <optionsSource>options</optionsSource>
+      <valueOptions>
+        <option>GET</option>
+        <option>POST</option>
+        <option>PUT</option>
+        <option>PATCH</option>
+        <option>DELETE</option>
+      </valueOptions>
+    </property>
+    <property id="51b8e268-0246-40ea-a2c3-0afd3df86b31">
+      <hint>Relative to the Proxy's Base URL, with {param} placeholders, e.g. products/{id}.</hint>
+      <name>Route</name>
+      <type>string</type>
+      <controlType>text</controlType>
+      <optionsSource>n/a</optionsSource>
+    </property>
+  </properties>
+</stereotypeDefinition>

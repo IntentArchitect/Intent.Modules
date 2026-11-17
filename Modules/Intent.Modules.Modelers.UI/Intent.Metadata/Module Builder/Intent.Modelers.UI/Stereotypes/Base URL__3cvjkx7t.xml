@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<stereotypeDefinition id="1ff0f030-5e5f-4e7e-ac09-66e2de668f40" version="3.1.0">
+  <comment>The base address of the API a Proxy calls.</comment>
+  <name>Base URL</name>
+  <targetMode>of-type</targetMode>
+  <targetTypes>
+    <type id="5da54fe1-4fcc-4103-b44b-9ec78b5115c7">Proxy</type>
+  </targetTypes>
+  <targetReferenceTypes />
+  <traitStorage>package</traitStorage>
+  <applyMode>manually</applyMode>
+  <icon type="UrlImagePath" source="./img/icons/common/StereotypeDef_256x.png" />
+  <displayIcon>false</displayIcon>
+  <displayIconFunction>return false;</displayIconFunction>
+  <displayAsAnnotation>false</displayAsAnnotation>
+  <displayAsText>true</displayAsText>
+  <autoAdd>false</autoAdd>
+  <allowMultipleApplies>false</allowMultipleApplies>
+  <parentFolderId>5c4628ec-679e-4f3d-afda-137c978deae0</parentFolderId>
+  <order>0</order>
+  <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
+  <packageName>Intent.Modelers.UI</packageName>
+  <properties>
+    <property id="be8f0cb5-7678-4156-9871-878d375a2138">
+      <name>Url</name>
+      <type>string</type>
+      <controlType>text</controlType>
+      <optionsSource>n/a</optionsSource>
+    </property>
+  </properties>
+</stereotypeDefinition>

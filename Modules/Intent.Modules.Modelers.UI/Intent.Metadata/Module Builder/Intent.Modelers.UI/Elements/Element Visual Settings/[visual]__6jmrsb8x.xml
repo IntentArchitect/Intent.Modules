@@ -4,7 +4,7 @@
   <display>[visual]: Component</display>
   <isAbstract>false</isAbstract>
   <sort-children>manually</sort-children>
-  <order>5</order>
+  <order>4</order>
   <genericTypes />
   <typeReference id="337233ae-4a53-4313-bdda-801d7007f895">
     <typeId>b1c481e1-e91e-4c29-9817-00ab9cad4b6b</typeId>
@@ -45,9 +45,117 @@
   </stereotypes>
   <metadata />
   <childElements>
-    <childElement id="6acd75c5-c7a5-49c3-a39d-26ac58e2cb87" type="SVG Resource Draw Settings" typeId="b5566ace-3353-4009-9370-475b561451a0">
-      <name>Component Symbol</name>
-      <display>[draw svg]: Component Symbol</display>
+    <childElement id="e23de011-f13d-4fb0-a97d-6bf406410e97" type="Path Draw Settings" typeId="ac56c1f1-b259-4de8-acc9-ce0030ad4f99">
+      <name>Body</name>
+      <display>[draw path]: Body</display>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>9197945e-4ef1-4815-8137-6e9001f5decb</parentFolderId>
+      <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
+      <packageName>Intent.Modelers.UI</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="a82e406f-efc6-4d9c-86ea-6c28d9509da4" name="Path Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="return `M${x + 6},${y} h${w - 12} a6,6 0 0 1 6,6 v${h - 12} a6,6 0 0 1 -6,6 h-${w - 12} a6,6 0 0 1 -6,-6 v-${h - 12} a6,6 0 0 1 6,-6 z`;" isActive="true" />
+            <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" isActive="true" />
+            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="return &quot;none&quot;;" isActive="true" />
+            <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" isActive="true" />
+            <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" isActive="true" />
+            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="return theme.isDark ? &quot;#1a1428&quot; : &quot;#fbfaff&quot;;" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements />
+    </childElement>
+    <childElement id="95764925-dffe-4174-93ed-04a6d9b9a31e" type="Path Draw Settings" typeId="ac56c1f1-b259-4de8-acc9-ce0030ad4f99">
+      <name>Header Band</name>
+      <display>[draw path]: Header Band</display>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>9197945e-4ef1-4815-8137-6e9001f5decb</parentFolderId>
+      <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
+      <packageName>Intent.Modelers.UI</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="a82e406f-efc6-4d9c-86ea-6c28d9509da4" name="Path Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const hdr = (element.hasStereotype(&quot;Page&quot;) &amp;&amp; element.getStereotype(&quot;Page&quot;).getProperty(&quot;Route&quot;).value ? 44 : 30); return `M${x + 6},${y} h${w - 12} a6,6 0 0 1 6,6 v${hdr - 6} h-${w} v-${hdr - 6} a6,6 0 0 1 6,-6 z`;" isActive="true" />
+            <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" isActive="true" />
+            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="return &quot;none&quot;;" isActive="true" />
+            <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" isActive="true" />
+            <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" isActive="true" />
+            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="return theme.isDark ? &quot;#2e1f4f&quot; : &quot;#ede9fe&quot;;" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements />
+    </childElement>
+    <childElement id="3d683ad6-e4e5-4012-af25-b591cbad1c13" type="Path Draw Settings" typeId="ac56c1f1-b259-4de8-acc9-ce0030ad4f99">
+      <name>Header Divider</name>
+      <display>[draw path]: Header Divider</display>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>9197945e-4ef1-4815-8137-6e9001f5decb</parentFolderId>
+      <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
+      <packageName>Intent.Modelers.UI</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="a82e406f-efc6-4d9c-86ea-6c28d9509da4" name="Path Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const hdr = (element.hasStereotype(&quot;Page&quot;) &amp;&amp; element.getStereotype(&quot;Page&quot;).getProperty(&quot;Route&quot;).value ? 44 : 30); return `M${x},${y + hdr} h${w}`;" isActive="true" />
+            <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" isActive="true" />
+            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="return theme.isDark ? &quot;#a78bfa&quot; : &quot;#7c3aed&quot;;" isActive="true" />
+            <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" isActive="true" />
+            <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" isActive="true" />
+            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements />
+    </childElement>
+    <childElement id="55a79003-b5a6-4847-8d9c-f999084bb1f4" type="Path Draw Settings" typeId="ac56c1f1-b259-4de8-acc9-ce0030ad4f99">
+      <name>Outline</name>
+      <display>[draw path]: Outline</display>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>9197945e-4ef1-4815-8137-6e9001f5decb</parentFolderId>
+      <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
+      <packageName>Intent.Modelers.UI</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="a82e406f-efc6-4d9c-86ea-6c28d9509da4" name="Path Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="return `M${x + 6},${y} h${w - 12} a6,6 0 0 1 6,6 v${h - 12} a6,6 0 0 1 -6,6 h-${w - 12} a6,6 0 0 1 -6,-6 v-${h - 12} a6,6 0 0 1 6,-6 z`;" isActive="true" />
+            <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" isActive="true" />
+            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="return theme.isDark ? &quot;#9aa4b2&quot; : &quot;#4a5568&quot;;" isActive="true" />
+            <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" isActive="true" />
+            <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" isActive="true" />
+            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="return &quot;none&quot;;" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements />
+    </childElement>
+    <childElement id="e4aed909-ad14-4d48-84f0-25de8998a10a" type="SVG Resource Draw Settings" typeId="b5566ace-3353-4009-9370-475b561451a0">
+      <name>Symbol</name>
+      <display>[draw svg]: Symbol</display>
       <isAbstract>false</isAbstract>
       <genericTypes />
       <isMapped>false</isMapped>
@@ -61,7 +169,7 @@
           <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
           <properties>
             <property name="8b60333a-8d5a-4ada-a498-2662a43d1c03" display="Resource Path" value="component.svg" isActive="true" />
-            <property name="6addd9b9-6f48-4054-b74c-f670e3b5f847" display="Condition" value="// if no page stereotype AND no dialog stereotype AND no dialog on the view (for legacy support)&#xD;&#xA;return (!element.hasStereotype(&quot;ea4adc09-8978-4ede-ba5f-265debb2b60c&quot;) // Page Stereotype&#xD;&#xA;    &amp;&amp; !element.hasStereotype(&quot;1f4165ee-41a0-4520-a193-9ae4d3413d1f&quot;) // Dialog Stereotype&#xD;&#xA;    &amp;&amp; (element.getChildren(x =&gt; x.specializationId == &quot;624513a6-cba8-4dde-8ebe-6b19f00f0364&quot;).length == 0  // No view&#xD;&#xA;    || element.getChildren(x =&gt; x.specializationId == &quot;624513a6-cba8-4dde-8ebe-6b19f00f0364&quot;).length &gt; 0 // there is a view&#xD;&#xA;    &amp;&amp; element.getChild(x =&gt; x.specializationId == &quot;624513a6-cba8-4dde-8ebe-6b19f00f0364&quot;) // and Component View&#xD;&#xA;        .getChild(x =&gt; x.specializationId == &quot;1260ae89-b0cc-4ae0-b21c-7e26d45f16a5&quot;) == null)) // Dialog Component on View&#xD;&#xA;&#xD;&#xA;" isActive="true" />
+            <property name="6addd9b9-6f48-4054-b74c-f670e3b5f847" display="Condition" isActive="true" />
           </properties>
         </stereotype>
         <stereotype stereotypeDefinitionId="fc50924a-9e51-40b9-88b6-c7556febdaea" name="Position Settings">
@@ -69,19 +177,19 @@
           <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
           <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
           <properties>
-            <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="${x}" isActive="true" />
-            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 2}" isActive="true" />
-            <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="${w}" isActive="true" />
-            <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="36" isActive="true" />
+            <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="${x + 8}" isActive="true" />
+            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 7}" isActive="true" />
+            <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="16" isActive="true" />
+            <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="16" isActive="true" />
           </properties>
         </stereotype>
       </stereotypes>
       <metadata />
       <childElements />
     </childElement>
-    <childElement id="14d24ee2-4ef5-48cb-82f1-7ea246c2626f" type="SVG Resource Draw Settings" typeId="b5566ace-3353-4009-9370-475b561451a0">
-      <name>Dialog Symbol</name>
-      <display>[draw svg]: Dialog Symbol</display>
+    <childElement id="d7d8b155-3d3d-4c25-9c77-09811dfe67d6" type="Text Draw Settings" typeId="0250c934-455b-4bb6-b5d9-077c6e1ce72c">
+      <name>Title</name>
+      <display>[draw text]: Title</display>
       <isAbstract>false</isAbstract>
       <genericTypes />
       <isMapped>false</isMapped>
@@ -89,13 +197,14 @@
       <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
       <packageName>Intent.Modelers.UI</packageName>
       <stereotypes>
-        <stereotype stereotypeDefinitionId="5dc1fff8-3fe7-4bb3-be4b-b6a26fa7b082" name="SVG Resource Settings">
+        <stereotype stereotypeDefinitionId="1cb12b3c-f000-4331-b3fc-4250a5ced3fa" name="Text Settings">
           <addedByDefault>true</addedByDefault>
           <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
           <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
           <properties>
-            <property name="8b60333a-8d5a-4ada-a498-2662a43d1c03" display="Resource Path" value="dialog.svg" isActive="true" />
-            <property name="6addd9b9-6f48-4054-b74c-f670e3b5f847" display="Condition" value="return (!element.hasStereotype(&quot;ea4adc09-8978-4ede-ba5f-265debb2b60c&quot;)  // Page Stereotype&#xD;&#xA;    &amp;&amp; ((element.hasStereotype(&quot;1f4165ee-41a0-4520-a193-9ae4d3413d1f&quot;)) // Dialog Stereotype&#xD;&#xA;    || (element.getChildren(&quot;624513a6-cba8-4dde-8ebe-6b19f00f0364&quot;).length &gt; 0 // Component View&#xD;&#xA;        &amp;&amp; element.getChildren(&quot;624513a6-cba8-4dde-8ebe-6b19f00f0364&quot;)[0] // Component View&#xD;&#xA;        .getChild(x =&gt; x.specializationId == &quot;1260ae89-b0cc-4ae0-b21c-7e26d45f16a5&quot;, true) != null))) // Dialog Component&#xD;&#xA;" isActive="true" />
+            <property name="30a84702-a35a-415d-bd8f-66a20d4c858b" display="Text" value="return getName();" isActive="true" />
+            <property name="3b7f711f-8a28-42c0-903d-c683a2eea56e" display="Condition" isActive="true" />
+            <property name="9d47b9f2-f715-4762-b276-1dc702dad067" display="Style" value="`font-size: 12px; font-family: Helvetica; font-weight: bold; text-align: left; white-space: inherit;`" isActive="true" />
           </properties>
         </stereotype>
         <stereotype stereotypeDefinitionId="fc50924a-9e51-40b9-88b6-c7556febdaea" name="Position Settings">
@@ -103,51 +212,17 @@
           <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
           <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
           <properties>
-            <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="${x}" isActive="true" />
-            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 2}" isActive="true" />
-            <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="${w}" isActive="true" />
-            <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="36" isActive="true" />
+            <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="${x + 28}" isActive="true" />
+            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 7}" isActive="true" />
+            <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="${w - 56}" isActive="true" />
+            <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="16" isActive="true" />
           </properties>
         </stereotype>
       </stereotypes>
       <metadata />
       <childElements />
     </childElement>
-    <childElement id="117e3567-47ed-4765-b041-09c753635bd5" type="SVG Resource Draw Settings" typeId="b5566ace-3353-4009-9370-475b561451a0">
-      <name>Page Symbol</name>
-      <display>[draw svg]: Page Symbol</display>
-      <isAbstract>false</isAbstract>
-      <genericTypes />
-      <isMapped>false</isMapped>
-      <parentFolderId>9197945e-4ef1-4815-8137-6e9001f5decb</parentFolderId>
-      <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
-      <packageName>Intent.Modelers.UI</packageName>
-      <stereotypes>
-        <stereotype stereotypeDefinitionId="5dc1fff8-3fe7-4bb3-be4b-b6a26fa7b082" name="SVG Resource Settings">
-          <addedByDefault>true</addedByDefault>
-          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
-          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
-          <properties>
-            <property name="8b60333a-8d5a-4ada-a498-2662a43d1c03" display="Resource Path" value="page.svg" isActive="true" />
-            <property name="6addd9b9-6f48-4054-b74c-f670e3b5f847" display="Condition" value="return element.hasStereotype(&quot;ea4adc09-8978-4ede-ba5f-265debb2b60c&quot;);" isActive="true" />
-          </properties>
-        </stereotype>
-        <stereotype stereotypeDefinitionId="fc50924a-9e51-40b9-88b6-c7556febdaea" name="Position Settings">
-          <addedByDefault>true</addedByDefault>
-          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
-          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
-          <properties>
-            <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="${x}" isActive="true" />
-            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 2}" isActive="true" />
-            <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="${w}" isActive="true" />
-            <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="36" isActive="true" />
-          </properties>
-        </stereotype>
-      </stereotypes>
-      <metadata />
-      <childElements />
-    </childElement>
-    <childElement id="410df97d-67f6-48e2-a0ff-8bb52484e276" type="Stereotypes Visual Settings" typeId="08620c8b-f6d3-472e-86b6-926fe110d526">
+    <childElement id="ff7e30d0-fd4c-4353-8936-0e6179cdb5d9" type="Stereotypes Visual Settings" typeId="08620c8b-f6d3-472e-86b6-926fe110d526">
       <name>Stereotype Icons</name>
       <display>[stereotypes]: Stereotype Icons</display>
       <isAbstract>false</isAbstract>
@@ -163,79 +238,9 @@
           <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
           <properties>
             <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="${x}" isActive="true" />
-            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y}" isActive="true" />
-            <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="${w}" isActive="true" />
+            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 6}" isActive="true" />
+            <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="${w - 4}" isActive="true" />
             <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="18" isActive="true" />
-          </properties>
-        </stereotype>
-      </stereotypes>
-      <metadata />
-      <childElements />
-    </childElement>
-    <childElement id="984e25d0-6488-4674-924c-9f8333628ee3" type="Text Draw Settings" typeId="0250c934-455b-4bb6-b5d9-077c6e1ce72c">
-      <name>Test for Page Route</name>
-      <display>[draw text]: Test for Page Route</display>
-      <isAbstract>false</isAbstract>
-      <genericTypes />
-      <isMapped>false</isMapped>
-      <parentFolderId>9197945e-4ef1-4815-8137-6e9001f5decb</parentFolderId>
-      <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
-      <packageName>Intent.Modelers.UI</packageName>
-      <stereotypes>
-        <stereotype stereotypeDefinitionId="1cb12b3c-f000-4331-b3fc-4250a5ced3fa" name="Text Settings">
-          <addedByDefault>true</addedByDefault>
-          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
-          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
-          <properties>
-            <property name="30a84702-a35a-415d-bd8f-66a20d4c858b" display="Text" value="return [&#xD;&#xA;    {&#xD;&#xA;        text: &quot;\&quot;&quot; + (element.getStereotype(&quot;Page&quot;).getProperty(&quot;Route&quot;).value ?? &quot;&quot;) + &quot;\&quot;&quot;,&#xD;&#xA;        cssClass: &quot;function&quot;&#xD;&#xA;    }&#xD;&#xA;]" isActive="true" />
-            <property name="3b7f711f-8a28-42c0-903d-c683a2eea56e" display="Condition" value="return element.hasStereotype(&quot;Page&quot;);" isActive="true" />
-            <property name="9d47b9f2-f715-4762-b276-1dc702dad067" display="Style" value="`font-size: 10px; font-family: Helvetica; font-weight: normal; text-align: center; white-space: inherit; vertical-align: center`" isActive="true" />
-          </properties>
-        </stereotype>
-        <stereotype stereotypeDefinitionId="fc50924a-9e51-40b9-88b6-c7556febdaea" name="Position Settings">
-          <addedByDefault>true</addedByDefault>
-          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
-          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
-          <properties>
-            <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="${x}" isActive="true" />
-            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 40}" isActive="true" />
-            <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="${w}" isActive="true" />
-            <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="16" isActive="true" />
-          </properties>
-        </stereotype>
-      </stereotypes>
-      <metadata />
-      <childElements />
-    </childElement>
-    <childElement id="f3795591-ea13-46dd-a637-f5061ec5a21d" type="Text Draw Settings" typeId="0250c934-455b-4bb6-b5d9-077c6e1ce72c">
-      <name>Label  for Symbol</name>
-      <display>[draw text]: Label  for Symbol</display>
-      <isAbstract>false</isAbstract>
-      <genericTypes />
-      <isMapped>false</isMapped>
-      <parentFolderId>9197945e-4ef1-4815-8137-6e9001f5decb</parentFolderId>
-      <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
-      <packageName>Intent.Modelers.UI</packageName>
-      <stereotypes>
-        <stereotype stereotypeDefinitionId="1cb12b3c-f000-4331-b3fc-4250a5ced3fa" name="Text Settings">
-          <addedByDefault>true</addedByDefault>
-          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
-          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
-          <properties>
-            <property name="30a84702-a35a-415d-bd8f-66a20d4c858b" display="Text" value="return getName();" isActive="true" />
-            <property name="3b7f711f-8a28-42c0-903d-c683a2eea56e" display="Condition" isActive="true" />
-            <property name="9d47b9f2-f715-4762-b276-1dc702dad067" display="Style" value="`font-size: 12px; &#xD;&#xA;font-family: Helvetica; &#xD;&#xA;font-weight: bold; &#xD;&#xA;text-align: center; &#xD;&#xA;white-space: inherit;&#xD;&#xA;vertical-align: center`" isActive="true" />
-          </properties>
-        </stereotype>
-        <stereotype stereotypeDefinitionId="fc50924a-9e51-40b9-88b6-c7556febdaea" name="Position Settings">
-          <addedByDefault>true</addedByDefault>
-          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
-          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
-          <properties>
-            <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="${x}" isActive="true" />
-            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + (element.hasStereotype(&quot;Page&quot;) ? 14: 0) + 42}" isActive="true" />
-            <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="${w}" isActive="true" />
-            <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="16" isActive="true" />
           </properties>
         </stereotype>
       </stereotypes>

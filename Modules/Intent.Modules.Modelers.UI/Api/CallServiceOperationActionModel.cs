@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Intent.Metadata.Models;
 using Intent.Modules.Common;
-using Intent.Modules.Modelers.UI.Api;
 using Intent.RoslynWeaver.Attributes;
 
 [assembly: DefaultIntentManaged(Mode.Fully)]
@@ -87,8 +86,6 @@ namespace Intent.Modelers.UI.Api
         public CallServiceOperationActionTargetEndModel(IAssociationEnd associationEnd, CallServiceOperationActionModel association) : base(associationEnd, association)
         {
         }
-
-        public IEnumerable<IElementToElementMapping> Mappings => _associationEnd.Mappings;
     }
 
     [IntentManaged(Mode.Fully)]

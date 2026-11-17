@@ -4,12 +4,15 @@
   <display>Component Operation</display>
   <isAbstract>false</isAbstract>
   <sort-children>by-type-then-manually</sort-children>
-  <order>3</order>
+  <order>2</order>
   <genericTypes />
   <isMapped>false</isMapped>
   <parentFolderId>b1c481e1-e91e-4c29-9817-00ab9cad4b6b</parentFolderId>
   <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
   <packageName>Intent.Modelers.UI</packageName>
+  <traits>
+    <trait id="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]" />
+  </traits>
   <stereotypes>
     <stereotype stereotypeDefinitionId="f406222b-31a8-435e-80f6-6a08f9108649" name="Settings">
       <addedByDefault>true</addedByDefault>
@@ -21,9 +24,9 @@
         <property name="32086823-bd72-4be0-a765-2d9530f4ce06" display="Expanded Icon" isActive="true" />
         <property name="b966a8e9-f298-4741-8397-fe49f29c248b" display="Icon Function" isActive="true" />
         <property name="0632053a-6b40-47a0-857f-6840e322344c" display="Display Text Function" value="const getTypeReferenceCssClass = (typeReference) =&gt; {&#xD;&#xA;    if (typeReference.typeId == null || typeReference.getType()?.specialization == &quot;Type-Definition&quot;) {&#xD;&#xA;        return &quot;keyword&quot;;&#xD;&#xA;    } else {&#xD;&#xA;        return &quot;typeref&quot;;&#xD;&#xA;    }&#xD;&#xA;}&#xD;&#xA;const result = [{ text: `${ getName() }${ genericTypes }(` }];&#xD;&#xA;result.push(...children(&quot;Parameter&quot;)&#xD;&#xA;    .map(x =&gt; [&#xD;&#xA;        { text: `${ x.name }`, cssClass: &quot;muted&quot;, targetId: x.id },&#xD;&#xA;        { text: ': ' },&#xD;&#xA;        { text: x.typeReference.display, cssClass: getTypeReferenceCssClass(x.typeReference), targetId: x.typeReference.typeId }&#xD;&#xA;    ])&#xD;&#xA;    .reduce((x, y) =&gt; x.concat(x.length &gt; 0 ? [{ text: ', ' }] : []).concat(y), []));&#xD;&#xA;    result.push({ text: ')' });&#xD;&#xA;if (typeReference) {&#xD;&#xA;    result.push({ text: ': ' });&#xD;&#xA;    result.push({ text: typeReference.display, cssClass: getTypeReferenceCssClass(typeReference), targetId: typeReference.typeId });&#xD;&#xA;}&#xD;&#xA;return result;" isActive="true" />
-        <property name="1e5a5798-220b-4a92-993d-c4ebd4123e53" display="Validate Function" value="/// &lt;reference path=&quot;../../../typings/elementmacro.context.api.d.ts&quot; /&gt;&#xD;&#xA;function validateDuplicateOperation(operation) {&#xD;&#xA;    var possibleDuplicates = findPeerOperations(operation);&#xD;&#xA;    let operationSignature = calculateSignature(operation);&#xD;&#xA;    let duplicate;&#xD;&#xA;    possibleDuplicates.forEach(possibleDuplicate =&gt; {&#xD;&#xA;        if (duplicate != null)&#xD;&#xA;            return;&#xD;&#xA;        if (operationSignature == calculateSignature(possibleDuplicate)) {&#xD;&#xA;            duplicate = possibleDuplicate;&#xD;&#xA;        }&#xD;&#xA;    });&#xD;&#xA;    if (duplicate) {&#xD;&#xA;        return `Duplicate operation ${operation.getName()} - ${operationSignature}`;&#xD;&#xA;    }&#xD;&#xA;    return &quot;&quot;;&#xD;&#xA;}&#xD;&#xA;function calculateSignature(operation) {&#xD;&#xA;    let result = `${operation.getName()}(`;&#xD;&#xA;    let params = operation.getChildren(&quot;Parameter&quot;);&#xD;&#xA;    result += params.map((p) =&gt; calculateTypeSignature(p.typeReference.getType(), p.typeReference.toModel())).join(', ');&#xD;&#xA;    result += &quot;)&quot;;&#xD;&#xA;    return result;&#xD;&#xA;}&#xD;&#xA;// C# only overloads on nullability for value types, and a nullable collection is the collection being nullable.&#xD;&#xA;function calculateTypeSignature(type, typeReference) {&#xD;&#xA;    var _a, _b;&#xD;&#xA;    let result = (_a = type === null || type === void 0 ? void 0 : type.getName()) !== null &amp;&amp; _a !== void 0 ? _a : typeReference.typeId;&#xD;&#xA;    let genericTypeParameters = (_b = typeReference.genericTypeParameters) !== null &amp;&amp; _b !== void 0 ? _b : [];&#xD;&#xA;    if (genericTypeParameters.length &gt; 0) {&#xD;&#xA;        result += `&lt;${genericTypeParameters.map((x) =&gt; calculateTypeSignature(lookup(x.typeId), x)).join(', ')}&gt;`;&#xD;&#xA;    }&#xD;&#xA;    if (typeReference.isCollection) {&#xD;&#xA;        return `${result}[]`;&#xD;&#xA;    }&#xD;&#xA;    if (typeReference.isNullable &amp;&amp; isValueType(type)) {&#xD;&#xA;        result += &quot;?&quot;;&#xD;&#xA;    }&#xD;&#xA;    return result;&#xD;&#xA;}&#xD;&#xA;function isValueType(type) {&#xD;&#xA;    if (type == null)&#xD;&#xA;        return false;&#xD;&#xA;    if (type.specialization == &quot;Enum&quot;)&#xD;&#xA;        return true;&#xD;&#xA;    // Mirrors CSharpType.NonNullableValueTypes in Intent.Modules.Common.CSharp, using designer type names.&#xD;&#xA;    let valueTypeNames = [&quot;bool&quot;, &quot;byte&quot;, &quot;sbyte&quot;, &quot;char&quot;, &quot;date&quot;, &quot;dateonly&quot;, &quot;datetime&quot;, &quot;datetimeoffset&quot;, &quot;decimal&quot;, &quot;double&quot;, &quot;float&quot;, &quot;guid&quot;, &quot;int&quot;, &quot;uint&quot;, &quot;long&quot;, &quot;ulong&quot;, &quot;short&quot;, &quot;ushort&quot;, &quot;timeonly&quot;, &quot;timespan&quot;];&#xD;&#xA;    return type.specialization == &quot;Type-Definition&quot; &amp;&amp; valueTypeNames.includes(type.getName().toLowerCase());&#xD;&#xA;}&#xD;&#xA;function findPeerOperations(operation) {&#xD;&#xA;    return operation.getParent().getChildren(&quot;Component Operation&quot;).filter(x =&gt; x.id != operation.id);&#xD;&#xA;}&#xD;&#xA;&#xD;&#xA;function validateOperation(element) {&#xD;&#xA;    return validateDuplicateOperation(element);&#xD;&#xA;}&#xD;&#xA;//Comment / UnComment below when you publish&#xD;&#xA;//validateOperation(element);&#xD;&#xA;return validateOperation(lookup(id));&#xD;&#xA;" isActive="true" />
+        <property name="1e5a5798-220b-4a92-993d-c4ebd4123e53" display="Validate Function" isActive="true" />
         <property name="c48d9593-c1f4-4610-9cb3-54de9c2f0c06" display="Allow Rename" value="true" isActive="true" />
-        <property name="581e77d6-4587-4041-86f6-880bd57d5848" display="Name Must Be Unique" value="false" isActive="true" />
+        <property name="581e77d6-4587-4041-86f6-880bd57d5848" display="Name Must Be Unique" value="true" isActive="true" />
         <property name="4b17e907-bd58-4f70-b376-383c6046ad8a" display="Allow Abstract" value="true" isActive="true" />
         <property name="ad2bbaa1-becc-477b-83d2-97179678e4bb" display="Allow Static" value="false" isActive="true" />
         <property name="0eb8bcd6-4120-47c5-ac74-9a9e4a7d4536" display="Allow Set Value" value="false" isActive="true" />
@@ -38,15 +41,15 @@
       <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
       <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
       <properties>
-        <property name="8da796ff-e5b8-4a53-9c18-9176bfff8fbc" display="Mode" value="Optional" isActive="true" />
-        <property name="07613cf6-d1bf-411c-96db-65daad7d07f4" display="Display Name" value="Return Type" isActive="true" />
-        <property name="3941cc0b-503e-495a-bef3-9923a6554cee" display="Hint" isActive="true" />
-        <property name="b94f760c-0ce7-4176-bbae-97e26914b39c" display="Target Types" value="[&quot;fee0edca-4aa0-4f77-a524-6bbd84e78734&quot;,&quot;d4e577cd-ad05-4180-9a2e-fff4ddea0e1e&quot;,&quot;85fba0e9-9161-4c85-a603-a229ef312beb&quot;,&quot;bd3941b5-e3b3-4a40-96e6-b9c87cea0101&quot;]" isActive="true" />
-        <property name="52f3c2e8-6438-494a-b0a7-7a9e61c8aae8" display="Target Traits" isActive="true" />
-        <property name="eedd06e4-e2b8-42f2-b882-c8ae9cecabb8" display="Represents" value="Reference" isActive="true" />
-        <property name="ff4b18c5-397b-4639-ba79-89939deb9834" display="Default Type Id" isActive="true" />
-        <property name="229dcbe7-f000-4ee9-a06a-febad727f7e1" display="Allow Nullable" value="true" isActive="true" />
-        <property name="d04ec558-6f6a-462b-b16a-9da1d7b4e9db" display="Allow Collection" value="true" isActive="true" />
+        <property name="8da796ff-e5b8-4a53-9c18-9176bfff8fbc" display="Mode" value="Disabled" isActive="true" />
+        <property name="07613cf6-d1bf-411c-96db-65daad7d07f4" display="Display Name" isActive="false" />
+        <property name="3941cc0b-503e-495a-bef3-9923a6554cee" display="Hint" isActive="false" />
+        <property name="b94f760c-0ce7-4176-bbae-97e26914b39c" display="Target Types" value="[]" isActive="false" />
+        <property name="52f3c2e8-6438-494a-b0a7-7a9e61c8aae8" display="Target Traits" value="[]" isActive="true" />
+        <property name="eedd06e4-e2b8-42f2-b882-c8ae9cecabb8" display="Represents" isActive="false" />
+        <property name="ff4b18c5-397b-4639-ba79-89939deb9834" display="Default Type Id" isActive="false" />
+        <property name="229dcbe7-f000-4ee9-a06a-febad727f7e1" display="Allow Nullable" value="true" isActive="false" />
+        <property name="d04ec558-6f6a-462b-b16a-9da1d7b4e9db" display="Allow Collection" value="true" isActive="false" />
       </properties>
     </stereotype>
     <stereotype stereotypeDefinitionId="14441454-bfe0-4d5d-8dba-d86d74d33a3b" name="AI Settings">
@@ -54,97 +57,18 @@
       <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
       <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
       <properties>
-        <property name="17477a69-d9a5-4251-9329-0963e8121b5f" display="Rules" value="When creating operations NEVER include `: void` as part of the operation name" isActive="true" />
+        <property name="17477a69-d9a5-4251-9329-0963e8121b5f" display="Rules" value="- A Component Operation is a named action (for example &quot;save&quot; or &quot;refresh&quot;). It has no parameters or return type; describe what it does in its comment.&#xA;- Never include `: void` in its name.&#xA;- Add Call Service Operation, Navigation or Show Dialog from it when the action calls a service, moves to a Page or opens a Dialog." isActive="true" />
       </properties>
+    </stereotype>
+    <stereotype stereotypeDefinitionId="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]">
+      <addedByDefault>false</addedByDefault>
+      <definitionPackageName>Intent.Modelers.UI</definitionPackageName>
+      <definitionPackageId>5c4628ec-679e-4f3d-afda-137c978deae0</definitionPackageId>
+      <properties />
     </stereotype>
   </stereotypes>
   <metadata />
   <childElements>
-    <childElement id="43095a1e-612d-4162-816b-2e455cafe033" type="Accepted Child Types" typeId="7c0e37ab-2f84-46df-ac29-1e5aaa67bf75">
-      <name>[accepted types]</name>
-      <display>[accepted types]</display>
-      <isAbstract>false</isAbstract>
-      <sort-children>manually</sort-children>
-      <genericTypes />
-      <isMapped>false</isMapped>
-      <parentFolderId>e030c97a-e066-40a7-8188-808c275df3cb</parentFolderId>
-      <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
-      <packageName>Intent.Modelers.UI</packageName>
-      <stereotypes />
-      <metadata />
-      <childElements>
-        <childElement id="99950b85-7aed-40dc-9747-06907df9c656" type="Accepted Type" typeId="71c8431f-9f39-45fd-b61d-f75f7ba3eea6">
-          <name>[type]</name>
-          <display>[type]: Parameter</display>
-          <isAbstract>false</isAbstract>
-          <genericTypes />
-          <typeReference id="0fe0373c-06ab-4065-948b-acbe002da966">
-            <typeId>00208d20-469d-41cb-8501-768fd5eb796b</typeId>
-            <isNavigable>true</isNavigable>
-            <isNullable>false</isNullable>
-            <isCollection>false</isCollection>
-            <isRequired>true</isRequired>
-            <typePackageName>Intent.Modelers.Services</typePackageName>
-            <typePackageId>4ba53041-59f9-4446-a207-6da4fbdf86fe</typePackageId>
-            <stereotypes />
-            <genericTypeParameters />
-          </typeReference>
-          <isMapped>false</isMapped>
-          <parentFolderId>43095a1e-612d-4162-816b-2e455cafe033</parentFolderId>
-          <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
-          <packageName>Intent.Modelers.UI</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="7c9fecdb-267e-477b-b44d-43174a2da045" type="Accepted Traits" typeId="59b63cd3-4af8-4f3c-aa94-61407ac3a3bd">
-          <name>[type with stereotype]</name>
-          <display>[type with trait]: [Invokable]</display>
-          <isAbstract>false</isAbstract>
-          <genericTypes />
-          <isMapped>false</isMapped>
-          <parentFolderId>43095a1e-612d-4162-816b-2e455cafe033</parentFolderId>
-          <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
-          <packageName>Intent.Modelers.UI</packageName>
-          <stereotypes>
-            <stereotype stereotypeDefinitionId="c8e14e3f-f5ee-4992-b6cb-761ea48a11cd" name="Settings">
-              <addedByDefault>true</addedByDefault>
-              <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
-              <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
-              <properties>
-                <property name="75834c40-408b-4fcb-a50b-b96c2f81ffc0" display="Types with Stereotype" value="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" isActive="true" />
-              </properties>
-            </stereotype>
-          </stereotypes>
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="c6429fba-7ab4-41d2-a899-4c77d650ff93" type="Accepted Type" typeId="71c8431f-9f39-45fd-b61d-f75f7ba3eea6">
-          <name>[type]</name>
-          <display>[type]: Return</display>
-          <isAbstract>false</isAbstract>
-          <genericTypes />
-          <typeReference id="50b5e3f5-a2cf-4b17-8e2e-bc420a5ca8e3">
-            <typeId>415ffab7-9865-4200-89a0-b592d24919dd</typeId>
-            <isNavigable>true</isNavigable>
-            <isNullable>false</isNullable>
-            <isCollection>false</isCollection>
-            <isRequired>true</isRequired>
-            <typePackageName>Intent.Modelers.UI</typePackageName>
-            <typePackageId>5c4628ec-679e-4f3d-afda-137c978deae0</typePackageId>
-            <stereotypes />
-            <genericTypeParameters />
-          </typeReference>
-          <isMapped>false</isMapped>
-          <parentFolderId>43095a1e-612d-4162-816b-2e455cafe033</parentFolderId>
-          <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
-          <packageName>Intent.Modelers.UI</packageName>
-          <stereotypes />
-          <metadata />
-          <childElements />
-        </childElement>
-      </childElements>
-    </childElement>
     <childElement id="751935f8-b90a-432f-85cb-ccf6665bfc57" type="Context Menu" typeId="d45e383d-90ba-4b64-aca7-34ca100cea21">
       <name>Creation Options</name>
       <display>[context menu]</display>
@@ -158,48 +82,6 @@
       <stereotypes />
       <metadata />
       <childElements>
-        <childElement id="efe63fa6-92fc-4775-af54-9105b38f2aef" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
-          <name>Add Parameter</name>
-          <display>Add Parameter: Parameter</display>
-          <isAbstract>false</isAbstract>
-          <genericTypes />
-          <typeReference id="939f0104-dd25-4fc2-a761-b9c3f1ff8edd">
-            <typeId>00208d20-469d-41cb-8501-768fd5eb796b</typeId>
-            <isNavigable>true</isNavigable>
-            <isNullable>false</isNullable>
-            <isCollection>false</isCollection>
-            <isRequired>true</isRequired>
-            <typePackageName>Intent.Modelers.Services</typePackageName>
-            <typePackageId>4ba53041-59f9-4446-a207-6da4fbdf86fe</typePackageId>
-            <stereotypes />
-            <genericTypeParameters />
-          </typeReference>
-          <isMapped>false</isMapped>
-          <parentFolderId>751935f8-b90a-432f-85cb-ccf6665bfc57</parentFolderId>
-          <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
-          <packageName>Intent.Modelers.UI</packageName>
-          <stereotypes>
-            <stereotype stereotypeDefinitionId="f4250b35-559d-4c0b-91ee-c3d7aa239814" name="Option Settings">
-              <addedByDefault>true</addedByDefault>
-              <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
-              <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
-              <properties>
-                <property name="9df41a97-0a8b-42c6-9d95-becf3d6d1e0b" display="Shortcut" value="ctrl + shift + a" isActive="true" />
-                <property name="5572d05e-dd37-47f6-944a-73710c07f4f1" display="Shortcut (macOS)" isActive="true" />
-                <property name="ba8a3ecd-0f08-499e-bb5b-929d40f56a45" display="Default Name" value="param" isActive="true" />
-                <property name="8e092aa6-7d1a-4a06-af82-903e7642cef6" display="Allow Multiple" value="true" isActive="true" />
-                <property name="719e9dff-2b8d-407d-912d-fac99a158721" display="Api Model Name" isActive="true" />
-                <property name="77a9993c-40ba-47a9-a2a4-0974548a3f27" display="Is Option Visible Function" isActive="true" />
-                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" isActive="true" />
-                <property name="fdea9028-8611-4eb0-b1a5-4d54d267af41" display="Menu Group" isActive="true" />
-                <property name="aeaeff9b-f55b-4888-92e9-5317b5c14016" display="Top Divider" value="false" isActive="true" />
-                <property name="543cc5f5-0b0c-40cc-9df7-3ce45b555dd0" display="Bottom Divider" value="false" isActive="true" />
-              </properties>
-            </stereotype>
-          </stereotypes>
-          <metadata />
-          <childElements />
-        </childElement>
         <childElement id="e12d6251-886a-4bb8-a94b-ae6a0b80b0c3" type="Association Creation Option" typeId="3dcfa78b-17ee-45b6-be03-8407d089ce76">
           <name>Call Service Operation</name>
           <display>Call Service Operation: Call Service Operation Action Target End</display>
@@ -282,13 +164,13 @@
           <metadata />
           <childElements />
         </childElement>
-        <childElement id="8ff4339a-8f53-4156-8c1d-8698af258806" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
-          <name>Add Invocation</name>
-          <display>Add Invocation: Invocation</display>
+        <childElement id="7b49971b-a877-4ff3-b3d4-04217119e555" type="Association Creation Option" typeId="3dcfa78b-17ee-45b6-be03-8407d089ce76">
+          <name>Show Dialog</name>
+          <display>Show Dialog: Show Dialog</display>
           <isAbstract>false</isAbstract>
           <genericTypes />
-          <typeReference id="6f098eaf-a2b5-4c11-a7e1-e9ea77cd8067">
-            <typeId>18f87cd6-d8d8-4518-8931-58653d537467</typeId>
+          <typeReference id="bab87db7-4917-457e-b794-ed06cb88ec8d">
+            <typeId>b2246a4c-5c87-4d9d-ab88-28837bb7c8d5</typeId>
             <isNavigable>true</isNavigable>
             <isNullable>false</isNullable>
             <isCollection>false</isCollection>
@@ -303,113 +185,20 @@
           <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
           <packageName>Intent.Modelers.UI</packageName>
           <stereotypes>
-            <stereotype stereotypeDefinitionId="f4250b35-559d-4c0b-91ee-c3d7aa239814" name="Option Settings">
+            <stereotype stereotypeDefinitionId="9682fe8b-bf51-4c87-b198-5fcfe8983852" name="Option Settings">
               <addedByDefault>true</addedByDefault>
               <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
               <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
               <properties>
-                <property name="9df41a97-0a8b-42c6-9d95-becf3d6d1e0b" display="Shortcut" value="ctrl + shift + v" isActive="true" />
-                <property name="5572d05e-dd37-47f6-944a-73710c07f4f1" display="Shortcut (macOS)" isActive="true" />
-                <property name="ba8a3ecd-0f08-499e-bb5b-929d40f56a45" display="Default Name" value="Invocation" isActive="true" />
-                <property name="8e092aa6-7d1a-4a06-af82-903e7642cef6" display="Allow Multiple" value="true" isActive="true" />
-                <property name="719e9dff-2b8d-407d-912d-fac99a158721" display="Api Model Name" isActive="true" />
-                <property name="77a9993c-40ba-47a9-a2a4-0974548a3f27" display="Is Option Visible Function" isActive="true" />
-                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" isActive="true" />
-                <property name="fdea9028-8611-4eb0-b1a5-4d54d267af41" display="Menu Group" isActive="true" />
-                <property name="aeaeff9b-f55b-4888-92e9-5317b5c14016" display="Top Divider" value="false" isActive="true" />
-                <property name="543cc5f5-0b0c-40cc-9df7-3ce45b555dd0" display="Bottom Divider" value="false" isActive="true" />
-              </properties>
-            </stereotype>
-          </stereotypes>
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="fccebfbf-2358-4b4a-8627-b5b2f541a90a" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
-          <name>Add Return</name>
-          <display>Add Return: Return</display>
-          <isAbstract>false</isAbstract>
-          <genericTypes />
-          <typeReference id="af788853-da46-4c75-a658-931fa798df42">
-            <typeId>415ffab7-9865-4200-89a0-b592d24919dd</typeId>
-            <isNavigable>true</isNavigable>
-            <isNullable>false</isNullable>
-            <isCollection>false</isCollection>
-            <isRequired>true</isRequired>
-            <typePackageName>Intent.Modelers.UI</typePackageName>
-            <typePackageId>5c4628ec-679e-4f3d-afda-137c978deae0</typePackageId>
-            <stereotypes />
-            <genericTypeParameters />
-          </typeReference>
-          <isMapped>false</isMapped>
-          <parentFolderId>751935f8-b90a-432f-85cb-ccf6665bfc57</parentFolderId>
-          <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
-          <packageName>Intent.Modelers.UI</packageName>
-          <stereotypes>
-            <stereotype stereotypeDefinitionId="f4250b35-559d-4c0b-91ee-c3d7aa239814" name="Option Settings">
-              <addedByDefault>true</addedByDefault>
-              <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
-              <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
-              <properties>
-                <property name="9df41a97-0a8b-42c6-9d95-becf3d6d1e0b" display="Shortcut" isActive="true" />
-                <property name="5572d05e-dd37-47f6-944a-73710c07f4f1" display="Shortcut (macOS)" isActive="true" />
-                <property name="ba8a3ecd-0f08-499e-bb5b-929d40f56a45" display="Default Name" value="return" isActive="true" />
-                <property name="8e092aa6-7d1a-4a06-af82-903e7642cef6" display="Allow Multiple" value="false" isActive="true" />
-                <property name="719e9dff-2b8d-407d-912d-fac99a158721" display="Api Model Name" isActive="true" />
-                <property name="77a9993c-40ba-47a9-a2a4-0974548a3f27" display="Is Option Visible Function" value="return false;" isActive="true" />
-                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" isActive="true" />
-                <property name="fdea9028-8611-4eb0-b1a5-4d54d267af41" display="Menu Group" isActive="true" />
-                <property name="aeaeff9b-f55b-4888-92e9-5317b5c14016" display="Top Divider" value="false" isActive="true" />
-                <property name="543cc5f5-0b0c-40cc-9df7-3ce45b555dd0" display="Bottom Divider" value="false" isActive="true" />
-              </properties>
-            </stereotype>
-          </stereotypes>
-          <metadata />
-          <childElements />
-        </childElement>
-        <childElement id="09d82168-826a-4c90-b018-e71adc8a1903" type="Run Script Option" typeId="345d46fb-c500-409a-88c7-26720572c9af">
-          <name>Re-map Service Call</name>
-          <display>Re-map Service Call: Inline Script</display>
-          <isAbstract>false</isAbstract>
-          <genericTypes />
-          <typeReference id="0d364c4f-45bd-4681-83e5-6925e3a8882d">
-            <typeId>043eee26-1591-42ac-9f2c-fc911b070eb1</typeId>
-            <isNavigable>true</isNavigable>
-            <isNullable>false</isNullable>
-            <isCollection>false</isCollection>
-            <isRequired>true</isRequired>
-            <typePackageName>Intent.ModuleBuilder</typePackageName>
-            <typePackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</typePackageId>
-            <stereotypes />
-            <genericTypeParameters />
-          </typeReference>
-          <isMapped>false</isMapped>
-          <parentFolderId>751935f8-b90a-432f-85cb-ccf6665bfc57</parentFolderId>
-          <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
-          <packageName>Intent.Modelers.UI</packageName>
-          <stereotypes>
-            <stereotype stereotypeDefinitionId="56bc0465-c1fe-4bca-9493-2a3ce88a4047" name="Script Settings">
-              <addedByDefault>true</addedByDefault>
-              <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
-              <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
-              <properties>
-                <property name="73a4088f-626e-4d31-b0b2-113167f015b2" display="Script" value="&#xD;&#xA;let associations = element.getAssociations(&quot;fe5a5cd8-aabd-472f-8d42-f5c233e658dc&quot;);//Call Service Operation Action&#xD;&#xA;if (associations. length == 0)&#xD;&#xA;    return;&#xD;&#xA;let association = associations[0];&#xD;&#xA;BackendServiceHelperApi.remapServiceCall(association);" isActive="true" />
-                <property name="7df9c3b9-91a0-4cb7-bc3a-15d72f160054" display="Dependencies" value="[&quot;5bd2a61d-7aaa-4785-90fa-376796ccb6c8&quot;]" isActive="true" />
-              </properties>
-            </stereotype>
-            <stereotype stereotypeDefinitionId="cbe77364-d1d0-400b-a8c4-646a4c869612" name="Option Settings">
-              <addedByDefault>true</addedByDefault>
-              <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
-              <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
-              <properties>
-                <property name="b2c3a117-23d3-47e5-8b83-5b902c55a226" display="Icon" value="{&quot;source&quot;:&quot;data:image/png;base64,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&quot;,&quot;type&quot;:0,&quot;absolutePathRelativeTo&quot;:null}" isActive="true" />
-                <property name="0abff08a-3986-40b1-a28f-4cc03c4fc1ec" display="Shortcut" isActive="true" />
-                <property name="79f6973f-5e3a-4618-9d4c-d7cc604bffe0" display="Shortcut (macOS)" isActive="true" />
-                <property name="6087e660-9599-47fb-9ff4-1ad901ce2a00" display="Trigger On Double-Click" value="false" isActive="true" />
-                <property name="c03841e5-a1e9-4e95-b699-5a466dde7d7d" display="Is Option Visible Function" value="const callServiceOperationActionSpecializationType = &quot;fe5a5cd8-aabd-472f-8d42-f5c233e658dc&quot;;&#xD;&#xA;if (element.getAssociations(callServiceOperationActionSpecializationType).length == 0)&#xD;&#xA;  return false;&#xD;&#xA;&#xD;&#xA;let association = element.getAssociations(callServiceOperationActionSpecializationType)[0];&#xD;&#xA;let serviceRequest = association.typeReference.getType();&#xD;&#xA;return serviceRequest.specialization == &quot;Command&quot; || (serviceRequest.specialization == &quot;Operation&quot; &amp;&amp; !serviceRequest.getStereotype(&quot;Http Settings&quot;)?.getProperty(&quot;Verb&quot;).getValue() == &quot;GET&quot;);&#xD;&#xA;" isActive="true" />
-                <property name="e034a0ca-0101-4594-8384-43048b714578" display="Order" isActive="true" />
-                <property name="c37d8704-0003-4886-b6c2-4e51aa22a8f9" display="Menu Group" isActive="true" />
-                <property name="3e93529e-2110-414e-aec1-2656e1a99b22" display="Top Divider" value="false" isActive="true" />
-                <property name="d2572c08-f02e-40b2-8a06-4d5251bb3352" display="Bottom Divider" value="false" isActive="true" />
+                <property name="46678a0e-dbb3-479a-a434-092390ec23ec" display="Shortcut" isActive="true" />
+                <property name="78e777be-eeac-4959-8196-8377fe677cc2" display="Shortcut (macOS)" isActive="true" />
+                <property name="10f05e81-2da2-403f-9c7d-b712c7d202ba" display="Default Name" isActive="true" />
+                <property name="aa9aed36-437b-4f74-896d-5cffef1817a2" display="Allow Multiple" value="true" isActive="true" />
+                <property name="f0268cd4-f075-4743-9d04-9dd4e7752c73" display="Is Option Visible Function" isActive="true" />
+                <property name="eb46bd10-e8b6-4852-8e6b-659f42c82797" display="Type Order" isActive="true" />
+                <property name="da4fd235-9d62-4c1d-afb7-17c856a14715" display="Menu Group" isActive="true" />
+                <property name="5ca38df4-1f60-4be6-a1f7-18935a05681a" display="Top Divider" value="false" isActive="true" />
+                <property name="cd37f0a2-3a8f-49f5-8b23-6a4544257935" display="Bottom Divider" value="false" isActive="true" />
               </properties>
             </stereotype>
           </stereotypes>

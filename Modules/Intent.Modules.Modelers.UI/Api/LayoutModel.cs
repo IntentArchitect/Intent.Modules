@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Intent.Metadata.Models;
 using Intent.Modules.Common;
-using Intent.Modules.Common.Types.Api;
 using Intent.RoslynWeaver.Attributes;
 
 [assembly: DefaultIntentManaged(Mode.Fully)]
@@ -12,7 +11,7 @@ using Intent.RoslynWeaver.Attributes;
 namespace Intent.Modelers.UI.Api
 {
     [IntentManaged(Mode.Fully, Signature = Mode.Fully)]
-    public class LayoutModel : IMetadataModel, IHasStereotypes, IHasName, IElementWrapper, IHasFolder
+    public class LayoutModel : IMetadataModel, IHasStereotypes, IHasName, IElementWrapper, IUIElementModel, IRegionHostModel, IServiceCallerModel, IDependentModel, IImplementableModel, IEventParticipantModel, IHasFolder
     {
         public const string SpecializationType = "Layout";
         public const string SpecializationTypeId = "776a9393-6b23-4a8c-8937-fd7e833fa0ef";
@@ -41,34 +40,9 @@ namespace Intent.Modelers.UI.Api
 
         public IElement InternalElement => _element;
 
-        public LayoutHeaderModel Header => _element.ChildElements
-            .GetElementsOfType(LayoutHeaderModel.SpecializationTypeId)
-            .Select(x => new LayoutHeaderModel(x))
-            .SingleOrDefault();
-
-        public LayoutSiderModel Sider => _element.ChildElements
-            .GetElementsOfType(LayoutSiderModel.SpecializationTypeId)
-            .Select(x => new LayoutSiderModel(x))
-            .SingleOrDefault();
-
-        public LayoutBodyModel Body => _element.ChildElements
-            .GetElementsOfType(LayoutBodyModel.SpecializationTypeId)
-            .Select(x => new LayoutBodyModel(x))
-            .SingleOrDefault();
-
-        public LayoutFooterModel Footer => _element.ChildElements
-            .GetElementsOfType(LayoutFooterModel.SpecializationTypeId)
-            .Select(x => new LayoutFooterModel(x))
-            .SingleOrDefault();
-
-        public LayoutProfileMenuModel ProfileMenu => _element.ChildElements
-            .GetElementsOfType(LayoutProfileMenuModel.SpecializationTypeId)
-            .Select(x => new LayoutProfileMenuModel(x))
-            .SingleOrDefault();
-
-        public IList<PropertyModel> Properties => _element.ChildElements
-            .GetElementsOfType(PropertyModel.SpecializationTypeId)
-            .Select(x => new PropertyModel(x))
+        public IList<RegionModel> Regions => _element.ChildElements
+            .GetElementsOfType(RegionModel.SpecializationTypeId)
+            .Select(x => new RegionModel(x))
             .ToList();
 
         public IList<ComponentOperationModel> Operations => _element.ChildElements

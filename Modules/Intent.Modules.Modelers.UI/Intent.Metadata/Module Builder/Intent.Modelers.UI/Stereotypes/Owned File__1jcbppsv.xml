@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<stereotypeDefinition id="d09f1b16-11fa-46eb-ae49-03c868f76336" version="3.1.0">
+  <comment>One extra file an element owns, besides its implementation file.</comment>
+  <name>Owned File</name>
+  <targetMode>filter-function</targetMode>
+  <targetTypes />
+  <targetReferenceTypes />
+  <targetFilterFunction>return false; // Only used as the item type of Implementation's Owned Files</targetFilterFunction>
+  <traitStorage>package</traitStorage>
+  <applyMode>manually</applyMode>
+  <icon type="UrlImagePath" source="./img/icons/common/StereotypeDef_256x.png" />
+  <displayIcon>false</displayIcon>
+  <displayIconFunction>return false;</displayIconFunction>
+  <displayAsAnnotation>false</displayAsAnnotation>
+  <displayAsText>true</displayAsText>
+  <autoAdd>false</autoAdd>
+  <allowMultipleApplies>false</allowMultipleApplies>
+  <parentFolderId>5c4628ec-679e-4f3d-afda-137c978deae0</parentFolderId>
+  <order>0</order>
+  <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
+  <packageName>Intent.Modelers.UI</packageName>
+  <properties>
+    <property id="04321ade-e77c-437a-a093-3f8ebad915d6">
+      <name>Path</name>
+      <type>string</type>
+      <controlType>text</controlType>
+      <optionsSource>n/a</optionsSource>
+    </property>
+  </properties>
+</stereotypeDefinition>

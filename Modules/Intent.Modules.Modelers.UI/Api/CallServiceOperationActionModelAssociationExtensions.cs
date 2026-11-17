@@ -4,14 +4,15 @@ using Intent.Metadata.Models;
 using Intent.Modules.Common;
 using Intent.RoslynWeaver.Attributes;
 
-[assembly: DefaultIntentManaged(Mode.Ignore)]
+[assembly: DefaultIntentManaged(Mode.Fully)]
 [assembly: IntentTemplate("Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions", Version = "1.0")]
 
 namespace Intent.Modelers.UI.Api
 {
     public static class CallServiceOperationActionModelAssociationExtensions
     {
-        public static IList<CallServiceOperationActionTargetEndModel> CallServiceOperationActionTargets(this IProcessingHandlerModel model)
+        [IntentManaged(Mode.Fully)]
+        public static IList<CallServiceOperationActionTargetEndModel> CallServiceOperationActionTargets(this IServiceCallerModel model)
         {
             return model.InternalElement.AssociatedElements
                 .Where(x => x.Association.SpecializationType == CallServiceOperationActionModel.SpecializationType && x.IsTargetEnd())
@@ -19,14 +20,22 @@ namespace Intent.Modelers.UI.Api
                 .ToList();
         }
 
-        public static IElementToElementMapping GetMapInvocationMapping(this CallServiceOperationActionTargetEndModel model)
+        [IntentManaged(Mode.Fully)]
+        public static IList<CallServiceOperationActionSourceEndModel> CallServiceOperationActionSources(this IInvokableServiceOperationModel model)
         {
-            return model.Mappings.SingleOrDefault(x => x.TypeId == "e4a4111b-cf13-4efe-8a5d-fea9457ac8ad");
+            return model.InternalElement.AssociatedElements
+                .Where(x => x.Association.SpecializationType == CallServiceOperationActionModel.SpecializationType && x.IsSourceEnd())
+                .Select(x => CallServiceOperationActionModel.CreateFromEnd(x).SourceEnd)
+                .ToList();
         }
 
-        public static IElementToElementMapping GetMapResponseMapping(this CallServiceOperationActionTargetEndModel model)
+        [IntentManaged(Mode.Fully)]
+        public static IList<CallServiceOperationActionSourceEndModel> CallServiceOperationActionSources(this IInvokableModel model)
         {
-            return model.Mappings.SingleOrDefault(x => x.TypeId == "e60890c6-7ce7-47be-a0da-dff82b8adc02");
+            return model.InternalElement.AssociatedElements
+                .Where(x => x.Association.SpecializationType == CallServiceOperationActionModel.SpecializationType && x.IsSourceEnd())
+                .Select(x => CallServiceOperationActionModel.CreateFromEnd(x).SourceEnd)
+                .ToList();
         }
     }
 }

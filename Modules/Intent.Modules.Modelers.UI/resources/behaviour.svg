@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 50 50">
+  <defs>
+    <linearGradient id="behaviour-fill" x1="40" y1="8" x2="10" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5eead4"/>
+      <stop offset="1" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+  <path d="M9,8 H20 V27 A5,5,0,0,0,30,27 V8 H41 V27 A16,16,0,0,1,9,27 Z" fill="url(#behaviour-fill)" stroke="#0f766e" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M9,8 H20 V15 H9 Z M30,8 H41 V15 H30 Z" fill="#e2e8f0" stroke="#0f766e" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>
