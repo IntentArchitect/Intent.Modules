@@ -34,10 +34,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Intent.Modules.Modelers.UI\Intent.Modules.Modelers.UI.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
 
   </ItemGroup>
 

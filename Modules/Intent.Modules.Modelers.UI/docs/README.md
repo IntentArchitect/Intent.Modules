@@ -49,21 +49,21 @@ Every element type can be created directly under the package or in a folder. As 
 
 A Behaviour is applied to the element it attaches to with a Uses from that element (the Layout, Page, Dialog or Component), the same association as for any other client module.
 
-An App Event is not an Event Emitter. An Event Emitter is an output of a Dialog or Component that only its parent binds to; an App Event is broadcast app-wide, and any element can publish or subscribe to it without knowing the others. Its payload, when it has one, is its Properties. Comment each App Event with when it is raised. On a diagram it is drawn as a card listing its payload; Publishes is a solid line to the event and Subscribes a dashed line from it.
+An App Event is not an Event Emitter. An Event Emitter is an output of a Dialog or Component that only its parent binds to; an App Event is broadcast app-wide, and any element can publish or subscribe to it without knowing the others. Its payload, when it has one, is its Properties. Comment each App Event with when it is raised. On a diagram it is drawn as a card listing its payload. Publishes and Subscribes are both dotted rose lines: Publishes has its arrowhead at the event, and Subscribes has its arrowhead at the subscriber.
 
 A Background Process talks to the UI through App Events, never through Uses: nothing imports it. Add one only when the app has one, and describe in its comment what it does, what starts it and how long it lives. Asynchronous work that shares the UI's state, such as a timer, a promise or a task on the UI's own thread pool, is not a Background Process.
 
 Apply **Entry** to a Composition when the placed element is presented as a tab, activity bar item, side-panel switcher or menu entry. Set only the fields that apply: the **Label** the user sees (leave it empty when it is the element's name), the **Icon** identifier the code uses, the keyboard **Shortcut** that opens it, and the **Key** the code opens or selects it by. It sits on the Composition, not the element, because the same element can be placed in several places under different labels.
 
-On a diagram, a Layout, Page, Dialog or Component is drawn as a card. Each Component, Page or Dialog it composes appears as a tile inside it, or inside the Region that composes it, so a screen's structure can be read without following lines.
+On a diagram, every element is drawn as a card outlined in its type's accent colour, with its members listed below the header. The header shows the icon, then the name on the first line and the «type» on the second. A Page's Route or a Proxy's Base URL follows the «type» on that line, and the card widens to fit the full name and detail. Each member row shows its name (an operation's with its parameters) on the left and its type on the right. Each Component, Page or Dialog it composes appears as a tile inside it, or inside the Region that composes it, so a screen's structure can be read without following lines.
 
-Regions are drawn side by side in their order within the host element, sharing its width (a Region with more tiles gets more of it) and resizing with it. When the host is too narrow for every Region to fit a tile, they stack vertically at its full width instead. Drag them in the model tree to reorder them. The Compositions inside a Region can be reordered the same way, and its tiles follow.
+A Dialog's tile has an inner frame, so it can be told apart from a Page's. Regions are drawn as lightly shaded boxes with an uppercase label, side by side in their order within the host element, sharing its width (a Region with more tiles gets more of it) and resizing with it. When the host is too narrow for every Region to fit a tile, they stack vertically at its full width instead. Drag them in the model tree to reorder them. The Compositions inside a Region can be reordered the same way, and its tiles follow.
 
 A Contract is drawn as a card listing its properties, so the shapes a Proxy sends and receives can sit beside it.
 
 ## Routes
 
-A Page's Route is what the page is mounted at, using `{param}` placeholders (`/products/{id}`). It is optional, for pages that are application states with no URL. When present it must start with `/`. The designer never rewrites it; a framework module may require a Route or translate it to its own syntax.
+A Page's Route is what the page is mounted at, using `{param}` placeholders (`/products/{id}`). It is optional, for pages that are application states with no URL. When present it must start with `/`. The designer never sets or rewrites it; a framework module may give a new Page a default Route, require one, or translate it to its own syntax.
 
 ## Reaching an API
 

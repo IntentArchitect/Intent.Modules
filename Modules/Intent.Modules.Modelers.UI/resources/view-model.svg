@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 50 50">
   <defs>
-    <linearGradient id="view-model-fill" x1="25" y1="14" x2="25" y2="44" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#0ea5e9"/>
-      <stop offset="1" stop-color="#0369a1"/>
+    <linearGradient id="view-model-fill" x1="25" y1="4" x2="25" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fde047"/>
+      <stop offset="1" stop-color="#ca8a04"/>
     </linearGradient>
   </defs>
-  <path d="M25,5L42,14.5L25,24L8,14.5Z" fill="#7dd3fc"/>
-  <path d="M8,14.5L25,24V44L8,34.5Z" fill="url(#view-model-fill)"/>
-  <path d="M25,24L42,14.5V34.5L25,44Z" fill="#075985"/>
-  <path d="M25,5L42,14.5V34.5L25,44L8,34.5V14.5Z" fill="none" stroke="#0c4a6e" stroke-width="1.2" stroke-linejoin="round"/>
+  <rect x="14" y="14" width="33" height="32" rx="4" fill="url(#view-model-fill)" stroke="#854d0e" stroke-width="1.2"/>
+  <path d="M28,30H41M28,37H38" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <rect x="3" y="4" width="29" height="24" rx="3" fill="#ffffff" stroke="#854d0e" stroke-width="1.6"/>
+  <path d="M3.8,10.5H31.2" stroke="#854d0e" stroke-width="1.6"/>
+  <path d="M8,16H24M8,22H20" stroke="#ca8a04" stroke-width="2.6" stroke-linecap="round"/>
 </svg>

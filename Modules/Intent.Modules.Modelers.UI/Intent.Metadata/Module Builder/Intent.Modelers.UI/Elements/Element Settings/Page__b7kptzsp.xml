@@ -63,7 +63,7 @@
       <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
       <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
       <properties>
-        <property name="17477a69-d9a5-4251-9329-0963e8121b5f" display="Rules" value="- A Page is a screen. Its Route is optional (some apps have screens with no URL); when set, it starts with `/` and uses `{param}` placeholders, e.g. `/products/{id}`.&#xA;- Model Properties only for route and query parameters. Everything else is written in code.&#xA;- Before modelling a Page, identify every backend operation it needs (there may be several, e.g. GetById and Update on an edit page). A Page isn't finished until it has a Call Service Operation for each, or the user has confirmed no backend call is needed.&#xA;- A Page is placed in a Layout by a Region's Composition (a tab host or outlet), never by composing it directly into a Component or Page.&#xA;- Write a behavioural comment on it: what it shows, what the user can do, and what happens on each action (including which service it calls and where it navigates). The comment is the main context for whoever writes the code." isActive="true" />
+        <property name="17477a69-d9a5-4251-9329-0963e8121b5f" display="Rules" value="- A Page is a screen. Its Route is optional (some apps have screens with no URL); when set, it starts with `/` and uses `{param}` placeholders, e.g. `/products/{id}`.&#xA;- When modelling existing code, set the Route the code mounts the page at, replacing any default a framework module filled in. Leave it blank when the screen has no URL.&#xA;- Model Properties only for route and query parameters. Everything else is written in code.&#xA;- Before modelling a Page, identify every backend operation it needs (there may be several, e.g. GetById and Update on an edit page). A Page isn't finished until it has a Call Service Operation for each, or the user has confirmed no backend call is needed.&#xA;- A Page is placed in a Layout by a Region's Composition (a tab host or outlet), never by composing it directly into a Component or Page.&#xA;- Write a behavioural comment on it: what it shows, what the user can do, and what happens on each action (including which service it calls and where it navigates). The comment is the main context for whoever writes the code." isActive="true" />
       </properties>
     </stereotype>
     <stereotype stereotypeDefinitionId="908afcec-e151-4e66-8f0c-9cd841db59d2" name="[UI Element]">
@@ -583,55 +583,6 @@
                 <property name="da4fd235-9d62-4c1d-afb7-17c856a14715" display="Menu Group" isActive="true" />
                 <property name="5ca38df4-1f60-4be6-a1f7-18935a05681a" display="Top Divider" value="false" isActive="true" />
                 <property name="cd37f0a2-3a8f-49f5-8b23-6a4544257935" display="Bottom Divider" value="false" isActive="true" />
-              </properties>
-            </stereotype>
-          </stereotypes>
-          <metadata />
-          <childElements />
-        </childElement>
-      </childElements>
-    </childElement>
-    <childElement id="defce249-f0be-498a-b169-b98fc52f48a0" type="Element Event Settings" typeId="3c628ab0-2407-4fb0-8507-ddde986cff2e">
-      <name>NewElementEventSettings</name>
-      <display>[events]</display>
-      <isAbstract>false</isAbstract>
-      <sort-children>by-type-then-by-name</sort-children>
-      <genericTypes />
-      <isMapped>false</isMapped>
-      <parentFolderId>52a93994-676d-4eee-af93-8ec3522a2684</parentFolderId>
-      <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
-      <packageName>Intent.Modelers.UI</packageName>
-      <stereotypes />
-      <metadata />
-      <childElements>
-        <childElement id="bf615b49-6090-44a8-9052-a7e598d15327" type="Element Event Handler" typeId="0ef412e3-d15a-45d3-bcd3-f646165f2eb6">
-          <name>On Created</name>
-          <display>On Created: Inline Script</display>
-          <isAbstract>false</isAbstract>
-          <genericTypes />
-          <typeReference id="90cb295b-2c92-42e8-813b-f64768f9ca40">
-            <typeId>043eee26-1591-42ac-9f2c-fc911b070eb1</typeId>
-            <isNavigable>true</isNavigable>
-            <isNullable>false</isNullable>
-            <isCollection>false</isCollection>
-            <isRequired>true</isRequired>
-            <typePackageName>Intent.ModuleBuilder</typePackageName>
-            <typePackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</typePackageId>
-            <stereotypes />
-            <genericTypeParameters />
-          </typeReference>
-          <isMapped>false</isMapped>
-          <parentFolderId>defce249-f0be-498a-b169-b98fc52f48a0</parentFolderId>
-          <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
-          <packageName>Intent.Modelers.UI</packageName>
-          <stereotypes>
-            <stereotype stereotypeDefinitionId="56bc0465-c1fe-4bca-9493-2a3ce88a4047" name="Script Settings">
-              <addedByDefault>true</addedByDefault>
-              <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
-              <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
-              <properties>
-                <property name="73a4088f-626e-4d31-b0b2-113167f015b2" display="Script" value="const pageStereotypeId = &quot;ea4adc09-8978-4ede-ba5f-265debb2b60c&quot;;&#xA;const routeId = &quot;9dff9df1-a993-4bf6-9aa7-c16811142228&quot;;&#xA;&#xA;const stereotype = element.getStereotype(pageStereotypeId);&#xA;if (stereotype &amp;&amp; !stereotype.getProperty(routeId).getValue()) {&#xA;    setDefaultRoute(element, stereotype);&#xA;}" isActive="true" />
-                <property name="7df9c3b9-91a0-4cb7-bc3a-15d72f160054" display="Dependencies" value="[&quot;3c0034be-44cc-40b1-a390-b5e88574ee46&quot;]" isActive="true" />
               </properties>
             </stereotype>
           </stereotypes>

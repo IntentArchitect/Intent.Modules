@@ -154,6 +154,213 @@ longer models how a UI is built.
   Operation), then the host's own tiles in a grid of 168px-wide columns, then the Regions. Change the
   header height, row height or column width in one place and the others must follow. `setType` resolves
   the target end only by id, not by its name.
+- **Every drawn element type shares one card layout.** This covers each top-level `[visual]` and the
+  Service, Command, Query and Diagram visuals under the Diagram's `[diagram]` settings. Each has the same
+  draw children, in this order: Outer Rim, Body, Header Band, Header Divider, Outline, Symbol, Header
+  Wash, Title, Type, an optional detail text, and Stereotype Icons. Only the accent colour differs per
+  type. The Page visual is the template: the other visuals were built by copying its expressions and
+  swapping the accent, so change the Page card first and copy from it.
+  - The look ("Glow", chosen from mockups) is a neutral body (`#0d1117` / `#ffffff`). The accent appears
+    only as translucent `rgba(acc, …)`: the band at .07, the divider at .3, the outline at .5 dark / .55
+    light, an Outer Rim, and the Header Wash, a gradient text box behind the title. Each
+    expression starts `const acc = theme.isDark ? "<dark rgb>" : "<light rgb>"`.
+  - The outline and Outer Rim copy Intent Architect's own focus ring (the AI chat composer's
+    `.ai-chat-host .ai-chat-input:has(textarea:focus)` in the ElectronClient's `ai-chat.less` and
+    `dark-theme.less`): a border at 50% / 55% plus a solid 3px halo flush against it at 14% / 12%. The
+    rim is a 3px-wide stroke 1.5px outside the edge (radius 7.5), so it reads as that halo. An earlier
+    1px rim 3.5px out with a gap looked like a second outline rather than a glow. The composer's soft
+    drop shadow is not copied: path draw settings have no blur.
+  - A simpler card was tried and rejected by the developer: no Header Band, a 36px header with a 24px
+    icon, a quieter «type», a `#161b22` dark body and radius-8 corners (radius 6 on tiles and Regions),
+    first without the Outer Rim and then with it restored. Without the rim every type looked alike and
+    bland; with it the card still did not work for the developer, so every part was reverted to the
+    card described here. The rim makes every card look selected, and visual scripts get no selection
+    state, so it cannot be limited to the selected card; the developer keeps it regardless.
+  - The Header Wash spans the whole header from x+1, over the icon, and is a
+    radial glow from the top-left corner, `ellipse 60% 120% at 0 0`, as if lit from the icon, in both
+    themes (peak .13 dark / .14 light). It was a horizontal fade that
+    started after the icon and peaked a little way in, which in light mode drew a blob in the middle
+    of the name. The developer chose the top-left glow from mockups over a top-right glow (which left
+    a smudge where the bottom mask starts), a top-down sheen and no wash, then asked for dark mode to
+    match.
+  - Page uses Intent Architect's brand blues, the same colours as the AI chat composer's ring and Send
+    button: Electric Blue `9,196,255` (dark) and Azure `0,112,192` (light). The developer chose this,
+    and chose to leave the other types at their toned-down brightness, not to re-match them to Electric
+    Blue: Page reads slightly brighter in dark mode (L 0.77).
+  - Every other accent keeps its type's hue but takes the OKLCH lightness and chroma of that former
+    Page blue: L 0.71, C 0.14 in dark and L 0.55, C 0.22 in light. Chroma is reduced only where the hue
+    can't reach it in sRGB. The neutral types (Layout, Diagram, Utility) keep their own low chroma. The
+    first pass used each type's Tailwind 400/600 shades at Page's opacities. Amber, lime, green and cyan
+    sit near L 0.80–0.85 against blue's 0.71, so Contract, View Model, Store and UI Service glowed
+    noticeably harsher than Page. A new type's accent must be matched the same way, and its hue kept
+    clear of Electric Blue's (about 229° dark, 250° light).
+  - Exceptions to that rule, chosen by the developer from mockups: at L 0.71, yellow and orange turn
+    brown on the dark body (Contract read as mustard), so Contract is Sand `211,185,151` / `136,108,74`
+    (OKLCH L 0.80, C 0.055). Warm hues need more lightness than cool ones to read as their colour
+    (about L 0.78–0.80 dark, 0.60 light); give a new warm accent the same treatment.
+  - Hues are grouped by family, so related types read as related: Views are blues and purples (Page
+    `9,196,255` / `0,112,192`, Dialog indigo `128,156,252` / `68,93,235`, Component violet, Layout
+    orchid `199,132,220` / `161,53,191`); State is warm (Store amber `232,170,78` / `171,115,2`, View
+    Model gold `218,188,67` / `151,126,5`); Logic is green (UI Service `86,187,113` / `5,135,61`,
+    Utility olive `142,176,99` / `90,126,27`, Behaviour sea green `39,188,153` / `9,132,105`);
+    Integration is cyan (Proxy teal `15,185,186` / `6,129,129`, beside the Services cyan); Events are
+    red-pink (App Event rose, Background Process raspberry `228,122,175` / `195,25,130`). Contract Sand
+    and Diagram grey stay neutral. The developer chose this from a mockup over the individual picks
+    (which had Dialog teal, Store green, UI Service Apricot, Layout Silver and Proxy in Page's former
+    blue, so hue said nothing about the kind of element) and over changing only Layout to gold. Known
+    trade-offs: Store and View Model are close in dark mode, and in light mode Dialog indigo sits near
+    Page and Component. A new type takes a hue inside its family, clear of its neighbours.
+  - An element type's icon must not reuse a glyph another designer already gives a different meaning.
+    Each icon's SVG is used twice, as the card icon (`resources/*.svg`) and, base64-encoded, as the
+    element's tree icon (Settings → Icon), so a change to one must be made to both.
+    - View Model's blue cube is now a white window resting on a gold card ("a view backed by
+      state"), because the cube is Operation's glyph in the Services, Domain and Service Proxies
+      designers (and close to Type-Definition and Value Object). The developer picked it from eight
+      drawn options. Rejected: a sync-badged window and a view–node–cylinder triad (illegible at
+      16px), slider knobs (applied briefly, then dropped by the developer), a VM monogram, a toggle
+      (reads as a setting), a pulse line (reads as monitoring) and an eye (reads as visibility).
+    - Utility's orange wrench is now an olive toolbox, because the wrench is the Property /
+      Attribute / DTO-Field glyph. The developer chose it over an ƒ function tile.
+    - Contract is Domain's Data Contract glyph (outlined boxes joined by an elbow) in Contract sand
+      `#9a7a50`, a deliberate family resemblance: both are DTO-shaped classes for different purposes.
+      It was a blue copy of the Domain Class glyph, which says "entity". Data Contract's icon is a
+      64px PNG, so the SVG is traced from its pixels. Rejected: the same glyph with sand-gradient
+      boxes, a sand `{…}` page (the Services DTO glyph in another colour), a schema card, a
+      key/value tile and a sealed document.
+    - Known overlaps the developer chose to leave: App Event's bolt is Domain Event's in another
+      colour, Event Emitter matches the Eventing Package icon, and Navigation / Show Dialog and
+      Composition / Uses share icons.
+  - The icon is a plain 28×28 Symbol at (x+10, y+6) with no tile. Line 1 is the name (Title, 13px 600)
+    at (x+46, y+4). Line 2 at y+21 is `«` + `element.specialization` + `»` (Type, 10.5px in the accent),
+    then any detail in 11px monospace: a Page's Route, a Proxy's Base URL. The detail text is hidden when
+    empty.
+  - Text was cut off when the Route sat beside the name, because auto-resize only grows a box to fit
+    the text boxes that are visible, and a fixed `w - 70` width never grows. So each text's Width is
+    computed from its content (name × 7.4px, type × 6px, detail × 6.6px) plus 28px kept clear for
+    Stereotype Icons. The detail's X follows the computed Type width. The card then widens to fit.
+  - The header is always 40px. Every Header Band and Divider lists that visual's member-row types in a
+    `kids` check. With no members, the band covers the whole card and the divider is hidden, so a card
+    with no members has no empty strip at the bottom. A card that still auto-sizes to just its header
+    also falls back to the full rounded band once `h <= hdr + 2`.
+  - Member rows are 22px. Rows on non-host types start at `parent.y + 46 + $index * 22`. Host rows
+    start at `40 + 6`, so they line up the same way. The tile Y and the Region X, Y, Width and Height
+    formulas on Component, Dialog, Layout and Page offset by `rows * 22 + (rows ? 6 : 0)`. A row-height
+    change must move all of these together, or tiles and Regions overlap the last rows.
+  - Proxy Operation rows (on a Proxy) and Services Operation rows (on a Service card) are the exception:
+    they are `22 + 14` tall when they carry an HTTP verb (HTTP Request on a Proxy Operation, Http Settings
+    on a Services Operation), so they stack with `getPreviousVisual()` (as the Services designer does)
+    rather than `$index * 22`. The HTTP line sits above the signature: the verb in the `keyword` class
+    and the quoted route in `function`, in 10px Helvetica as the Services designer has it (a monospace
+    route line read as dense and heavy next to it, so the user found it less readable). A Services route joins the service's
+    Http Service Settings Route and the operation's Route with `/`. The Services designer's own
+    expression does not: `a ?? "" + "/" + b` binds as `a ?? ("/" + b)`, so it drops the operation's
+    route whenever the service has one. Proxies and Services hold no other row types, so nothing else
+    is offset by their row heights.
+  - That Service card row stays on Common Types' `Operation` type, even though a Service's children are
+    Services Operations. Retyping it to the Services Operation's id (which this module's Component
+    Operation type shares, under a different name) made every Service card on a UI diagram header-only:
+    the row is matched on the type name `Operation`, not the id. Do not "correct" the type again.
+  - Property and Event Emitter rows have two columns: the name on the left, and on the right
+    `typeReference.display`, right-aligned in 11px monospace and hidden when the row has no type.
+    A Contract's Property rows are the exception: one Text draw writes `name: type` inline, with the
+    type highlighted and clickable, and no separate Type draw. The user asked for this so a Contract
+    reads like the Domain designer's Data Contract, since both are DTO-shaped. Store, View Model and
+    App Event Property rows and Page, Dialog and Component Property rows keep the right-aligned type.
+    Nothing follows the type because Property has no constraint stereotype (only traits such as
+    Bindable, Query Parameter and Route Parameter), unlike a Data Contract attribute's limitations;
+    nullable and collection markers already come through `typeReference.display`.
+    Operation rows (Component Operation, Proxy Operation and the Services Operation) have one column,
+    the whole signature written the Services designer's way: `name(param: type, …): ReturnType`, or
+    `: void` when there is no return type (always, for a Component Operation, whose type reference is
+    disabled). The user asked for this format, which replaced an earlier right-hand return-type column
+    on operations. The signature is built in the Text draw rather than taken from the display function,
+    so it can be highlighted. Both kinds of row are 12px Segoe UI in a neutral colour, at x+46 under the
+    card's name, ending in an ellipsis, except on Proxy and Service cards. There the signature sets no
+    font or colour, so it takes the diagram's default text font, size and bright text colour, as the
+    Services designer's signature does: the user found the smaller, dimmer 12px text less readable than
+    the Services designer's. Component Operation rows keep 12px because they share a card with 12px
+    Property and Event Emitter rows; Proxies and Services hold only operations.
+  - Rows use the Services designer's syntax-highlighting classes (the user asked for parity with it):
+    the Text and Type draws return segment arrays (`{ text, cssClass, targetId }`) rather than strings.
+    Parameter names are `muted`. Types, including return types and `void`, are `keyword` when they are
+    primitives (no `typeId`, or a Type-Definition) and `typeref` otherwise, with `targetId` so a click
+    navigates to the type. The draw's inline `color` only colours the unclassed segments, such as the
+    name and the brackets, when there are several. A draw that returns a single segment gets its whole
+    Style inline on that segment, so its `color` would beat the class: the Type, Route and Base URL
+    draws therefore set no `color` and take theirs from the class. A Page's Route and a Proxy's Base URL
+    use the `function` class, so routes look the same everywhere. The row icon (16px, x+16) is centred
+    under the 28px header icon, so the card has one left edge. Event Emitter rows use `event-emitter.svg` (the tree icon's bolt), not
+    `method.svg`, so they aren't mistaken for operations.
+  - Odd rows get a faint inset Zebra fill (3.5% white or slate), counted across the whole card on host
+    types, so the stripes don't restart at each group. The first Event Emitter and the first Component
+    Operation row on a host get a Group Separator hairline when rows of another group come before them.
+    Both need the same `before` count as the host row Y. The user asked for this row treatment in their
+    mockup brief (name left, muted monospace type right, zebra rows), later changed for Contracts only
+    (see above).
+  - Each card's Title Width also covers its widest member row (left text × 6.5px + type × 6.6px +
+    32px), because auto-resize only grows to fit visible text boxes, and the row texts take their
+    widths from the card. A long signature would otherwise be cut off rather than widen the card.
+  - Type uses the specialization name, so a framework type sharing a visual still shows its own name.
+    The foreign Service, Command and Query visuals keep their default display text; it carries the
+    operation signature.
+  - Composition tiles and Regions don't get a «type» line. Tiles take an accent from the composed
+    element's type (Page blue, Dialog indigo, otherwise Component violet), with a flat `rgba(acc,.10)`
+    fill and a `rgba(acc,.55)` outline behind the 600-weight name. There is no solid fill or accent bar,
+    so a tile reads as part of the card that holds it. Tiles had a gradient Wash like the card header.
+    It was dropped because at 30px tall it read as noise, and the fill went from .07 to .10 to make up
+    for it.
+  - A Dialog tile adds a Dialog Frame, an inner outline 3px in at `rgba(acc,.4)`, so it reads as a
+    window. At a 7–10% fill, Page Electric Blue and Dialog's accent were hard to tell apart without
+    looking at the icon (teal at the time; the indigo of the families palette is no further from Page
+    in light mode). Moving the two hues apart was rejected because the accents were picked by the
+    developer from mockups. Lines are not an option either: dashes already mean a dependency or a
+    Region.
+  - Regions are a solid `rgba(slate,.35 / .3)` hairline with a faint `rgba(slate,.05 / .04)` fill and
+    a 10px uppercase 600-weight muted label. They used to be dashed with a strong grey outline, but once
+    Uses lines became dashed, a Uses line crossing a Region was easy to mistake for its edge.
+  - Matching the user's request, the earlier centred icon-symbol look (a big icon with the name below)
+    was removed from Store, View Model, UI Service, Utility, Behaviour, Background Process and Proxy.
+  - Lines spread along a card's edges instead of meeting at one point (the user's request: where
+    several associations joined, the midpoints were unreadable). Every top-level card visual (the 17,
+    the foreign Service, Command, Query and Diagram included) has `Anchor Spread` = `Even` and
+    rounded-box `Anchor Segments` with `r = 8`. That's the card's corner radius, so lines stay off the
+    corners. This needs Module Builder 3.21.1 or later to model, and a client that reads segments; older
+    clients ignore both and keep the edge midpoints. The eight Composition Target End (tile) visuals
+    spread the same way with `r = 4`, their corner radius. They keep their deprecated four-side
+    `Anchor Points` so older clients still attach at the midpoints. The member-row visuals keep their
+    left/right points, written as `[p, p]` segments by Module Builder's migration.
+  - The Composition source diamond is 12px long and 10px wide (`l 5 6 l -5 6 l -5 -6 Z`), filled
+    black. Its Navigable Indicator starts at `m 0 12` to sit just past it. The client turns an end
+    marker perpendicular to the card edge and draws it over the line. A Curved line leaves the edge at
+    the same angle but bends over its first ~15px when the far end is offset.
+    - The earlier 15px-long diamond let the line show through its side instead of its tip.
+    - A 10px by 7px diamond fixed that but looked thin next to the arrowheads, so it is now as wide
+      as they are (10px).
+    - It stays black, unlike the other end markers, which are filled in their line's colour. A black
+      diamond means composition in every Intent Architect designer, the Domain designer included, and
+      the user chose that cross-designer convention over matching the line's colour.
+    - Keep end markers on Curved lines short. If the diamond is resized, move the Navigable
+      Indicator's `m 0 <length>` with it.
+  - Lines follow one vocabulary (the user asked for a slicker canvas; the old lines used five dash
+    patterns, three arrowhead shapes and colours unrelated to the cards).
+    - A line takes the accent of the card it lands on: Navigation `#0ea5e9` (Page), Show Dialog
+      `#6366f1` (Dialog indigo), Call Service Operation `#06b6d4` (Service), Publishes and Subscribes `#e5486b`
+      (App Event). Composition and Uses are slate `#94a3b8`, because they land on every kind of card.
+      Every colour is one literal for both themes, a mid-tone between the card's dark and light
+      accents, because association visual scripts have no `theme` (see Invariants).
+    - Dash means the kind of relationship: solid for structure and flow (Composition, Navigation,
+      Show Dialog), `6,4` for dependencies (Uses, Call Service Operation), `2,4` for App Events.
+    - Every arrowhead and navigable indicator is `l 5 10 l -5 -2.5 l -5 2.5 Z` filled in the line's
+      colour; every source marker is an 8px dot (`a 4,4 0 1,0 0,8 a 4,4 0 1,0 0,-8 Z`) filled in it.
+      A hollow circle in the canvas colour was rejected: it needs `theme`.
+    - Uses is the most frequent line, so it is the quietest: slate, width 1.
+    - Each target end's Primary Label shows the end's name only when it doesn't end with the target
+      element's name (case-insensitive). Derived names (`UsesCart`, `NavigateToCartPage`, a Call
+      Service end named after its operation) are hidden; a hand-written name still shows.
+    - Subscribes has `Reverse Flow Direction` on, so an App Event added to a diagram is placed left of its subscriber and the diagram reads left to right: the event
+      flows into the element that reacts to it. Publishes keeps the default (event right of the
+      publisher), which already reads left to right. Only placement changes; the arrow still points
+      at the App Event, as the association's target end.
 - **Regions sit side by side in one row, in child order, sharing the host's width** (as the old
   ArchitectElectron Front End designer drew a Shell's Regions). Each Region's width is the host's
   width less gaps, split by weight `max(1, min(tiles, 4))`, so Regions resize with the host; the row
@@ -166,6 +373,10 @@ longer models how a UI is built.
   from its visual settings' scripts, so a Region can't be dragged inside its host. Each Region visual
   script recomputes the whole row (it sums the widths of the Regions before it rather than using
   `getPreviousVisual()`, whose previous sibling may be a tile); the four hosts carry identical copies.
+  The same layout code is also copied into the X, Y, Width and Height (and Default Size) expressions,
+  which differ only in their final `return`. Module Builder offers no shared function that visual
+  expressions can call (checked against 3.21.1's stereotype definitions), so the copies stay. Change
+  them all in one script, by replacing text across every Region visual, never one copy by hand.
   A Region's tiles wrap in 168px columns within the Region's width. Page, Dialog, Component and Region
   sort children "by type then manually", so Regions, and the Compositions in a Region, can be
   reordered in the tree; tiles are placed by `$index`, so the diagram follows that order. An Arrangement stereotype (Placement: New Row / Beside Previous; Content Direction:
@@ -175,6 +386,13 @@ longer models how a UI is built.
   `{param}` placeholders; framework modules may require it and translate the syntax. Route-parameter
   properties never rewrite it. The 1.x script that added constraints such as `{id:guid}` and removed
   unmatched placeholders was deleted.
+- **No default Route on a new Page (2.0.0).** The on-created macro and its "New Page Default Route Script",
+  which built a kebab-case web route from the folder path and page name, were deleted. A guessed URL is
+  wrong for modelling existing code (on ArchitectElectron it produced `/agents-shell/state` and
+  `/auth/login` against the real `/agents` and `/login`) and for screens with no URL. A web framework
+  module that wants defaults adds its own on-created macro to Page through an element extension, in its
+  own route convention; on existing code the Page AI rules say to replace any default with the route the
+  code uses. Rejected: a suggestion or setting in this module, since the convention is per framework.
 - **Show Dialog was recreated here with new ids, not moved with its old ones (2.0.0).** The designer
   scripting API cannot create an element with a given id, and the only other route (copy and paste between
   Module Builder applications in the UI) wasn't available. The developer accepted new ids. Consequence:
@@ -203,8 +421,9 @@ longer models how a UI is built.
   `Intent.Modelers.UI.Api` while the interfaces live in `Intent.Modules.Modelers.UI.Api`, which is why
   this module's `GlobalUsings.cs` exists. A framework module implementing a core trait needs the same.
 - **Association visual scripts can't use `theme`.** The Uses line-colour script first referenced it and the
-  visual failed to load with "theme is not defined"; it now uses the designer's default line colour.
-  Publishes and Subscribes use a literal hex colour for the same reason.
+  visual failed to load with "theme is not defined". The client's association context declares
+  `name`, `typeReference`, `association` and `getOtherEnd()` but no `theme`, so every line, marker and
+  label script uses literal colours only.
 - The Component Operation duplicate-signature invariant is retired (2.0.0): Component Operations have no
   parameters, so name uniqueness replaced it. Intent.Modelers.Services' `CONTEXT.md` still lists this
   module among the copies; removing that is a follow-up.
@@ -214,4 +433,7 @@ longer models how a UI is built.
   backend Commands, Queries and operations and Properties can use DTOs. No `.imodspec` dependency.
 - **Intent.Modelers.UI.Core, Intent.Modelers.UI.ServiceProxies, ModuleBuilder.AI.Modelers, Blazor /
   MudBlazor / Blazorise** — not updated for 2.0.0 and break or change against it; each is a follow-up.
-  This module no longer detects or installs UI.Core or UI.ServiceProxies.
+  This module no longer detects or installs UI.Core or UI.ServiceProxies. UI.Core compiles against the
+  Intent.Modules.Modelers.UI 1.1.5 NuGet package, not this project: its leftover ProjectReference pulled
+  in the 2.0 API, and its generated `ShowDialogSources(this IDialogModel)` stopped compiling once the 1.x
+  Dialog trait was removed.
