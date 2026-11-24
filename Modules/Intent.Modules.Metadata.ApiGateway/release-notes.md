@@ -1,3 +1,13 @@
+### Version 1.1.0
+
+- Improvement: `Api Gateway Route` is drawn as a card, matching the Domain and User Interface designers — accent-coloured header, icon, route line and compact body-field rows — in purple, the "call leaving the system" family it shares with `Service Proxy`, and close to the colour a route wore in the tree previously. It no longer shares the Domain `Data Contract`'s amber: the two were given one hue on the grounds that they never appear on the same diagram, and that is still true, but every element type now has a colour of its own.
+- Improvement: The route now shows *alongside* the type on the line under the name — `«Api Gateway Route»  GET api/orders/{id}` — instead of replacing it, and is set in a monospace font that picks up the editor's syntax colour, matching how a route is shown in the User Interface designer. It keeps everything it showed before: the verb and route resolved through the `Route Association` to the downstream endpoint, the owning service's route prefix, and the `[Disconnected]`, `[Aggregate]` and `[Not an HTTP endpoint]` states.
+- Improvement: `Route Association` is now a curved purple `6,4` line, following the route it attaches to.
+- Improvement: The route line is capped to the card's own width and leaves clear space before the stereotype icons, so a long route, `[Disconnected]` or `[Aggregate]` is shortened with an ellipsis inside the card rather than running under them. Unlike `Command`, `Query` and `Service`, an `Api Gateway Route` card does not widen itself to fit a long route — its type label is long enough on its own that the card would reach its maximum width first — so a long route here ellipsises sooner than it would on those cards.
+- Improvement: The tree icon for `Api Gateway Route` now matches the icon drawn on its card.
+- Improvement: Minimum supported Intent Architect version raised to 5.1, as required by Module Builder 3.21.1.
+- Fixed: The module now declares its `Intent.Modelers.Services.CQRS` dependency. Its generated `RouteAssociation` extensions compile against `CommandModel` and `QueryModel`, but the dependency was never listed, so a standalone install could leave it without that module.
+
 ### Version 1.0.0
 
 Initial release of the API Gateway module, providing tools for managing and configuring API gateways within the Intent platform.

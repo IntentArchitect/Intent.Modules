@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 50 50">
+  <defs>
+    <linearGradient id="integration-command-fill" x1="25" y1="12" x2="25" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#9ad94a"/>
+      <stop offset="1" stop-color="#60a01c"/>
+    </linearGradient>
+  </defs>
+  <rect x="7.5" y="13.5" width="35" height="23" rx="4.5" fill="none" stroke="url(#integration-command-fill)" stroke-width="5"/>
+  <path d="M10,16 25,27 40,16" fill="none" stroke="url(#integration-command-fill)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

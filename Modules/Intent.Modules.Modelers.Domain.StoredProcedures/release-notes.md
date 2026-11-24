@@ -1,3 +1,10 @@
+### Version 1.3.0
+
+- Improvement: `Stored Procedure`'s card now has square corners and a green header that shades — a soft tint fading downward into the card rather than a flat band — capped at the usual ~40px header height, matching the Domain designer's own distinct identity. Title keeps its original colour. See `Intent.Modelers.Domain`'s release notes for the reasoning.
+- Improvement: `Stored Procedure` is now drawn as a green card matching the rest of the Domain designer, with its parameters listed as rows, and `Stored Procedure Invocation` lines are now styled in the same green. Neither was drawn before. Green is the "domain behaviour" family's hue, shared with `Domain Service` — a stored procedure is logic you invoke. This costs it the orange it wore in the tree previously; the warm part of the palette is now reserved for data shapes and events.
+- Improvement: The tree icon for `Stored Procedure` now matches the icon drawn on its card.
+- Improvement: Minimum supported Intent Architect version raised to 5.1. The restyled card is built with Module Builder 3.21.1 and uses the same card features as the rest of the Domain designer, which require that version; the module previously declared 4.5.18, which understated what it needs.
+
 ### Version 1.2.4
 
 - Improvement: Updated to use latest module builder and ensured that minimum client version matches that required for SDK.

@@ -16,6 +16,16 @@ code.
   module would need a change here. Don't add a Validate Function back to Command or Query for a rule that only one
   implementation's output needs.
 
+- **`Command` and `Query`'s card visual carries the Services designer's own left-stripe identity, not
+  just their violet/indigo accent.** The header band was repurposed into a 6px accent-filled stripe
+  running the full height of the left edge, traced along the card's own corner arcs so it reaches top
+  and bottom without poking past them (it was briefly a plain rectangle held 6px clear of the corners,
+  which read as stopping short), the header divider recoloured to a flat neutral grey, and the radial
+  glow wash hidden. Title and the
+  verb/route `«Type»` line are unchanged. The reasoning for the stripe (vs. Domain's solid band, vs.
+  Eventing's pill) lives in `Intent.Modelers.Services`'s `CONTEXT.md` — copy from `Service`/`DTO` there,
+  not from this file.
+
 ## Module Interactions
 - **Intent.Application.MediatR** and **Intent.Application.Wolverine**: this module's `<interoperability>` updates them
   to 4.7.6 and 1.1.2 (written against `4.7.6-pre.0` and `1.1.2-pre.0`), the first versions that carry the warning.

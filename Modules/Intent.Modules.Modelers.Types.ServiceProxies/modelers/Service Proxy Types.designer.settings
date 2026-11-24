@@ -7,7 +7,7 @@
   <packageExtensions />
   <elementSettings>
     <elementSetting type="Service Proxy" typeId="07d8d1a9-6b9f-4676-b7d3-8db06299e35c">
-      <icon type="UrlImagePath" source="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAAAAXNSR0IArs4c6QAADNRJREFUeF7tW21sW9UZft7jpmUSEgZtEtIm4UqbhDQJUmnTNm1TbRgFxtI6atPPtPXNCiulpc4ooymwOhNKygbEoTC6UrDTtEloSu00o+VDxekACe1PXQmhaZuUoG0SEtJIpmlrSXzf6dxrO9fX99q+9g02Ws4fx/E5577nOc97zvt1CYutJgSoptGLg7EIYI0kWARwEcAaEahx+CIDFwGsEYEah38xGBhLeTHruRVYAmAO2mfT1ctQAtM1rr/m4Y0L4JH31gAcBOAHwWe/Uk6CMQFeMob7vzdVMyIOJ2g8AI++sxcswgCXAM1mlYQ4Mp7uzxPIxgHw6HvNYE4ApdhWMT2iWDrb/XmoeEMAKI68s5eAKDS7nuHkk8EgkGFU/ntaXTYbWGgQ6w5g0/N/iBEQMsJWMc9yeOcGmPEHpgFPYPaB76crntNhx7oC+KXDF6Mg7HXCuHmG5laag17/bmYkwNPLZtXl050Lc2PXDcBr+1J+eCil6Z4dg0iD6zIxJSHUCdnt33sCE9ceTvm1IaoIMrH8+1Zr4mQpyUg3qRxYCBDrAqC3L+VlokkCvFb46VTiiwREpjsDGnClmrcv5WeBCJhW2vVj5v5/dQbC5eZy+ntdALzh6QsRgA7m7wwzA0Gd/3woEHW6mBueTkWY+KAtiERSlV21FRcEwC8/8/ZKwZpqZckkpj0ejH3cGZi6sS/lUzM8OX9pmG5RYuWTh26POwUv1/8rT18IgSlmM37gk323haqd22qcawD6+lLeq5+pB0EsBfQyAyTPMMP1SoQ0M3lBBiO54A4g5eNfVA9eboE3PnkhAo2J0rzJbZD+eaVJXO/mWegKgF/rfcsPImkEe2vY3bG/7/+RdN1caV998sIEwCvzBmJuVpWUf3TVvknGU6cmgX09bwQZlLCzf/NMzJnHOWYazGUpgKDM8qmuu107n+SmCkbKbJgzY+xvj97h2kbVxEBf73mfyHgu1cg8qWZjk4/d6dqicoxY/sSb0oC+1Zy4mHx0VU3rNjKupom+0f1GHMTbnRjCDMwQc5wFJ/UbhpoF0dSfH79T/+5i+/qvXg8D1JefMmsW/vWXd9a0blcAvDly3kegSfN6NbuOMANwUrAn+mFkVfrmyHl5I8tzMgjm4J8i7qlqKby15xKljH2kfCqLFX+JrHLFvat6J775+LkwSO5uoSnMjBl4VP+HkXtcEbAWQspNFirmNznLQCEQ+CByd1kDvZJnVw3gLY+dixOw3fwQAgXST7gjXCULKNfnlsfPGXdY225mCnzgkoxVA7jiwGsTBKw0Ou8ALl7quSdvQJdb3EL/3rz/vA9CndTsUeOtT2og/URLfRn47a7XCu0saZ4I6v5jzz2RhQam0vm/tX88ewYWxrkINMWMODxIz2XE5fSh6s/kqhj43f3jflY5QSBvQfhIsPL+odVVu2GVAlNpv+88Mh5lQAZry4RpJaAcF2Ju4P1DrY5sUUcA/mDfuJ/BMgjgL5JIqghR97u/bmkYBkp5Vd1tlDbmmiJzy8LXBHNc9WS6KwWyIgD94YSXBfUxyNYRl3E7gKLvPNM4DDQy9Yc/H0uCJIilW/6sZETefWZNd7n+ZQH0hxM+IkoQ0Fw8Wd5Z73+7b43rsbbbOseiYN4LsPJ2tLWmo8EfTvhJiJSVa2lbYsU0Ac60TkRbbfPPJQG8K5zwzako66qRwIq3oq2u2n13PJiIs8FMIoby1uHqQbw9nAiCIQMeTls6QwjYgWgLYDCc8P53DikitmDevAyaZe8hVwG8a3cizhYuIoGU16sEcdXuRBCiSIv8xOxjopvKoJp+89nWFVZ9bAH88a4zUSLea4zr5c7c7OcMBKJLl4hosgTFnW733Q+ckaq63e7eZGbl9d+urUmdzTLdtTPhIw9HQNiuBTBNC5XfCdx97rm1RRekJYDBXaeaVRaXbIMEhDGx1BNyEzi5qJYHzsSZZXAi22zSlgQo4y6DKJ/4k92jfqhCelg3WWWnl6hiefJIoZljCWDrfaM6CywMKGYMJI+2uRoWl8Kv3nk6yzwDP0rkfZlJGT/iLhPlk4M7h33gJWkGrjMzkYj6k0fWFVyWlgCuu3eUrVSICJdHj64veSY6VVnZv1WCx7kNK4y4MrO0L/PiFKYKSEkuAIht955qVonk5Wk2d6dfPdp2vXGNRQBu3DHsZxYFIaC8RpEaGDm2yRUfMjfn2hzbbXyFnKeTW4o5xyHPxDMvrnf1TJSytf30VJQIe+Xz9KNMbwwKnD7WlsegCMDNHa9EiJFPDRqyZx8NxTY6r5gqQcn1O0a127a8q1XaFQOgjLoM4sbQsI88YrIo8Q+0Dr+0IR/8LQJw27bhCNM8gAboxwaPb3It7L6hYyRMJL2bojYDkAxUFHkNxKQwsWXKkhZAO7aERqYBvi7HQB0s7j4R35S/jYsA7JAAGhiYVx1Cd/z4/MBqzjrjmC0dI2HWwu0FKjIDlfwQWmFlUYJ86OUNtLljOASIYhBVWjEUX++qMb99+8glsMEOJoBUKPHBTfkjowjAHe2DfrBImauliHHx2NAWV2N97aHh7M2riTGjQvglCO2hYbnDWl7XqLwn4pu0jltDwyFGLnku871QBuPzi6p1c3PjO9qHihREBQXiJ+bvgSIA7918slkAl8xnOoOnjw61F9xAbggaCg1FAeEDMpF4fIvGoFDIrAX6kwYGdAD1PkNBgKRJEY8vAHiSSII9KWkFzN8hhNmmq9fH40reN7Y0Y+7fMJimbMVTARMZrS+c2up69sy8ER3bTkaYqUiFY4ObywY/3NhUOcfPNgwmSCbBCtvYkZH2gv9ZCrRnw4kwmOfTgdlJZCRXfDa7Ipqc3wG3BDbOs0MCqBqKj7JSvvQ5Abhn48mQympMr3zVjghdIRmtz5kIZAlgOBjzwuNJg3CTubgF4DTm1MBCgrij/WQEjINmR+TYyS0LzsA9bcdDxNAvqUIBxp49va3ICrEVaN+6mPQLCy6T/E4Q0pRRld8kFVdvvRwL7zMCaHBMji4ggJI0wuORVkHIaDhn07Yzakb1WZGm5I4+EoxFmQ0luKYoBRHFVXC/20Du3DyonYFmBv5uuN11Bj7c+vJKsJA12kFzwafOQJ4hwG+3xrICda2OFTv5xQffFBhTkOVrWmG33gQw3XNW6Xd6Tu7aOBhh0EFzVOmFEecAdgVjQZ0ERp3UzjYvgZrL+DgzguDvKaFpZQGUj+1qiYVBLKtKr3MKBgP9h84qjsL9uyWABca8/tTnX9lakbw5GQ8EY82sR9QdN2a+LDwUKgVebksqmjwrjGSjTUG37TQXe88qjgzwB9dLBmK+BDiry4dPOQNwfzDmJ1WWuDlosq5HRaR3XKmoxNjRjmbZGARBMsq2oLtAXOaLveMdDgEckAXjRXbgs6PbHMnrCEDmjxgUucaDZMSBmeZIICMwGiMz8BPBz1rO1brJZFDPuOIo3BReN6AXoZta9LQzALUNXx2ToSerzZZvAUwzY4I8mCinqrbrc0Dusl0lqOocvNpbqXqbOpRUHGX65aBwW0wL2kZHdTNJs0uXoDl6WnE1Fll2QRV0qJqBFcxdUxfpk4PnL63ZZVcvG33QmiZ3cXBDARgOxbz/ubJ0rwBLu8xXGIvRakeSxGr/kZGtDcPEhgFw18aTIWKWAVZvuZc2iTDRdGW2dSHdyUpJ2hAA7l4/WImxXni5g6eaRCYQHXF+xlYKTiX96g5guO14Njjq7D3hrAeRptm5BQ1slAOxrgCGgzEfZOLGzgQiusgqy8JNMLOd3dkffXW7I0+nHChOfq8rgA+tHdDzwabGhDE1o4ajBhNIgi08IkpcbHNmVHW5sa8TAGrtW1cAH26NT4NR4F8zeOCppGJb+bAvGEsSSDfcs9c0gzufSlbmetUKmHl83QCUbhZA8/V6etxv5grYMu6WE1wa1deAPjW9zJh+MhmyrJ5yG7CGAbCrJSZ9anO93kDvWXv25YS3cs96zyp1IUNdHiqBOLA6pkdcDI2A7p6zStkaa6ux/3cALjKwxsPFMthJmOodU5aXmjoSjHmvqvi0gLmEj3rGFFfrdipdXt1UWArY1RKTaYCC8tpyaty1+uU4QAWmTzVR70oBKtevrgBanWVZ6yRslUs5sDqmvThTZDcKLK8mbFYOnEp+ryuAujrylE2uRcYRkzJJJbNl2ZdlrNS0opu7EjCq6VNXAKXAjsLuxSu8vEzA7yQEXw1IpcbUHUANxJZYiChbDVDhCmXWDB4K1kt1c2I2BICaXRiMNYORZC68VGzwHFgmEK4n8xoOwJxAko0grUrAlKhiWbmaZBXxQ79vnNxIwzDQimn7ZbgL8B1KNg5gDeMLV3jUNXy3hmZgw6NX8ALEF0HaBpRxkYE1bsr/AAXAZpyK58JxAAAAAElFTkSuQmCC" />
+      <icon type="UrlImagePath" source="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDUwIDUwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic2VydmljZS1wcm94eS1maWxsIiB4MT0iMjUiIHkxPSI2IiB4Mj0iMjUiIHkyPSI0NCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNiZTg2ZGMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2U0MmFhIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cGF0aCBkPSJNMjUsNi41IDQyLDE2IDQyLDM0IDI1LDQzLjUgOCwzNCA4LDE2IFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNzZXJ2aWNlLXByb3h5LWZpbGwpIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9IjkgNSIvPgogIDxjaXJjbGUgY3g9IjI1IiBjeT0iMjUiIHI9IjUiIGZpbGw9InVybCgjc2VydmljZS1wcm94eS1maWxsKSIvPgo8L3N2Zz4K" />
       <saveAsOwnFile>true</saveAsOwnFile>
       <validateFunction>let mappedService = getMapping()?.getElement();
 
@@ -192,46 +192,141 @@ return element.hasStereotype(httpSettingsId) || element.hasStereotype(messageTri
         </mappingSetting>
       </mappingSettings>
       <visualSettings type="Service Proxy" typeId="07d8d1a9-6b9f-4676-b7d3-8db06299e35c">
-        <size width="${w}" height="70" />
+        <size width="${w}" height="120" />
         <position x="${x}" y="${y}" />
+        <anchorSegmentsFunction>const d = getDimensions(), r = 8;
+return [
+    [{x: d.left + r, y: d.top}, {x: d.right - r, y: d.top}],
+    [{x: d.left + r, y: d.bottom}, {x: d.right - r, y: d.bottom}],
+    [{x: d.left, y: d.top + r}, {x: d.left, y: d.bottom - r}],
+    [{x: d.right, y: d.top + r}, {x: d.right, y: d.bottom - r}]];</anchorSegmentsFunction>
+        <anchorSpread>even</anchorSpread>
         <display>
+          <drawPath>
+            <path>return `M${x + 6},${y - 1.5} h${w - 12} a7.5,7.5 0 0 1 7.5,7.5 v${h - 12} a7.5,7.5 0 0 1 -7.5,7.5 h-${w - 12} a7.5,7.5 0 0 1 -7.5,-7.5 v-${h - 12} a7.5,7.5 0 0 1 7.5,-7.5 z`;</path>
+            <lineColor>const acc = theme.isDark ? "190,134,220" : "126,66,170";
+return `rgba(${acc},${theme.isDark ? 0.14 : 0.12})`;</lineColor>
+            <lineWidth>3</lineWidth>
+            <fillColor>return "none";</fillColor>
+          </drawPath>
+          <drawPath>
+            <path>return `M${x + 6},${y} h${w - 12} a6,6 0 0 1 6,6 v${h - 12} a6,6 0 0 1 -6,6 h-${w - 12} a6,6 0 0 1 -6,-6 v-${h - 12} a6,6 0 0 1 6,-6 z`;</path>
+            <lineColor>return "none";</lineColor>
+            <fillColor>return theme.isDark ? "#0d1117" : "#ffffff";</fillColor>
+          </drawPath>
+          <drawPath>
+            <path>return `M${x + 6},${y} a6,6 0 0 0 -6,6 v${h - 12} a6,6 0 0 0 6,6 v-${h} z`;</path>
+            <lineColor>return "none";</lineColor>
+            <fillColor>const acc = theme.isDark ? "190,134,220" : "126,66,170"; return `rgb(${acc})`;</fillColor>
+          </drawPath>
+          <drawPath>
+            <condition>const base = 40;
+const kids = ["Operation"].some(t =&gt; element.getChildren(t).length &gt; 0);
+return kids &amp;&amp; h &gt; base + 2;</condition>
+            <path>const base = 40;
+return `M${x},${y + base} h${w}`;</path>
+            <lineColor>return theme.isDark ? "rgba(201,209,217,0.14)" : "rgba(51,65,85,0.14)";</lineColor>
+            <lineWidth>1</lineWidth>
+          </drawPath>
+          <drawPath>
+            <condition>return !element.isReference();</condition>
+            <path>return `M${x + 6},${y} h${w - 12} a6,6 0 0 1 6,6 v${h - 12} a6,6 0 0 1 -6,6 h-${w - 12} a6,6 0 0 1 -6,-6 v-${h - 12} a6,6 0 0 1 6,-6 z`;</path>
+            <lineColor>const acc = theme.isDark ? "190,134,220" : "126,66,170";
+return `rgba(${acc},${theme.isDark ? 0.5 : 0.55})`;</lineColor>
+            <lineWidth>1</lineWidth>
+            <fillColor>return "none";</fillColor>
+          </drawPath>
+          <drawPath>
+            <condition>return element.isReference();</condition>
+            <path>return `M${x + 6},${y} h${w - 12} a6,6 0 0 1 6,6 v${h - 12} a6,6 0 0 1 -6,6 h-${w - 12} a6,6 0 0 1 -6,-6 v-${h - 12} a6,6 0 0 1 6,-6 z`;</path>
+            <lineColor>const acc = theme.isDark ? "190,134,220" : "126,66,170";
+return `rgba(${acc},${theme.isDark ? 0.5 : 0.55})`;</lineColor>
+            <lineWidth>1</lineWidth>
+            <lineDashArray>return "5,4";</lineDashArray>
+            <fillColor>return "none";</fillColor>
+          </drawPath>
+          <drawText>
+            <condition>return false;</condition>
+            <text>return "\u00A0";</text>
+            <style>const acc = theme.isDark ? "190,134,220" : "126,66,170";
+return `display: block; height: 100%; border-top-left-radius: 5px; border-top-right-radius: 5px; background: radial-gradient(ellipse 60% 120% at 0 0, rgba(${acc},${theme.isDark ? 0.13 : 0.14}), rgba(${acc},0) 100%); -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent);`;</style>
+            <size width="${w - 2}" height="35" />
+            <position x="${x + 1}" y="${y + 1}" />
+          </drawText>
           <drawText>
             <text>return getName();</text>
-            <style>`font-size: 12px; 
-font-family: Helvetica; 
-font-weight: bold; 
-text-align: center; 
-white-space: inherit;
-vertical-align: center`</style>
-            <size width="${w}" height="18" />
-            <position x="${x}" y="${y + 48}" />
+            <style>return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 600; text-align: left; white-space: inherit; color: ${element.isReference() ? (theme.isDark ? "#8b949e" : "#64748b") : (theme.isDark ? "#e6edf3" : "#0f172a")};`;</style>
+            <size width="const rw = [&quot;Operation&quot;].flatMap(t =&gt; element.getChildren(t)).reduce((m, e) =&gt; {&#xA;    const isAttr = [].indexOf(e.specialization) &gt;= 0;&#xA;    const tr = e.typeReference;&#xA;    const rt = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;    const label = isAttr&#xA;        ? e.getName()&#xA;        : e.getName() + &quot;(&quot; + e.getChildren(&quot;Parameter&quot;).map(p =&gt; p.getName() + &quot;: &quot; + (p.typeReference?.display ?? &quot;&quot;)).join(&quot;, &quot;) + &quot;)&quot; + (e.specialization === &quot;Operation&quot; ? &quot;: &quot; + (rt || &quot;void&quot;) : &quot;&quot;);&#xA;    const t = isAttr ? rt : &quot;&quot;;&#xA;    return Math.max(m, Math.ceil(label.length * 6.5) + (t ? Math.ceil(t.length * 6.6) + 20 : 0) + 12);&#xA;}, 0);&#xA;return `${Math.max(w - 74, Math.min(380, Math.max(Math.ceil(element.getName().length * 7.4) + 28, rw)))}`;" height="17" />
+            <position x="${x + 46}" y="${y + 4}" />
+          </drawText>
+          <drawText>
+            <text>return "\u00AB" + element.specialization + "\u00BB";</text>
+            <style>const acc = theme.isDark ? "190,134,220" : "126,66,170";
+return `font-size: 10.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 500; text-align: left; white-space: nowrap; line-height: 15px; color: rgba(${acc},0.9);`;</style>
+            <size width="${Math.ceil((element.specialization.length + 2) * 6.6) + 4}" height="15" />
+            <position x="${x + 46}" y="${y + 21}" />
           </drawText>
           <drawSvgResource>
             <path>service-proxy.svg</path>
-            <size width="${w}" height="40" />
-            <position x="${x}" y="${y + 6}" />
+            <size width="28" height="28" />
+            <position x="${x + 10}" y="${y + 6}" />
           </drawSvgResource>
         </display>
-        <defaultSize width="${x}" height="70" />
+        <stereotypesVisualSettings>
+          <size width="${w - 4}" height="18" />
+          <position x="${x}" y="${y + 11}" />
+        </stereotypesVisualSettings>
+        <defaultSize width="${x}" height="120" />
         <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
         <childElementVisualSettings>
           <childElementVisualSetting type="Operation" typeId="aee6811e-b2f6-4562-a8eb-502029f63bc8">
-            <size width="`${parent.w}`" height="18" />
-            <position x="`${parent.x}`" y="`${parent.y + ($index * 20) + 66}`" />
+            <size width="${parent.w}" height="22" />
+            <position x="${parent.x}" y="const e = parent.element;&#xA;let before = 0;&#xA;for (const t of [&quot;Operation&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;return `${parent.y + 40 + 6 + (before + $index) * 22}`;" />
             <anchorPointsFunction>return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];</anchorPointsFunction>
+            <anchorSegmentsFunction>const points = (() =&gt; {
+return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];
+})(); return points?.map(p =&gt; [p, p]);</anchorSegmentsFunction>
             <display>
+              <drawPath>
+                <condition>const e = parent.element;
+let before = 0;
+for (const t of ["Operation"]) {
+    if (t === element.specialization) break;
+    before += e.getChildren(t).length;
+}
+return (before + $index) % 2 === 1;</condition>
+                <path>return `M${x + 8},${y + 1} h${w - 16} a3,3 0 0 1 3,3 v14 a3,3 0 0 1 -3,3 h-${w - 16} a3,3 0 0 1 -3,-3 v-14 a3,3 0 0 1 3,-3 z`;</path>
+                <lineColor>return "none";</lineColor>
+                <fillColor>return theme.isDark ? "rgba(255,255,255,0.035)" : "rgba(15,23,42,0.035)";</fillColor>
+              </drawPath>
+              <drawPath>
+                <condition>const e = parent.element;
+let before = 0;
+for (const t of ["Operation"]) {
+    if (t === element.specialization) break;
+    before += e.getChildren(t).length;
+}
+return $index === 0 &amp;&amp; before &gt; 0;</condition>
+                <path>return `M${x + 12},${y + 0.5} h${w - 24}`;</path>
+                <lineColor>return theme.isDark ? "rgba(201,209,217,0.14)" : "rgba(51,65,85,0.14)";</lineColor>
+                <lineWidth>1</lineWidth>
+              </drawPath>
               <drawText>
-                <text>return label;</text>
-                <size width="${w - 26}" height="${h}" />
-                <position x="${x + 24}" y="${y}" />
+                <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px; color: ${theme.isDark ? "#c9d1d9" : "#334155"};`;</style>
+                <size width="${Math.max(w - 58, 24)}" height="18" />
+                <position x="${x + 46}" y="${y + 2}" />
               </drawText>
               <drawSvgResource>
                 <path>method.svg</path>
-                <size width="20" height="20" />
-                <position x="${x}" y="${y}" />
+                <size width="16" height="16" />
+                <position x="${x + 16}" y="${y + 3}" />
               </drawSvgResource>
             </display>
-            <defaultSize width="`${parent.w}`" height="18" />
+            <stereotypesVisualSettings>
+              <size width="${w}" height="18" />
+              <position x="${x}" y="${y + 2}" />
+            </stereotypesVisualSettings>
+            <defaultSize width="${parent.w}" height="22" />
             <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
             <childElementVisualSettings />
           </childElementVisualSetting>
@@ -378,7 +473,7 @@ return `Operation '${getName()}' is mapped to '${mapped.getName()}', which is al
       <contextMenuOptions>
         <createElement type="element">
           <text>Service Proxy (type registration)</text>
-          <icon type="UrlImagePath" source="data:image/png;base64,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" />
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDUwIDUwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic2VydmljZS1wcm94eS1maWxsIiB4MT0iMjUiIHkxPSI2IiB4Mj0iMjUiIHkyPSI0NCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNiZTg2ZGMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2U0MmFhIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cGF0aCBkPSJNMjUsNi41IDQyLDE2IDQyLDM0IDI1LDQzLjUgOCwzNCA4LDE2IFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNzZXJ2aWNlLXByb3h5LWZpbGwpIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9IjkgNSIvPgogIDxjaXJjbGUgY3g9IjI1IiBjeT0iMjUiIHI9IjUiIGZpbGw9InVybCgjc2VydmljZS1wcm94eS1maWxsKSIvPgo8L3N2Zz4K" />
           <isOptionVisibleFunction>return false;</isOptionVisibleFunction>
           <specializationType>Service Proxy</specializationType>
           <specializationTypeId>07d8d1a9-6b9f-4676-b7d3-8db06299e35c</specializationTypeId>
@@ -388,7 +483,7 @@ return `Operation '${getName()}' is mapped to '${mapped.getName()}', which is al
         <runScript type="run-script">
           <text>New Service Proxy</text>
           <shortcut>ctrl + shift + p</shortcut>
-          <icon type="UrlImagePath" source="data:image/png;base64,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" />
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDUwIDUwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic2VydmljZS1wcm94eS1maWxsIiB4MT0iMjUiIHkxPSI2IiB4Mj0iMjUiIHkyPSI0NCIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNiZTg2ZGMiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2U0MmFhIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cGF0aCBkPSJNMjUsNi41IDQyLDE2IDQyLDM0IDI1LDQzLjUgOCwzNCA4LDE2IFoiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNzZXJ2aWNlLXByb3h5LWZpbGwpIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1kYXNoYXJyYXk9IjkgNSIvPgogIDxjaXJjbGUgY3g9IjI1IiBjeT0iMjUiIHI9IjUiIGZpbGw9InVybCgjc2VydmljZS1wcm94eS1maWxsKSIvPgo8L3N2Zz4K" />
           <script>let proxy = null;
 
 try {

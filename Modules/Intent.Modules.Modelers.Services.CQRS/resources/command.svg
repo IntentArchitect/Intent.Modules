@@ -23,8 +23,8 @@
       }
     </style>
     <linearGradient id="command-linear-gradient" x1="18.09" y1="2.73" x2="18.09" y2="47.67" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#59bae9"/>
-      <stop offset="1" stop-color="#4663ae"/>
+      <stop offset="0" stop-color="#37bed3"/>
+      <stop offset="1" stop-color="#0b7b8c"/>
     </linearGradient>
     <linearGradient id="command-linear-gradient-2" x1="18.82" y1="2.73" x2="18.82" y2="47.67" xlink:href="#command-linear-gradient"/>
     <linearGradient id="command-linear-gradient-3" x1="39.63" y1="2.73" x2="39.63" y2="47.67" xlink:href="#command-linear-gradient"/>

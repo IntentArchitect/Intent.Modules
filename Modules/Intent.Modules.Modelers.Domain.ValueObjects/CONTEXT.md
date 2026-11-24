@@ -8,6 +8,21 @@ Adds the `Value Object` element to the Domain designer, and extends the Domain d
 - **A Value Object → entity (`Class`) association is a designer validation error, not removed from the allowed types.** The `Value Object` element's `Validate Function` flags any `Association` where the Value Object is the source and the target is a `Class`. No downstream module supports that association: Intent.ValueObjects and CosmosDB ignore non-Value-Object targets (Intent.ValueObjects' README: Value Objects should not refer back to the entities that own them), and EF Core throws a NullReferenceException in the Software Factory. The Domain designer's key automation also adds a foreign-key attribute (e.g. `CountryId`) to the Value Object, which has no place on an immutable value. Validation was chosen over deleting the association in the `on-changed` macro (silent, and only acts on change), a separate Value-Object-only association type (persistence modules only read the Domain `Association`), and reverting the menu (loses Value Object → Value Object). Validation is the soft option: models that already contain such an association, possibly created by others, are flagged rather than altered.
   - Superseded the first 3.6.5 decision to keep `Class` targets for the new menu. That was the agent's inference, made before checking downstream modules.
 
+- **The `Value Object` card visual is a copy of the Domain designer's `Class` card with the accent pair
+  swapped to Orchid.** It carries no styling decisions of its own; the card layout, the accent families and
+  the reason Value Object sits in the blue/violet "domain model" family rather than beside `Data Contract`
+  are all recorded in Intent.Modelers.Domain's `CONTEXT.md`. Restyle `Class` there first and copy from it,
+  rather than editing this visual independently and letting the two drift. This now includes Domain's own
+  silhouette — square corners and a shaded accent header (a soft base tint under a vertical gradient
+  that fades out by the divider), capped at the usual ~40px header height —
+  not just the accent colour; see that same `CONTEXT.md` entry for the
+  square-corner path formula (it replaces the rounded-rect arc path outright with a plain box
+  (`M${x},${y} h${w} v${h} h-${w} z`), it does not just zero out the old arc's radius — a zero-radius arc
+  is a straight line **to the arc's own shortened endpoint**, which chamfers the corner rather than
+  squaring it off), for the two superseded header treatments and why the gradient replaced them, and
+  for the fact that the header's square corners come from the wash carrying **no `border-radius`**
+  rather than from the path. Title is left at its original colour rather than a knockout.
+
 ## Invariants & Constraints
 - **A Value Object at the target end is always owned by exactly one source.** The `Association Extension`'s `on-changed` macro sets the source end to non-collection and non-nullable whenever the target end's type is a `Value Object`. That holds whichever menu option created the association.
 - **Module Builder cannot make allowed targets depend on the source (SDK limitation).** The source and target end extensions add `Value Object` to the Domain `Association`'s own allowed types, which already include `Class`, and the lists apply to every association. Allowing Value Object as a source (needed for Value Object → Value Object) therefore also allows Value Object → `Class`. Association end extensions have no validate hook either, so the rule lives on the `Value Object` element's `Validate Function`. Value Object → `Class` has been reachable this way since the module was created (`0f1ba98ac`, 2022), probably by accident; the 3.6.5 menu only made it reachable by right-click.

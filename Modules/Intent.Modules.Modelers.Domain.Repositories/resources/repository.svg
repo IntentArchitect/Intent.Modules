@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg id="uuid-9cae7c4d-d9b0-4977-9ffa-e5bfa3c220a1" data-name="Query" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 42.2 44.46">
+<svg id="uuid-9cae7c4d-d9b0-4977-9ffa-e5bfa3c220a1" data-name="Repository" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 42.2 44.46">
   <defs>
     <style>
       .uuid-f8a790a5-d950-4a24-a7ff-a0d27bd21cca {
@@ -27,8 +27,8 @@
       }
     </style>
     <linearGradient id="uuid-6a8f3784-f58c-427c-af61-8bf990c386ba" x1="21.1" y1="19.73" x2="21.1" y2="-22.47" gradientTransform="translate(0 19.62) scale(1 -1)" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#64ccef"/>
-      <stop offset="1" stop-color="#406ab3"/>
+      <stop offset="0" stop-color="#93a3c6"/>
+      <stop offset="1" stop-color="#4c5b7f"/>
     </linearGradient>
     <linearGradient id="uuid-522b18a4-60d0-4ce4-9872-bdd04a7181f0" x1="21.1" y1="-.21" x2="21.1" y2="31.65" gradientTransform="matrix(1,0,0,1,0,0)" xlink:href="#uuid-6a8f3784-f58c-427c-af61-8bf990c386ba"/>
     <linearGradient id="uuid-6eb5154c-8f60-49f4-a439-6e1e10a6f01f" x1="15.4" y1="34.23" x2="15.4" y2="30.72" gradientTransform="translate(0 43.62) scale(1 -1)" xlink:href="#uuid-6a8f3784-f58c-427c-af61-8bf990c386ba"/>

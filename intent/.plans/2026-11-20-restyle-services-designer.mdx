@@ -1,0 +1,290 @@
+# Restyle the Services designer to match the Domain and User Interface designers
+
+## Context
+
+`Intent.Modelers.UI` 2.0.0 introduced a complete visual system — one card layout for every drawn type, a per-type accent colour grouped into meaning-bearing families, one line vocabulary, and anchors that spread lines along a card's edges. `Intent.Modelers.Domain` 3.14.0 has just ported that system onto the Domain designer, and its decisions are recorded in `Modules/Intent.Modules.Modelers.Domain/CONTEXT.md`.
+
+The Services designer is now the odd one out, and it is worse than "old" — it carries **three generations of visuals at once**:
+
+| Generation | What it looks like | Where it is |
+| --- | --- | --- |
+| 2.0.0 accent card | Header band, icon, guillemet line, zebra rows, anchors | `Domain Events Services Extension` only — `Domain Event`, `Domain Event Handler`, its Target End row, and `Domain Event Handler Association`. The only file in the Services designer with `anchorSpread` |
+| Legacy filled rect | `r=5` rounded rect, one flat `fillColor`, no outline, 12px Helvetica bold centred title, 18px child rows with a hairline on `$firstOfType` | Eventing `Integration Command` and `Message`, Common.Types `Enum`, Services `Comment` |
+| Bare symbol | No `drawPath` at all — an SVG floating above a centred caption | `Service`, `Diagram`, `Command`, `Query`, `Service Proxy`, `Api Gateway Route`, and every Domain/Eventing type re-declared on an interaction diagram |
+
+The designer's hero type, `Service`, is in the third group: it has **no shape**. `Generalization` has no `visualSettings` block at all, in either Services or Eventing. `DTO` and `Eventing DTO` — the most-placed types after `Service` — have no visual settings anywhere.
+
+This plan ports the same system onto the Services designer and the modules that extend it. It is a **styling** change: no element type, association, stereotype, mapping or API changes.
+
+<Callout id="uncommitted" tone="warning" title="The UI and Domain restyles are uncommitted working-tree state">
+
+Both the UI 2.0.0 redesign and the Domain 3.14.0 restyle sit unstaged on `workitem/modelers-style-update`; HEAD is `372a1cc67` and roughly 359 entries are uncommitted. No Services-family module is in that working set yet. Nothing in this plan may run `git checkout`, `reset`, `clean` or a bare `stash` in this worktree — the stash stack is shared with other sessions, and the reference implementation being copied from exists only on disk.
+
+</Callout>
+
+## The discovery that reshapes the work
+
+Element visuals resolve in two scopes. A visual declared under `elementSetting` → `visualSettings` is **global** and renders in every designer that shows the type. A visual declared under `elementExtension type="Diagram"` → `diagramSettings` → `elementVisualSettings` → `visualSettings` is **diagram-scoped and wins over the global**.
+
+Checking where each shared type's card actually lives turns up something that halves the work:
+
+```mermaid
+flowchart LR
+  classDef good fill:#1f5134,stroke:#56bb71,color:#ffffff
+  classDef bad fill:#5c1f34,stroke:#e5486b,color:#ffffff
+  classDef fix fill:#1e3a5f,stroke:#09c4ff,color:#ffffff
+
+  G[Domain declares Class globally - finished 2.0.0 card]:::good
+  O[Services Domain Interactions re-declares Class on its diagram - bare symbol]:::bad
+  R[Delete the override - the global card shows through]:::fix
+  G --> O --> R
+```
+
+_Figure 1 — five of the six Domain and Eventing types drawn on interaction diagrams already have a finished global card. The bare symbol is an override masking it._
+
+`Class`, `Domain Service`, `Stored Procedure`, `Message`, `Integration Command` and `Enum` all have global cards already. The bare symbols on the Domain Interactions and Event Interactions diagrams are **diagram-scoped overrides hiding them**. For those, the fix is **deletion**, not authoring.
+
+`Repository` is the one exception: its teal card is scoped to the *Domain* diagram only, so there is no global to fall through to. Its Services override must be restyled rather than deleted.
+
+<Callout id="override-deletion" tone="warning" title="Deleting an override changes what the card shows, not just how it looks">
+
+The global `Class` card renders its `Attribute`, `Class Constructor` and `Operation` rows. The bare-symbol override shows none of them, so a Domain Interactions diagram today shows a compact icon-and-caption for an entity. After deletion those diagrams will show full entity cards — taller, and growing with the entity. That is the intended outcome (it matches what the Domain diagram shows), but it visibly changes the layout of existing saved interaction diagrams. Confirm it on a real diagram at step 4 before copying the approach to the rest.
+
+</Callout>
+
+## Colour families
+
+The governing principle, carried over from UI and Domain:
+
+> **The accent names the role; the icon and the guillemet line name the type.**
+
+Accents borrow the UI designer's literal `R,G,B` pair wherever the concept matches, so a hue means the same thing in all three designers. A new hue is normalised the way UI's CONTEXT prescribes: OKLCH **L 0.71 / C 0.14** dark, **L 0.55 / C 0.22** light — except warm hues, which need **L 0.78–0.80 / C 0.60** or they go brown on the dark body.
+
+| Family | Type | Accent dark / light (`r,g,b`) | Borrowed from |
+| --- | --- | --- | --- |
+| Service contracts | `Service` | Cyan `7,182,207` / `7,125,153` | UI's own foreign Service card |
+| Service contracts | `Query` | Indigo `128,156,252` / `68,93,235` | UI `Dialog` |
+| Service contracts | `Command` | Violet `168,143,243` / `122,73,223` | UI's violet |
+| Messages | `Integration Command` | Violet `168,143,243` / `122,73,223` | Same as `Command` — it is a command that left the process |
+| Messages | `Message` (Integration Event) | Raspberry `228,122,175` / `195,25,130` | UI `Background Process` |
+| Reactive logic | `Integration Event Handler` | Sea green `39,188,153` / `9,132,105` | Same as `Domain Event Handler` |
+| Data shapes | `DTO`, `Eventing DTO` | Sand `211,185,151` / `136,108,74` | UI `Contract` |
+| Data shapes | `Enum` | Gold `218,188,67` / `151,126,5` | Domain's `Enum`, promoted to its owning module |
+| Boundary | `Service Proxy` | Teal `15,185,186` / `6,129,129` | UI `Proxy`, and Domain `Repository` |
+| Boundary | `Api Gateway Route` | Amber `235,156,85` / `178,84,10` | Domain `Data Contract` |
+| Neutral | `Diagram` | Grey `162,162,171` / `111,111,120` | UI and Domain `Diagram` |
+
+<Callout id="cyan-pinned" tone="decision" title="UI 2.0.0 already pinned the Services colours">
+
+UI's foreign `Service`, `Command` and `Query` visuals are drawn on UI diagrams today in cyan `7,182,207` / `7,125,153`, its `Diagram` in the same grey, and its `Call Service Operation` line in `#06b6d4`. UI's CONTEXT states the family as _"Integration is cyan (Proxy teal, beside the Services cyan)"_. Those literals are a pre-made commitment: the Services designer adopts them rather than choosing its own, so a Service looks the same wherever it is drawn.
+
+</Callout>
+
+<Callout id="cyan-teal" tone="warning" title="Service cyan, Repository teal and Class blue sit close in hue">
+
+Service cyan lands at roughly 187°, Repository and Service Proxy teal at 180°, and Domain's Class blue at 194° — about 7° apart each. A Domain Interactions diagram can show all three at once. This is the single highest risk in the plan and the reason step 6 is a gate: put a `Service`, a `Service Proxy`, a `Repository` and a `Class` on one diagram, in both themes, and look before going further. If they do not separate, the cheapest correction is to move `Service Proxy` off teal (it is the least-placed of the three) rather than to move `Service` off the colour UI already draws it in.
+
+</Callout>
+
+<Callout id="command-query" tone="decision" title="Command and Query take distinct hues in one family">
+
+Confirmed with the user: violet for `Command`, indigo for `Query`. They are adjacent enough to read as one family — "a CQRS request" — and far enough apart to tell write from read at a glance. Rejected: one shared hue, which would lose the write/read distinction that is the whole point of the CQRS split; and putting them in separate families, which would break the rule that the accent names the role.
+
+</Callout>
+
+<Callout id="route-amber" tone="info" title="Api Gateway Route shares amber with Data Contract">
+
+They never appear on the same diagram — `Api Gateway Route` is confined to the Api Gateway designer's own diagram, `Data Contract` to Domain. Reusing the hue keeps the palette from growing a tenth colour for a type that is drawn in isolation.
+
+</Callout>
+
+## The route substitution
+
+A `Command`, `Query`, `Service` or `Api Gateway Route` with Http Settings applied carries information the guillemet slot can show better than the specialization does. In that slot:
+
+- **Http Settings present** → the verb and route, for example `GET /orders/{id}`
+- **otherwise** → `«Command»`, `«Query»`, `«Service»` as usual
+
+The slot is one line of fixed height either way, so the header stays 40px on every card and nothing below it shifts.
+
+<Callout id="route-slot" tone="warning" title="A long route will overflow the slot before the card widens">
+
+The card's auto-width is driven by the title and the member rows, capped at roughly 420px (the Domain `Class` title expression caps the title at 380 — grep `Math.max(w - 74, ` to find every copy). The guillemet slot does not participate in that calculation. A long route therefore clips rather than widening the card. Accepted: shortening the route to its tail (for example `…/{id}`) would be ambiguous between two routes differing only in their prefix. Revisit by adding the route length to the width expression if it bites in practice.
+
+</Callout>
+
+## Association styling
+
+A line takes the accent of the type at its **fixed end** — the end that does not move when the user re-points the association. Each is a **single literal for both themes**, taken as the midpoint of the accent pair.
+
+<Callout id="no-theme" tone="warning" title="Association visual scripts have no theme">
+
+The client's association script context declares only `name`, `typeReference`, `association` and `getOtherEnd()`. Referencing `theme` is a load failure — UI's CONTEXT records `theme is not defined` from exactly this mistake. Every line colour below is one literal, never a `theme.isDark` ternary.
+
+</Callout>
+
+The dash vocabulary is the one already established:
+
+- **solid** — structure or inheritance
+- **`6,4`** — dependency or invocation
+- **`2,4`** — message flow or annotation
+
+| Association | Owner module | Colour | Dash |
+| --- | --- | --- | --- |
+| `Generalization` | Services | Sand `#ad9271` | solid — **first visual for this line** |
+| `Generalization` | Eventing | Sand `#ad9271` | solid — **first visual for this line** |
+| `Comment Association` | Services | Slate `#94a3b8` | `2,4` (from `3,8`) |
+| `Perform Invocation` | Services Interactions | Cyan `#09a0bb` | `6,4` |
+| Entity Actions — Create, Update, Delete, Query | Domain Interactions | Class blue `#0ea5e9` | `6,4` |
+| `Domain Event Origin Association` | Domain Interactions | Rose `#e5486b` | `2,4` |
+| Integration publish / subscribe (four lines) | Event Interactions | Raspberry `#d44a99`, or Violet `#916bea` for a command | `2,4` |
+| `Route Association` | Api Gateway | Amber `#ce782f` | `6,4` |
+| `Domain Event Handler Association` | Domain.Events | Sea green `#2bb89b` | `2,4` — already done |
+
+Markers adopted from UI and Domain: the arrowhead `l 5 10 l -5 -2.5 l -5 2.5 Z`, the closed 8px source dot `a 4,4 0 1,0 0,8 a 4,4 0 1,0 0,-8 Z` (replacing the current unclosed, leaking circle), and the hollow generalization triangle `l 7 10 l -14 0 Z`.
+
+The four Entity Action lines keep their **source-dot fill** as the one thing that distinguishes them, re-normalised onto the shared palette: Create `#56bb71`, Update `#eb9c55`, Delete `#e05252`, Query `#5f7af4`.
+
+<Callout id="crud-colour" tone="decision" title="The CRUD distinction moves from the whole line to the source dot">
+
+Today each Entity Action draws its whole line in its own colour. Under the new vocabulary the line colour says *what the line connects to* — here, an entity — so all four go Class blue and the CRUD verb moves to the dot at the source. Accepted cost: on a dense diagram the verb is now a 8px marker rather than the full line, so it reads at a glance less well than it did. It is recoverable by reading the mapping, and it buys the consistency that is the point of the exercise.
+
+</Callout>
+
+<Callout id="mapping-state" tone="warning" title="Four interaction lines encode an unmapped mapping in their colour">
+
+`Perform Invocation` and the four Entity Actions all compute `Line Color` as `getMappings()[0] || !association.typeReference.isTypeFound() ? null : "gray"`, and `Line Dash Array` as `getMappings()[0] ? "4,5" : "3,7"`. Grey means **this invocation has no mapping** — and `Intent.Modelers.Services`' CONTEXT.md records that an AI- or script-created `Perform Invocation` is *deliberately* unmapped, "a grey line, no warning". Replacing either expression with a flat literal silently deletes a documented signal. Keep both expressions and substitute the new literals for `null` / `"4,5"`, so a mapped line takes its accent and an unmapped one stays grey.
+
+</Callout>
+
+<Callout id="line-type-split" tone="decision" title="Interaction and message lines go Curved; generalization stays Elbow">
+
+The Domain plan established the split: orthogonal means a structural relationship, curved means a flow. `Generalization` in both Services and Eventing is structural and stays `Elbow Connector`; every interaction, invocation, message and route line is a flow and goes `Curved`, which most of them already use. `Comment Association` stays Elbow, matching Domain.
+
+</Callout>
+
+## Anchors
+
+Every top-level card gets `Anchor Spread` = `Even` and rounded-box `Anchor Segments` at `r = 8`, so lines spread along the edges and stay off the corners. Member rows keep their degenerate left/right points with `Anchor Spread` = `Off`.
+
+<Callout id="mb-version" tone="warning" title="Anchor Segments needs Module Builder 3.21.1, and that raises every module's client floor to 5.1">
+
+`Anchor Segments` and `Hide Label` were added to Module Builder on this branch. Every Services-family module currently references Module Builder **3.18.x**, so each needs raising before its visuals can be modelled — and each module's minimum supported Intent Architect version goes to **5.1** as a result. Confirmed with the user: accept the floor. Older clients ignore segments and fall back to edge midpoints, which is exactly the behaviour users have today, so the degradation is not a regression.
+
+</Callout>
+
+## Model changes
+
+All changes are made in each module's **Module Builder** designer and regenerated. The `.designer.settings` files are generated output and are never hand-edited.
+
+| Module | Version gate | Designer work |
+| --- | --- | --- |
+| `Intent.Modelers.Services` | 4.0.17 — **increment** | `Service` cyan card (its first shape) with `Operation` rows; `DTO` sand card with `DTO Field` rows (its first visual anywhere); `Diagram` to the neutral grey card; `Comment` keeps its folded note, restyled to the neutral body; first visual for `Generalization`; restyle `Comment Association` |
+| `Intent.Modelers.Services.CQRS` | 6.0.9 — **increment** | `Command` violet card and `Query` indigo card, both replacing bare symbols and both dropping the fixed 200×60 size; the route substitution in the guillemet slot; their `DTO Field` / `Parameter` rows |
+| `Intent.Modelers.Services.DomainInteractions` | 2.5.0-pre.0 — **in flight, leave alone** | **Delete** the `Class`, `Domain Service` and `Stored Procedure` overrides so the global cards show through; **restyle** the `Repository` override to the teal card, since it has no global; restyle the four Entity Actions and `Domain Event Origin Association` |
+| `Intent.Modelers.Services.EventInteractions` | 2.0.8 — **increment** | **Delete** the `Integration Command` and `Message` overrides; author an `Integration Event Handler` sea-green card (it has no element-level visual anywhere); restyle the four integration associations |
+| `Intent.Modelers.Eventing` | 6.0.6 — **increment** | `Integration Command` and `Message` from legacy filled rect to the violet and raspberry cards; `Eventing DTO` sand card (its first visual); first visual for `Generalization` |
+| `Intent.Common.Types` | 4.1.4 — **increment** | `Enum` from legacy filled rect to the gold card, with `Enum Literal` rows — see the callout below |
+| `Intent.Modelers.Types.ServiceProxies` | 5.5.9-pre.0 — **in flight, leave alone** | `Service Proxy` teal card replacing its bare symbol, with its `Operation` rows |
+| `Intent.Metadata.ApiGateway` | 1.0.0-beta.6 — **increment** | `Api Gateway Route` amber card with the route substitution; restyle `Route Association` |
+| `Intent.Modelers.Domain` | 3.14.0 — **in flight, leave alone** | Remove the global `Enum` visual it currently declares for a type it does not own, once Common.Types carries the gold card |
+
+<Callout id="enum-global" tone="warning" title="Domain currently declares a global visual for Common.Types' Enum">
+
+`Intent.Modelers.Domain` declares `elementSetting type="Enum"` with the gold card, and `Intent.Common.Types` declares its own legacy filled rect for the same type. Two global visuals for one type is a race nobody should rely on. The fix is to put the gold card where the type is owned — Common.Types — and delete Domain's. Do the Common.Types side **first** and confirm the card still renders on a Domain diagram, so there is no window where `Enum` has no visual at all. Do not simply retarget Domain's declaration: it is the wrong module, and UI's CONTEXT carries a standing warning about foreign-element visuals being "corrected" into the wrong place.
+
+</Callout>
+
+<Callout id="handler-rows" tone="info" title="Integration Event Handler and Domain Event Handler have no element-level visual">
+
+`Domain Event Handler` got one in the already-finished `Domain Events Services Extension`. `Integration Event Handler` has none at all, so its card is authored from scratch in `EventInteractions` — copy the finished `Domain Event Handler` card and swap nothing but the icon, since both take sea green.
+
+</Callout>
+
+## Code changes
+
+Asset files only; no C# changes.
+
+- New card SVGs: `service`, `dto`, `diagram` in `Intent.Modules.Modelers.Services/resources/`; `command`, `query` in `.Services.CQRS/resources/`; `integration-command`, `message`, `eventing-dto` in `.Modelers.Eventing/resources/` — **which has no `resources` folder today**; `enum`, `enum-literal` in `Intent.Modules.Common.Types/resources/`; `service-proxy` in `.Types.ServiceProxies/resources/`; `api-gateway-route` in `Intent.Modules.Metadata.ApiGateway/resources/`; `integration-event-handler` in `.Services.EventInteractions/resources/`
+- Each SVG is also base64-encoded into its Element Settings `Icon` property, so card and tree icon never drift
+- Replace the legacy 919-byte `method.svg` wherever it is used for an operation row, so Services rows match the Domain designer's operation glyph
+
+## Steps
+
+1. **Version gate, up front.** Run the `module-version-increment` gate for all eight modules. Increment `Intent.Modelers.Services`, `.CQRS`, `.EventInteractions`, `Intent.Modelers.Eventing`, `Intent.Common.Types` and `Intent.Metadata.ApiGateway`. Leave `.DomainInteractions` (`2.5.0-pre.0`), `.Types.ServiceProxies` (`5.5.9-pre.0`) and `Intent.Modelers.Domain` (`3.14.0`) alone — all three are in flight. Raise each module's Module Builder reference to 3.21.1+ and its supported-client floor to 5.1 in the same pass.
+2. **Read the two `CONTEXT.md` files that constrain this work** — `Intent.Modules.Modelers.Services` (the `Perform Invocation` grey-line invariant, the naming-convention and field-id contracts this change must not touch) and `Intent.Modules.Modelers.Domain` (the family palette and the re-homed states).
+3. **Capture the current output** — the generated `.designer.settings` in every module in scope, plus screenshots of a Services diagram, a Domain Interactions diagram and an Event Interactions diagram in both themes.
+4. **Do the deletions first — the highest-leverage move.** Remove the five masking overrides in `.DomainInteractions` and `.EventInteractions`, regenerate, and look at a Domain Interactions diagram. Confirm the global cards show through and that the taller entity cards are acceptable (see the `override-deletion` callout) before authoring anything new.
+5. **Build the `Service` card** by porting the finished `Domain Service` card — the 10-layer variant, which is the right template here because it has no aggregate-root rim, a flat rim alpha, one child group and a fixed header. Swap the accent to cyan and the child group to `Operation`. Confirm it on a diagram in both themes.
+6. **Gate: the cyan / teal / blue adjacency review.** Put a `Service`, `Service Proxy`, `Repository` and `Class` on one diagram, both themes. Do not proceed until they separate, or until `Service Proxy` has been moved off teal.
+7. **Author the `DTO` card** — sand, with `DTO Field` rows. This is the most-placed type in the designer after `Service` and has never had a visual, so give it its own look before copying the pattern on.
+8. **Copy the card to every remaining type**, swapping only the accent pair and the icon: `Command`, `Query`, `Integration Command`, `Message`, `Eventing DTO`, `Enum`, `Integration Event Handler`, `Service Proxy`, `Api Gateway Route`, `Diagram`. Add the route substitution to `Command`, `Query`, `Service` and `Api Gateway Route`.
+9. **Restyle the member rows** — `Operation`, `Parameter`, `DTO Field`, `Enum Literal` at 22px with zebra shading and group separators, 16px icons at `x + 16`. Leave the `Text Draw Settings` **without** a `Text` expression so the platform element display renders `Name: type` with the type right-aligned and syntax-coloured; setting `Text` loses that, and a Domain attempt to do so was reverted.
+10. **Restyle the lines** — the two new `Generalization` visuals first, then `Comment Association`, `Perform Invocation`, the four Entity Actions, `Domain Event Origin Association`, the four integration associations and `Route Association`. Preserve the mapping-state expressions verbatim per the `mapping-state` callout.
+11. **Add anchors** — `Anchor Spread` = `Even` and `r = 8` `Anchor Segments` on every top-level card; `Off` on every row.
+12. **Validate, regenerate, inspect.** `getDesignerValidationErrors()` clean in every module, a Software Factory run per module, then read the regenerated `.designer.settings` for every type changed rather than trusting a clean run.
+13. **Close out** — `.imodspec` dependency audit, release notes per module, and a `CONTEXT.md` entry in `Intent.Modelers.Services` recording the family palette, the global-versus-diagram-scoped rule and the deletions it justified, the route substitution, the CRUD-dot decision and the Elbow/Curved split, cross-referencing the Domain and UI entries. `Intent.Metadata.ApiGateway` has no `CONTEXT.md` — create one. `CQRS`, `EventInteractions` and `Common.Types` have no `docs/README.md`; note the gap rather than filling it, as it predates this work.
+
+## Critical files
+
+The specifications being ported: `Modules/Intent.Modules.Modelers.UI/CONTEXT.md` (card layout, geometry, accent rules, the row segments and zebra, anchors, the line vocabulary, and the invariant that association scripts have no `theme`) and `Modules/Intent.Modules.Modelers.Domain/CONTEXT.md` (the family palette and the re-homed states).
+
+The reference implementation to copy from: the finished `Domain Service` card in `Intent.Modules.Modelers.Domain.Services`, and the already-2.0.0 `Domain Event Handler` card in `Domain Events Services Extension.designer.settings`.
+
+The invariants this change must not disturb: `Modules/Intent.Modules.Modelers.Services/CONTEXT.md`, in particular the `Perform Invocation` unmapped-grey-line decision and the Service Settings field-id contract.
+
+<FileTree
+  id="files"
+  title="Generated output to inspect after regeneration — never hand-edited"
+  entries={[
+    { path: "Modules/Intent.Modules.Modelers.Services/modelers/Services Types.designer.settings", change: "modified", note: "Service, DTO, Diagram, Comment, Generalization, Comment Association, and the member rows" },
+    { path: "Modules/Intent.Modules.Modelers.Services/modelers/Services Interactions.designer.settings", change: "modified", note: "Perform Invocation" },
+    { path: "Modules/Intent.Modules.Modelers.Services.CQRS/modelers/Services CQRS Extension.designer.settings", change: "modified", note: "Command and Query cards, the route substitution" },
+    { path: "Modules/Intent.Modules.Modelers.Services.DomainInteractions/modelers/Services Domain Interactions.designer.settings", change: "modified", note: "Three overrides deleted, Repository restyled, the four Entity Actions and Domain Event Origin Association" },
+    { path: "Modules/Intent.Modules.Modelers.Services.EventInteractions/modelers/Services Event Interactions.designer.settings", change: "modified", note: "Two overrides deleted, Integration Event Handler card authored, four integration associations" },
+    { path: "Modules/Intent.Modules.Modelers.Eventing/modelers/Core Eventing Types.designer.settings", change: "modified", note: "Integration Command, Message, Eventing DTO, Generalization" },
+    { path: "Modules/Intent.Modules.Common.Types/modelers/Common Types.designer.settings", change: "modified", note: "Enum gold card and Enum Literal rows" },
+    { path: "Modules/Intent.Modules.Modelers.Types.ServiceProxies/modelers/Service Proxy Types.designer.settings", change: "modified", note: "Service Proxy teal card and its Operation rows" },
+    { path: "Modules/Intent.Modules.Metadata.ApiGateway/modelers/Api Gateway Settings.designer.settings", change: "modified", note: "Api Gateway Route card and Route Association" },
+    { path: "Modules/Intent.Modules.Modelers.Services/CONTEXT.md", change: "modified", note: "Record the family palette, the scoping rule, the route substitution and the CRUD-dot decision" },
+  ]}
+/>
+
+## Verification
+
+Validate in the `Styling.Demo` sandbox application, which already carries Domain, Services and Codebase Structure designers, with `eShop.Backend` as the realistic second check.
+
+<Checklist
+  id="verify"
+  items={[
+    { id: "v1", label: "A Services diagram carrying a Service, DTO, Command, Query and Enum, screenshotted light and dark", note: "The families must be distinguishable and no accent brighter than the rest" },
+    { id: "v2", label: "A Service, Service Proxy, Repository and Class on one diagram separate by colour in both themes", note: "The cyan / teal / blue adjacency gate from step 6" },
+    { id: "v3", label: "A Domain Interactions diagram draws Class, Domain Service and Stored Procedure as full cards after the overrides are deleted" },
+    { id: "v4", label: "Repository still draws its teal card on a Domain Interactions diagram", note: "It has no global to fall through to — the one override that is restyled, not deleted" },
+    { id: "v5", label: "An Event Interactions diagram draws Integration Command and Message as cards" },
+    { id: "v6", label: "A Command with Http Settings shows its verb and route in the guillemet slot; one without shows the specialization, and both headers are the same height" },
+    { id: "v7", label: "A Perform Invocation created by a script is still a grey line with no warning", note: "Guards the invariant recorded in the Services CONTEXT.md" },
+    { id: "v8", label: "A mapped Entity Action takes Class blue; an unmapped one is still grey with the 3,7 dash" },
+    { id: "v9", label: "The four Entity Actions are told apart by their source-dot colour" },
+    { id: "v10", label: "Generalization now draws a hollow triangle in both the Services and Eventing designers" },
+    { id: "v11", label: "A long operation signature widens its card instead of truncating, up to the ~420px cap" },
+    { id: "v12", label: "A Service with no operations shows no divider and no empty strip below its header" },
+    { id: "v13", label: "Four or more lines into one card spread along its edges and stay off the corners" },
+    { id: "v14", label: "Member rows still render Name: type with the type right-aligned and syntax-coloured", note: "Confirms no Text expression was set on the row" },
+    { id: "v15", label: "Enum draws the gold card on both a Domain and a Services diagram, with no duplicate-visual flicker, after the Domain global is removed" },
+    { id: "v16", label: "getDesignerValidationErrors() clean in all eight modules; every module builds; regenerated .designer.settings inspected rather than assumed" },
+  ]}
+/>
+
+## Open questions resolved
+
+- **Q:** Which modules are in scope? **A:** All eight contributors together, so no diagram is left half-migrated.
+- **Q:** Types shared with the Domain designer — restyle globally, or override per diagram? **A:** Restyle globally; delete the diagram-scoped overrides that mask the global cards.
+- **Q:** Do `Command` and `Query` share a hue? **A:** Distinct hues in one family — violet for write, indigo for read.
+- **Q:** Is the Module Builder 3.21.1 upgrade, and the 5.1 client floor it forces, acceptable? **A:** Yes, accepted.
+
+## Out of scope
+
+- Modules with no visuals at all: `ProxyInteractions`, both GraphQL files, `CRUD.ServiceDispatch` (which has no `modelers` folder), `Metadata.WebApi`, `Metadata.Security`, the empty `Service Proxy Services Extension`, and the `Intent.Modelers.ServiceProxies` and `Intent.Modelers.UI.ServiceProxies` designers, which target other designers.
+- Filling the missing `docs/README.md` in `CQRS`, `EventInteractions` and `Common.Types` — a pre-existing gap, noted at close-out rather than fixed here.
+- The `Styling.Demo` sandbox itself, which is a validation aid and must be deleted before commit.

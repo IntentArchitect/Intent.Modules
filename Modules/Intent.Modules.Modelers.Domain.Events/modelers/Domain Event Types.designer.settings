@@ -11,7 +11,7 @@
         <createElement type="element">
           <text>New Domain Event</text>
           <shortcut>ctrl + shift + v</shortcut>
-          <icon type="UrlImagePath" source="data:image/png;base64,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" />
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDUwIDUwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZG9tYWluLWV2ZW50LWZpbGwiIHgxPSIyNSIgeTE9IjQiIHgyPSIyNSIgeTI9IjQ2IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2YyY2U0YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM5ZTgwMDgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxwYXRoIGQ9Ik0zMSw0IDEzLDI4SDIzTDE5LDQ2IDM3LDIySDI3WiIgZmlsbD0idXJsKCNkb21haW4tZXZlbnQtZmlsbCkiLz4KPC9zdmc+Cg==" />
           <specializationType>Domain Event</specializationType>
           <specializationTypeId>0814e459-fb9b-47db-b7eb-32ce30397e8a</specializationTypeId>
           <defaultName>NewDomainEvent</defaultName>
@@ -22,7 +22,7 @@
         <option type="element">
           <text>New Domain Event</text>
           <shortcut>ctrl + shift + v</shortcut>
-          <icon type="UrlImagePath" source="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAAAAXNSR0IArs4c6QAACvpJREFUeF7tXH1wFOUZ/z2bQ8ztHm11pjNWRsB7TxrLQMqHoQoTA8QIAoJFdLD6h+OM4ldtbce2Oh07Tu3ItGorSm07dlqLtYOOIEJQlIBBDRVMiZrRZE+odGzGGTtAdi+XcLdPZzfJ5XK39/nuXojD+89Nsvs87/P89rfP+/E87xLONCkESEr6jDDOAChJgooDaB6J3AqFz4MFQAEq8ksYUKfqD0ti5SpeUQCNI5FagNv9cCSfTiJsVKfqd/nRb0UBNI+Ircy4elTgYMDnvwdAiSnatKM94xpAh33M7RgGrFK/4N9pF0a/7wd4ts6KMdCMipcBrLBxG25EAKf9wzbG0+ugAVZO+ca+igFodEVqoVQ+9gH8W01E7/GLfRUD0OwW25mwPNMRBt0dEt1PyDgY7xbhBKFraEwfYTcQ56rENL9iX+otkjG+GFmHfeTGPu5RByZOoW91DhSjJ9c9Rrd4FsD3XK4/rkX0H8joLkbW9xhodEV2gHiZHdyGY579azHfHbooKs8+DLFvtP54MhGYPKnmoy+KAUHmHl8BdNhnj7xZjXvUhAfs6xJ/A+MGFwAe1abr98oAU6ysvwB+LJoBXJlpjAK+Kzg9urFYI93us2Nf0kIXD65nRsW+pFUZ9vk6iMS6InWWxW3Z5OMe1fKAfR+JzQDWZevHb7Qa/UcyD6cUWd8YaHwkdhHQlDlftpjvCtXIsy+RRBcBSob+eJIrxz7fGBj7MFJnEbc50/T0mTG4R2UP2NcZ/jtA12fpJ/q1VtP941IYJHuvLww0OsVrABqzVhbAnerF+pMyRve+H6lRAvwBM5R0/QTEk1RZ9vnCQId9cIl9NvvgAfs+DD8P0HUusXWDNiN6n8zDKUfWcwYaH0Z2E3hJZuwD4051hjz7SOHOYeal/caTSuXZ5zkDHfbZI2+Wh9yjkgfse1/8A8DabP14RJuh/6QcBsnKeMpA4wPxBhiLUvgN7bYQ4Q51hv6UjLFO7CPutHdv0vWDYfT3W5PPmfvJCRn95cp6BmDs8NDI67bqqJJnn9khtjCwxmXe9yttlv6zcgGQlfMMQKNDtBBweeYGMxi3q7P0TTKGOuxj7rR1jNZPRv9AcszY51kM7O0Q9cTYmw0S96gBD9h3WLzAwHcz9TPwcGiWfr/Mw5GV9YSB5mHRxoy69N0WJ1aRR+yzhmLfSEy1/Tb6T41d7BsGXhrA3nZxORFasnMd/F/t29FvyD7h3n+FXyTQNVn6gUe02rEZedN9kgbQbBf2hkHdsNJUjGJar87u/r0MgL2HIjXD874s/UP/8DOpx0StKlUvpVkdZi4/pAA03rtwMaC87hr7JnoQ+w6Jl5iwSuYhlC/LzWqIVlNE78+nQwpA81CkjYnrslcG8uwz2iO1xNxeqexnRj/bgicmr6GGvYlCD6BsAI33IkvAvNtlXnZMrT5LyOY6eg+KrUS4upADPlzfrM7WbyJyik4KtrIBNA8Ke8lWlx3c6TZ1TvfTBXvOc4PDviS3uyzZRiaC/lDzmeBs/Rai0Ztwnr/CxruRRoDtLavM9qk2T58iA54t29c+dWoiEZgqq2dkqkETCPwUAyK3Tt6gzSt9N6csBprvijYG3GLfbeo8OfZ5BVpq1O4WE83jtAPgxS67OIMvENHP1bndD5XTd8kAGgdEEwi7XDo7ph7Vp9FaJMsxxA8ZPjxTNeNmM4gW5tLPwO2hS8pfapYMoPlPYacpa1MGjUz8blUvif7BDyDK0flFm5h0NmEPgDk5qr8YhFvUefoz5egfCQ8lSJvvhJcy0c6UyMg7cUz99+nDvpMHvnmuwqf2gGim63BAsBi4PlSnbynBfddbS2Kg2SbeBTA3WxM9bTE/L2uMm3yVgv5gnf5OsbrNgzXncTLRQszT88isUufr24rV6ckobB6IXMUWv+JFp6XoIGCj+p3iqkv7Wi+8wAooexmY5tYHAX3M1grt0k/eKMUGbwB8W9jzspHY55UF+fUMVlhdUri6tO/A9GmWZe0HOMcGBplEvCQ4X89O9kv4UtQrbL4dWc7M28dgYvuYdqn+w0L+9baJiymJFhC+7loBCxwni5eoC6OHCukq9XpxAL6VMfKW2kt598eTgcDkSXX5K6zM1vAcVuh1Ar7q1g0Dn3MVGkLzdWdH2+tWEEBzv1jJgGvAzSo8yLBO6jrzBm1h/pVBbL+Yz8DrDKg5Yt5nSrJqQXX9x0e8Bm5YX0EAT+6fPp04eZ4fBijkLK3+6KI7lpwQuCAf+4w3L1pMimXXXQdz2BalJDcE66PH/LC9aAD97NxoFX8FcGNmH0x4OLQgd67D3B9eykz2WzEhh33drPCC0GXRz/2039ZdkIF+GRB/a7C+DwwlY3Ay+/ut889pdM/zxlrFtQx6DswB90GNOpIDVYsmLfG/OnVMATT2ic1EWDeUfHKOO9hJKTB+odbrD7o9OGOfuAGEZwmgTLmhhHtbfCKazp2vn/TrwWfqHRMG9u5zqgw+cNg3up0IxoPnU1N2DsJ8U6wH8CTsFaxLY1CrOqGviS79T1+lwBszBhp7h2pcMkdt4gfU+ugvMwEwWsQ9IDyWB5hmNYbVtCx//sIPYCvOQId9Q1UGjkNDuznMOKEOZLPPbAk/BKIHcjrP2BZEcfmLLwWA5p7wiyC6JrUjnzqeQPdpi7o3pDtp7hH2LvJ6l4T98CbLZnWffhM9WFz+YtwDaLQMZtpSjqRm2vRFkE5NpoajcYeUDIq1iD+BcPPow3OjSoY3BRv0O0rJX4x7AM03xDYGVqZPQp0SasK92iL9UQe8B6HEFornGbg2cyWT9vfj2mL/TyEVA3jFYqDDPsv1wGFPUElMs9nHB+dMiB0/sQV505n8gLo4e6Apxlk/7qkYgObu8Csgusrl2MPdocboE7xTTDQn0g5wnuSPXSrXWH7+YtwCaLwWqSX7wGF6WmzQm57g/86agq8EJphVfc0EXphRADg8SjMYt6iNcvmLcQygsLN4TW4lIPEEP3d2AHsYmJMj7ZhgYF3oCvn8xbgEMPZqpI7tQzfZ7ZjFPFeBshvEM3PP83iZ2hS1z9ydls33GGi8Gt5NoKxjDwz8FMDNACJuzAO4j4lXaFd4l7/w4wn4CmDstfBlzLQ/h+GfArjA7Rox9YKsK4NN0bf9cNpLnb4CaDQLu2663nUlkXEAO7W7Aj4Otuq1pUc6vHTUL12+Adi7K9ygMNmVAcU3wueWhYbQMn/yF8UbUvydvgFo7hws/S26BJfwmaJULahu8i9/UTwsxd/pC4DGjkgjkWv5m6tlRHSETiUvr175iR0Xx1XzBUBzR1r523CsG8ofjMS61JGtTg5wQ6jJ//yFH0/GcwDNneGlYNpZ3CeeqGNg4FT911YfPe6Hc5XQ6TmAxnbRTsPlb/kTw23xKjSdu6xy+Qs/APUUQPPlyHIQby9kKIFaq/v6mmhtZfMXhewq57q3AG4T7UyoTVeaXQvOzWqAxiR/UQ5AhWQ8A9DcHl4Fppdy7KY4dhBhS7U2eV0x5y8KGX66XPcMQGOr6CRCTa7Bgxmb1av1G8d6C95r4D0BMLZVrGHA3knO+ABgKuu2Kbhy7PMXXoPnvFVeKDVeEvaHIGpsXS4rj8e11adH/sILXzN1SAMY2xq+jpnc66MJ96ur/Pl6rh9glKNTCkAngzZT2B8/DGd0zrBwh7rm9MpflANQIRkpAGMvROqg8COZnVigv2jXdP+5UOdfhutSAH4ZAJD14QyAkgieAfAMgJIISIr/H3Vjw41eGhtaAAAAAElFTkSuQmCC" />
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDUwIDUwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZG9tYWluLWV2ZW50LWZpbGwiIHgxPSIyNSIgeTE9IjQiIHgyPSIyNSIgeTI9IjQ2IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2YyY2U0YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM5ZTgwMDgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxwYXRoIGQ9Ik0zMSw0IDEzLDI4SDIzTDE5LDQ2IDM3LDIySDI3WiIgZmlsbD0idXJsKCNkb21haW4tZXZlbnQtZmlsbCkiLz4KPC9zdmc+Cg==" />
           <specializationType>Domain Event</specializationType>
           <specializationTypeId>0814e459-fb9b-47db-b7eb-32ce30397e8a</specializationTypeId>
           <defaultName>NewDomainEvent</defaultName>
@@ -37,7 +37,7 @@
   </packageExtensions>
   <elementSettings>
     <elementSetting type="Domain Event" typeId="0814e459-fb9b-47db-b7eb-32ce30397e8a">
-      <icon type="UrlImagePath" source="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAAAAXNSR0IArs4c6QAACvpJREFUeF7tXH1wFOUZ/z2bQ8ztHm11pjNWRsB7TxrLQMqHoQoTA8QIAoJFdLD6h+OM4ldtbce2Oh07Tu3ItGorSm07dlqLtYOOIEJQlIBBDRVMiZrRZE+odGzGGTtAdi+XcLdPZzfJ5XK39/nuXojD+89Nsvs87/P89rfP+/E87xLONCkESEr6jDDOAChJgooDaB6J3AqFz4MFQAEq8ksYUKfqD0ti5SpeUQCNI5FagNv9cCSfTiJsVKfqd/nRb0UBNI+Ircy4elTgYMDnvwdAiSnatKM94xpAh33M7RgGrFK/4N9pF0a/7wd4ts6KMdCMipcBrLBxG25EAKf9wzbG0+ugAVZO+ca+igFodEVqoVQ+9gH8W01E7/GLfRUD0OwW25mwPNMRBt0dEt1PyDgY7xbhBKFraEwfYTcQ56rENL9iX+otkjG+GFmHfeTGPu5RByZOoW91DhSjJ9c9Rrd4FsD3XK4/rkX0H8joLkbW9xhodEV2gHiZHdyGY579azHfHbooKs8+DLFvtP54MhGYPKnmoy+KAUHmHl8BdNhnj7xZjXvUhAfs6xJ/A+MGFwAe1abr98oAU6ysvwB+LJoBXJlpjAK+Kzg9urFYI93us2Nf0kIXD65nRsW+pFUZ9vk6iMS6InWWxW3Z5OMe1fKAfR+JzQDWZevHb7Qa/UcyD6cUWd8YaHwkdhHQlDlftpjvCtXIsy+RRBcBSob+eJIrxz7fGBj7MFJnEbc50/T0mTG4R2UP2NcZ/jtA12fpJ/q1VtP941IYJHuvLww0OsVrABqzVhbAnerF+pMyRve+H6lRAvwBM5R0/QTEk1RZ9vnCQId9cIl9NvvgAfs+DD8P0HUusXWDNiN6n8zDKUfWcwYaH0Z2E3hJZuwD4051hjz7SOHOYeal/caTSuXZ5zkDHfbZI2+Wh9yjkgfse1/8A8DabP14RJuh/6QcBsnKeMpA4wPxBhiLUvgN7bYQ4Q51hv6UjLFO7CPutHdv0vWDYfT3W5PPmfvJCRn95cp6BmDs8NDI67bqqJJnn9khtjCwxmXe9yttlv6zcgGQlfMMQKNDtBBweeYGMxi3q7P0TTKGOuxj7rR1jNZPRv9AcszY51kM7O0Q9cTYmw0S96gBD9h3WLzAwHcz9TPwcGiWfr/Mw5GV9YSB5mHRxoy69N0WJ1aRR+yzhmLfSEy1/Tb6T41d7BsGXhrA3nZxORFasnMd/F/t29FvyD7h3n+FXyTQNVn6gUe02rEZedN9kgbQbBf2hkHdsNJUjGJar87u/r0MgL2HIjXD874s/UP/8DOpx0StKlUvpVkdZi4/pAA03rtwMaC87hr7JnoQ+w6Jl5iwSuYhlC/LzWqIVlNE78+nQwpA81CkjYnrslcG8uwz2iO1xNxeqexnRj/bgicmr6GGvYlCD6BsAI33IkvAvNtlXnZMrT5LyOY6eg+KrUS4upADPlzfrM7WbyJyik4KtrIBNA8Ke8lWlx3c6TZ1TvfTBXvOc4PDviS3uyzZRiaC/lDzmeBs/Rai0Ztwnr/CxruRRoDtLavM9qk2T58iA54t29c+dWoiEZgqq2dkqkETCPwUAyK3Tt6gzSt9N6csBprvijYG3GLfbeo8OfZ5BVpq1O4WE83jtAPgxS67OIMvENHP1bndD5XTd8kAGgdEEwi7XDo7ph7Vp9FaJMsxxA8ZPjxTNeNmM4gW5tLPwO2hS8pfapYMoPlPYacpa1MGjUz8blUvif7BDyDK0flFm5h0NmEPgDk5qr8YhFvUefoz5egfCQ8lSJvvhJcy0c6UyMg7cUz99+nDvpMHvnmuwqf2gGim63BAsBi4PlSnbynBfddbS2Kg2SbeBTA3WxM9bTE/L2uMm3yVgv5gnf5OsbrNgzXncTLRQszT88isUufr24rV6ckobB6IXMUWv+JFp6XoIGCj+p3iqkv7Wi+8wAooexmY5tYHAX3M1grt0k/eKMUGbwB8W9jzspHY55UF+fUMVlhdUri6tO/A9GmWZe0HOMcGBplEvCQ4X89O9kv4UtQrbL4dWc7M28dgYvuYdqn+w0L+9baJiymJFhC+7loBCxwni5eoC6OHCukq9XpxAL6VMfKW2kt598eTgcDkSXX5K6zM1vAcVuh1Ar7q1g0Dn3MVGkLzdWdH2+tWEEBzv1jJgGvAzSo8yLBO6jrzBm1h/pVBbL+Yz8DrDKg5Yt5nSrJqQXX9x0e8Bm5YX0EAT+6fPp04eZ4fBijkLK3+6KI7lpwQuCAf+4w3L1pMimXXXQdz2BalJDcE66PH/LC9aAD97NxoFX8FcGNmH0x4OLQgd67D3B9eykz2WzEhh33drPCC0GXRz/2039ZdkIF+GRB/a7C+DwwlY3Ay+/ut889pdM/zxlrFtQx6DswB90GNOpIDVYsmLfG/OnVMATT2ic1EWDeUfHKOO9hJKTB+odbrD7o9OGOfuAGEZwmgTLmhhHtbfCKazp2vn/TrwWfqHRMG9u5zqgw+cNg3up0IxoPnU1N2DsJ8U6wH8CTsFaxLY1CrOqGviS79T1+lwBszBhp7h2pcMkdt4gfU+ugvMwEwWsQ9IDyWB5hmNYbVtCx//sIPYCvOQId9Q1UGjkNDuznMOKEOZLPPbAk/BKIHcjrP2BZEcfmLLwWA5p7wiyC6JrUjnzqeQPdpi7o3pDtp7hH2LvJ6l4T98CbLZnWffhM9WFz+YtwDaLQMZtpSjqRm2vRFkE5NpoajcYeUDIq1iD+BcPPow3OjSoY3BRv0O0rJX4x7AM03xDYGVqZPQp0SasK92iL9UQe8B6HEFornGbg2cyWT9vfj2mL/TyEVA3jFYqDDPsv1wGFPUElMs9nHB+dMiB0/sQV505n8gLo4e6Apxlk/7qkYgObu8Csgusrl2MPdocboE7xTTDQn0g5wnuSPXSrXWH7+YtwCaLwWqSX7wGF6WmzQm57g/86agq8EJphVfc0EXphRADg8SjMYt6iNcvmLcQygsLN4TW4lIPEEP3d2AHsYmJMj7ZhgYF3oCvn8xbgEMPZqpI7tQzfZ7ZjFPFeBshvEM3PP83iZ2hS1z9ydls33GGi8Gt5NoKxjDwz8FMDNACJuzAO4j4lXaFd4l7/w4wn4CmDstfBlzLQ/h+GfArjA7Rox9YKsK4NN0bf9cNpLnb4CaDQLu2663nUlkXEAO7W7Aj4Otuq1pUc6vHTUL12+Adi7K9ygMNmVAcU3wueWhYbQMn/yF8UbUvydvgFo7hws/S26BJfwmaJULahu8i9/UTwsxd/pC4DGjkgjkWv5m6tlRHSETiUvr175iR0Xx1XzBUBzR1r523CsG8ofjMS61JGtTg5wQ6jJ//yFH0/GcwDNneGlYNpZ3CeeqGNg4FT911YfPe6Hc5XQ6TmAxnbRTsPlb/kTw23xKjSdu6xy+Qs/APUUQPPlyHIQby9kKIFaq/v6mmhtZfMXhewq57q3AG4T7UyoTVeaXQvOzWqAxiR/UQ5AhWQ8A9DcHl4Fppdy7KY4dhBhS7U2eV0x5y8KGX66XPcMQGOr6CRCTa7Bgxmb1av1G8d6C95r4D0BMLZVrGHA3knO+ABgKuu2Kbhy7PMXXoPnvFVeKDVeEvaHIGpsXS4rj8e11adH/sILXzN1SAMY2xq+jpnc66MJ96ur/Pl6rh9glKNTCkAngzZT2B8/DGd0zrBwh7rm9MpflANQIRkpAGMvROqg8COZnVigv2jXdP+5UOdfhutSAH4ZAJD14QyAkgieAfAMgJIISIr/H3Vjw41eGhtaAAAAAElFTkSuQmCC" />
+      <icon type="UrlImagePath" source="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDUwIDUwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZG9tYWluLWV2ZW50LWZpbGwiIHgxPSIyNSIgeTE9IjQiIHgyPSIyNSIgeTI9IjQ2IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2YyY2U0YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM5ZTgwMDgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxwYXRoIGQ9Ik0zMSw0IDEzLDI4SDIzTDE5LDQ2IDM3LDIySDI3WiIgZmlsbD0idXJsKCNkb21haW4tZXZlbnQtZmlsbCkiLz4KPC9zdmc+Cg==" />
       <saveAsOwnFile>true</saveAsOwnFile>
       <displayFunction>const domainEventGeneralization = "fa57ec52-536d-46a8-8aa0-4589812665c1";
 const association = getAssociations(domainEventGeneralization).filter(x =&gt; x.isTargetEnd())[0];
@@ -195,70 +195,145 @@ return result;
         </mappingSetting>
       </mappingSettings>
       <visualSettings type="Domain Event" typeId="0814e459-fb9b-47db-b7eb-32ce30397e8a">
-        <size width="${w}" height="70" />
+        <size width="${w}" height="120" />
         <position x="${x}" y="${y}" />
+        <anchorSegmentsFunction>const d = getDimensions(), r = 8;
+return [
+    [{x: d.left + r, y: d.top}, {x: d.right - r, y: d.top}],
+    [{x: d.left + r, y: d.bottom}, {x: d.right - r, y: d.bottom}],
+    [{x: d.left, y: d.top + r}, {x: d.left, y: d.bottom - r}],
+    [{x: d.right, y: d.top + r}, {x: d.right, y: d.bottom - r}]];</anchorSegmentsFunction>
+        <anchorSpread>even</anchorSpread>
         <display>
           <drawPath>
-            <condition>return visual.isAutoResizeEnabled();</condition>
-            <path>`M${x + 5},${y} h${w - 10} a5,5 0 0 1 5,5 v${h - 10} a5,5 0 0 1 -5,5 h-${w - 10} a5,5 0 0 1 -5,-5 v-${h - 10} a5,5 0 0 1 5,-5 z`</path>
-            <fillColor>return theme.isDark ? "#544529" : "#fff0d3"</fillColor>
+            <path>return `M${x - 1.5},${y - 1.5} h${w + 3} v${h + 3} h-${w + 3} z`;</path>
+            <lineColor>const acc = theme.isDark ? "242,206,74" : "158,128,8";
+return `rgba(${acc},${theme.isDark ? 0.14 : 0.12})`;</lineColor>
+            <lineWidth>3</lineWidth>
+            <fillColor>return "none";</fillColor>
+          </drawPath>
+          <drawPath>
+            <path>return `M${x},${y} h${w} v${h} h-${w} z`;</path>
+            <lineColor>return "none";</lineColor>
+            <fillColor>return theme.isDark ? "#0d1117" : "#ffffff";</fillColor>
+          </drawPath>
+          <drawPath>
+            <path>const base = 40;
+const hdr = Math.min(base, h);
+return `M${x},${y} h${w} v${hdr} h-${w} z`;</path>
+            <lineColor>return "none";</lineColor>
+            <fillColor>const acc = theme.isDark ? "242,206,74" : "158,128,8"; return `rgba(${acc},${theme.isDark ? 0.16 : 0.18})`;</fillColor>
+          </drawPath>
+          <drawPath>
+            <condition>const base = 40;
+const kids = ["Property"].some(t =&gt; element.getChildren(t).length &gt; 0);
+return kids &amp;&amp; h &gt; base + 2;</condition>
+            <path>const base = 40;
+return `M${x},${y + base} h${w}`;</path>
+            <lineColor>const acc = theme.isDark ? "242,206,74" : "158,128,8";
+return `rgba(${acc},0.3)`;</lineColor>
+            <lineWidth>1</lineWidth>
+          </drawPath>
+          <drawPath>
+            <condition>return !element.isReference();</condition>
+            <path>return `M${x},${y} h${w} v${h} h-${w} z`;</path>
+            <lineColor>const acc = theme.isDark ? "242,206,74" : "158,128,8";
+return `rgba(${acc},${theme.isDark ? 0.5 : 0.55})`;</lineColor>
+            <lineWidth>1</lineWidth>
+            <fillColor>return "none";</fillColor>
+          </drawPath>
+          <drawPath>
+            <condition>return element.isReference();</condition>
+            <path>return `M${x},${y} h${w} v${h} h-${w} z`;</path>
+            <lineColor>const acc = theme.isDark ? "242,206,74" : "158,128,8";
+return `rgba(${acc},${theme.isDark ? 0.5 : 0.55})`;</lineColor>
+            <lineWidth>1</lineWidth>
+            <lineDashArray>return "5,4";</lineDashArray>
+            <fillColor>return "none";</fillColor>
           </drawPath>
           <drawText>
-            <condition>return !visual.isAutoResizeEnabled();</condition>
-            <text>return getName();</text>
-            <style>`font-size: 12px; 
-font-family: Helvetica; 
-font-weight: bold; 
-text-align: center; 
-white-space: inherit;
-vertical-align: center`</style>
-            <size width="${w}" height="18" />
-            <position x="${x}" y="${y + 48}" />
+            <text>return "\u00A0";</text>
+            <style>const acc = theme.isDark ? "242,206,74" : "158,128,8";
+const top = theme.isDark ? 0.38 : 0.4;
+const mid = theme.isDark ? 0.1 : 0.11;
+return `display: block; height: 100%; background: linear-gradient(180deg, rgba(${acc},${top}) 0%, rgba(${acc},${mid}) 55%, rgba(${acc},0) 100%);`;</style>
+            <size width="${w - 2}" height="${Math.min(40, h) - 1}" />
+            <position x="${x + 1}" y="${y + 1}" />
           </drawText>
           <drawText>
-            <condition>return visual.isAutoResizeEnabled();</condition>
-            <style>`font-size: 12px; 
-font-family: Helvetica; 
-font-weight: bold; 
-text-align: center; 
-white-space: inherit;`</style>
-            <size width="${w}" height="18" />
-            <position x="${x}" y="${y + 8}" />
+            <text>return getName();</text>
+            <style>return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 600; text-align: left; white-space: inherit; color: ${theme.isDark ? "#e6edf3" : "#0f172a"};`;</style>
+            <size width="const rw = [&quot;Property&quot;].flatMap(t =&gt; element.getChildren(t)).reduce((m, e) =&gt; {&#xA;    const tr = e.typeReference;&#xA;    const rt = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;    const label = e.getName() + &quot;: &quot; + rt;&#xA;    return Math.max(m, Math.ceil(label.length * 6.5) + 28 + 12);&#xA;}, 0);&#xA;return `${Math.max(w - 74, Math.min(380, Math.max(Math.ceil(element.getName().length * 7.4) + 28, rw)))}`;" height="17" />
+            <position x="${x + 46}" y="${y + 4}" />
+          </drawText>
+          <drawText>
+            <text>return "\u00AB" + element.specialization + "\u00BB";</text>
+            <style>const acc = theme.isDark ? "242,206,74" : "158,128,8";
+return `font-size: 10.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 500; text-align: left; white-space: nowrap; line-height: 15px; color: rgba(${acc},0.9);`;</style>
+            <size width="${Math.ceil((element.specialization.length + 2) * 6.6) + 4}" height="15" />
+            <position x="${x + 46}" y="${y + 21}" />
           </drawText>
           <drawSvgResource>
-            <condition>return !visual.isAutoResizeEnabled();</condition>
             <path>domain-event.svg</path>
-            <size width="${w}" height="40" />
-            <position x="${x}" y="${y + 6}" />
+            <size width="28" height="28" />
+            <position x="${x + 10}" y="${y + 6}" />
           </drawSvgResource>
         </display>
         <stereotypesVisualSettings>
-          <size width="${w}" height="18" />
-          <position x="${x}" y="${y}" />
+          <size width="${w - 4}" height="18" />
+          <position x="${x}" y="${y + 11}" />
         </stereotypesVisualSettings>
-        <defaultSize width="${x}" height="70" />
-        <autoResizeEnabledByDefault>false</autoResizeEnabledByDefault>
+        <defaultSize width="${x}" height="120" />
+        <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
         <childElementVisualSettings>
           <childElementVisualSetting type="Property" typeId="b4d69073-5abb-4968-b41b-545b2f7408ed">
-            <size width="`${parent.w}`" height="18" />
-            <position x="`${parent.x}`" y="`${parent.y + ($index * 18) + 36}`" />
+            <size width="${parent.w}" height="22" />
+            <position x="${parent.x}" y="const e = parent.element;&#xA;let before = 0;&#xA;for (const t of [&quot;Property&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;return `${parent.y + 40 + 6 + (before + $index) * 22}`;" />
+            <anchorPointsFunction>return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];</anchorPointsFunction>
+            <anchorSegmentsFunction>const points = (() =&gt; {
+return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];
+})(); return points?.map(p =&gt; [p, p]);</anchorSegmentsFunction>
             <display>
               <drawPath>
-                <condition>return parent.visual.isAutoResizeEnabled() &amp;&amp; $firstOfType;</condition>
-                <path>`M${x},${y - 6} h${w}`</path>
+                <condition>const e = parent.element;
+let before = 0;
+for (const t of ["Property"]) {
+    if (t === element.specialization) break;
+    before += e.getChildren(t).length;
+}
+return (before + $index) % 2 === 1;</condition>
+                <path>return `M${x + 8},${y + 1} h${w - 16} a3,3 0 0 1 3,3 v14 a3,3 0 0 1 -3,3 h-${w - 16} a3,3 0 0 1 -3,-3 v-14 a3,3 0 0 1 3,-3 z`;</path>
+                <lineColor>return "none";</lineColor>
+                <fillColor>return theme.isDark ? "rgba(255,255,255,0.035)" : "rgba(15,23,42,0.035)";</fillColor>
+              </drawPath>
+              <drawPath>
+                <condition>const e = parent.element;
+let before = 0;
+for (const t of ["Property"]) {
+    if (t === element.specialization) break;
+    before += e.getChildren(t).length;
+}
+return $index === 0 &amp;&amp; before &gt; 0;</condition>
+                <path>return `M${x + 12},${y + 0.5} h${w - 24}`;</path>
+                <lineColor>return theme.isDark ? "rgba(201,209,217,0.14)" : "rgba(51,65,85,0.14)";</lineColor>
+                <lineWidth>1</lineWidth>
               </drawPath>
               <drawText>
-                <condition>return parent.visual.isAutoResizeEnabled()</condition>
-                <style>`font-size: 12px; font-family: Helvetica; text-align: left; white-space: inherit; padding: 2px 8px;`</style>
-                <size width="${w}" height="${h}" />
-                <position x="${x}" y="${y}" />
+                <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px; color: ${theme.isDark ? "#c9d1d9" : "#334155"};`;</style>
+                <size width="const tr = element.typeReference;&#xA;const t = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;const n = element.getName();&#xA;// Name and type are drawn as two columns, the type right-aligned in this box, so size the&#xA;// box to the content (plus room for a stereotype suffix) rather than the full row width.&#xA;const content = Math.ceil((n.length + 2 + t.length) * 6.9) + 30;&#xA;return `${Math.max(Math.min(content, w - 58), 24)}`;" height="18" />
+                <position x="${x + 46}" y="${y + 2}" />
               </drawText>
+              <drawSvgResource>
+                <path>attribute.svg</path>
+                <size width="16" height="16" />
+                <position x="${x + 16}" y="${y + 3}" />
+              </drawSvgResource>
             </display>
             <stereotypesVisualSettings>
               <size width="${w}" height="18" />
-              <position x="${x}" y="${y}" />
+              <position x="${x}" y="${y + 2}" />
             </stereotypesVisualSettings>
-            <defaultSize width="`${parent.w}`" height="18" />
+            <defaultSize width="${parent.w}" height="22" />
             <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
             <childElementVisualSettings />
           </childElementVisualSetting>
@@ -352,24 +427,14 @@ if (namingConvention == "pascal-case") {
           <createElement type="element">
             <text>New Domain Event</text>
             <shortcut>ctrl + shift + v</shortcut>
-            <icon type="UrlImagePath" source="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFAAAABQCAYAAACOEfKtAAAAAXNSR0IArs4c6QAACvpJREFUeF7tXH1wFOUZ/z2bQ8ztHm11pjNWRsB7TxrLQMqHoQoTA8QIAoJFdLD6h+OM4ldtbce2Oh07Tu3ItGorSm07dlqLtYOOIEJQlIBBDRVMiZrRZE+odGzGGTtAdi+XcLdPZzfJ5XK39/nuXojD+89Nsvs87/P89rfP+/E87xLONCkESEr6jDDOAChJgooDaB6J3AqFz4MFQAEq8ksYUKfqD0ti5SpeUQCNI5FagNv9cCSfTiJsVKfqd/nRb0UBNI+Ircy4elTgYMDnvwdAiSnatKM94xpAh33M7RgGrFK/4N9pF0a/7wd4ts6KMdCMipcBrLBxG25EAKf9wzbG0+ugAVZO+ca+igFodEVqoVQ+9gH8W01E7/GLfRUD0OwW25mwPNMRBt0dEt1PyDgY7xbhBKFraEwfYTcQ56rENL9iX+otkjG+GFmHfeTGPu5RByZOoW91DhSjJ9c9Rrd4FsD3XK4/rkX0H8joLkbW9xhodEV2gHiZHdyGY579azHfHbooKs8+DLFvtP54MhGYPKnmoy+KAUHmHl8BdNhnj7xZjXvUhAfs6xJ/A+MGFwAe1abr98oAU6ysvwB+LJoBXJlpjAK+Kzg9urFYI93us2Nf0kIXD65nRsW+pFUZ9vk6iMS6InWWxW3Z5OMe1fKAfR+JzQDWZevHb7Qa/UcyD6cUWd8YaHwkdhHQlDlftpjvCtXIsy+RRBcBSob+eJIrxz7fGBj7MFJnEbc50/T0mTG4R2UP2NcZ/jtA12fpJ/q1VtP941IYJHuvLww0OsVrABqzVhbAnerF+pMyRve+H6lRAvwBM5R0/QTEk1RZ9vnCQId9cIl9NvvgAfs+DD8P0HUusXWDNiN6n8zDKUfWcwYaH0Z2E3hJZuwD4051hjz7SOHOYeal/caTSuXZ5zkDHfbZI2+Wh9yjkgfse1/8A8DabP14RJuh/6QcBsnKeMpA4wPxBhiLUvgN7bYQ4Q51hv6UjLFO7CPutHdv0vWDYfT3W5PPmfvJCRn95cp6BmDs8NDI67bqqJJnn9khtjCwxmXe9yttlv6zcgGQlfMMQKNDtBBweeYGMxi3q7P0TTKGOuxj7rR1jNZPRv9AcszY51kM7O0Q9cTYmw0S96gBD9h3WLzAwHcz9TPwcGiWfr/Mw5GV9YSB5mHRxoy69N0WJ1aRR+yzhmLfSEy1/Tb6T41d7BsGXhrA3nZxORFasnMd/F/t29FvyD7h3n+FXyTQNVn6gUe02rEZedN9kgbQbBf2hkHdsNJUjGJar87u/r0MgL2HIjXD874s/UP/8DOpx0StKlUvpVkdZi4/pAA03rtwMaC87hr7JnoQ+w6Jl5iwSuYhlC/LzWqIVlNE78+nQwpA81CkjYnrslcG8uwz2iO1xNxeqexnRj/bgicmr6GGvYlCD6BsAI33IkvAvNtlXnZMrT5LyOY6eg+KrUS4upADPlzfrM7WbyJyik4KtrIBNA8Ke8lWlx3c6TZ1TvfTBXvOc4PDviS3uyzZRiaC/lDzmeBs/Rai0Ztwnr/CxruRRoDtLavM9qk2T58iA54t29c+dWoiEZgqq2dkqkETCPwUAyK3Tt6gzSt9N6csBprvijYG3GLfbeo8OfZ5BVpq1O4WE83jtAPgxS67OIMvENHP1bndD5XTd8kAGgdEEwi7XDo7ph7Vp9FaJMsxxA8ZPjxTNeNmM4gW5tLPwO2hS8pfapYMoPlPYacpa1MGjUz8blUvif7BDyDK0flFm5h0NmEPgDk5qr8YhFvUefoz5egfCQ8lSJvvhJcy0c6UyMg7cUz99+nDvpMHvnmuwqf2gGim63BAsBi4PlSnbynBfddbS2Kg2SbeBTA3WxM9bTE/L2uMm3yVgv5gnf5OsbrNgzXncTLRQszT88isUufr24rV6ckobB6IXMUWv+JFp6XoIGCj+p3iqkv7Wi+8wAooexmY5tYHAX3M1grt0k/eKMUGbwB8W9jzspHY55UF+fUMVlhdUri6tO/A9GmWZe0HOMcGBplEvCQ4X89O9kv4UtQrbL4dWc7M28dgYvuYdqn+w0L+9baJiymJFhC+7loBCxwni5eoC6OHCukq9XpxAL6VMfKW2kt598eTgcDkSXX5K6zM1vAcVuh1Ar7q1g0Dn3MVGkLzdWdH2+tWEEBzv1jJgGvAzSo8yLBO6jrzBm1h/pVBbL+Yz8DrDKg5Yt5nSrJqQXX9x0e8Bm5YX0EAT+6fPp04eZ4fBijkLK3+6KI7lpwQuCAf+4w3L1pMimXXXQdz2BalJDcE66PH/LC9aAD97NxoFX8FcGNmH0x4OLQgd67D3B9eykz2WzEhh33drPCC0GXRz/2039ZdkIF+GRB/a7C+DwwlY3Ay+/ut889pdM/zxlrFtQx6DswB90GNOpIDVYsmLfG/OnVMATT2ic1EWDeUfHKOO9hJKTB+odbrD7o9OGOfuAGEZwmgTLmhhHtbfCKazp2vn/TrwWfqHRMG9u5zqgw+cNg3up0IxoPnU1N2DsJ8U6wH8CTsFaxLY1CrOqGviS79T1+lwBszBhp7h2pcMkdt4gfU+ugvMwEwWsQ9IDyWB5hmNYbVtCx//sIPYCvOQId9Q1UGjkNDuznMOKEOZLPPbAk/BKIHcjrP2BZEcfmLLwWA5p7wiyC6JrUjnzqeQPdpi7o3pDtp7hH2LvJ6l4T98CbLZnWffhM9WFz+YtwDaLQMZtpSjqRm2vRFkE5NpoajcYeUDIq1iD+BcPPow3OjSoY3BRv0O0rJX4x7AM03xDYGVqZPQp0SasK92iL9UQe8B6HEFornGbg2cyWT9vfj2mL/TyEVA3jFYqDDPsv1wGFPUElMs9nHB+dMiB0/sQV505n8gLo4e6Apxlk/7qkYgObu8Csgusrl2MPdocboE7xTTDQn0g5wnuSPXSrXWH7+YtwCaLwWqSX7wGF6WmzQm57g/86agq8EJphVfc0EXphRADg8SjMYt6iNcvmLcQygsLN4TW4lIPEEP3d2AHsYmJMj7ZhgYF3oCvn8xbgEMPZqpI7tQzfZ7ZjFPFeBshvEM3PP83iZ2hS1z9ydls33GGi8Gt5NoKxjDwz8FMDNACJuzAO4j4lXaFd4l7/w4wn4CmDstfBlzLQ/h+GfArjA7Rox9YKsK4NN0bf9cNpLnb4CaDQLu2663nUlkXEAO7W7Aj4Otuq1pUc6vHTUL12+Adi7K9ygMNmVAcU3wueWhYbQMn/yF8UbUvydvgFo7hws/S26BJfwmaJULahu8i9/UTwsxd/pC4DGjkgjkWv5m6tlRHSETiUvr175iR0Xx1XzBUBzR1r523CsG8ofjMS61JGtTg5wQ6jJ//yFH0/GcwDNneGlYNpZ3CeeqGNg4FT911YfPe6Hc5XQ6TmAxnbRTsPlb/kTw23xKjSdu6xy+Qs/APUUQPPlyHIQby9kKIFaq/v6mmhtZfMXhewq57q3AG4T7UyoTVeaXQvOzWqAxiR/UQ5AhWQ8A9DcHl4Fppdy7KY4dhBhS7U2eV0x5y8KGX66XPcMQGOr6CRCTa7Bgxmb1av1G8d6C95r4D0BMLZVrGHA3knO+ABgKuu2Kbhy7PMXXoPnvFVeKDVeEvaHIGpsXS4rj8e11adH/sILXzN1SAMY2xq+jpnc66MJ96ur/Pl6rh9glKNTCkAngzZT2B8/DGd0zrBwh7rm9MpflANQIRkpAGMvROqg8COZnVigv2jXdP+5UOdfhutSAH4ZAJD14QyAkgieAfAMgJIISIr/H3Vjw41eGhtaAAAAAElFTkSuQmCC" />
+            <icon type="UrlImagePath" source="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDUwIDUwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZG9tYWluLWV2ZW50LWZpbGwiIHgxPSIyNSIgeTE9IjQiIHgyPSIyNSIgeTI9IjQ2IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2YyY2U0YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM5ZTgwMDgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxwYXRoIGQ9Ik0zMSw0IDEzLDI4SDIzTDE5LDQ2IDM3LDIySDI3WiIgZmlsbD0idXJsKCNkb21haW4tZXZlbnQtZmlsbCkiLz4KPC9zdmc+Cg==" />
             <specializationType>Domain Event</specializationType>
             <specializationTypeId>0814e459-fb9b-47db-b7eb-32ce30397e8a</specializationTypeId>
             <defaultName>NewDomainEvent</defaultName>
             <allowMultiple>true</allowMultiple>
           </createElement>
         </contextMenuOptions>
-        <creationOptions>
-          <option type="element">
-            <text>New Domain Event</text>
-            <shortcut>ctrl + shift + v</shortcut>
-            <icon type="UrlImagePath" source="data:image/png;base64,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" />
-            <specializationType>Domain Event</specializationType>
-            <specializationTypeId>0814e459-fb9b-47db-b7eb-32ce30397e8a</specializationTypeId>
-            <defaultName>NewDomainEvent</defaultName>
-            <allowMultiple>true</allowMultiple>
-          </option>
-        </creationOptions>
+        <scriptOptions />
         <elementVisualSettings />
         <associationVisualSettings />
       </diagramSettings>
@@ -379,7 +444,7 @@ if (namingConvention == "pascal-case") {
         <createElement type="element">
           <text>New Domain Event</text>
           <shortcut>ctrl + shift + v</shortcut>
-          <icon type="UrlImagePath" source="data:image/png;base64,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" />
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDUwIDUwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZG9tYWluLWV2ZW50LWZpbGwiIHgxPSIyNSIgeTE9IjQiIHgyPSIyNSIgeTI9IjQ2IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2YyY2U0YSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM5ZTgwMDgiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxwYXRoIGQ9Ik0zMSw0IDEzLDI4SDIzTDE5LDQ2IDM3LDIySDI3WiIgZmlsbD0idXJsKCNkb21haW4tZXZlbnQtZmlsbCkiLz4KPC9zdmc+Cg==" />
           <specializationType>Domain Event</specializationType>
           <specializationTypeId>0814e459-fb9b-47db-b7eb-32ce30397e8a</specializationTypeId>
           <defaultName>NewDomainEvent</defaultName>
@@ -466,15 +531,19 @@ if (namingConvention == "pascal-case") {
       </targetEnd>
       <visualSettings type="Domain Event Association" typeId="8014b71d-627b-4349-b6d7-5011dfa1bb09">
         <lineType>Curved</lineType>
-        <lineDashArray>3,8</lineDashArray>
+        <lineColor>return '#c8a729';</lineColor>
         <sourceEnd>
           <pointIndicator>
-            <path>return `a 4,4 0 1,0 4,4         a 4,4 0 1,0 -4,4`;</path>
+            <fillColor>return '#c8a729';</fillColor>
+            <lineColor>return '#c8a729';</lineColor>
+            <path>return `a 4,4 0 1,0 0,8 a 4,4 0 1,0 0,-8 Z`;</path>
           </pointIndicator>
         </sourceEnd>
         <targetEnd>
           <pointIndicator>
-            <path>return `l 4 8 l -8 0 l 4 -8 Z`</path>
+            <fillColor>return '#c8a729';</fillColor>
+            <lineColor>return '#c8a729';</lineColor>
+            <path>return `l 5 10 l -5 -2.5 l -5 2.5 Z`;</path>
           </pointIndicator>
         </targetEnd>
       </visualSettings>
@@ -526,12 +595,14 @@ return result;
         </typeReferenceSetting>
       </targetEnd>
       <visualSettings>
-        <lineType>Elbow-Connector</lineType>
+        <lineType>Curved</lineType>
+        <lineColor>return '#c8a729';</lineColor>
         <sourceEnd />
         <targetEnd>
           <pointIndicator>
             <fillColor>return `#ffffff`;</fillColor>
-            <path>return `l 7 10 l -14 0 Z`</path>
+            <lineColor>return '#c8a729';</lineColor>
+            <path>return `l 7 10 l -14 0 Z`;</path>
           </pointIndicator>
         </targetEnd>
       </visualSettings>
@@ -591,17 +662,20 @@ return result;
       </targetEnd>
       <visualSettings type="Domain Event Origin Association" typeId="4c0cc50b-8a9d-43cd-b731-9f354f69f3c9">
         <lineType>Curved</lineType>
-        <lineColor>return getMappings()[0] || !association.typeReference.isTypeFound() ? null : "gray";</lineColor>
-        <lineDashArray>return "3,7";</lineDashArray>
+        <lineColor>return getMappings()[0] || !association.typeReference.isTypeFound() ? "#c8a729" : "gray";</lineColor>
+        <lineDashArray>return "2,4";</lineDashArray>
         <sourceEnd>
           <pointIndicator>
-            <path>return `a 4,4 0 1,0 4,4 
-        a 4,4 0 1,0 -4,4`;</path>
+            <fillColor>return '#c8a729';</fillColor>
+            <lineColor>return '#c8a729';</lineColor>
+            <path>return `a 4,4 0 1,0 0,8 a 4,4 0 1,0 0,-8 Z`;</path>
           </pointIndicator>
         </sourceEnd>
         <targetEnd>
           <pointIndicator>
-            <path>return `l 4 8 l -8 0 l 4 -8 Z`</path>
+            <fillColor>return '#c8a729';</fillColor>
+            <lineColor>return '#c8a729';</lineColor>
+            <path>return `l 5 10 l -5 -2.5 l -5 2.5 Z`;</path>
           </pointIndicator>
         </targetEnd>
       </visualSettings>

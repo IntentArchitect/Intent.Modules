@@ -1,0 +1,269 @@
+# Restyle the Domain designer to match the User Interface designer
+
+## Context
+
+Version 2.0.0 of `Intent.Modelers.UI` replaced the User Interface designer's diagram look with a complete visual system: one card layout shared by every drawn type, a per-type accent colour grouped into meaning-bearing families, one line vocabulary, and lines that spread along a card's edges instead of piling on its midpoints. The decisions — and the options the developer rejected on the way — are recorded in `Modules/Intent.Modules.Modelers.UI/CONTEXT.md`, lines 148–384.
+
+The Domain designer still draws the original look. Its `Class` is a rounded rect with a centred bold title and 18px rows; `Domain Service` and `Value Object` are the same rect in a different flat fill; `Repository`, `Diagram` and the Services-side `Domain Event` have **no shape at all** — just an SVG symbol with a label under it. Nothing shares a layout, and the only text colour anywhere in the designer is on `Diagram`.
+
+This plan ports the UI designer's system onto the Domain designer and the modules that extend it, so the two read as one product. It is a **styling** change: no element type, association, stereotype or API changes.
+
+<Callout id="uncommitted" tone="warning" title="The UI restyle is uncommitted working-tree state">
+
+The entire 2.0.0 UI redesign — 112 modified tracked files plus ~90 untracked — sits unstaged on `workitem/modelers-style-update`. HEAD is `372a1cc67`. Nothing in this plan may run `git checkout`, `reset`, `clean` or a bare `stash` in this worktree; the stash stack is shared with other sessions. The reference implementation being copied from exists only on disk.
+
+</Callout>
+
+## What it looks like, concretely
+
+Today an `Order` class on a Domain diagram is a slate-blue filled box — `#1e2a38` dark, `#edf4fb` light — or `#363d4d` if it happens to be an aggregate root, with `Order` centred in 12px bold Helvetica, then `Id`, `CustomerId`, `Total` in 18px rows with 14px icons hard against the left edge. Its `Repository` next to it is a floating 40px symbol with a caption; its `Domain Service` is a teal box; its `Value Object` a khaki one. Each was styled on its own.
+
+After this change `Order` is the same card as a UI `Page`: a neutral `#0d1117` body, a 40px header carrying a 28px Class icon at (x+10, y+6), `Order` in 13px Segoe UI semibold at (x+46, y+4) and `«Class»` beneath it in Electric Blue, a `rgba(acc,0.07)` header band, a `rgba(acc,0.3)` divider, a `rgba(acc,0.5)` outline and the 3px `rgba(acc,0.14)` Outer Rim. Below, 22px attribute rows with 3.5% zebra shading, name left, type right-aligned in muted monospace, 16px icons lined up under the header icon. The `Repository` beside it is the identical card in teal, the `Domain Service` in green, the `Value Object` in orchid. Because `Order` is an aggregate root its Outer Rim is brighter and thicker; a `Class` from a referenced package gets a dashed outline and a muted title instead.
+
+## Approach
+
+UI's CONTEXT states it outright: _"The Page visual is the template: the other visuals were built by copying its expressions and swapping the accent, so change the Page card first and copy from it."_ The same holds here — build the Domain `Class` card first from `Page`'s eleven draw layers, confirm it on a real diagram in both themes, then copy it per type swapping only the `acc` pair.
+
+Four things are genuinely new rather than a copy:
+
+1. **Icon assets.** `Intent.Modules.Modelers.Domain/resources/` holds only `attribute`, `constructor`, `operation`, `operation-static` and `diagram` — no 28px card symbol exists for any top-level type, and most tree icons are PNGs. Each type needs an SVG traced from its PNG, used twice: as `resources/*.svg` for the card and base64-encoded into the Element Settings `Icon` property for the tree.
+2. **Giving a shape to the types that have none.** `Repository`, `Diagram` and the Services-side `Domain Event` / `Domain Event Handler` currently have no `Path Draw Settings` at all. They gain the full card.
+3. **Re-homing the two states the `Class` card carries in colour** — fill and outline both become accent-owned.
+4. **Three types that are not drawn at all** — `Data Contract`, `Stored Procedure` and (from Common Types) `Enum`, which the Domain diagram's context menu already offers via `New Enum`.
+
+### Colour families
+
+Every accent borrows the UI designer's literal `R,G,B` pair where the concept matches, so a hue means the same thing in both designers. A new hue is normalised the way UI's CONTEXT prescribes: OKLCH L 0.71 / C 0.14 dark and L 0.55 / C 0.22 light, except warm hues, which need L 0.78–0.80 / 0.60 or they go brown on the dark body.
+
+```mermaid
+flowchart LR
+  classDef core fill:#1e3a5f,stroke:#09c4ff,color:#ffffff
+  classDef data fill:#5a4a33,stroke:#d3b997,color:#ffffff
+  classDef logic fill:#1f5134,stroke:#56bb71,color:#ffffff
+  classDef persist fill:#0f4f4f,stroke:#0fb9ba,color:#ffffff
+  classDef event fill:#5c1f34,stroke:#e5486b,color:#ffffff
+
+  subgraph F1[Domain model - blues and violets]
+    CL[Class - Electric Blue]:::core
+    VO[Value Object - Orchid]:::core
+  end
+  subgraph F2[Data shapes - warm neutrals]
+    DC[Data Contract - Sand]:::data
+    EN[Enum - Gold]:::data
+  end
+  subgraph F3[Domain behaviour - greens]
+    DS[Domain Service - Green]:::logic
+    EH[Event Handler - Sea Green]:::logic
+    SP[Stored Procedure - Olive]:::logic
+  end
+  subgraph F4[Persistence boundary - cyan]
+    RP[Repository - Teal]:::persist
+  end
+  subgraph F5[Events - red-pink]
+    DE[Domain Event - Rose]:::event
+  end
+```
+
+_Figure 1 — the five accent families. `Diagram` stays neutral grey; `Comment` stays a folded sticky note, not a card._
+
+| Family | Type | Accent dark / light (`r,g,b`) | Borrowed from |
+| --- | --- | --- | --- |
+| Domain model | `Class` | Electric Blue `9,196,255` / `0,112,192` | UI `Page` — the hero type of each designer |
+| Domain model | `Value Object` | Orchid `199,132,220` / `161,53,191` | UI `Layout` |
+| Data shapes | `Data Contract` | Sand `211,185,151` / `136,108,74` | UI `Contract`, which already borrowed Domain's Data Contract glyph |
+| Data shapes | `Enum` | Gold `218,188,67` / `151,126,5` | UI `View Model` |
+| Behaviour | `Domain Service` | Green `86,187,113` / `5,135,61` | UI `UI Service` |
+| Behaviour | `Domain Event Handler` | Sea green `39,188,153` / `9,132,105` | UI `Behaviour` — reactive logic |
+| Behaviour | `Stored Procedure` | Olive `142,176,99` / `90,126,27` | UI `Utility` — procedural code |
+| Persistence | `Repository` | Teal `15,185,186` / `6,129,129` | UI `Proxy` — both are the gateway out |
+| Events | `Domain Event` | Rose `238,121,136` / `208,10,63` | UI `App Event`, whose bolt glyph _is_ Domain Event's recoloured |
+| Neutral | `Diagram` | Grey `162,162,171` / `111,111,120` | UI `Diagram` |
+
+<Callout id="family-boundary" tone="warning" title="Value Object sits with Class, not with Data Contract">
+
+A `Value Object` has no identity, which argues for the warm "data shapes" family beside `Data Contract`. It goes in the blue family instead, so the rule reads "blue means a type in your domain model, warm means a plain data shape" — and `Value Object` carries behaviour, which `Data Contract` does not. Accepted because orchid still separates clearly from Electric Blue; if it reads wrong on a real diagram, moving it to a warm hue is a one-expression change.
+
+</Callout>
+
+<Callout id="brand-blue" tone="decision" title="Class takes Intent Architect's brand blue">
+
+Electric Blue is the AI chat composer's focus ring, and UI 2.0.0 gave it to `Page`. Confirmed with the user: each designer's hero type wears it, so `Class` takes it here. The two never share a diagram. A consequence to carry forward: every _other_ Domain accent must stay clear of Electric Blue's hue (about 229° dark, 250° light), exactly as the UI designer's must.
+
+</Callout>
+
+### Re-homing the `Class` card's two stateful colours
+
+The current `Class` visual computes its **fill** from an aggregate-root test (no incoming required single-valued `Association` end) and its **line colour** from `element.isReference()`. Both slots now belong to the accent.
+
+| State | Today | After |
+| --- | --- | --- |
+| Aggregate root | Lighter fill — `#363d4d` dark, platform default light | Brighter, thicker Outer Rim — the glow intensifies, the body does not change |
+| Referenced class | Amber `#FFB312` / azure `#00A2E8` outline | Dashed outline plus a muted title colour |
+
+The aggregate-root detection expression is preserved verbatim; only what it returns changes.
+
+<Callout id="rim-overload" tone="warning" title="The Outer Rim already makes every card look selected">
+
+UI's CONTEXT records that the rim "makes every card look selected", and that visual scripts get no selection state, so it cannot be limited to the selected card — the developer kept it regardless. Using rim _intensity_ for aggregate root therefore layers a second meaning onto a part that is already visually loud. Accepted because the alternative, a header badge, collides with the Stereotype Icons strip — and on a Domain diagram, where almost every `Class` carries the RDBMS `Table` stereotype with `displayIcon` on, that corner is rarely free.
+
+</Callout>
+
+### Association styling
+
+A line takes the accent of the card it _lands on_, as a single literal for both themes — UI's CONTEXT records `theme is not defined` as a load failure, since association scripts expose only `name`, `typeReference`, `association` and `getOtherEnd()`. Dash says the kind of relationship: solid for structure and inheritance, `6,4` for a dependency or invocation, `2,4` for event flow and annotation.
+
+| Association | Owner module | Colour | Dash | Markers |
+| --- | --- | --- | --- | --- |
+| `Association` | Domain | Class blue `#0ea5e9` | solid (see DocumentDB note) | UML diamond at source — black filled when required single-valued, hollow otherwise — arrowhead on each navigable end |
+| `Generalization` | Domain | Class blue `#0ea5e9` | solid | hollow triangle `l 7 10 l -14 0 Z` |
+| `Data Contract Generalization` | Domain | Sand `#b08d5f` | solid | hollow triangle |
+| `Comment Association` | Domain | Slate `#94a3b8` | `2,4` (from `3,8`) | none — drop the current small triangle |
+| `Domain Event Association` | Domain.Events | Rose `#e5486b` | solid (from `3,8`) | arrowhead at target, dot at source |
+| `Domain Event Generalization` | Domain.Events | Rose `#e5486b` | solid | hollow triangle |
+| `Domain Event Handler Association` | Domain.Events | Sea green `#2bb89b` | `2,4` (from `4,5`) | arrowhead; keeps `Reverse Flow Direction` |
+| `Domain Event Origin Association` | Domain.Events | Rose `#e5486b` | `2,4` (from `3,7`) | arrowhead at target, dot at source |
+| `Stored Procedure Invocation` | Domain.StoredProcedures | Olive `#8eb063` | `6,4` | arrowhead — **first visual for this line** |
+
+Adopted from UI: the single arrowhead `l 5 10 l -5 -2.5 l -5 2.5 Z` (Domain's target end already uses exactly this path), the 8px source dot `a 4,4 0 1,0 0,8 a 4,4 0 1,0 0,-8 Z` replacing today's unclosed leaky circle, the 12×10 composition diamond `l 5 6 l -5 6 l -5 -6 Z` with its indicator at `m 0 12`, and hiding an end's primary label when it only restates the target's name. Retained from Domain: the **multiplicity secondary labels** (`1`, `0..1`, `*`) on both ends of an `Association`.
+
+<Callout id="uml-markers" tone="decision" title="UML markers survive the unification">
+
+UI 2.0.0 reduced every line to one arrowhead shape and one source dot. The Domain designer is a UML class diagram, and UI's own CONTEXT calls the filled black composition diamond "a cross-designer convention". Confirmed with the user: keep the hollow generalization triangle and the filled/hollow diamonds; unify everything else — colour, dash, navigable arrowhead, source marker.
+
+</Callout>
+
+<Callout id="line-type" tone="decision" title="Entity lines stay Elbow Connector; event and invocation lines go Curved">
+
+Every UI line is `Curved`. Domain's `Association` and `Generalization` are `Elbow Connector`, which is the UML class-diagram convention and what makes a dense entity diagram readable. Recommendation: leave those two — plus `Data Contract Generalization` and `Comment Association` — on Elbow, and move the Domain.Events and Stored Procedure lines to `Curved`, which three of them already use. The split is not arbitrary: orthogonal means a structural relationship, curved means a flow. Reversible in one property per line if the developer would rather have one line type throughout.
+
+</Callout>
+
+<Callout id="dash-overload" tone="warning" title="The Association dash currently encodes nullability and document-store packages">
+
+Today `Association` computes `Line Dash Array` from the far end's nullability and collection-ness, returns `5,5` when the target's package carries the Document Store stereotype, and otherwise logs `console.warn('unable to determine')`. Under the new vocabulary a dash means the _kind_ of relationship. The nullability signal is dropped — the multiplicity label and the filled/hollow diamond already carry it, twice over — along with the stray `console.warn`. The DocumentDB `5,5` is **kept**, as nothing else on the line says it. Accepted cost: a document-store association is the one place where a dash does not mean "dependency".
+
+</Callout>
+
+<Callout id="origin-mapping-state" tone="warning" title="Domain Event Origin Association's colour encodes an unmapped mapping">
+
+Its `Line Color` today returns `null` when the origin is mapped or its type is not found, and `"gray"` otherwise — grey means the origin has no mapping. Replacing it with a flat rose literal would silently delete that signal. The expression is kept and the literal substituted for `null`, so a mapped line is rose and an unmapped one stays grey.
+
+</Callout>
+
+### Anchors
+
+Every top-level card gets `Anchor Spread` = `Even` and rounded-box `Anchor Segments` at `r = 8`, so lines spread along the edges and stay off the corners. Member rows keep their degenerate left/right points and `Anchor Spread` = `Off`.
+
+<Callout id="mb-version" tone="warning" title="Anchor Segments needs Module Builder 3.21.1 or later">
+
+`Anchor Segments` and `Hide Label` were added to Module Builder on this same branch. Each Domain module's `modules.config` must reference a Module Builder at 3.21.1+ before its visuals can be modelled. Older Intent Architect clients ignore segments and fall back to edge midpoints — which is the behaviour users have today, so the degradation is not a regression. UI keeps deprecated `Anchor Points` on tiles for exactly this reason; the Domain row visuals do the same.
+
+</Callout>
+
+## Model changes
+
+All changes are made in each module's **Module Builder** designer and regenerated — never by hand-editing the `.designer.settings` files, which are generated output.
+
+| Module | Designer work |
+| --- | --- |
+| `Intent.Modelers.Domain` | Rebuild `Class` as the accent card (the template for the rest); first visual for `Data Contract` in Sand; a foreign `Enum` visual under the Domain Diagram Settings; `Attribute`, `Operation`, `Class Constructor` as 22px zebra rows with right-aligned muted types; `Diagram` from symbol-and-label to the neutral grey card; `Comment` keeps its folded-note shape, restyled to the neutral body. Restyle `Association` and `Generalization` **on the Domain `Diagram`'s Diagram Settings**, and `Data Contract Generalization` and `Comment Association` on their own types |
+| `Intent.Modelers.Domain.Events` | `Domain Event` rose card in **both** the Domain and Services designers (it has a visual in each), `Domain Event Handler` sea-green card in the Services designer, the nested `Property` and handler-operation rows, and the four event associations |
+| `Intent.Modelers.Domain.Repositories` | `Repository` teal card — its first shape — and its nested `Operation` row override |
+| `Intent.Modelers.Domain.Services` | `Domain Service` green card and its nested `Operation` row override |
+| `Intent.Modelers.Domain.ValueObjects` | `Value Object` orchid card and its nested `Attribute` row override |
+| `Intent.Modelers.Domain.StoredProcedures` | `Stored Procedure` olive card and the `Stored Procedure Invocation` line — both first visuals; the module has no Element Visual Settings folder today |
+
+<Callout id="rdbms-out" tone="warning" title="RDBMS Index and Trigger drop out of scope">
+
+`Index`, `Index Column` and `Trigger` have no visual and are not drawn, but `Intent.Metadata.RDBMS` has **no Module Builder element tree** — its Domain contribution is a hand-shipped package, `Metadata/Domain/Intent.Metadata.RDBMS.pkg.config`, that its `Module Builder.designer.config` merely references. Authoring card visuals for them would mean either hand-editing that package or reverse-engineering it into Module Builder, which is a different piece of work with its own risk. They are deferred. Accepted cost: the plan ships one unstyled corner of the designer — a narrow one, since these elements are rarely placed on a diagram at all.
+
+</Callout>
+
+<Callout id="assoc-location" tone="warning" title="Entity line visuals live on the Diagram, by design">
+
+`Modules/Intent.Modules.Modelers.Domain/CONTEXT.md` lines 19–27 record that `Association` and `Generalization` visuals were deliberately moved from the association types onto the Domain `Diagram`'s Diagram Settings, so Services diagrams showing referenced Domain classes stop drawing them. Restyle them **in that location**. Moving them back to the type would reintroduce the bug that change fixed, and any already-saved line on such a diagram would load as a lost visual.
+
+</Callout>
+
+<Callout id="foreign-visuals" tone="info" title="Enum uses the foreign-element pattern">
+
+UI parents its `Diagram`, `Command`, `Query` and `Service` visuals to its Diagram Settings rather than to an Element Settings, because those types belong to other designers. `Enum` comes from Intent.Common.Types and the Domain diagram's context menu already offers `New Enum`, so its card goes under the Domain Diagram Settings the same way. UI's CONTEXT carries a standing warning about this pattern — its foreign Service row binds to Common Types' `Operation` type and _"Do not 'correct' the type again"_.
+
+</Callout>
+
+## Code changes
+
+Only asset files; no C# changes.
+
+- `Modules/Intent.Modules.Modelers.Domain/resources/` — new `class.svg`, `data-contract.svg`, `enum.svg`; existing `attribute.svg`, `constructor.svg`, `operation.svg`, `operation-static.svg`, `diagram.svg` resized for 16px rows and the 28px header
+- One card SVG each under `Intent.Modules.Modelers.Domain.Events/resources/` (two: event and handler), `.Repositories/resources/`, `.Services/resources/`, `.ValueObjects/resources/`, `.StoredProcedures/resources/`
+- Each SVG is also base64-encoded into its Element Settings `Icon` property, so card and tree never drift
+
+## Steps
+
+1. **Version gate, up front.** Run the `module-version-increment` gate for all six modules before touching anything. `Intent.Modelers.Domain` sits at `3.13.4-pre.0` with `3.13.4` already in its release notes — establish whether that is published or still in flight from the entity-line move before deciding whether it moves. The others (`Domain.Events` 4.4.8, `Domain.Repositories` 3.6.3, `Domain.Services` 1.3.1, `Domain.StoredProcedures` 1.2.4, `Domain.ValueObjects` 3.6.5) are at release versions and will need incrementing. Check each module's `modules.config` for a Module Builder at 3.21.1+ at the same time.
+2. **Capture the current output** — the generated `.designer.settings` in every module, plus a screenshot of a representative Domain diagram in both themes as the "before".
+3. **Read the reference implementation.** Open `Intent.Modelers.UI`'s Module Builder and read the `Page` visual's eleven draw children verbatim — Outer Rim, Body, Header Band, Header Divider, Outline, Symbol, Header Wash, Title, Type, detail, Stereotype Icons — plus its `Anchor Segments` and `Anchor Spread`, and one row visual for the zebra and separator literals.
+4. **Draw the icons** via the `module-svg-icon` skill, tracing each from its existing PNG or SVG tree icon so the glyphs stay recognisable, and checking none reuses a glyph another designer gives a different meaning. Get the developer's sign-off on the rendered set at 16px and 28px before any visual consumes them — UI's CONTEXT lists eight rejected options for a single type.
+5. **Build the `Class` card.** Port `Page`'s expressions with the Electric Blue accent, the aggregate-root rim and the referenced-class dashed outline. Confirm on a diagram, light and dark, before copying anything.
+6. **Restyle the member rows** — `Attribute`, `Operation`, `Class Constructor` at 22px with zebra and group separators, 16px icons at x+16, name left, `typeReference.display` right-aligned in muted monospace. Verify the `Static Constructor` `displayAsText` stereotype and the RDBMS key icons still read.
+7. **Copy the card to every other type**, swapping only the accent pair: `Data Contract`, `Value Object`, `Domain Event` (both designers), `Domain Event Handler`, `Repository`, `Domain Service`, `Stored Procedure`, `Enum`, `Diagram`. Apply each row-override visual the same way.
+8. **Restyle the lines** — the four core associations, then the four event associations and `Stored Procedure Invocation`.
+9. **Add anchors** — `Anchor Spread` = `Even`, `r = 8` `Anchor Segments` on every top-level card.
+10. **Validate, regenerate, inspect.** `getDesignerValidationErrors()` clean in every module, Software Factory run, then read the regenerated `.designer.settings` for every type changed rather than trusting a clean run.
+11. **Close out** — `.imodspec` dependency audit, release notes per module, and a `CONTEXT.md` entry in `Intent.Modelers.Domain` recording the family palette, the two re-homed states, the Elbow/Curved split and the UML-marker exception, cross-referencing UI's.
+
+## Critical files and elements
+
+The specification being ported: `Modules/Intent.Modules.Modelers.UI/CONTEXT.md` — lines 157–262 are the card layout, geometry and accent rules, 283–299 the row segments and zebra, 323–363 anchors and the line vocabulary, 424–427 the invariant that association scripts have no `theme`.
+
+The constraint on where Domain's entity lines live: `Modules/Intent.Modules.Modelers.Domain/CONTEXT.md` lines 19–27 and 42–45.
+
+<FileTree
+  id="files"
+  title="Generated output to inspect after regeneration — never hand-edited"
+  entries={[
+    { path: "Modules/Intent.Modules.Modelers.Domain/modelers/Domain Types.designer.settings", change: "modified", note: "Class, Data Contract, Comment, Diagram, the row visuals, and the Diagram Settings carrying the entity lines" },
+    { path: "Modules/Intent.Modules.Modelers.Domain.Events/modelers/Domain Event Types.designer.settings", change: "modified", note: "Domain Event, Property row, Domain Event Generalization" },
+    { path: "Modules/Intent.Modules.Modelers.Domain.Repositories/modelers/Domain Extensions.designer.settings", change: "modified", note: "Repository, Operation row override" },
+    { path: "Modules/Intent.Modules.Modelers.Domain.Services/modelers/Domain Service Types.designer.settings", change: "modified", note: "Domain Service, Operation row override" },
+    { path: "Modules/Intent.Modules.Modelers.Domain.ValueObjects/modelers/Domain Value Objects.designer.settings", change: "modified", note: "Value Object, Attribute row override" },
+    { path: "Modules/Intent.Modules.Modelers.Domain.StoredProcedures/modelers/Domain Stored Procedure.designer.settings", change: "modified", note: "Stored Procedure visual and Stored Procedure Invocation line, both new" },
+    { path: "Modules/Intent.Modules.Modelers.Domain/CONTEXT.md", change: "modified", note: "Record the family palette, the re-homed states and the Elbow/Curved split" },
+  ]}
+/>
+
+## Verification
+
+<Checklist
+  id="verify"
+  items={[
+    { id: "v1", label: "A diagram carrying a Class, Data Contract, Enum, Value Object, Repository, Domain Service and Domain Event, screenshotted light and dark", note: "The families must be distinguishable and no accent brighter than the rest" },
+    { id: "v2", label: "An aggregate root and a non-aggregate-root Class side by side are told apart without reading the names" },
+    { id: "v3", label: "A Class from a referenced package reads as external" },
+    { id: "v4", label: "A long class name and a long operation signature widen their card instead of truncating" },
+    { id: "v5", label: "A Class with no attributes or operations shows no divider and no empty strip below its header" },
+    { id: "v6", label: "Four or more associations into one Class spread along its edges and stay off the corners" },
+    { id: "v7", label: "Composition, aggregation and generalization markers still read as UML, and multiplicity labels still show on both ends" },
+    { id: "v8", label: "A Services diagram showing a referenced Domain Class still draws no Association or Generalization lines", note: "Guards the fix recorded in the Domain CONTEXT.md" },
+    { id: "v9", label: "A Domain Event Origin Association with no mapping is still grey, and a mapped one is rose" },
+    { id: "v10", label: "An Association into a Document Store package still draws 5,5 dashed" },
+    { id: "v11", label: "Attribute constraint stereotypes and RDBMS Primary Key / Foreign Key / Index icons still read on the new 22px rows" },
+    { id: "v12", label: "A Services Domain Interactions diagram still draws its Domain Event and Domain Event Handler, now as cards" },
+    { id: "v13", label: "getDesignerValidationErrors() clean in all six modules; every module builds; regenerated .designer.settings inspected rather than assumed" },
+  ]}
+/>
+
+## Open questions resolved
+
+- **Q:** Should `Class` take Intent Architect's Electric Blue, the brand blue UI 2.0.0 gave `Page`? **A:** Yes — each designer's hero type wears the brand blue.
+- **Q:** Where do the aggregate-root and referenced-class states go, now that fill and outline belong to the accent? **A:** Aggregate root to a brighter, thicker Outer Rim; referenced class to a dashed outline with a muted title.
+- **Q:** Do the UML markers survive UI's one-arrowhead unification? **A:** Yes — keep the hollow generalization triangle and the composition and aggregation diamonds, unify everything else.
+- **Q:** Which modules are in scope? **A:** All the Domain-extending modules together, so no diagram is left half-migrated — which exploration narrowed from seven to six, RDBMS having no Module Builder tree to author into.
+
+## Out of scope
+
+- RDBMS `Index`, `Index Column` and `Trigger` — see the callout above.
+- `Document Db Provider`, which belongs to the Document Db Providers designer extending Module Builder, not Domain.
+- The `ctrl + shift + v` shortcut collision between `New Value Object` and `New Domain Event`, found during exploration — a real bug, unrelated to styling.
+- The close-out hook's flag on `Intent.Modules.Modelers.UI.Core` changing with no version move and no `docs/README.md`. That belongs to the earlier UI work on this branch.

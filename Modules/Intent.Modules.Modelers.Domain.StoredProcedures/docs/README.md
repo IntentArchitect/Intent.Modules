@@ -116,3 +116,7 @@ We have now completed exposing the stored procedure through an `Operation`. We a
 ![Service Operation Mapping Screen](images/service-operation-mapping-screen.png)
 
 We have now completed configuring the mapping. For supported technologies (such as the .NET Clean Architecture Application Template) this will result in generation of a handler for the query which will inject the custom repository, call the operation on it, which executes the stored procedure and ultimately passes the result back to the DTO and returned.
+
+## Stored Procedures on diagrams
+
+A `Stored Procedure` placed on a Domain diagram is drawn as an olive card listing its parameters, and `Stored Procedure Invocation` lines are drawn in the same olive. Neither was drawn on diagrams before.

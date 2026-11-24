@@ -10,7 +10,7 @@
       <contextMenuOptions>
         <createElement type="element">
           <text>Stored Procedure</text>
-          <icon type="UrlImagePath" source="data:image/png;base64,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" />
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDUwIDUwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic3RvcmVkLXByb2NlZHVyZS1maWxsIiB4MT0iMjEiIHkxPSI2IiB4Mj0iMjEiIHkyPSI0MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4Y2M4NmUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNGE4NjJlIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cGF0aCBkPSJNNCwxMmExNyw2IDAgMCAxIDM0LDB2MjRhMTcsNiAwIDAgMSAtMzQsMFoiIGZpbGw9InVybCgjc3RvcmVkLXByb2NlZHVyZS1maWxsKSIvPgogIDxlbGxpcHNlIGN4PSIyMSIgY3k9IjEyIiByeD0iMTciIHJ5PSI2IiBmaWxsPSIjYWNlMTkyIi8+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzQ1ZTIwIiBzdHJva2Utd2lkdGg9IjEuOCIgb3BhY2l0eT0iMC43NSI+CiAgICA8cGF0aCBkPSJNNCwyMGExNyw2IDAgMCAwIDM0LDAiLz4KICAgIDxwYXRoIGQ9Ik00LDI4YTE3LDYgMCAwIDAgMzQsMCIvPgogIDwvZz4KICA8Y2lyY2xlIGN4PSIzNyIgY3k9IjM2IiByPSIxMS41IiBmaWxsPSIjMzQ1ZTIwIi8+CiAgPHBhdGggZD0iTTMzLjUsMzAuNUw0My41LDM2TDMzLjUsNDEuNVoiIGZpbGw9IiNmZmZmZmYiLz4KPC9zdmc+Cg==" />
           <specializationType>Stored Procedure</specializationType>
           <specializationTypeId>575edd35-9438-406d-b0a7-b99d6f29b560</specializationTypeId>
           <defaultName>NewStoredProcedure</defaultName>
@@ -20,7 +20,7 @@
       <creationOptions>
         <option type="element">
           <text>Stored Procedure</text>
-          <icon type="UrlImagePath" source="data:image/png;base64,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" />
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDUwIDUwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic3RvcmVkLXByb2NlZHVyZS1maWxsIiB4MT0iMjEiIHkxPSI2IiB4Mj0iMjEiIHkyPSI0MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4Y2M4NmUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNGE4NjJlIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cGF0aCBkPSJNNCwxMmExNyw2IDAgMCAxIDM0LDB2MjRhMTcsNiAwIDAgMSAtMzQsMFoiIGZpbGw9InVybCgjc3RvcmVkLXByb2NlZHVyZS1maWxsKSIvPgogIDxlbGxpcHNlIGN4PSIyMSIgY3k9IjEyIiByeD0iMTciIHJ5PSI2IiBmaWxsPSIjYWNlMTkyIi8+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzQ1ZTIwIiBzdHJva2Utd2lkdGg9IjEuOCIgb3BhY2l0eT0iMC43NSI+CiAgICA8cGF0aCBkPSJNNCwyMGExNyw2IDAgMCAwIDM0LDAiLz4KICAgIDxwYXRoIGQ9Ik00LDI4YTE3LDYgMCAwIDAgMzQsMCIvPgogIDwvZz4KICA8Y2lyY2xlIGN4PSIzNyIgY3k9IjM2IiByPSIxMS41IiBmaWxsPSIjMzQ1ZTIwIi8+CiAgPHBhdGggZD0iTTMzLjUsMzAuNUw0My41LDM2TDMzLjUsNDEuNVoiIGZpbGw9IiNmZmZmZmYiLz4KPC9zdmc+Cg==" />
           <specializationType>Stored Procedure</specializationType>
           <specializationTypeId>575edd35-9438-406d-b0a7-b99d6f29b560</specializationTypeId>
           <defaultName>NewStoredProcedure</defaultName>
@@ -38,7 +38,7 @@
       <implements>
         <trait id="0a932465-ea1f-42e7-b1eb-9f90aa8961fd" name="[Invokable]" />
       </implements>
-      <icon type="UrlImagePath" source="data:image/png;base64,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" />
+      <icon type="UrlImagePath" source="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDUwIDUwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic3RvcmVkLXByb2NlZHVyZS1maWxsIiB4MT0iMjEiIHkxPSI2IiB4Mj0iMjEiIHkyPSI0MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4Y2M4NmUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNGE4NjJlIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cGF0aCBkPSJNNCwxMmExNyw2IDAgMCAxIDM0LDB2MjRhMTcsNiAwIDAgMSAtMzQsMFoiIGZpbGw9InVybCgjc3RvcmVkLXByb2NlZHVyZS1maWxsKSIvPgogIDxlbGxpcHNlIGN4PSIyMSIgY3k9IjEyIiByeD0iMTciIHJ5PSI2IiBmaWxsPSIjYWNlMTkyIi8+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzQ1ZTIwIiBzdHJva2Utd2lkdGg9IjEuOCIgb3BhY2l0eT0iMC43NSI+CiAgICA8cGF0aCBkPSJNNCwyMGExNyw2IDAgMCAwIDM0LDAiLz4KICAgIDxwYXRoIGQ9Ik00LDI4YTE3LDYgMCAwIDAgMzQsMCIvPgogIDwvZz4KICA8Y2lyY2xlIGN4PSIzNyIgY3k9IjM2IiByPSIxMS41IiBmaWxsPSIjMzQ1ZTIwIi8+CiAgPHBhdGggZD0iTTMzLjUsMzAuNUw0My41LDM2TDMzLjUsNDEuNVoiIGZpbGw9IiNmZmZmZmYiLz4KPC9zdmc+Cg==" />
       <saveAsOwnFile>false</saveAsOwnFile>
       <displayFunction>const parameters = children("Stored Procedure Parameter")
     .map(parameter =&gt; {
@@ -98,6 +98,151 @@ return `${name}${genericTypes}(${parameters}): ${returnType}`;
         </createElement>
       </contextMenuOptions>
       <mappingSettings />
+      <visualSettings type="Stored Procedure" typeId="575edd35-9438-406d-b0a7-b99d6f29b560">
+        <size width="${w}" height="120" />
+        <position x="${x}" y="${y}" />
+        <anchorSegmentsFunction>const d = getDimensions(), r = 8;
+return [
+    [{x: d.left + r, y: d.top}, {x: d.right - r, y: d.top}],
+    [{x: d.left + r, y: d.bottom}, {x: d.right - r, y: d.bottom}],
+    [{x: d.left, y: d.top + r}, {x: d.left, y: d.bottom - r}],
+    [{x: d.right, y: d.top + r}, {x: d.right, y: d.bottom - r}]];</anchorSegmentsFunction>
+        <anchorSpread>even</anchorSpread>
+        <display>
+          <drawPath>
+            <path>return `M${x - 1.5},${y - 1.5} h${w + 3} v${h + 3} h-${w + 3} z`;</path>
+            <lineColor>const acc = theme.isDark ? "140,200,110" : "74,134,46";
+return `rgba(${acc},${theme.isDark ? 0.14 : 0.12})`;</lineColor>
+            <lineWidth>3</lineWidth>
+            <fillColor>return "none";</fillColor>
+          </drawPath>
+          <drawPath>
+            <path>return `M${x},${y} h${w} v${h} h-${w} z`;</path>
+            <lineColor>return "none";</lineColor>
+            <fillColor>return theme.isDark ? "#0d1117" : "#ffffff";</fillColor>
+          </drawPath>
+          <drawPath>
+            <path>const base = 40;
+const hdr = Math.min(base, h);
+return `M${x},${y} h${w} v${hdr} h-${w} z`;</path>
+            <lineColor>return "none";</lineColor>
+            <fillColor>const acc = theme.isDark ? "140,200,110" : "74,134,46"; return `rgba(${acc},${theme.isDark ? 0.16 : 0.18})`;</fillColor>
+          </drawPath>
+          <drawPath>
+            <condition>const base = 40;
+const kids = ["Stored Procedure Parameter"].some(t =&gt; element.getChildren(t).length &gt; 0);
+return kids &amp;&amp; h &gt; base + 2;</condition>
+            <path>const base = 40;
+return `M${x},${y + base} h${w}`;</path>
+            <lineColor>const acc = theme.isDark ? "140,200,110" : "74,134,46";
+return `rgba(${acc},0.3)`;</lineColor>
+            <lineWidth>1</lineWidth>
+          </drawPath>
+          <drawPath>
+            <condition>return !element.isReference();</condition>
+            <path>return `M${x},${y} h${w} v${h} h-${w} z`;</path>
+            <lineColor>const acc = theme.isDark ? "140,200,110" : "74,134,46";
+return `rgba(${acc},${theme.isDark ? 0.5 : 0.55})`;</lineColor>
+            <lineWidth>1</lineWidth>
+            <fillColor>return "none";</fillColor>
+          </drawPath>
+          <drawPath>
+            <condition>return element.isReference();</condition>
+            <path>return `M${x},${y} h${w} v${h} h-${w} z`;</path>
+            <lineColor>const acc = theme.isDark ? "140,200,110" : "74,134,46";
+return `rgba(${acc},${theme.isDark ? 0.5 : 0.55})`;</lineColor>
+            <lineWidth>1</lineWidth>
+            <lineDashArray>return "5,4";</lineDashArray>
+            <fillColor>return "none";</fillColor>
+          </drawPath>
+          <drawText>
+            <text>return "\u00A0";</text>
+            <style>const acc = theme.isDark ? "140,200,110" : "74,134,46";
+const top = theme.isDark ? 0.38 : 0.4;
+const mid = theme.isDark ? 0.1 : 0.11;
+return `display: block; height: 100%; background: linear-gradient(180deg, rgba(${acc},${top}) 0%, rgba(${acc},${mid}) 55%, rgba(${acc},0) 100%);`;</style>
+            <size width="${w - 2}" height="${Math.min(40, h) - 1}" />
+            <position x="${x + 1}" y="${y + 1}" />
+          </drawText>
+          <drawText>
+            <text>return getName();</text>
+            <style>return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 600; text-align: left; white-space: inherit; color: ${theme.isDark ? "#e6edf3" : "#0f172a"};`;</style>
+            <size width="const rw = [&quot;Stored Procedure Parameter&quot;].flatMap(t =&gt; element.getChildren(t)).reduce((m, e) =&gt; {&#xA;    const tr = e.typeReference;&#xA;    const rt = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;    const label = e.getName() + &quot;: &quot; + rt;&#xA;    return Math.max(m, Math.ceil(label.length * 6.5) + 28 + 12);&#xA;}, 0);&#xA;return `${Math.max(w - 74, Math.min(380, Math.max(Math.ceil(element.getName().length * 7.4) + 28, rw)))}`;" height="17" />
+            <position x="${x + 46}" y="${y + 4}" />
+          </drawText>
+          <drawText>
+            <text>return "\u00AB" + element.specialization + "\u00BB";</text>
+            <style>const acc = theme.isDark ? "140,200,110" : "74,134,46";
+return `font-size: 10.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 500; text-align: left; white-space: nowrap; line-height: 15px; color: rgba(${acc},0.9);`;</style>
+            <size width="${Math.ceil((element.specialization.length + 2) * 6.6) + 4}" height="15" />
+            <position x="${x + 46}" y="${y + 21}" />
+          </drawText>
+          <drawSvgResource>
+            <path>stored-procedure.svg</path>
+            <size width="28" height="28" />
+            <position x="${x + 10}" y="${y + 6}" />
+          </drawSvgResource>
+        </display>
+        <stereotypesVisualSettings>
+          <size width="${w - 4}" height="18" />
+          <position x="${x}" y="${y + 11}" />
+        </stereotypesVisualSettings>
+        <defaultSize width="${x}" height="120" />
+        <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
+        <childElementVisualSettings>
+          <childElementVisualSetting type="Stored Procedure Parameter" typeId="5823b192-eb03-47c8-90d8-5501c922e9a5">
+            <size width="${parent.w}" height="22" />
+            <position x="${parent.x}" y="const e = parent.element;&#xA;let before = 0;&#xA;for (const t of [&quot;Stored Procedure Parameter&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;return `${parent.y + 40 + 6 + (before + $index) * 22}`;" />
+            <anchorPointsFunction>return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];</anchorPointsFunction>
+            <anchorSegmentsFunction>const points = (() =&gt; {
+return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];
+})(); return points?.map(p =&gt; [p, p]);</anchorSegmentsFunction>
+            <display>
+              <drawPath>
+                <condition>const e = parent.element;
+let before = 0;
+for (const t of ["Stored Procedure Parameter"]) {
+    if (t === element.specialization) break;
+    before += e.getChildren(t).length;
+}
+return (before + $index) % 2 === 1;</condition>
+                <path>return `M${x + 8},${y + 1} h${w - 16} a3,3 0 0 1 3,3 v14 a3,3 0 0 1 -3,3 h-${w - 16} a3,3 0 0 1 -3,-3 v-14 a3,3 0 0 1 3,-3 z`;</path>
+                <lineColor>return "none";</lineColor>
+                <fillColor>return theme.isDark ? "rgba(255,255,255,0.035)" : "rgba(15,23,42,0.035)";</fillColor>
+              </drawPath>
+              <drawPath>
+                <condition>const e = parent.element;
+let before = 0;
+for (const t of ["Stored Procedure Parameter"]) {
+    if (t === element.specialization) break;
+    before += e.getChildren(t).length;
+}
+return $index === 0 &amp;&amp; before &gt; 0;</condition>
+                <path>return `M${x + 12},${y + 0.5} h${w - 24}`;</path>
+                <lineColor>return theme.isDark ? "rgba(201,209,217,0.14)" : "rgba(51,65,85,0.14)";</lineColor>
+                <lineWidth>1</lineWidth>
+              </drawPath>
+              <drawText>
+                <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px; color: ${theme.isDark ? "#c9d1d9" : "#334155"};`;</style>
+                <size width="const tr = element.typeReference;&#xA;const t = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;const n = element.getName();&#xA;// Name and type are drawn as two columns, the type right-aligned in this box, so size the&#xA;// box to the content (plus room for a stereotype suffix) rather than the full row width.&#xA;const content = Math.ceil((n.length + 2 + t.length) * 6.9) + 30;&#xA;return `${Math.max(Math.min(content, w - 58), 24)}`;" height="18" />
+                <position x="${x + 46}" y="${y + 2}" />
+              </drawText>
+              <drawSvgResource>
+                <path>attribute.svg</path>
+                <size width="16" height="16" />
+                <position x="${x + 16}" y="${y + 3}" />
+              </drawSvgResource>
+            </display>
+            <stereotypesVisualSettings>
+              <size width="${w}" height="18" />
+              <position x="${x}" y="${y + 2}" />
+            </stereotypesVisualSettings>
+            <defaultSize width="${parent.w}" height="22" />
+            <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
+            <childElementVisualSettings />
+          </childElementVisualSetting>
+        </childElementVisualSettings>
+      </visualSettings>
       <childElementSettings>
         <childElementSetting type="Stored Procedure Parameter" typeId="5823b192-eb03-47c8-90d8-5501c922e9a5">
           <icon type="FontAwesome" source="at" />
@@ -145,7 +290,7 @@ return `${output}${getName()}: ${typeReference.display}`;
       <contextMenuOptions>
         <createElement type="element">
           <text>Stored Procedure</text>
-          <icon type="UrlImagePath" source="data:image/png;base64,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" />
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDUwIDUwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ic3RvcmVkLXByb2NlZHVyZS1maWxsIiB4MT0iMjEiIHkxPSI2IiB4Mj0iMjEiIHkyPSI0MiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM4Y2M4NmUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNGE4NjJlIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cGF0aCBkPSJNNCwxMmExNyw2IDAgMCAxIDM0LDB2MjRhMTcsNiAwIDAgMSAtMzQsMFoiIGZpbGw9InVybCgjc3RvcmVkLXByb2NlZHVyZS1maWxsKSIvPgogIDxlbGxpcHNlIGN4PSIyMSIgY3k9IjEyIiByeD0iMTciIHJ5PSI2IiBmaWxsPSIjYWNlMTkyIi8+CiAgPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMzQ1ZTIwIiBzdHJva2Utd2lkdGg9IjEuOCIgb3BhY2l0eT0iMC43NSI+CiAgICA8cGF0aCBkPSJNNCwyMGExNyw2IDAgMCAwIDM0LDAiLz4KICAgIDxwYXRoIGQ9Ik00LDI4YTE3LDYgMCAwIDAgMzQsMCIvPgogIDwvZz4KICA8Y2lyY2xlIGN4PSIzNyIgY3k9IjM2IiByPSIxMS41IiBmaWxsPSIjMzQ1ZTIwIi8+CiAgPHBhdGggZD0iTTMzLjUsMzAuNUw0My41LDM2TDMzLjUsNDEuNVoiIGZpbGw9IiNmZmZmZmYiLz4KPC9zdmc+Cg==" />
           <specializationType>Stored Procedure</specializationType>
           <specializationTypeId>575edd35-9438-406d-b0a7-b99d6f29b560</specializationTypeId>
           <defaultName>NewStoredProcedure</defaultName>
@@ -230,6 +375,19 @@ return `${output}${getName()}: ${typeReference.display}`;
           </option>
         </mappingOptions>
       </targetEnd>
+      <visualSettings type="Stored Procedure Invocation" typeId="adf062ed-c0a4-421f-9940-318a91e9a52c">
+        <lineType>Curved</lineType>
+        <lineColor>return '#6ba74e';</lineColor>
+        <lineDashArray>return "6,4";</lineDashArray>
+        <sourceEnd />
+        <targetEnd>
+          <pointIndicator>
+            <fillColor>return '#6ba74e';</fillColor>
+            <lineColor>return '#6ba74e';</lineColor>
+            <path>return `l 5 10 l -5 -2.5 l -5 2.5 Z`;</path>
+          </pointIndicator>
+        </targetEnd>
+      </visualSettings>
       <macros />
     </associationSetting>
   </associationSettings>

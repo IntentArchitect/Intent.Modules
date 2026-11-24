@@ -1,3 +1,14 @@
+### Version 2.6.0
+
+- Improvement: `Domain Service` and `Stored Procedure` now draw their full Domain cards on a Domain Interactions diagram. They were previously overridden with a bare icon and caption that hid the card the Domain designer already defines.
+- Improvement: `Class` draws a simplified version of its Domain card here — the same blue card, icon and header, listing only the entity's constructors and operations. Attributes are left off, because a Domain Interactions diagram is about what is invoked on an entity rather than what it holds, and listing them made the cards grow tall enough to crowd the diagram.
+- Improvement: `Repository` is drawn as the slate card, matching the Domain designer.
+- Fixed: The `Class` and `Repository` cards drawn here had kept the old rounded silhouette and faint header wash while the Domain designer moved to square corners and a shaded header, so the same entity looked like two different things depending which diagram you opened. Both now carry the Domain treatment: square corners, and a header that shades from a soft accent tint at the top to nothing by the divider. They also picked up the header-height fix, so the header is capped at its usual height rather than covering a memberless card.
+- Fixed: An entity's name is no longer greyed out on a Domain Interactions diagram. The muting marked a type as coming from a referenced package, but every domain type shown here is referenced, so it fired on all of them and simply made the cards look disabled. The dashed outline still marks a referenced type.
+- Improvement: The four Entity Action lines (`Create`, `Update`, `Delete`, `Query`) now share the entity's blue with a `6,4` dash, and the action is told apart by the colour of the dot at the source — green for create, amber for update, red for delete, indigo for query. An action with no mapping still draws grey with the `3,7` dash, unchanged.
+- Improvement: `Domain Event Origin Association` is now a curved gold `2,4` line, following `Domain Event`. An origin with no mapping still draws grey, unchanged.
+- Improvement: Minimum supported Intent Architect version raised to 5.1, as required by Module Builder 3.21.1.
+
 ### Version 2.5.0
 
 - Improvement: The CRUD accelerators (`Create CRUD CQRS Operations`, `Create CRUD Traditional Service`, the Domain-designer CRUD suggestions and the repository-operation suggestions) moved to `Intent.Application.DomainInteractions` 1.3.0, which this module now installs alongside it when present.

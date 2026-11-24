@@ -16,10 +16,15 @@ Defines the `Service Proxy` element type and its `Operation` / `Parameter` child
   - The only code in this repo that matched on an Operation's name, the ProxyInteractions "create from proxy" macros, was changed in the same line of work (ProxyInteractions 1.1.8) to match by `Perform Invocation`.
   - Intent.Modules.Web's TypeScript/Angular generators were not checked for a dependency on the Operation name. Confirm that before releasing 5.5.8 as final.
 - **Diagram creation targets the diagram's owner container** (`getCurrentDiagram().getOwner().getParent()`), not the folder of the visuals under the cursor. This matches the DomainInteractions CRUD diagram options.
+- **`Service Proxy`'s card visual carries the Services designer's left-stripe identity** — header band
+  repurposed into a 6px full-height accent stripe, divider neutralised, glow wash hidden, same as `Command`/`Query`/
+  `Integration Event Handler`. Reasoning in `Intent.Modelers.Services`'s `CONTEXT.md`; copy from
+  `Service`/`DTO` there.
 
 ## Invariants & Constraints
 
 - The New Service Proxy creation script is duplicated inline on the Folder option, the Services package option, the Diagram option (with an extra layout step) and `Service Proxies Package`. A fix to one must be applied to all four. Moving it to a shared designer `Script` was deferred as out of scope for 5.5.7.
+  - **The option's `Icon` is duplicated across the same four copies**, and is hand-set rather than derived. These are Run Script Options, whose `Option Settings` carries its own `Icon`; an Element Creation Option has no `Icon` and takes the element type's automatically. So restyling `Service Proxy` does **not** restyle this menu entry — all four must be set from the type's `Settings` → `Icon` value in the same pass. They kept a legacy PNG through the 5.6.0 restyle until that was done. See the context-menu icon decision in `Intent.Modelers.Domain`'s `CONTEXT.md`.
 - `launchMappingDialog` is followed by deleting the proxy if nothing was mapped, so cancelling leaves nothing behind. The diagram variant then skips placing the visual.
 - **A Proxy `Operation` can exist without a mapping.** `Operation` has `allowMapping=false`; it is only mapped when the proxy's Service Reference mapping creates it. But **New Operation** is still offered on a Service Proxy, and since 5.5.6 agents can create Operations through MCP without any dialog. The parameter-sync script must therefore tolerate `getMapping() == null` (and a mapping whose endpoint was deleted). Before 5.5.8-pre.0 it did not, and one such Operation aborted the whole `On Loaded` loop, leaving every later proxy unsynced.
   - It skips the Operation silently (5.5.9). 5.5.8 logged a `not mapped to an endpoint` warning, on the reasoning that the warning was the only place the offending Operation got named. The maintainer then decided that an unmapped Operation is a valid state, not an error, so the warning was noise: `On Loaded` runs once per Services package and `On Changed` once per proxy change, which repeated it for every unmapped Operation in the application. Do not reintroduce a warning for it.

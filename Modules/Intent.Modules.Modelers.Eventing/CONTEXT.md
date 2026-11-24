@@ -9,6 +9,40 @@ Defines the `Core Eventing Types` designer settings that extend the Services des
 - **AI Context lives on the designer/element settings, not only in a bundled skill.** `Intent.Eventing.Contracts` already ships a coding-agent skill (`MessageBasedIntegrationSkillTemplate` → `.agents/skills/message-based-integration-modeling/SKILL.md`) that states the same ownership and reuse rules. That channel reaches the wrong audience: a coding agent reads it from a consumer's generated output, _after_ the modeling decisions are already made. The agent that actually decides _where_ to create a `Message` or `Integration Command` is a modeling agent reading the model through `get_designer_schema` / `get_designer_element_details`, which surfaces `AI Settings.Rules` and never sees a consumer's `.agents` folder. So the guidance was added to the model itself, following the convention already used by `Intent.Modelers.Domain`'s `Domain Types` and `Intent.Modelers.Services.CQRS`' `Query`.
 - **Both channels kept, deliberately.** The `Intent.Eventing.Contracts` skill was explicitly _not_ removed or migrated. The two serve different agents at different points in the lifecycle; `Intent.Eventing.Contracts` was left untouched (no version bump, no doc change) as part of this work.
 - **Split by scope, not kept as one document.** Cross-cutting workflow (search the whole solution first, Package Reference over duplication, publish/subscribe wiring order, anti-patterns) sits on the `Core Eventing Types` **Designer Settings**. Narrow ownership rules sit on the **element types** they govern, so they appear exactly when an agent is about to create that kind of element: `Message` → owned by the publisher; `Integration Command` → owned by the _receiver_, which is the opposite of what the "Publish Integration Command" quick-create option does and therefore marked CRITICAL.
+- **Eventing's card identity is a true pill (stadium), not the rounded rectangle Domain and Services
+  share.** `Outer Rim`/`Body`/`Outline`/`Outline (Referenced)` all switched from the fixed-radius
+  rounded-rect arc formula to one where the radius is **half the card's own height, capped at 25px**
+  (`const r = Math.min(h / 2, 25);`, and `Math.min((h + 3) / 2, 26.5)` for the 1.5px-outset `Outer Rim`),
+  so a short header-only card is still a true pill, while a taller one settles at a 25px radius. The body
+  fill is solid (`#0d1117` / `#ffffff`, the same as Domain and Services), and the border is
+  a dashed accent line (`Line Dash Array: "4,3"`, same pattern for both `Outline` and
+  `Outline (Referenced)` — the referenced/local distinction still reads through `Title`'s existing
+  muted-vs-full colour, so the two outlines no longer need their own different dash to carry it), and
+  `Header Band`, `Header Divider` and `Header Wash` are all hidden (`Condition: return false`), not
+  deleted. The `«Type»` stereotype line went from `rgba(acc,0.9)` to solid `rgb(acc)`. Applies to
+  `Message`, `Integration Command` and `Eventing DTO` — all three live in this one module, unlike
+  Domain and Services' satellites. Domain's silhouette is square + a shaded gradient header,
+  Services' is rounded + a full-height left accent stripe; see `Intent.Modelers.Domain`'s `CONTEXT.md` for the
+  full three-way comparison and the "home shape wins" rule for a type drawn on a foreign designer.
+  - **The 25px cap exists because an uncapped `h / 2` does not survive content.** Shipped that way
+    first, and a three-property `Eventing DTO` (~120px tall) drew a 60px radius: each cap became a
+    60px semicircle, so ~120px of the card's width was pure curve, and the icon (`x+10`) and title
+    (`x+46`) both landed *inside* the left cap. It read as a lozenge rather than a card. Capping at
+    25 keeps a short header-only card a genuine pill while a taller one settles into a strongly
+    rounded rectangle, and 25 < 46 guarantees the icon and title always clear the curve — so the
+    icon/title positions never needed moving. Do not remove the cap.
+  - **Still open: `Anchor Segments` assume straight edges**, so a connector can meet the card slightly
+    off its curve. Less visible now the radius is bounded, but not fixed.
+  - **Eventing deliberately has no header separation.** `Header Band`, `Header Divider` and
+    `Header Wash` stay hidden, so the title and the property rows sit on one uninterrupted body —
+    unlike Domain (shaded header) and Services (stripe + divider). Chosen over restoring the header
+    when the silhouette was reworked; the dashed outline alone carries the family identity.
+- **`Eventing DTO`'s shipped accent is terracotta (`216,138,116`/`158,72,48`), not the sand this
+  module's own 6.2.0 release note and `Intent.Modelers.Services`' `CONTEXT.md` table both describe.**
+  Found by reading this module's live Module Builder visual directly, not by trusting the prose. Left
+  as-is here — recolouring it to match `DTO`'s actual sand, or correcting the words instead, is a
+  maintainer call this change didn't make. See `Intent.Modelers.Services`' `CONTEXT.md` for where the
+  table itself was corrected.
 - **No `On Loaded` script on `Eventing Package` (removed in `6.0.6`).** The script (source was `DesignerMacros/src/eventing-designer-on-load`) existed to place the old Eventing designer's `Application` element on its diagram. That element type went with the Eventing designer in `6.0.0`, so the lookup never matched and every run just stamped `initialized-version=1` metadata on each package and expanded it. Because it looped over `getPackages()` rather than the package that loaded, and `Eventing Package` now lives in the Services designer, it dirtied every Services-designer package that lacked the key — including any created later. Narrowing it to Eventing packages was rejected: with no `Application` element left there is nothing for it to do. Nothing reads `initialized-version`; the copies already saved on consumer packages, and the one seeded by the `Intent.Modules.Modelers.Eventing.Metadata` sample harness, are inert and were left in place.
 
 - **Integration Command Subscription and Integration Event Subscription moved here from Intent.Services.Guardrails.Contracts in `6.1.0` (user decisions, 2026-11-17).** Guardrails 1.0.0 introduced them (Integration Command → Integration Command, Message → Message, from an application's own copy of another application's message to the original), in its own `Guardrails Eventing Extension` designer settings. They belong with the element types they join, and keeping them in Guardrails was the only reason Guardrails depended on this module for designer metadata. Both move together: they are one feature, and splitting them would leave Guardrails depending on this module for half of it.

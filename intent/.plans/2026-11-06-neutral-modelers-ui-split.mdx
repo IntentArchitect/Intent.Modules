@@ -1,0 +1,187 @@
+# Make Intent.Modelers.UI technology-neutral
+
+## Context
+
+Installing `Intent.Modelers.UI` on its own should give an empty, usable User Interface designer, with no UI library and no Services/CQRS assumptions. Technology-specific parts arrive by installing their own module. Existing Blazor apps must upgrade with no model loss and no Software Factory diff.
+
+**Worked example.** A developer creates an application, installs only `Intent.Modelers.UI`, adds a Page, gives it a Component Operation `Load(id: string)` and a Model Definition, and navigates to a second Page. Their context menus show nothing about Layouts, DTOs, Commands, Queries or "Call Service". Installing `Intent.Modelers.Services` then brings in `Intent.Modelers.UI.ServiceInteractions` by interoperability, and "Call Service Operation", "Connect to Service(s)" and "Map from DTO" appear. Installing `Intent.Blazor` brings in `Intent.Modelers.UI.Layouts`, which adds "New Layout" and "Add to MainLayout".
+
+This plan amends the original proposal with the findings of the review. Scope is **this repository only**. Changes in Intent.Modules.NET are listed as a hand-off at the end.
+
+## Decisions settled
+
+<Callout id="d-parameter" tone="decision" title="Component Operation and Event Emitter use the Common Types Parameter">
+
+Today "Add Parameter" creates the **Services** Parameter, while the generated `ComponentOperationModel.Parameters` and `EventEmitterModel.Parameters` (and so Blazor) read the **Common Types** Parameter. Core switches "Add Parameter" to the Common Types Parameter. The UI module already extends that type for Model Definition, Enum and Type-Definition. A Version Migration converts stored Services Parameters only if Spike 1 shows apps hold them. Rejected: keeping the Services Parameter (core stays Services-bound), and having ServiceInteractions add parameters (core couldn't model them).
+
+</Callout>
+
+<Callout id="d-secured" tone="decision" title="Secured: spike first, then choose">
+
+Module Builder has no way to extend a stereotype definition. Spike 2 tests how Intent Architect treats two definitions with the same id but different targets. If the targets are combined, core's Secured targets Component only and UI.Core's targets the 9 controls. Otherwise both keep the identical definition used today.
+
+</Callout>
+
+<Callout id="d-namespace" tone="decision" title="New modules use their own namespaces">
+
+Moved API types go to `Intent.Modelers.UI.ServiceInteractions.Api` and `Intent.Modelers.UI.Layouts.Api`, following UI.Core and the Services.*Interactions modules. That's about 28 consumer files in Intent.Modules.NET, not 174. Rejected: keeping `Intent.Modelers.UI.Api`, which means overriding generated namespaces and declaring the same `ApiMetadata*Extensions` type names in three assemblies.
+
+</Callout>
+
+<Callout id="d-ids" tone="info" title="Ids are kept">
+
+Every element, association, stereotype, mapping and mappable-package id keeps its value. Definitions move between modules but keep their ids, so persisted models and hard-coded ids keep working: Types.ServiceProxies and Contracts.Clients.Http.Shared hard-code the Call Service Operation Action id; the MudBlazor and Blazor migrations hard-code the Layout, Layout Header, Menu Item and designer ids.
+
+</Callout>
+
+## Target module layout
+
+```mermaid
+flowchart TB
+  classDef added fill:#1f7a4d,stroke:#34d399,color:#ffffff
+  classDef changed fill:#8a6d1f,stroke:#fbbf24,color:#ffffff
+  classDef existing fill:#3f4b5b,stroke:#94a3b8,color:#ffffff
+  CT[Common.Types]:::existing
+  SVC[Modelers.Services]:::existing
+  UI[Modelers.UI core]:::changed
+  SI[UI.ServiceInteractions]:::added
+  LY[UI.Layouts]:::added
+  UC[UI.Core]:::changed
+  SP[UI.ServiceProxies]:::changed
+  UI --> CT
+  SI --> UI
+  SI --> SVC
+  LY --> UI
+  UC --> UI
+  SP --> SI
+  UI -. "detect Services" .-> SI
+  UI -. "detect Blazor" .-> LY
+```
+
+_Solid arrows are imodspec dependencies; dotted arrows are interoperability installs. Green is new, amber changed._
+
+| Module | Owns after the split |
+| --- | --- |
+| **Modelers.UI (core)** | Designer and package settings, Diagram, Folder and package extensions, Component, Component View, Display Component, Property, Event Emitter, Component Operation, Invocation, Return, Model Definition (without Map from DTO), Composition, Navigation and Navigation Mapping, View Binding, Invocation Mapping, the 5 neutral mappable packages, the Page, Dialog, Composable, Bindable, Route Parameter and Query Parameter stereotypes, the `[Component]`, `[Invokable]` and `[Bindable]` traits, Secured, the Add Component, New Page Default Route and Page Management scripts, Make Route Parameter, and the existing migration |
+| **UI.ServiceInteractions (new)** | Call Service Operation Action, the Call Service and Call Service Response mappings, Call Service Targets, the `[Invokable Service Operation]` trait, the Common Types Operation extension, `ui-common-api.js`, Connect to Service(s), Map from DTO, Re-map Service Call, and every Services-type entry removed from core (inventory below) |
+| **UI.Layouts (new)** | Layout and its Header, Sider, Body, Footer and Profile Menu regions, the Layout stereotype, Add to MainLayout, New Layout, and Layouts as Navigation targets |
+| **UI.Core** | Unchanged contents: controls, Show Dialog, Open Dialog Mapping, Bindable Components and Component Code extensions. Secured per Spike 2 |
+| **UI.ServiceProxies** | Unchanged contents. Now depends on UI.ServiceInteractions, because it extends Call Service Targets |
+
+## Spikes (gate the build-out)
+
+Run these first. Each outcome either confirms the plan or changes a step, as noted.
+
+1. **Stored Parameter type.** Query the UI designer of a Blazor test application in Intent.Modules.NET (open it with Add Existing Application) for the specialization of Component Operation and Event Emitter child Parameters.
+   - All Common Types: no migration needed.
+   - Services Parameters present: Blazor's `.Parameters` drops them today, so converting them would **add** parameters to generated code. That conflicts with "no SF diff", so stop and bring the finding back to the user before writing the migration.
+2. **Secured with different targets.** Install two local test modules that define the same stereotype id with different targets, and see which targets the designer offers. The result chooses between the two Secured options above.
+3. **Moved definitions.** In a scratch app, install UI 1.x with a Call Service association and a Layout. Upgrade to the split modules in both orders: UI first, and the new modules first. Confirm nothing is lost and, if the order matters, record which order is required.
+4. **Combined allowed types.** Confirm that allowed types added by an element extension (for example DTO added to Property) appear next to core's own in the designer.
+
+<Callout id="r-binary" tone="risk" title="Old Blazor builds against the new Modelers.UI">
+
+Published Blazor builds reference `LayoutModel` and `CallServiceOperationActionModel` inside `Intent.Modelers.UI.dll`. Run against the new DLL, which no longer contains them, they will probably fail at Software Factory time. Type forwarding is impossible because the new modules depend on UI. Module dependencies are minimums only, so nothing blocks the combination. Mitigation: a major version for Modelers.UI and a coordinated Blazor release, called out in the release notes and the hand-off.
+
+</Callout>
+
+## Model changes
+
+All changes are made in the Module Builder designer of each module application.
+
+### Services coupling inventory (core → UI.ServiceInteractions)
+
+| Core element or setting | Services reference | Change |
+| --- | --- | --- |
+| Component Operation | Add Parameter creates the Services Parameter; DTO allowed as return type; "Call Service Operation" association option; "Re-map Service Call" script option | Add Parameter creates the Common Types Parameter. DTO, the Call Service option and Re-map move to an Element Extension in ServiceInteractions |
+| Event Emitter | Services Parameter children; DTO allowed as type; "Call Operation Action" option | Same as Component Operation |
+| Component | "Call Service Operation" option | Element Extension in ServiceInteractions |
+| Property | Command, DTO and Query allowed as types | Core keeps the neutral types; an Element Extension adds the three |
+| Common Types Parameter extension | DTO among its allowed types | Core keeps Type-Definition, Enum and Model Definition; ServiceInteractions adds DTO |
+| Common Types Operation extension | Implements `[Invokable Service Operation]` | Moves as-is |
+| Diagram | Add to Diagram for Command and Query; their visual settings | Diagram Element Extension with diagram settings. Precedent: Services.DomainInteractions |
+| Model Definition | "Map from DTO" mapping | Element Extension with the mapping |
+| User Interface Package | "Connect to Service(s)" | Package Extension |
+| Invocation and Navigation mappings; Bindable Components, Component Code Source, Component Data Target and Component Executable Target packages | Services Parameter, DTO, DTO-Field, Command and Query entries | Per entry: an entry for a UI parameter switches to the Common Types Parameter; an entry for a Services element moves to a Mappable Elements Package Extension in ServiceInteractions |
+| Designer AI rules | Call Service modelling instructions | Split: core keeps the neutral rules, ServiceInteractions carries the Call Service rules |
+| Module Builder package references | Intent.Modelers.Services and Services.CQRS | Removed from core once the moves above are done |
+
+<Callout id="w-mappings" tone="warning" title="Per-entry audit of mapping settings">
+
+Some mapping entries are named "Parameter" but represent a Services operation's parameter, not a UI one. An entry that represents a Services element must not be switched to the Common Types Parameter. Each entry is classified by what its mapping's source or target actually is, and the classification is recorded in the CONTEXT.md entry.
+
+</Callout>
+
+### Layouts (core → UI.Layouts)
+
+- Move the Layout element and its five region elements, the Layout stereotype, and the Layout visual settings.
+- Move "New Layout" off the Folder extension and the package menus into Element and Package Extensions in UI.Layouts.
+- Remove Layout and the four regions from core's Navigation target types. UI.Layouts adds them back with an **Association Target End Extension**, which supports target types and traits.
+- Split the suggestions: Add to MainLayout goes to UI.Layouts, Re-map Service Call to ServiceInteractions, and Make Route Parameter stays in core.
+
+### Secured and the UI.Core back-dependency
+
+- With combined targets (Spike 2): core's Secured targets Component only, and core's package reference to UI.Core is removed. UI.Core's Secured targets its 9 controls.
+- Without them: both keep the identical definition. Core keeps UI.Core's model reference, as a design-time-only coupling with no imodspec dependency. Record this in CONTEXT.md.
+- Remove core's `detect Intent.Modelers.UI.Core` and `detect Intent.Modelers.UI.ServiceProxies` interoperability entries. They only set version floors, which the new dependencies make redundant.
+
+### Install and upgrade wiring (imodspecs)
+
+| Module | Change |
+| --- | --- |
+| Modelers.UI | Major version (confirmed by the version gate). Interoperability: detect `Intent.Modelers.Services` installs UI.ServiceInteractions; detect `Intent.Blazor` installs UI.Layouts |
+| UI.ServiceInteractions | Depends on Modelers.UI at the new major version (so no older UI still defines the moved ids), Intent.Modelers.Services, and Common.Types |
+| UI.Layouts | Depends on Modelers.UI at the new major version |
+| UI.Core | Raise its Modelers.UI dependency to the new major version |
+| UI.ServiceProxies | Add a dependency on UI.ServiceInteractions |
+
+## Code changes
+
+- **New module projects.** `Intent.Modules.Modelers.UI.ServiceInteractions` and `Intent.Modules.Modelers.UI.Layouts`, created as Module Builder applications alongside the existing UI modules. Their designer settings and API come from generation.
+- **API types move by regeneration, not by hand.** Generation produces `CallServiceOperationActionModel` and its association extensions, and `IInvokableServiceOperationModel`, in ServiceInteractions, and the six Layout models in Layouts. Core's copies are removed by its next generation.
+- **`ui-common-api.js`** moves to ServiceInteractions' `resources`, with its Script element. `addComponentScript.js` and `pageManagementApi.js` stay in core; confirm neither calls `BackendServiceHelper`.
+- **Migration (only if Spike 1 finds Services Parameters and the user accepts the output change).** A Version Migration in core converts the Services Parameter children of Component Operation and Event Emitter to the Common Types Parameter. It keeps element ids, names and type references.
+- **ModuleBuilder.AI.Modelers skills.** The `IntentModelersIntegration_ResourcesUserInterfaceMd` and `IntentModelersIntegration_ResourcesUserInterfaceExtensionsMd` templates describe Call Service as part of Modelers.UI. Update them to name UI.ServiceInteractions and UI.Layouts.
+- No change to `Modelers.Types.ServiceProxies/ExtensionMethods.cs`: it uses the Call Service id as a string, and the id is kept.
+
+## Steps
+
+1. **Version gate.** Run `module-version-increment` for Modelers.UI (major), UI.Core, UI.ServiceProxies and ModuleBuilder.AI.Modelers. Read each one's `CONTEXT.md` (UI has a Component Operation validation invariant that stays in core).
+2. **Capture baseline output.** Regenerate a Blazor test app with the current modules and keep the output for comparison.
+3. **Run Spikes 1 to 4.** Bring any outcome that changes this plan back to the user before continuing.
+4. **Create the two module applications** with their packages, imodspec dependencies and Module Builder package references to Modelers.UI (and to Modelers.Services for ServiceInteractions).
+5. **Move Layouts** into UI.Layouts: element types, the stereotype, the Navigation target end extension, menus and suggestion. Remove them from core.
+6. **Move Call Service** into UI.ServiceInteractions: association, mappings, Call Service Targets, trait, Operation extension, scripts, Connect to Service(s), Map from DTO and Re-map.
+7. **Strip the remaining Services references from core** using the inventory, contributing each one back from ServiceInteractions. Switch Add Parameter to the Common Types Parameter. Drop core's Services and CQRS package references.
+8. **Settle Secured** per Spike 2, and remove core's UI.Core reference if possible.
+9. **Wire installs**: interoperability in core, dependencies in the new modules, UI.Core and UI.ServiceProxies.
+10. **Regenerate and build every changed module.** Confirm the moved API types now live only in the new namespaces.
+11. **Write the migration** only if Spike 1 called for it and the user agreed.
+12. **Close out**: dependency audit, release notes and README for each module (including the binary-break note), CONTEXT.md entries (decisions, the mapping audit, the Secured outcome), and the AI.Modelers skill text.
+
+## Verification
+
+<Checklist
+  id="verify"
+  items={[
+    { id: "v1", label: "Every changed and new module builds with exit code 0", note: "dotnet build --no-incremental" },
+    { id: "v2", label: "UI-only app: designer opens empty, with no Layout, DTO, Command, Query or Call Service options" },
+    { id: "v3", label: "UI-only app: can add Page, Component Operation with parameters, Model Definition and Navigation with no validation errors" },
+    { id: "v4", label: "Installing Modelers.Services brings in UI.ServiceInteractions and restores Call Service, Connect to Service(s) and Map from DTO" },
+    { id: "v5", label: "A Blazor test app upgraded with the local modules has no lost elements, associations or mappings", note: "Compare designer element counts before and after" },
+    { id: "v6", label: "That app's Software Factory output matches the step 2 baseline", note: "Requires locally built Blazor against the new namespaces; see hand-off" },
+    { id: "v7", label: "UI.ServiceProxies still offers its Call Service Targets entries" },
+    { id: "v8", label: "No validation errors in any of the five Module Builder designers" },
+  ]}
+/>
+
+## Hand-off to Intent.Modules.NET (out of scope here)
+
+- **Blazor, MudBlazor, Blazorise:** add NuGet references and imodspec dependencies for UI.Layouts and UI.ServiceInteractions, and add the new `using` lines (about 28 files).
+- **Contracts.Clients.Http.Shared:** no change. It uses the Call Service id as a string.
+- **Coordinated release:** Blazor ships alongside the new major Modelers.UI and requires it as a minimum version (see the risk callout).
+
+## Deliberately deferred
+
+- Moving Show Dialog into core so a neutral designer can open dialogs. It already lives in UI.Core, and moving it isn't needed for neutrality.
+- Renaming anything in UI.Core. Blazor's `TemplateHelper` checks for its module id.

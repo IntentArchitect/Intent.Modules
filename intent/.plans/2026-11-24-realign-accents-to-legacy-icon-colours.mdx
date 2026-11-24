@@ -1,0 +1,239 @@
+# Role-coded accent families, anchored to the legacy icon colours
+
+## Context
+
+Three things are being asked of one palette, and they pull against each other:
+
+1. **Familiarity** — a type should keep the colour users have seen in the tree for years.
+2. **One colour per type** — no two element types share an exact value.
+3. **Role coding** — hue says what kind of thing this is, which `Intent.Modelers.Services/CONTEXT.md` records as the governing principle: *"the accent names the role; the icon and the guillemet line name the type"*.
+
+The conflict is real, because **the legacy palette has almost no correlation with role.** It was drawn ad hoc, type by type, over years: `Command` was blue and `Integration Command` green — same role, opposite ends of the wheel. `Domain Event Handler` was amber and `Integration Event Handler` blue-violet — same role. `Repository` was slate and `Service Proxy` purple — same role.
+
+Requirement 2 also finishes off role coding *as currently built*, because it was built as identical values: `Repository` and `Service Proxy` are literally the same teal. "No two types share a colour" and "same role, same colour" cannot both hold.
+
+So this plan rebuilds role coding in a **stronger** form than the one documented: **a role is a band of the hue wheel, and each type takes its own hue inside that band.** Colour then says both things at once — which family you are looking at, and which member of it. That is strictly more information than the current palette carries.
+
+**The result: 13 of the 18 types with a legacy colour keep their legacy hue. Five cannot, and they are listed for your decision.** `Value Object` has no legacy anchor to keep (its old icon mixed blue and amber), so it is excluded from that count.
+
+<Callout id="ui-excluded" tone="info" title="UI designer is out of scope">
+
+`Intent.Modelers.UI` is excluded entirely — no colour, icon or visual changes. The consequence is that two cross-designer duplicates survive: UI `Page` keeps `Class`'s blue and UI `UI Service` keeps `Domain Service`'s green. Neither pair can appear on the same canvas, and Domain's `CONTEXT.md` explicitly wants each designer's hero type on Intent Architect's brand blue, so moving `Class` off it to resolve a collision that is never visible would cost more than it buys. Both are recorded as known and accepted.
+
+</Callout>
+
+## The family system
+
+| Family | What it means | Band | Members |
+| --- | --- | --- | --- |
+| Type definitions | A named set of values | red, 355–5° | `Enum` |
+| Data shapes | A plain data payload, muted warm | tan–sand–gold, 25–51° | `Data Contract`, `DTO`, `Eventing DTO` |
+| Events | Something that happened, saturated warm | orange–gold, 21–47° | `Message`, `Domain Event` |
+| Outbound integration | A command leaving the process | yellow-green, 86° | `Integration Command` |
+| Domain behaviour | Logic you invoke | green, 100–136° | `Stored Procedure`, `Domain Service` |
+| Operations | An inbound contract | mint–cyan, 158–188° | `Query`, `Command`, `Service` |
+| Model structure | The model itself | blue, 194–208° | `Class`, `Value Object` |
+| Persistence | Stored state, low chroma | slate, 221° | `Repository` |
+| Reactions | Logic that responds to an event | violet, 245–261° | `Domain Event Handler`, `Integration Event Handler` |
+| External boundary | A call leaving the system | purple, 279–297° | `Service Proxy`, `Api Gateway Route` |
+
+_Table 1 — ten families across nineteen types. Data shapes and Events deliberately occupy the same hue region and are separated by chroma instead; see the warning below._
+
+<Diagram
+  id="palette-families"
+  caption="Dark-theme values, grouped by family. Column 1 = legacy tree icon, column 2 = what this branch ships, column 3 = proposed. Red text marks a type that cannot keep its legacy hue."
+  data={{
+    html: `<div class="wrap">
+  <div class="key"><span>Element type</span><span>Was</span><span>Now</span><span>New</span><span></span></div>
+  <div class="rows">
+    <div class="fam">Type definitions</div>
+    <div class="row"><span class="lbl">Enum</span><span class="sw" style="background:#DE4D52"></span><span class="sw" style="background:#DABC43"></span><span class="sw" style="background:#E8686D"></span><span class="ok">legacy red</span></div>
+    <div class="fam">Data shapes</div>
+    <div class="row"><span class="lbl">Data Contract</span><span class="sw" style="background:#00B9AE"></span><span class="sw" style="background:#EB9C55"></span><span class="sw" style="background:#D29E84"></span><span class="bad">teal to muted tan</span></div>
+    <div class="row"><span class="lbl">DTO</span><span class="sw" style="background:#F5AD24"></span><span class="sw" style="background:#D3B997"></span><span class="sw" style="background:#D3B997"></span><span class="ok">legacy amber, muted</span></div>
+    <div class="row"><span class="lbl">Eventing DTO</span><span class="sw" style="background:#F4E024"></span><span class="sw" style="background:#D88A74"></span><span class="sw" style="background:#D6CC96"></span><span class="ok">legacy gold, muted</span></div>
+    <div class="fam">Events</div>
+    <div class="row"><span class="lbl">Message</span><span class="sw" style="background:#EE7723"></span><span class="sw" style="background:#E47AAF"></span><span class="sw" style="background:#F08246"></span><span class="ok">legacy orange</span></div>
+    <div class="row"><span class="lbl">Domain Event</span><span class="sw" style="background:#F4CE24"></span><span class="sw" style="background:#EE7988"></span><span class="sw" style="background:#F2CE4A"></span><span class="ok">legacy gold</span></div>
+    <div class="fam">Outbound integration</div>
+    <div class="row"><span class="lbl">Integration Command</span><span class="sw" style="background:#85DD33"></span><span class="sw" style="background:#A88FF3"></span><span class="sw" style="background:#9AD94A"></span><span class="ok">legacy green</span></div>
+    <div class="fam">Domain behaviour</div>
+    <div class="row"><span class="lbl">Stored Procedure</span><span class="sw" style="background:#DC6D04"></span><span class="sw" style="background:#8EB063"></span><span class="sw" style="background:#8CC86E"></span><span class="bad">orange to green</span></div>
+    <div class="row"><span class="lbl">Domain Service</span><span class="sw" style="background:#01A7C2"></span><span class="sw" style="background:#56BB71"></span><span class="sw" style="background:#56BB71"></span><span class="bad">cyan to green</span></div>
+    <div class="fam">Operations</div>
+    <div class="row"><span class="lbl">Query</span><span class="sw" style="background:#73C9B8"></span><span class="sw" style="background:#809CFC"></span><span class="sw" style="background:#64D0A8"></span><span class="ok">legacy mint</span></div>
+    <div class="row"><span class="lbl">Command</span><span class="sw" style="background:#4B89C6"></span><span class="sw" style="background:#A88FF3"></span><span class="sw" style="background:#38C2BA"></span><span class="bad">blue to cyan</span></div>
+    <div class="row"><span class="lbl">Service</span><span class="sw" style="background:#00A8DE"></span><span class="sw" style="background:#07B6CF"></span><span class="sw" style="background:#07B6CF"></span><span class="ok">legacy cyan</span></div>
+    <div class="fam">Model structure</div>
+    <div class="row"><span class="lbl">Class</span><span class="sw" style="background:#64CCEF"></span><span class="sw" style="background:#09C4FF"></span><span class="sw" style="background:#09C4FF"></span><span class="ok">legacy blue, brand</span></div>
+    <div class="row"><span class="lbl">Value Object</span><span class="sw" style="background:#09C4FF"></span><span class="sw" style="background:#C784DC"></span><span class="sw" style="background:#50AAFA"></span><span class="ok">no legacy hue</span></div>
+    <div class="fam">Persistence</div>
+    <div class="row"><span class="lbl">Repository</span><span class="sw" style="background:#4C5B7F"></span><span class="sw" style="background:#0FB9BA"></span><span class="sw" style="background:#93A3C6"></span><span class="ok">legacy slate</span></div>
+    <div class="fam">Reactions</div>
+    <div class="row"><span class="lbl">Domain Event Handler</span><span class="sw" style="background:#F99E35"></span><span class="sw" style="background:#27BC99"></span><span class="sw" style="background:#928AEE"></span><span class="bad">amber to violet</span></div>
+    <div class="row"><span class="lbl">Integration Event Handler</span><span class="sw" style="background:#8B3CFF"></span><span class="sw" style="background:#27BC99"></span><span class="sw" style="background:#AA82F6"></span><span class="ok">legacy violet</span></div>
+    <div class="fam">External boundary</div>
+    <div class="row"><span class="lbl">Service Proxy</span><span class="sw" style="background:#794E9F"></span><span class="sw" style="background:#0FB9BA"></span><span class="sw" style="background:#BE86DC"></span><span class="ok">legacy purple</span></div>
+    <div class="row"><span class="lbl">Api Gateway Route</span><span class="sw" style="background:#8562AB"></span><span class="sw" style="background:#EB9C55"></span><span class="sw" style="background:#D084D4"></span><span class="ok">legacy purple</span></div>
+  </div>
+</div>`,
+    css: `
+.wrap { display: flex; flex-direction: column; font-size: 13px; }
+.key, .row { display: grid; grid-template-columns: 182px 44px 44px 44px 1fr; align-items: center; gap: 10px; }
+.key { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; opacity: .6; margin-bottom: 8px; }
+.rows { display: flex; flex-direction: column; gap: 5px; }
+.fam { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; opacity: .5; margin-top: 10px; }
+.sw { height: 20px; border-radius: 4px; display: block; }
+.ok { font-size: 12px; opacity: .6; }
+.bad { font-size: 12px; opacity: .9; font-weight: 600; }
+`}}
+/>
+
+## The five that cannot keep their colour
+
+These are the decisions to make. Each has a reason it cannot stay, and an alternative if you would rather pay the cost somewhere else.
+
+| Type | Legacy | Proposed | Why it has to move | Alternative |
+| --- | --- | --- | --- | --- |
+| `Data Contract` | teal `#00B9AE` | muted tan `210,158,120` | Belongs in Data shapes with `DTO` — a family resemblance Domain's `CONTEXT.md` already records, calling them "both DTO-shaped classes for different purposes". Teal is 176°, nowhere near that band, and is needed by the Operations ramp. | Move it into Model structure with `Class` and give it a blue. It still loses teal, so this buys nothing. |
+| `Stored Procedure` | orange `#DC6D04` | green `140,200,110` | Domain behaviour is green, because the warm region is fully taken by Data shapes and Events. | Make Domain behaviour the warm family instead: `Stored Procedure` keeps orange and `Domain Service` takes the loss. One of the two loses either way. |
+| `Domain Service` | cyan `#01A7C2` | green `86,187,113` | Cyan at 189° sits inside the Operations band and 5° from `Class`. Keeps the colour it has on this branch. | Swap with `Stored Procedure` as above. |
+| `Command` | blue `#4B89C6` | cyan `56,194,186` | `Class` holds brand blue at 194° and splits the cool region, so Operations has to sit entirely below it. `Query`'s mint and `Service`'s cyan both fit there; `Command`'s blue does not. | Put Operations above `Class` instead, at indigo. Then `Command` keeps blue and `Query` loses mint — and `Service` leaves the family to keep its cyan. |
+| `Domain Event Handler` | amber `#F99E35` | violet `146,138,238` | Reactions is one family, and its two members had opposite legacy hues — amber and blue-violet. One of them must move whichever hue the band takes. | Make Reactions the amber family: `Domain Event Handler` keeps amber, `Integration Event Handler` loses violet, and Reactions then collides with Events and Data shapes. |
+
+_Table 2 — the five casualties of role coding. Three of them (`Stored Procedure` / `Domain Service`, `Command` / `Query`, and the two handlers) are pairs where legacy gave the family members opposite hues, so exactly one of each pair must move no matter which way the band is drawn._
+
+<Callout id="cost-of-roles" tone="decision" title="What role coding costs, in one number">
+
+Dropping role coding entirely and anchoring purely to legacy would get **17 of 18** types back to their old hue. Role bands get **13 of 18**. So the whole system costs four extra types their familiar colour — `Data Contract`, `Stored Procedure`, `Command` and `Domain Event Handler`; `Domain Service` moves under either approach.
+
+That is the trade. If four is too many, the cheapest single concession is the `Command` / `Query` swap, which is a pure preference between two equally generic legacy blues and greens.
+
+</Callout>
+
+<Callout id="warm-crowding" tone="warning" title="Data shapes and Events share a hue region and are separated by chroma, not hue">
+
+Legacy put `DTO`, `Eventing DTO`, `Message` and `Domain Event` all in the 21–51° warm band, and all four have strong colour memory. Rather than move two of them, the two families occupy the same hues and separate by **saturation**: Data shapes are muted (tan, sand, pale gold — the "plain data shape" treatment the restyle already gave `DTO`), Events are fully saturated (orange, gold).
+
+The cost is two close pairs on a Services canvas: `Message` 21° against `Data Contract` 25°, and `Domain Event` 47° against `Eventing DTO` 51°. Both pairs differ sharply in chroma and in silhouette — Eventing cards are bounded pills, Domain cards are square with a shaded header, Services cards are rounded with a left stripe. This is the weakest join in the design and the first thing to check on the canvas.
+
+</Callout>
+
+<Callout id="adjacencies" tone="warning" title="Three other pairs sit close, and are accepted">
+
+- `Service` 188° and `Class` 194° — 6° apart. Pre-existing, and `Intent.Modelers.Services/CONTEXT.md` records it as deliberate: `Service` keeps the cyan the UI designer already draws it in, and `Class` keeps brand blue.
+- `Value Object` 208° and `Repository` 221° — `Repository` is deliberately low-chroma slate, which is what separates them.
+- `Integration Event Handler` 261° and `Service Proxy` 279° — adjacent bands, 18° apart, and they belong to different families by design.
+
+</Callout>
+
+<Callout id="light-theme" tone="risk" title="The light-theme column is derived, not yet seen">
+
+Hue differences compress badly at 30–40% lightness: the seven warm accents that are clearly distinct at 65% all become similar ochres and browns when darkened for the light theme, and the muted-versus-saturated separation that Data shapes and Events depend on is exactly the thing that compresses. Expect the light column to need more correction than the dark one, and check it on a light canvas specifically.
+
+</Callout>
+
+## Model changes
+
+Sixteen types change; `Class`, `Service`, `Domain Service` and `DTO` keep the values they have.
+
+| Family | Element type | Dark theme | Light theme | Replaces (dark) |
+| --- | --- | --- | --- | --- |
+| Type definitions | `Enum`, `Enum-Literal` | `232,104,109` | `189,32,37` | `218,188,67` |
+| Data shapes | `Data Contract` | `210,158,120` | `140,96,54` | `235,156,85` |
+| Data shapes | `DTO` | `211,185,151` | `136,108,74` | — unchanged |
+| Data shapes | `Eventing DTO` | `214,204,150` | `140,126,78` | `216,138,116` |
+| Events | `Message` | `240,130,70` | `190,78,20` | `228,122,175` |
+| Events | `Domain Event` | `242,206,74` | `158,128,8` | `238,121,136` |
+| Outbound integration | `Integration Command` | `154,217,74` | `96,160,28` | `168,143,243` |
+| Domain behaviour | `Stored Procedure` | `140,200,110` | `74,134,46` | `142,176,99` |
+| Domain behaviour | `Domain Service` | `86,187,113` | `5,135,61` | — unchanged |
+| Operations | `Query` | `100,208,168` | `30,138,110` | `128,156,252` |
+| Operations | `Command` | `56,194,186` | `8,126,120` | `168,143,243` |
+| Operations | `Service` | `7,182,207` | `7,125,153` | — unchanged |
+| Model structure | `Class` | `9,196,255` | `0,112,192` | — unchanged |
+| Model structure | `Value Object` | `80,170,250` | `18,88,186` | `199,132,220` |
+| Persistence | `Repository` | `147,163,198` | `76,91,127` | `15,185,186` |
+| Reactions | `Domain Event Handler` | `146,138,238` | `76,64,180` | `39,188,153` |
+| Reactions | `Integration Event Handler` | `170,130,246` | `104,54,196` | `39,188,153` |
+| External boundary | `Service Proxy` | `190,134,220` | `126,66,170` | `15,185,186` |
+| External boundary | `Api Gateway Route` | `208,132,212` | `148,60,156` | `235,156,85` |
+
+_Table 3 — proposed accent pairs. A starting point to eyeball on the canvas, the same as every other step this session; expect a round of nudges, more so in the light column._
+
+<Callout id="shared-triples" tone="risk" title="Never do this as a find-and-replace on the colour value">
+
+Several of the values being replaced are used by two or three unrelated types that go to different destinations:
+
+- `15,185,186` is `Repository`, `Service Proxy` **and** UI `Proxy` — they become slate, purple and untouched.
+- `168,143,243` is `Command`, `Integration Command` **and** UI `Component` — cyan, green and untouched.
+- `39,188,153` is `Domain Event Handler`, `Integration Event Handler` **and** UI `Behaviour` — two different violets and untouched.
+- `235,156,85` is `Data Contract` **and** `Api Gateway Route` — tan and purple.
+- `218,188,67` appears in three separate settings files for `Enum` alone, plus UI `View Model`.
+
+Every edit must be addressed by **element type within a named designer**. The `Services.DomainInteractions` duplicate of `Repository` is the one most likely to be missed: that module's `CONTEXT.md` already records it drifting once, caught by you rather than by a check. `Domain Event` likewise has two copies, in `Domain Event Types` and `Domain Events Services Extension`.
+
+</Callout>
+
+## Code changes
+
+The accent is inlined as `const acc = theme.isDark ? "R,G,B" : "R,G,B"` in **6–7 draw-layer scripts per card** (outer rim, header band fill, header divider, outline, referenced outline, header wash, the guillemet type line). Each type's icon SVG separately bakes the same accent as a light-to-dark gradient, and the tree icon is re-derived from that SVG on regeneration — so icon and card must move together or they drift apart.
+
+<FileTree
+  id="icon-files"
+  title="Representative icon resources (one per changed type)"
+  entries={[
+    { path: "Modules/Intent.Modules.Common.Types/resources/enum.svg", change: "modified", note: "gold to red; same for enum-literal.svg and the Domain and Services copies" },
+    { path: "Modules/Intent.Modules.Modelers.Domain/resources/data-contract.svg", change: "modified", note: "single stroke colour, not a gradient" },
+    { path: "Modules/Intent.Modules.Modelers.Domain.Repositories/resources/repository.svg", change: "modified", note: "teal to slate; also the DomainInteractions copy, respository.svg" },
+    { path: "Modules/Intent.Modules.Modelers.Services.CQRS/resources/command.svg", change: "modified", note: "violet to cyan; query.svg periwinkle to mint" },
+    { path: "Modules/Intent.Modules.Modelers.Eventing/resources/message.svg", change: "modified", note: "raspberry to orange; also integration-command.svg and eventing-dto.svg" },
+    { path: "Modules/Intent.Modules.Modelers.Domain.Events/resources/domain-event.svg", change: "modified", note: "pink to gold; domain-event-handler.svg sea-green to violet" },
+  ]}
+/>
+
+Plus `stored-procedure.svg`, `value-object.svg`, `service-proxy.svg` and `api-gateway-route.svg`. `dto.svg` is unchanged. No template, C# or generated-code changes anywhere, and no shape or geometry changes — the silhouettes, the bounded Eventing radius, the Domain header wash and the Services stripe all stay as they are.
+
+## Steps
+
+1. **Settle the five casualties** — Table 2 is the decision. Each alternative moves the cost rather than removing it, so confirm which side of each pair pays before any editing starts.
+2. **Lock the palette on the canvas, not on paper** — one card per type on a scratch Domain, Services and Eventing diagram in `Styling.Demo`, in **both** themes. Check the Data shapes against Events pairs first; they are the design's weakest join.
+3. **Read each module's `CONTEXT.md`** — thirteen modules, several carrying constraints from earlier this session (the Domain header-band bound, the Services stripe geometry, the DomainInteractions duplicate warning). Surface any conflict rather than resolving it quietly. The role-family table in Services' `CONTEXT.md` is superseded by this one and must be rewritten, not left to contradict the model.
+4. **Run the version gate per module** — all thirteen are expected to be in flight at unpublished `-pre.0` on this same work line, so the expected outcome is **no bumps anywhere**. Confirm it, don't assume it.
+5. **Domain family** — `Common.Types` (`Enum`, `Enum-Literal`), `Modelers.Domain` (`Enum` override, `Data Contract`), `Domain.Repositories`, `Domain.StoredProcedures`, `Domain.ValueObjects`, `Domain.Events` (both files; `Domain Event` twice plus `Domain Event Handler`).
+6. **Services family** — `Modelers.Services` (`Enum` override; `DTO` unchanged), `Services.CQRS` (`Command`, `Query`), `Services.EventInteractions` (`Integration Event Handler`), `Services.DomainInteractions` (the `Repository` duplicate; the `Class` duplicate is unchanged), `Types.ServiceProxies` (`Service Proxy`).
+7. **Eventing and Api Gateway** — `Message`, `Integration Command`, `Eventing DTO`, `Api Gateway Route`.
+8. **Icon SVGs** — update the gradient stops (or the single stroke, for `data-contract.svg`) for every type that moved.
+9. **Regenerate and build** — Software Factory per module so the tree icons are re-derived from the SVGs, then a full build.
+10. **Documentation** — release-note bullet per module; `CONTEXT.md` gets the new family table, the band-per-role rule, the five documented exceptions with their reasoning, and the chroma-separation trick holding Data shapes apart from Events.
+
+## Critical files / elements
+
+- The Module Builder designer of each of the thirteen modules — the `Element Visual Settings` draw layers carrying `const acc`. This is the only place the accent is authored.
+- `Modules/Intent.Modules.Modelers.Services/CONTEXT.md` — holds the current role-family table that this plan replaces, and the note that `Service`, `Repository` and `Class` sit 7° apart deliberately.
+- `Modules/Intent.Modules.Modelers.Domain/CONTEXT.md` — holds the brand-blue-for-hero-types rule that fixes `Class`, the `Data Contract` / `DTO` family-resemblance note, and the drift inventory.
+- `Modules/Intent.Modules.Modelers.Services.DomainInteractions/CONTEXT.md` — records that its duplicate Domain cards drifted once and were caught by you, not a check.
+
+## Verification
+
+1. **One colour per type, proven mechanically.** Extract every `const acc` pair from every generated `*.designer.settings`, group by element type, and assert each type has exactly one pair across all its copies and no pair is used by two different types. Nothing else catches this — a build and model validation are both blind to it.
+2. **Every type sits inside its family's band.** Convert each proposed pair to a hue and check it against Table 1. This is the check that keeps the system from eroding the next time a colour is nudged.
+3. **Per-type grep for the old triple**, confirming zero remaining occurrences for that type, and that the types legitimately still using that value are untouched.
+4. **Count the `const acc` occurrences per changed visual** — 7 for a Domain-family card, 6 for a Services-family card. A lower count means a layer was missed.
+5. **Icon and card agree** — each changed SVG's two gradient stops equal that type's new light and dark accent.
+6. **Build exits 0**, and each module's Software Factory run reports the expected delta rather than "no changes".
+7. **Visual pass, by you, in both themes** — Domain, Services with dragged-in domain entities, and an Eventing-heavy Services diagram showing a `Domain Event`, an `Eventing DTO`, a `Message` and a `DTO` together. That one diagram is where this design either works or does not.
+
+## Open questions resolved
+
+- **Q:** Should `Enum` go back to red, reversing the earlier "keep gold in both"?
+  **A:** **Yes, red everywhere**, confirmed twice. Applies to the Domain override, the Services override and the `Common.Types` global fallback. The `CONTEXT.md` entries recording the gold decision must be corrected.
+
+- **Q:** Should every type have a unique colour?
+  **A:** **Yes.** This also means role coding can no longer be expressed as identical values, which is why it becomes a band per family.
+
+- **Q:** Should the UI designer move with the rest?
+  **A:** **No — excluded completely.** Two cross-designer duplicates survive as a result and are accepted.
+
+- **Q:** Role coding or legacy familiarity, where they conflict?
+  **A:** **Role coding wins, and the five exceptions are escalated** rather than absorbed. See Table 2 — each has an alternative that moves the cost to the other member of its pair.

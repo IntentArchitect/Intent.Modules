@@ -1,3 +1,8 @@
+### Version 4.2.0
+
+- Improvement: `Enum` has moved from the old flat filled rectangle to the red accent card used by the Domain and User Interface designers, with its literals as compact rows. Red is the colour an `Enum` wore in the tree for years, and it is now the whole "type definition" family's hue. The card now ships with the module that owns the type, so an `Enum` looks the same on a Domain diagram, a Services diagram and anywhere else it is drawn. `Intent.Modelers.Domain` 3.14.0 and later no longer declare a visual for it.
+- Improvement: The tree icons for `Enum` and its literals now match the icons drawn on the card.
+
 ### Version 4.1.4
 
 - Fixed: The duplicate operation check ignored collections, value-type nullability and generic type arguments, so valid overloads such as `Create(ids: int[*])` and `Create(id: int)` were reported as duplicates.
