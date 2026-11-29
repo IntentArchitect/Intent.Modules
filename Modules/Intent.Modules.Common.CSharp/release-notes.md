@@ -1,4 +1,8 @@
-﻿### Version 3.11.0
+﻿### Version 3.11.1
+
+- Improvement: Removed the `csharp-guidelines` AI instruction. It only told coding agents not to add `using` directives that implicit or global usings already cover, which current agents handle without being told, and it took up context in every session. On the next Software Factory run, applications no longer get `.agents/instructions/csharp-guidelines.md` or its copy in each agent harness's rules folder. Upgrading also removes the template's leftover `Template Output` elements from the `Codebase Structure` and `Folder Structure` designers.
+
+### Version 3.11.0
 
 - Improvement: `GetNamespace` now honours a `C#` stereotype's `Namespace` property on the template's model: when it is non-blank it is used as the template's namespace in place of the OutputTarget location and parent folders (and any `additionalFolders` are ignored), so the declared namespace matches the one references to that element resolve to.
 - Improvement: .NET 11 (`net11.0`) projects now use C# language version `15.0` by default, and the `latest` / `preview` language versions now mean `14.0` / `15.0`.
