@@ -24,7 +24,7 @@ namespace Accelerators.Application.Block1Level1s.CreateBlock1Level1
 
             RuleFor(v => v.Block1Level2s)
                 .NotNull()
-                .ForEach(x => x.SetValidator(provider.GetValidator<CreateBlock1Level1CommandBlock1Level2sDto>()!));
+                .ForEach(x => x.SetValidator(provider.GetValidator<CreateBlock1Level1CommandBlock1Level2sDto>()));
 
             RuleFor(v => v.BeforeRename)
                 .NotNull();
