@@ -28,7 +28,7 @@ namespace Accelerators.Application
 
             RuleFor(v => v.Block2Level3)
                 .NotNull()
-                .SetValidator(provider.GetValidator<CreateBlock2Level1Block2Level3Dto>()!);
+                .SetValidator(provider.GetValidator<CreateBlock2Level1Block2Level3Dto>());
         }
     }
 }
