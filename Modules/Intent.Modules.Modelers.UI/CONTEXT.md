@@ -531,9 +531,12 @@ longer models how a UI is built.
 ## Cross-Module Relationships
 - **Intent.Modelers.Services** — design-time package reference only, so Call Service Operation can target
   backend Commands, Queries and operations and Properties can use DTOs. No `.imodspec` dependency.
-- **Intent.Modelers.UI.Core, Intent.Modelers.UI.ServiceProxies, ModuleBuilder.AI.Modelers, Blazor /
-  MudBlazor / Blazorise** — not updated for 2.0.0 and break or change against it; each is a follow-up.
-  This module no longer detects or installs UI.Core or UI.ServiceProxies. UI.Core compiles against the
-  Intent.Modules.Modelers.UI 1.1.5 NuGet package, not this project: its leftover ProjectReference pulled
-  in the 2.0 API, and its generated `ShowDialogSources(this IDialogModel)` stopped compiling once the 1.x
-  Dialog trait was removed.
+- **Intent.Modelers.UI.Core** — ported to 2.0 (2.0.0-pre.0) and detected again at that version. It
+  compiles against this project through a ProjectReference (2026-11-30), as it did in 1.x, so the two
+  build together without a 2.0 NuGet package being published first. While it wasn't ported it briefly
+  used the 1.1.5 NuGet package instead, because the 2.0 API broke its generated
+  `ShowDialogSources(this IDialogModel)`.
+- **Intent.Modelers.UI.ServiceProxies, ModuleBuilder.AI.Modelers, Blazorise** — not updated for 2.0.0
+  and break or change against it; each is a follow-up. This module no longer detects or installs
+  UI.ServiceProxies. UI.ServiceProxies still has a ProjectReference to this project, so it compiles
+  against the 2.0 API.

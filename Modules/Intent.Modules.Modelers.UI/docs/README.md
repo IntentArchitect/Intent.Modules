@@ -116,8 +116,7 @@ Each trait generates an interface (`IServiceCallerModel`, `IUsableModel` and so 
 
 Version 2 removes the view, view-mapping and layout-library concepts of 1.x. Operation signatures and their mappings are kept. Screens and the fixed Layout regions are converted when the module updates; the rest is not:
 
-- Updating the module also updates Intent.Blazor, Intent.Blazor.Components.MudBlazor, Intent.Blazor.Authentication (all to 3.0) and Intent.Blazor.FluentValidation (to 2.0) where they are installed. Don't keep Intent.Blazor on 2.x: it can't load beside this version, and the next Software Factory run would remove every Blazor file it had generated. Then follow those modules' own upgrade notes.
-
+- Framework modules built on this designer must be on a version that supports 2.0, such as Intent.Blazor 3.0 or later. Follow their own upgrade notes.
 - Existing pages and dialogs are converted when the module updates. A Component carrying the Page stereotype becomes a Page, keeping its Route and Title; one carrying the Dialog stereotype becomes a Dialog, and the stereotype is removed. Both keep their ids, so Navigations, Show Dialogs and diagrams that point at them still resolve. The Composable stereotype is removed from every element.
 - Convert to type (between Component, Page and Dialog) refuses an element that still holds a child of a removed type, such as a Component View. Delete those children first.
 - The fixed Layout regions (Layout Header, Sider, Body, Footer and Profile Menu) are converted to Regions when the module updates, keeping their name and id. A Region is a user-named placement point, so the name is what now says which region it is: a `Layout Header` named "Header" becomes a Region named "Header".

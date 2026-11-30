@@ -25,7 +25,6 @@
   <ItemGroup>
     <PackageReference Include="Intent.Modules.Common" Version="3.8.0" />
     <PackageReference Include="Intent.Modules.Modelers.Services" Version="4.0.17" />
-    <PackageReference Include="Intent.Modules.Modelers.UI" Version="2.0.0-pre.0" />
     <PackageReference Include="Intent.Packager" Version="3.6.1">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -35,7 +34,7 @@
   </ItemGroup>
 
   <ItemGroup>
-
+    <ProjectReference Include="..\Intent.Modules.Modelers.UI\Intent.Modules.Modelers.UI.csproj" />
   </ItemGroup>
 
 </Project>

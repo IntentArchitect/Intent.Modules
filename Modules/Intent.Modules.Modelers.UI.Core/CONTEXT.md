@@ -75,7 +75,11 @@ built out of controls.
 
 - **Intent.Modelers.UI** — the designer this module extends, and an `.imodspec` dependency. Every
   element type here extends or composes with a core type, and the mappable trees here are extensions of
-  packages the core module declares.
+  packages the core module declares. The `.csproj` compiles against the Modelers.UI project through a
+  ProjectReference, not its NuGet package (2026-11-30), so the two modules build together from one
+  checkout without a matching Modelers.UI package being published first. Rejected: the
+  `Intent.Modules.Modelers.UI` 2.0.0-pre.0 package reference, which resolved only from a local feed, so
+  the build failed anywhere that feed wasn't set up.
 - **Intent.Modelers.Services** — referenced for backend Commands, Queries and operations that control
   mappings and Call Service Targets resolve against. Re-check whether this is still needed now that
   `ComponentOperationExtensionModel` is gone: it was the main consumer of the Services `Api` namespace.
