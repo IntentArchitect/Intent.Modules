@@ -77,8 +77,8 @@ Service Settings group whose naming conventions rename those elements as users c
   | Outbound integration | a command leaving the process | yellow-green, 86° | `Integration Command` `154,217,74`/`96,160,28` |
   | Domain behaviour | logic you invoke | green, 100–136° | `Stored Procedure` `140,200,110`/`74,134,46`, `Domain Service` `86,187,113`/`5,135,61` |
   | Operations | an inbound contract | mint–cyan, 158–188° | `Query` `100,208,168`/`30,138,110`, `Command` `55,190,211`/`11,123,140`, `Service` `7,182,207`/`7,125,153` |
-  | Model structure | the model itself | blue, 194–208° | `Class` `9,196,255`/`0,112,192`, `Value Object` `80,170,250`/`18,88,186` |
-  | Persistence | stored state, low chroma | slate, 221° | `Repository` `147,163,198`/`76,91,127` |
+  | Model structure | the model itself | blue, 194° (`Value Object` excepted, see below) | `Class` `9,196,255`/`0,112,192`, `Value Object` `245,162,74`/`184,102,15` (orange, 31°) |
+  | Persistence | stored state, low chroma | muted violet, 260° (S ~46) | `Repository` `167,144,214`/`92,69,154` |
   | Reactions | logic that responds to an event | violet, 245–261° | `Domain Event Handler` `146,138,238`/`76,64,180`, `Integration Event Handler` `170,130,246`/`104,54,196` |
   | External boundary | a call leaving the system | purple, 279–297° | `Service Proxy` `190,134,220`/`126,66,170`, `Api Gateway Route` `208,132,212`/`148,60,156` |
 
@@ -94,6 +94,25 @@ Service Settings group whose naming conventions rename those elements as users c
     colour. Extract every `const acc` pair from the generated `*.designer.settings`, group by element
     type, and assert each type has exactly one pair across all its copies and that no pair is used by two
     types; then convert each to a hue and check it against the band above.
+- **`Repository` is purple and `Value Object` orange because the maintainer asked (2026-11-27).** Both
+  were in band before: Repository slate `#93a3c6` (221°) and Value Object blue `#50aafa` (208°). Each now
+  sits in another family's hue band, accepted knowingly, and is told apart some other way.
+  - **`Repository` at 260° is inside the Reactions band (245–261°).** It is separated from the two event
+    handlers by chroma, about S 46 against S 75–90. That keeps the "stored state is low chroma" idea; the
+    hue moved, not the muting. It sits closest to `Integration Event Handler` (262°, S ~88), and both can
+    appear on one Services diagram. If they get confused there, drop Repository's saturation further
+    rather than rotating it back towards slate, which is the colour the maintainer asked to leave.
+  - **`Value Object` at 31° (S ~90) is in the warm region, between `Message` (21°) and `Domain Event`
+    (47°), 6° from `Data Contract` (25°, muted).** On a Domain diagram it is told apart from
+    `Data Contract` by chroma, and from `Domain Event` by 16° of hue. `Message` lives on Eventing and
+    Services diagrams, where a Value Object is not drawn.
+  - **The Value Object glyph's blue ring took the new orange** (`#09c4ff` / `#0070c0` became
+    `#f5a24a` / `#b8660f`). Its amber cube (`#fee04f` → `#f99f21`) was kept, so the icon is now one warm
+    family.
+  - Changed in `Intent.Modelers.Domain.Repositories` (card, `repository.svg`, tree and menu icons),
+    `Intent.Modelers.Domain.ValueObjects` (card, `value-object.svg`, tree icon) and
+    `Intent.Modelers.Services.DomainInteractions` (the Services-diagram `Repository` card and
+    `respository.svg`).
 - **Data shapes and Events share a hue region and are separated by CHROMA, not hue.** `Message` 21° sits
   4° from `Data Contract` 25°, and `Domain Event` 47° sits 4° from `Eventing DTO` 51°. Legacy put all four
   in the warm band and all four have strong colour memory, so rather than move two of them the families
@@ -134,6 +153,66 @@ Service Settings group whose naming conventions rename those elements as users c
     diagram is identifiable by silhouette alone, not just by hue. See `Intent.Modelers.Domain`'s
     `CONTEXT.md` for the full three-way comparison and the "home shape wins" rule for a type drawn on
     a foreign designer's diagram.
+- **The `«Type»` caption sits ABOVE the name, as a kicker (maintainer's call, 2026-11-27).** Type first,
+  then name, so the kind of element reads before its identity. The caption's accent colour
+  (`sh(g, theme.isDark ? 0.05 : -0.05)`) was already Services' own; the Domain cards adopted it in the
+  same change.
+  - **Geometry:** the caption is at `y + 10` (14px tall), the title at `y + 24` (17px). The two-line
+    block still spans `y + 10` to `y + 41`, so the symbol and the header height did not move. Only the
+    two `Y` positions swapped.
+  - **Applied everywhere the Services layout appears:** `Service`, `DTO` and `Enum` here;
+    `Command` / `Query` (CQRS); `Integration Event Handler`, `Message`, `Integration Command` and
+    `Eventing DTO` (EventInteractions); the Domain types on a Services diagram (DomainInteractions);
+    and `Domain Event` / `Domain Event Handler` (Domain.Events' Services extension). A new Services card
+    should copy this order.
+  - **The first sweep missed six cards, caught later from a screenshot:** `Api Gateway Route`
+    (Metadata.ApiGateway) and `Service Proxy` (Types.ServiceProxies), both global compact cards, and the
+    global header cards for `Message`, `Integration Command` and `Eventing DTO` (Eventing) and `Enum`
+    (Common.Types). They were missed because the sweep followed the Services-diagram overrides, and these
+    six are **global** visuals in modules whose cards were never on that list. The compact cards follow
+    `Command`: `Api Gateway Route` always has a third (route) line, so caption `y + 12`, title `y + 24`,
+    symbol and glyph disc on `y + 17.5`; `Service Proxy` has none, so caption `y + 10`, title `y + 24`.
+    The header cards follow the Domain card: caption `y + 4`, title `y + 19`. To check for stragglers,
+    compare the `Y` of the `return getName();` text draw with the plain-guillemet one across every
+    `modelers/*.designer.settings` — the caption's must be the smaller. The UI designer's cards put the
+    caption below the name by their own convention and are deliberately excluded.
+  - **A `DTO` card lists every field (maintainer's call, 2026-11-27).** It previously drew a header
+    only.
+    - **How it was built:** a `DTO-Field Visual` child row was cloned from `Service`'s
+      `Operation Visual`, with three changes: the type list is `["DTO-Field"]`, the rows start at
+      `parent.y + 54` (the DTO's head has no route line, as on `Enum`), and the icon is `field.svg`.
+    - **Same as an operation row otherwise:** 22px rows, a 16px icon at `x + 6`, and 12px text at
+      `x + 28`. The text has no colour of its own, so the `DTO-Field` display function's syntax
+      highlighting colours name and type.
+    - `Group Separator` was not copied: a DTO has one child row type, so it would never draw.
+    - `Eventing DTO` (EventInteractions) was not changed in this step.
+  - **Member rows start flush with the header glyph disc (maintainer's call, 2026-11-27).** The disc's
+    left edge is `x + 5`, so every row's `Icon` is at `x + 6`. `Group Separator` runs from `x + 6` to `w - 12`.
+    - **The icon-to-text gap is 6px** (16px icon at `x + 6`, so text at `x + 28`), on Services and Domain
+      cards alike. It was 14px (12px on `Enum` literals), which the maintainer called "very large". The
+      16px glyphs carry about 1px of internal padding, so the gap reads as about 7px. Each row's `Text`
+      Width grew by the same amount. Applied by the same visual walk as the row shift, in every module
+      listed below.
+    - Before, rows were indented 10px or more past the disc: `Icon` at `x + 16` on native cards, `x + 14`
+      on `Enum` literals, and `x + 24` on the Domain types (DomainInteractions). The maintainer read that
+      as too much left gap.
+    - Applied to every visual that has a `Glyph Disc` layer, across `Intent.Modelers.Services`,
+      DomainInteractions, EventInteractions, Domain.Events' Services extension and
+      `Intent.Modelers.Types.ServiceProxies`. The header text stays at `x + 54`, so a row now starts left
+      of the name. That is intended: the rows hang from the icon, not from the title.
+  - **A card with an HTTP route is balanced optically, not by box centre (2026-11-27).** `Service`,
+    `Command` and `Query` add a third, monospace route line at `y + 41`. The maintainer said those cards
+    "appear aligned too high". Measured on a render, the three text boxes were exactly centred on the
+    glyph disc (both at `y + 32.5`), but the text didn't look it:
+    - **The line gaps were uneven:** 8px of empty space between the caption and the name, but only 5px
+      between the name and the route.
+    - **The weight sat low:** the bold name and the bright route put the ink's weighted centre about 4px
+      below the disc centre, so the disc looked high.
+    - **The fix, on route cards only, with no text change:** the disc and `Symbol` move down 3px (glyph
+      top from `y + 14.5` to `y + 17.5`, so the disc centre is at `y + 35.5`), and the caption moves
+      down 2px (`y + 12`), which evens the gaps. Cards without a route are unchanged (glyph `y + 7.5`,
+      caption `y + 10`). The disc's bottom, `y + 58.5`, stays inside the card's 60px rounded height and
+      above `Service`'s first operation row at `y + 64`.
 - **`Command` and `Service` now sit at the SAME hue (188°), and are separated by chroma alone.** This is
   a deliberate, user-made call: `Command` was asked to read as blue as possible, and 188° is the top of
   the Operations band. Hue does no separating work for this pair any more — what distinguishes them is
@@ -147,12 +226,12 @@ Service Settings group whose naming conventions rename those elements as users c
     a cross-family collision with the Domain hero type is worse than an in-family one with `Service`, and
     `Class` cannot move. If `Command` must be distinguished from `Service` again without giving up blue,
     **lower `Command`'s chroma further rather than rotating its hue** — the band has nothing left above.
-  - The old teal that `Service Proxy` and `Repository` shared is gone — they are now purple and slate,
+  - The old teal that `Service Proxy` and `Repository` shared is gone — they are now purple and muted violet,
     in different families — so the *former* three-way crowding (Service/teal/Class) no longer exists.
     This is a different, deliberately accepted one.
-- **Other pairs sit close and are accepted:** `Class` 194° against `Value Object` 208°; `Value Object`
-  208° against `Repository` 221°, separated by `Repository`'s deliberately low chroma rather than by hue;
-  and `Integration Event Handler` 261° against `Service Proxy` 279°, which are adjacent bands by design.
+- **Other pairs sit close and are accepted:** `Repository` 260° against `Integration Event Handler` 262°,
+  separated by `Repository`'s deliberately low chroma rather than by hue (see the bullet on Repository and
+  Value Object above); and `Integration Event Handler` 261° against `Service Proxy` 279°, which are adjacent bands by design.
 - **Five types could not keep their legacy hue, and each was escalated rather than absorbed.** Role
   banding costs four types their familiar colour that pure legacy anchoring would have kept (13 of 18
   types keep it, against 17 of 18); `Domain Service` moves either way. Three of the five are pairs whose
@@ -354,6 +433,23 @@ Service Settings group whose naming conventions rename those elements as users c
     constrains future reuse rather than being a problem today.
 
 ## Invariants & Constraints
+- **A card icon must centre in its disc optically, inside its own SVG — not by moving the draw position
+  (2026-11-30).** The disc and the icon box share one centre in every card, so an off-centre look always
+  comes from the glyph's own composition. Correct it with a `translate` group inside the SVG (with a
+  comment saying why), never by nudging the `drawSvgResource` position — the tree icon uses the same SVG
+  with no position to nudge. Then re-encode the file into its Element Settings `Icon`, which is the only
+  source copy the tree and creation-menu icons derive from.
+  - **How to check:** rasterise each card SVG on its 50×50 viewBox and compare two centres against
+    (25, 25): the ink bounding box and the alpha-weighted mass centre. Both within about 1 unit (≈0.7px
+    at 36px) is centred. When they disagree — a lopsided glyph — shift by roughly half the gap between
+    them, then confirm by rendering the candidates in a crosshaired disc; numbers alone over-correct.
+  - **Corrected so far:** `api-gateway-route.svg` (−3 x; a fork whose dots carry the weight),
+    `integration-event-handler.svg` (−4 x; the bolt's handling arc ran to x = 46) and `stored-procedure.svg`
+    (−1.5 y, both copies — Domain.StoredProcedures and DomainInteractions; the run badge sat low).
+    `command.svg` was already corrected the same way for its ring.
+  - **Deliberately left:** `repository.svg` — its box is centred and the hand's weight belongs to the
+    original glyph the maintainer asked to keep unchanged. Every other card icon measured within a unit
+    of centre on both measures.
 - Renaming a Service Settings naming field's **title** requires updating every
   `applyNamingConvention(..., "<title>")` call in this module. Otherwise the lookup returns nothing and
   naming silently stops being applied.

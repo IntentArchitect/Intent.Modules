@@ -1,10 +1,7 @@
 ### Version 5.6.0
 
-- Improvement: `Service Proxy`'s card keeps its rounded corners but drops the shared header band for a neutral header and a 6px accent stripe running the full height of the left edge, matching the Services designer's own distinct identity. See `Intent.Modelers.Services`'s release notes for the reasoning.
-- Improvement: `Service Proxy` is drawn as a card for the first time, matching the Domain and User Interface designers — accent-coloured header, icon, stereotype line and compact operation rows. It takes purple, the "call leaving the system" family it shares with `Api Gateway Route`, and the colour a Service Proxy wore in the tree for years. It no longer shares a colour with `Repository`: the two are different roles — a boundary onto another system versus stored state — and `Repository` is now a muted slate.
-- Improvement: The tree icon for `Service Proxy` now matches the icon drawn on its card.
-- Improvement: The `New Service Proxy` context menu option now shows that same icon, on all four menus that offer it — the Service Proxies package, a folder, the Services package and a Services diagram. It had kept a legacy PNG from before the restyle.
-- Improvement: Minimum supported Intent Architect version raised to 5.1, as required by Module Builder 3.21.1.
+- Improvement: `Service Proxy` is now drawn as a card on Services diagrams, with its operations listed as rows and an icon that matches the tree and the `New Service Proxy` menu option.
+- Improvement: Requires Intent Architect 5.1 or later.
 
 ### Version 5.5.9
 

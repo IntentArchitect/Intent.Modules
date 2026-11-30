@@ -1,10 +1,7 @@
 ### Version 3.7.0
 
-- Improvement: `Repository`'s card now has square corners and a slate header that shades — a soft tint fading downward into the card rather than a flat band — capped at the usual ~40px header height, matching the Domain designer's own distinct identity (as opposed to the User Interface designer's look it previously shared). Title keeps its original colour. See `Intent.Modelers.Domain`'s release notes for the reasoning.
-- Improvement: `Repository` is now drawn on Domain diagrams as a low-chroma slate card matching the rest of the designer, with its operations listed as rows. It previously had no shape at all. Slate is the colour a Repository wore in the tree for years, and the muted treatment is what marks it as stored state rather than behaviour — it no longer shares a colour with `Service Proxy`.
-- Improvement: The `Repository` icon has been redrawn in the same slate as its card, and the tree icon now matches it. The previous icon was drawn in the blue used for `Class`, so a Repository read as an entity at a glance.
-- Improvement: The `Model Repository` context menu option on an entity now shows that same icon. It had kept the earlier blue PNG.
-- Improvement: Minimum supported Intent Architect version raised to 5.1. The restyled card is built with Module Builder 3.21.1 and uses the same card features as the rest of the Domain designer, which require that version; the module previously declared 4.5.18, which understated what it needs.
+- Improvement: `Repository` is now drawn as a card on Domain diagrams, with its operations listed as rows, and has a redrawn icon that matches the tree and the `Model Repository` menu option.
+- Improvement: Requires Intent Architect 5.1 or later.
 
 ### Version 3.6.3
 

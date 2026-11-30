@@ -393,82 +393,51 @@ return [
             <anchorSpread>even</anchorSpread>
             <display>
               <drawPath>
-                <path>return `M${x + 6},${y - 1.5} h${w - 12} a7.5,7.5 0 0 1 7.5,7.5 v${h - 12} a7.5,7.5 0 0 1 -7.5,7.5 h-${w - 12} a7.5,7.5 0 0 1 -7.5,-7.5 v-${h - 12} a7.5,7.5 0 0 1 7.5,-7.5 z`;</path>
-                <lineColor>const acc = theme.isDark ? "7,182,207" : "7,125,153";
-return `rgba(${acc},${theme.isDark ? 0.14 : 0.12})`;</lineColor>
-                <lineWidth>3</lineWidth>
-                <fillColor>return "none";</fillColor>
-              </drawPath>
-              <drawPath>
                 <path>return `M${x + 6},${y} h${w - 12} a6,6 0 0 1 6,6 v${h - 12} a6,6 0 0 1 -6,6 h-${w - 12} a6,6 0 0 1 -6,-6 v-${h - 12} a6,6 0 0 1 6,-6 z`;</path>
                 <lineColor>return "none";</lineColor>
-                <fillColor>return theme.isDark ? "#0d1117" : "#ffffff";</fillColor>
+                <fillColor>return "none";</fillColor>
               </drawPath>
               <drawPath>
-                <path>return `M${x + 6},${y} a6,6 0 0 0 -6,6 v${h - 12} a6,6 0 0 0 6,6 v-${h} z`;</path>
+                <path>const label = (element.getStereotype("Http Service Settings")?.getProperty("Route")?.value ?? "").trim();
+const gy = !!label ? 17.5 : 7.5;
+const cx = x + 28, cy = y + gy + 18, r = 23;
+return `M${cx - r},${cy} a${r},${r} 0 1 0 ${2 * r},0 a${r},${r} 0 1 0 -${2 * r},0 z`;</path>
                 <lineColor>return "none";</lineColor>
-                <fillColor>const acc = theme.isDark ? "7,182,207" : "7,125,153"; return `rgb(${acc})`;</fillColor>
+                <fillColor>const g = theme.isDark ? "#07b6cf" : "#077d99";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+return `rgba(${ch(g).join(",")},${theme.isDark ? 0.18 : 0.14})`;</fillColor>
               </drawPath>
-              <drawPath>
-                <condition>const base = 40;
-const kids = ["Operation"].some(t =&gt; element.getChildren(t).length &gt; 0);
-return kids &amp;&amp; h &gt; base + 2;</condition>
-                <path>const base = 40;
-return `M${x},${y + base} h${w}`;</path>
-                <lineColor>return theme.isDark ? "rgba(201,209,217,0.14)" : "rgba(51,65,85,0.14)";</lineColor>
-                <lineWidth>1</lineWidth>
-              </drawPath>
-              <drawPath>
-                <condition>return !element.isReference();</condition>
-                <path>return `M${x + 6},${y} h${w - 12} a6,6 0 0 1 6,6 v${h - 12} a6,6 0 0 1 -6,6 h-${w - 12} a6,6 0 0 1 -6,-6 v-${h - 12} a6,6 0 0 1 6,-6 z`;</path>
-                <lineColor>const acc = theme.isDark ? "7,182,207" : "7,125,153";
-return `rgba(${acc},${theme.isDark ? 0.5 : 0.55})`;</lineColor>
-                <lineWidth>1</lineWidth>
-                <fillColor>return "none";</fillColor>
-              </drawPath>
-              <drawPath>
-                <condition>return element.isReference();</condition>
-                <path>return `M${x + 6},${y} h${w - 12} a6,6 0 0 1 6,6 v${h - 12} a6,6 0 0 1 -6,6 h-${w - 12} a6,6 0 0 1 -6,-6 v-${h - 12} a6,6 0 0 1 6,-6 z`;</path>
-                <lineColor>const acc = theme.isDark ? "7,182,207" : "7,125,153";
-return `rgba(${acc},${theme.isDark ? 0.5 : 0.55})`;</lineColor>
-                <lineWidth>1</lineWidth>
-                <lineDashArray>return "5,4";</lineDashArray>
-                <fillColor>return "none";</fillColor>
-              </drawPath>
-              <drawText>
-                <condition>return false;</condition>
-                <text>return "\u00A0";</text>
-                <style>const acc = theme.isDark ? "7,182,207" : "7,125,153";
-return `display: block; height: 100%; border-top-left-radius: 5px; border-top-right-radius: 5px; background: radial-gradient(ellipse 60% 120% at 0 0, rgba(${acc},${theme.isDark ? 0.13 : 0.14}), rgba(${acc},0) 100%); -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent);`;</style>
-                <size width="${w - 2}" height="35" />
-                <position x="${x + 1}" y="${y + 1}" />
-              </drawText>
               <drawText>
                 <condition>const label = (element.getStereotype("Http Service Settings")?.getProperty("Route")?.value ?? "").trim();
 return !!label;</condition>
                 <text>const label = (element.getStereotype("Http Service Settings")?.getProperty("Route")?.value ?? "").trim();
 return [{ text: label, cssClass: "function" }];</text>
-                <style>return `font-size: 11px; font-family: 'Cascadia Mono', Consolas, 'Courier New', monospace; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 15px;`;</style>
-                <size width="const label = (element.getStereotype(&quot;Http Service Settings&quot;)?.getProperty(&quot;Route&quot;)?.value ?? &quot;&quot;).trim();&#xA;return `${Math.max(24, Math.min(Math.ceil(label.length * 6.6) + 4, w - (46 + Math.ceil((element.specialization.length + 2) * 6.6) + 4 + 6) - 28))}`;" height="15" />
-                <position x="${x + 46 + Math.ceil((element.specialization.length + 2) * 6.6) + 4 + 6}" y="${y + 21}" />
+                <style>return `font-size: 10.5px; font-family: 'Cascadia Mono', Consolas, 'Courier New', monospace; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 14px;`;</style>
+                <size width="const label = (element.getStereotype(&quot;Http Service Settings&quot;)?.getProperty(&quot;Route&quot;)?.value ?? &quot;&quot;).trim();&#xA;const want = Math.min(320, Math.ceil(label.length * 6.3) + 10);&#xA;return `${Math.max(w - 62, want, 24)}`;" height="14" />
+                <position x="${x + 54}" y="${y + 41}" />
               </drawText>
               <drawText>
                 <text>return getName();</text>
-                <style>return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 600; text-align: left; white-space: inherit; color: ${element.isReference() ? (theme.isDark ? "#8b949e" : "#64748b") : (theme.isDark ? "#e6edf3" : "#0f172a")};`;</style>
-                <size width="const rw = [&quot;Operation&quot;].flatMap(t =&gt; element.getChildren(t)).reduce((m, e) =&gt; {&#xA;    const isAttr = [].indexOf(e.specialization) &gt;= 0;&#xA;    const tr = e.typeReference;&#xA;    const rt = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;    const label = isAttr&#xA;        ? e.getName()&#xA;        : e.getName() + &quot;(&quot; + e.getChildren(&quot;Parameter&quot;).map(p =&gt; p.getName() + &quot;: &quot; + (p.typeReference?.display ?? &quot;&quot;)).join(&quot;, &quot;) + &quot;)&quot; + (e.specialization === &quot;Operation&quot; ? &quot;: &quot; + (rt || &quot;void&quot;) : &quot;&quot;);&#xA;    const t = isAttr ? rt : &quot;&quot;;&#xA;    return Math.max(m, Math.ceil(label.length * 6.5) + (t ? Math.ceil(t.length * 6.6) + 20 : 0) + 12);&#xA;}, 0);&#xA;const label = (element.getStereotype(&quot;Http Service Settings&quot;)?.getProperty(&quot;Route&quot;)?.value ?? &quot;&quot;).trim();&#xA;const row2 = (Math.ceil((element.specialization.length + 2) * 6.6) + 4) + (label ? 6 + Math.ceil(label.length * 6.6) + 4 + 28 : 0);&#xA;return `${Math.max(w - 74, Math.min(380, Math.max(Math.ceil(element.getName().length * 7.4) + 28, rw, row2)))}`;" height="17" />
-                <position x="${x + 46}" y="${y + 4}" />
+                <style>return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 700; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: ${theme.isDark ? "#e6edf3" : "#0f172a"};`;</style>
+                <size width="let n = 0;&#xA;try { n = element.getStereotypes().length; } catch (e) { }&#xA;const gutter = 28 + n * 18;&#xA;const want = Math.min(320, Math.ceil((element.getName() || &quot;&quot;).length * 7.4) + 10);&#xA;return `${Math.max(w - 54 - gutter, want + gutter, 24)}`;" height="17" />
+                <position x="${x + 54}" y="${y + 24}" />
               </drawText>
               <drawText>
                 <text>return "\u00AB" + element.specialization + "\u00BB";</text>
-                <style>const acc = theme.isDark ? "7,182,207" : "7,125,153";
-return `font-size: 10.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 500; text-align: left; white-space: nowrap; line-height: 15px; color: rgba(${acc},0.9);`;</style>
-                <size width="${Math.ceil((element.specialization.length + 2) * 6.6) + 4}" height="15" />
-                <position x="${x + 46}" y="${y + 21}" />
+                <style>const g = theme.isDark ? "#07b6cf" : "#077d99";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
+const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));
+const gr = ch(g).join(",");
+const head = 64;
+return `font-size: 9.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 600; letter-spacing: 0.06em; text-align: left; white-space: nowrap; color: ${sh(g, theme.isDark ? 0.05 : -0.05)};`;</style>
+                <size width="${w - 62}" height="14" />
+                <position x="${x + 54}" y="const hs = element.getStereotype(&quot;Http Settings&quot;);&#xA;const label = ((hs?.getProperty(&quot;Verb&quot;)?.value ?? &quot;&quot;) + &quot; &quot; + (hs?.getProperty(&quot;Route&quot;)?.value ?? &quot;&quot;)).trim();&#xA;// Two px closer to the name when a route line follows, so the three lines are evenly spaced.&#xA;return `${y + (!!label ? 12 : 10)}`;" />
               </drawText>
               <drawSvgResource>
                 <path>service.svg</path>
-                <size width="28" height="28" />
-                <position x="${x + 10}" y="${y + 6}" />
+                <size width="36" height="36" />
+                <position x="${x + 10}" y="const label = (element.getStereotype(&quot;Http Service Settings&quot;)?.getProperty(&quot;Route&quot;)?.value ?? &quot;&quot;).trim();&#xA;return `${y + (!!label ? 17.5 : 7.5)}`;" />
               </drawSvgResource>
             </display>
             <stereotypesVisualSettings>
@@ -480,7 +449,7 @@ return `font-size: 10.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif
             <childElementVisualSettings>
               <childElementVisualSetting type="Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
                 <size width="${parent.w}" height="22" />
-                <position x="${parent.x}" y="const e = parent.element;&#xA;let before = 0;&#xA;for (const t of [&quot;Operation&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;return `${parent.y + 40 + 6 + (before + $index) * 22}`;" />
+                <position x="${parent.x}" y="const e = parent.element;&#xA;let before = 0;&#xA;for (const t of [&quot;Operation&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;return `${parent.y + 64 + (before + $index) * 22}`;" />
                 <anchorPointsFunction>return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];</anchorPointsFunction>
                 <anchorSegmentsFunction>const points = (() =&gt; {
 return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];
@@ -493,32 +462,20 @@ for (const t of ["Operation"]) {
     if (t === element.specialization) break;
     before += e.getChildren(t).length;
 }
-return (before + $index) % 2 === 1;</condition>
-                    <path>return `M${x + 8},${y + 1} h${w - 16} a3,3 0 0 1 3,3 v14 a3,3 0 0 1 -3,3 h-${w - 16} a3,3 0 0 1 -3,-3 v-14 a3,3 0 0 1 3,-3 z`;</path>
-                    <lineColor>return "none";</lineColor>
-                    <fillColor>return theme.isDark ? "rgba(255,255,255,0.035)" : "rgba(15,23,42,0.035)";</fillColor>
-                  </drawPath>
-                  <drawPath>
-                    <condition>const e = parent.element;
-let before = 0;
-for (const t of ["Operation"]) {
-    if (t === element.specialization) break;
-    before += e.getChildren(t).length;
-}
 return $index === 0 &amp;&amp; before &gt; 0;</condition>
-                    <path>return `M${x + 12},${y + 0.5} h${w - 24}`;</path>
+                    <path>return `M${x + 6},${y + 0.5} h${w - 18}`;</path>
                     <lineColor>return theme.isDark ? "rgba(201,209,217,0.14)" : "rgba(51,65,85,0.14)";</lineColor>
                     <lineWidth>1</lineWidth>
                   </drawPath>
                   <drawText>
-                    <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px; color: ${theme.isDark ? "#c9d1d9" : "#334155"};`;</style>
-                    <size width="${Math.max(w - 58, 24)}" height="18" />
-                    <position x="${x + 46}" y="${y + 2}" />
+                    <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px;`;</style>
+                    <size width="${Math.max(w - 40, 24)}" height="18" />
+                    <position x="${x + 28}" y="${y + 2}" />
                   </drawText>
                   <drawSvgResource>
                     <path>method.svg</path>
                     <size width="16" height="16" />
-                    <position x="${x + 16}" y="${y + 3}" />
+                    <position x="${x + 6}" y="${y + 3}" />
                   </drawSvgResource>
                 </display>
                 <stereotypesVisualSettings>
@@ -543,73 +500,41 @@ return [
             <anchorSpread>even</anchorSpread>
             <display>
               <drawPath>
-                <path>return `M${x + 6},${y - 1.5} h${w - 12} a7.5,7.5 0 0 1 7.5,7.5 v${h - 12} a7.5,7.5 0 0 1 -7.5,7.5 h-${w - 12} a7.5,7.5 0 0 1 -7.5,-7.5 v-${h - 12} a7.5,7.5 0 0 1 7.5,-7.5 z`;</path>
-                <lineColor>const acc = theme.isDark ? "232,104,109" : "189,32,37";
-return `rgba(${acc},${theme.isDark ? 0.14 : 0.12})`;</lineColor>
-                <lineWidth>3</lineWidth>
-                <fillColor>return "none";</fillColor>
-              </drawPath>
-              <drawPath>
                 <path>return `M${x + 6},${y} h${w - 12} a6,6 0 0 1 6,6 v${h - 12} a6,6 0 0 1 -6,6 h-${w - 12} a6,6 0 0 1 -6,-6 v-${h - 12} a6,6 0 0 1 6,-6 z`;</path>
                 <lineColor>return "none";</lineColor>
-                <fillColor>return theme.isDark ? "#0d1117" : "#ffffff";</fillColor>
+                <fillColor>return "none";</fillColor>
               </drawPath>
               <drawPath>
-                <path>return `M${x + 6},${y} a6,6 0 0 0 -6,6 v${h - 12} a6,6 0 0 0 6,6 v-${h} z`;</path>
+                <path>const gy = 7.5;
+const cx = x + 28, cy = y + gy + 18, r = 23;
+return `M${cx - r},${cy} a${r},${r} 0 1 0 ${2 * r},0 a${r},${r} 0 1 0 -${2 * r},0 z`;</path>
                 <lineColor>return "none";</lineColor>
-                <fillColor>const acc = theme.isDark ? "232,104,109" : "189,32,37"; return `rgb(${acc})`;</fillColor>
+                <fillColor>const g = theme.isDark ? "#e8686d" : "#bd2025";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+return `rgba(${ch(g).join(",")},${theme.isDark ? 0.18 : 0.14})`;</fillColor>
               </drawPath>
-              <drawPath>
-                <condition>const base = 40;
-const kids = ["Enum-Literal"].some(t =&gt; element.getChildren(t).length &gt; 0);
-return kids &amp;&amp; h &gt; base + 2;</condition>
-                <path>const base = 40;
-return `M${x},${y + base} h${w}`;</path>
-                <lineColor>return theme.isDark ? "rgba(201,209,217,0.14)" : "rgba(51,65,85,0.14)";</lineColor>
-                <lineWidth>1</lineWidth>
-              </drawPath>
-              <drawPath>
-                <condition>return !element.isReference();</condition>
-                <path>return `M${x + 6},${y} h${w - 12} a6,6 0 0 1 6,6 v${h - 12} a6,6 0 0 1 -6,6 h-${w - 12} a6,6 0 0 1 -6,-6 v-${h - 12} a6,6 0 0 1 6,-6 z`;</path>
-                <lineColor>const acc = theme.isDark ? "232,104,109" : "189,32,37";
-return `rgba(${acc},${theme.isDark ? 0.5 : 0.55})`;</lineColor>
-                <lineWidth>1</lineWidth>
-                <fillColor>return "none";</fillColor>
-              </drawPath>
-              <drawPath>
-                <condition>return element.isReference();</condition>
-                <path>return `M${x + 6},${y} h${w - 12} a6,6 0 0 1 6,6 v${h - 12} a6,6 0 0 1 -6,6 h-${w - 12} a6,6 0 0 1 -6,-6 v-${h - 12} a6,6 0 0 1 6,-6 z`;</path>
-                <lineColor>const acc = theme.isDark ? "232,104,109" : "189,32,37";
-return `rgba(${acc},${theme.isDark ? 0.5 : 0.55})`;</lineColor>
-                <lineWidth>1</lineWidth>
-                <lineDashArray>return "5,4";</lineDashArray>
-                <fillColor>return "none";</fillColor>
-              </drawPath>
-              <drawText>
-                <condition>return false;</condition>
-                <text>return "\u00A0";</text>
-                <style>const acc = theme.isDark ? "232,104,109" : "189,32,37";
-return `display: block; height: 100%; border-top-left-radius: 5px; border-top-right-radius: 5px; background: radial-gradient(ellipse 60% 120% at 0 0, rgba(${acc},${theme.isDark ? 0.13 : 0.14}), rgba(${acc},0) 100%); -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent);`;</style>
-                <size width="${w - 2}" height="35" />
-                <position x="${x + 1}" y="${y + 1}" />
-              </drawText>
               <drawText>
                 <text>return getName();</text>
-                <style>return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 600; text-align: left; white-space: inherit; color: ${element.isReference() ? (theme.isDark ? "#8b949e" : "#64748b") : (theme.isDark ? "#e6edf3" : "#0f172a")};`;</style>
-                <size width="const rw = [&quot;Enum-Literal&quot;].flatMap(t =&gt; element.getChildren(t)).reduce((m, e) =&gt; {&#xA;    return Math.max(m, Math.ceil(e.getName().length * 6.5) + 28 + 12);&#xA;}, 0);&#xA;return `${Math.max(w - 74, Math.min(380, Math.max(Math.ceil(element.getName().length * 7.4) + 28, rw)))}`;" height="17" />
-                <position x="${x + 46}" y="${y + 4}" />
+                <style>return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 700; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: ${theme.isDark ? "#e6edf3" : "#0f172a"};`;</style>
+                <size width="let n = 0;&#xA;try { n = element.getStereotypes().length; } catch (e) { }&#xA;const gutter = 28 + n * 18;&#xA;const want = Math.min(320, Math.ceil((element.getName() || &quot;&quot;).length * 7.4) + 10);&#xA;return `${Math.max(w - 54 - gutter, want + gutter, 24)}`;" height="17" />
+                <position x="${x + 54}" y="${y + 24}" />
               </drawText>
               <drawText>
                 <text>return "\u00AB" + element.specialization + "\u00BB";</text>
-                <style>const acc = theme.isDark ? "232,104,109" : "189,32,37";
-return `font-size: 10.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 500; text-align: left; white-space: nowrap; line-height: 15px; color: rgba(${acc},0.9);`;</style>
-                <size width="${Math.ceil((element.specialization.length + 2) * 6.6) + 4}" height="15" />
-                <position x="${x + 46}" y="${y + 21}" />
+                <style>const g = theme.isDark ? "#e8686d" : "#bd2025";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
+const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));
+const gr = ch(g).join(",");
+const head = 54;
+return `font-size: 9.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 600; letter-spacing: 0.06em; text-align: left; white-space: nowrap; color: ${sh(g, theme.isDark ? 0.05 : -0.05)};`;</style>
+                <size width="${w - 62}" height="14" />
+                <position x="${x + 54}" y="${y + 10}" />
               </drawText>
               <drawSvgResource>
                 <path>enum.svg</path>
-                <size width="28" height="28" />
-                <position x="${x + 10}" y="${y + 6}" />
+                <size width="36" height="36" />
+                <position x="${x + 10}" y="${y + 7.5}" />
               </drawSvgResource>
             </display>
             <stereotypesVisualSettings>
@@ -620,8 +545,8 @@ return `font-size: 10.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif
             <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
             <childElementVisualSettings>
               <childElementVisualSetting type="Enum-Literal" typeId="4215f417-25d2-4509-9309-5076a1452eaa">
-                <size width="${parent.w}" height="22" />
-                <position x="${parent.x}" y="const e = parent.element;&#xA;let before = 0;&#xA;for (const t of [&quot;Enum-Literal&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;return `${parent.y + 40 + 6 + (before + $index) * 22}`;" />
+                <size width="${parent.w}" height="18" />
+                <position x="${parent.x}" y="const e = parent.element;&#xA;let before = 0;&#xA;for (const t of [&quot;Enum-Literal&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;return `${parent.y + 54 + (before + $index) * 18}`;" />
                 <anchorPointsFunction>return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];</anchorPointsFunction>
                 <anchorSegmentsFunction>const points = (() =&gt; {
 return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];
@@ -634,39 +559,27 @@ for (const t of ["Enum-Literal"]) {
     if (t === element.specialization) break;
     before += e.getChildren(t).length;
 }
-return (before + $index) % 2 === 1;</condition>
-                    <path>return `M${x + 8},${y + 1} h${w - 16} a3,3 0 0 1 3,3 v14 a3,3 0 0 1 -3,3 h-${w - 16} a3,3 0 0 1 -3,-3 v-14 a3,3 0 0 1 3,-3 z`;</path>
-                    <lineColor>return "none";</lineColor>
-                    <fillColor>return theme.isDark ? "rgba(255,255,255,0.035)" : "rgba(15,23,42,0.035)";</fillColor>
-                  </drawPath>
-                  <drawPath>
-                    <condition>const e = parent.element;
-let before = 0;
-for (const t of ["Enum-Literal"]) {
-    if (t === element.specialization) break;
-    before += e.getChildren(t).length;
-}
 return $index === 0 &amp;&amp; before &gt; 0;</condition>
-                    <path>return `M${x + 12},${y + 0.5} h${w - 24}`;</path>
+                    <path>return `M${x + 6},${y + 0.5} h${w - 18}`;</path>
                     <lineColor>return theme.isDark ? "rgba(201,209,217,0.14)" : "rgba(51,65,85,0.14)";</lineColor>
                     <lineWidth>1</lineWidth>
                   </drawPath>
                   <drawText>
-                    <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px; color: ${theme.isDark ? "#c9d1d9" : "#334155"};`;</style>
-                    <size width="${Math.max(w - 58, 24)}" height="18" />
-                    <position x="${x + 46}" y="${y + 2}" />
+                    <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 16px; color: ${theme.isDark ? "#c9d1d9" : "#334155"};`;</style>
+                    <size width="${Math.max(w - 38, 24)}" height="16" />
+                    <position x="${x + 26}" y="${y + 1}" />
                   </drawText>
                   <drawSvgResource>
                     <path>enum-literal.svg</path>
-                    <size width="16" height="16" />
-                    <position x="${x + 16}" y="${y + 3}" />
+                    <size width="14" height="14" />
+                    <position x="${x + 6}" y="${y + 2}" />
                   </drawSvgResource>
                 </display>
                 <stereotypesVisualSettings>
-                  <size width="${w}" height="18" />
-                  <position x="${x}" y="${y + 2}" />
+                  <size width="${w}" height="16" />
+                  <position x="${x}" y="${y + 1}" />
                 </stereotypesVisualSettings>
-                <defaultSize width="${parent.w}" height="22" />
+                <defaultSize width="${parent.w}" height="18" />
                 <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
                 <childElementVisualSettings />
               </childElementVisualSetting>
@@ -1042,7 +955,7 @@ return false;</isOptionVisibleFunction>
         </mappingSetting>
       </mappingSettings>
       <visualSettings type="DTO" typeId="fee0edca-4aa0-4f77-a524-6bbd84e78734">
-        <size width="${w}" height="120" />
+        <size width="${w}" height="62" />
         <position x="${x}" y="${y}" />
         <anchorSegmentsFunction>const d = getDimensions(), r = 8;
 return [
@@ -1053,123 +966,67 @@ return [
         <anchorSpread>even</anchorSpread>
         <display>
           <drawPath>
-            <path>return `M${x + 6},${y - 1.5} h${w - 12} a7.5,7.5 0 0 1 7.5,7.5 v${h - 12} a7.5,7.5 0 0 1 -7.5,7.5 h-${w - 12} a7.5,7.5 0 0 1 -7.5,-7.5 v-${h - 12} a7.5,7.5 0 0 1 7.5,-7.5 z`;</path>
-            <lineColor>const acc = theme.isDark ? "211,185,151" : "136,108,74";
-return `rgba(${acc},${theme.isDark ? 0.14 : 0.12})`;</lineColor>
-            <lineWidth>3</lineWidth>
-            <fillColor>return "none";</fillColor>
-          </drawPath>
-          <drawPath>
             <path>return `M${x + 6},${y} h${w - 12} a6,6 0 0 1 6,6 v${h - 12} a6,6 0 0 1 -6,6 h-${w - 12} a6,6 0 0 1 -6,-6 v-${h - 12} a6,6 0 0 1 6,-6 z`;</path>
             <lineColor>return "none";</lineColor>
-            <fillColor>return theme.isDark ? "#0d1117" : "#ffffff";</fillColor>
+            <fillColor>return "none";</fillColor>
           </drawPath>
           <drawPath>
-            <path>return `M${x + 6},${y} a6,6 0 0 0 -6,6 v${h - 12} a6,6 0 0 0 6,6 v-${h} z`;</path>
+            <path>const gy = 7.5;
+const cx = x + 28, cy = y + gy + 18, r = 23;
+return `M${cx - r},${cy} a${r},${r} 0 1 0 ${2 * r},0 a${r},${r} 0 1 0 -${2 * r},0 z`;</path>
             <lineColor>return "none";</lineColor>
-            <fillColor>const acc = theme.isDark ? "211,185,151" : "136,108,74"; return `rgb(${acc})`;</fillColor>
+            <fillColor>const g = theme.isDark ? "#d3b997" : "#886c4a";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+return `rgba(${ch(g).join(",")},${theme.isDark ? 0.18 : 0.14})`;</fillColor>
           </drawPath>
-          <drawPath>
-            <condition>const base = 40;
-const kids = ["DTO-Field"].some(t =&gt; element.getChildren(t).length &gt; 0);
-return kids &amp;&amp; h &gt; base + 2;</condition>
-            <path>const base = 40;
-return `M${x},${y + base} h${w}`;</path>
-            <lineColor>return theme.isDark ? "rgba(201,209,217,0.14)" : "rgba(51,65,85,0.14)";</lineColor>
-            <lineWidth>1</lineWidth>
-          </drawPath>
-          <drawPath>
-            <condition>return !element.isReference();</condition>
-            <path>return `M${x + 6},${y} h${w - 12} a6,6 0 0 1 6,6 v${h - 12} a6,6 0 0 1 -6,6 h-${w - 12} a6,6 0 0 1 -6,-6 v-${h - 12} a6,6 0 0 1 6,-6 z`;</path>
-            <lineColor>const acc = theme.isDark ? "211,185,151" : "136,108,74";
-return `rgba(${acc},${theme.isDark ? 0.5 : 0.55})`;</lineColor>
-            <lineWidth>1</lineWidth>
-            <fillColor>return "none";</fillColor>
-          </drawPath>
-          <drawPath>
-            <condition>return element.isReference();</condition>
-            <path>return `M${x + 6},${y} h${w - 12} a6,6 0 0 1 6,6 v${h - 12} a6,6 0 0 1 -6,6 h-${w - 12} a6,6 0 0 1 -6,-6 v-${h - 12} a6,6 0 0 1 6,-6 z`;</path>
-            <lineColor>const acc = theme.isDark ? "211,185,151" : "136,108,74";
-return `rgba(${acc},${theme.isDark ? 0.5 : 0.55})`;</lineColor>
-            <lineWidth>1</lineWidth>
-            <lineDashArray>return "5,4";</lineDashArray>
-            <fillColor>return "none";</fillColor>
-          </drawPath>
-          <drawText>
-            <condition>return false;</condition>
-            <text>return "\u00A0";</text>
-            <style>const acc = theme.isDark ? "211,185,151" : "136,108,74";
-return `display: block; height: 100%; border-top-left-radius: 5px; border-top-right-radius: 5px; background: radial-gradient(ellipse 60% 120% at 0 0, rgba(${acc},${theme.isDark ? 0.13 : 0.14}), rgba(${acc},0) 100%); -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent);`;</style>
-            <size width="${w - 2}" height="35" />
-            <position x="${x + 1}" y="${y + 1}" />
-          </drawText>
           <drawText>
             <text>return getName();</text>
-            <style>return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 600; text-align: left; white-space: inherit; color: ${element.isReference() ? (theme.isDark ? "#8b949e" : "#64748b") : (theme.isDark ? "#e6edf3" : "#0f172a")};`;</style>
-            <size width="const rw = [&quot;DTO-Field&quot;].flatMap(t =&gt; element.getChildren(t)).reduce((m, e) =&gt; {&#xA;    const isAttr = [&quot;DTO-Field&quot;].indexOf(e.specialization) &gt;= 0;&#xA;    const tr = e.typeReference;&#xA;    const rt = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;    const label = isAttr&#xA;        ? e.getName()&#xA;        : e.getName() + &quot;(&quot; + e.getChildren(&quot;Parameter&quot;).map(p =&gt; p.getName() + &quot;: &quot; + (p.typeReference?.display ?? &quot;&quot;)).join(&quot;, &quot;) + &quot;)&quot; + (e.specialization === &quot;Operation&quot; ? &quot;: &quot; + (rt || &quot;void&quot;) : &quot;&quot;);&#xA;    const t = isAttr ? rt : &quot;&quot;;&#xA;    return Math.max(m, Math.ceil(label.length * 6.5) + (t ? Math.ceil(t.length * 6.6) + 20 : 0) + 12);&#xA;}, 0);&#xA;return `${Math.max(w - 74, Math.min(380, Math.max(Math.ceil(element.getName().length * 7.4) + 28, rw)))}`;" height="17" />
-            <position x="${x + 46}" y="${y + 4}" />
+            <style>return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 700; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: ${theme.isDark ? "#e6edf3" : "#0f172a"};`;</style>
+            <size width="let n = 0;&#xA;try { n = element.getStereotypes().length; } catch (e) { }&#xA;const gutter = 28 + n * 18;&#xA;const want = Math.min(320, Math.ceil((element.getName() || &quot;&quot;).length * 7.4) + 10);&#xA;return `${Math.max(w - 54 - gutter, want + gutter, 24)}`;" height="17" />
+            <position x="${x + 54}" y="${y + 24}" />
           </drawText>
           <drawText>
             <text>return "\u00AB" + element.specialization + "\u00BB";</text>
-            <style>const acc = theme.isDark ? "211,185,151" : "136,108,74";
-return `font-size: 10.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 500; text-align: left; white-space: nowrap; line-height: 15px; color: rgba(${acc},0.9);`;</style>
-            <size width="${Math.ceil((element.specialization.length + 2) * 6.6) + 4}" height="15" />
-            <position x="${x + 46}" y="${y + 21}" />
+            <style>const g = theme.isDark ? "#d3b997" : "#886c4a";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
+const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));
+const gr = ch(g).join(",");
+const head = 54;
+return `font-size: 9.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 600; letter-spacing: 0.06em; text-align: left; white-space: nowrap; color: ${sh(g, theme.isDark ? 0.05 : -0.05)};`;</style>
+            <size width="${w - 62}" height="14" />
+            <position x="${x + 54}" y="${y + 10}" />
           </drawText>
           <drawSvgResource>
             <path>dto.svg</path>
-            <size width="28" height="28" />
-            <position x="${x + 10}" y="${y + 6}" />
+            <size width="36" height="36" />
+            <position x="${x + 10}" y="${y + 7.5}" />
           </drawSvgResource>
         </display>
         <stereotypesVisualSettings>
           <size width="${w - 4}" height="18" />
           <position x="${x}" y="${y + 11}" />
         </stereotypesVisualSettings>
-        <defaultSize width="${x}" height="120" />
+        <defaultSize width="${x}" height="62" />
         <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
         <childElementVisualSettings>
           <childElementVisualSetting type="DTO-Field" typeId="7baed1fd-469b-4980-8fd9-4cefb8331eb2">
             <size width="${parent.w}" height="22" />
-            <position x="${parent.x}" y="const e = parent.element;&#xA;let before = 0;&#xA;for (const t of [&quot;DTO-Field&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;return `${parent.y + 40 + 6 + (before + $index) * 22}`;" />
+            <position x="${parent.x}" y="const e = parent.element;&#xA;let before = 0;&#xA;for (const t of [&quot;DTO-Field&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;return `${parent.y + 54 + (before + $index) * 22}`;" />
             <anchorPointsFunction>return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];</anchorPointsFunction>
             <anchorSegmentsFunction>const points = (() =&gt; {
 return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];
 })(); return points?.map(p =&gt; [p, p]);</anchorSegmentsFunction>
             <display>
-              <drawPath>
-                <condition>const e = parent.element;
-let before = 0;
-for (const t of ["DTO-Field"]) {
-    if (t === element.specialization) break;
-    before += e.getChildren(t).length;
-}
-return (before + $index) % 2 === 1;</condition>
-                <path>return `M${x + 8},${y + 1} h${w - 16} a3,3 0 0 1 3,3 v14 a3,3 0 0 1 -3,3 h-${w - 16} a3,3 0 0 1 -3,-3 v-14 a3,3 0 0 1 3,-3 z`;</path>
-                <lineColor>return "none";</lineColor>
-                <fillColor>return theme.isDark ? "rgba(255,255,255,0.035)" : "rgba(15,23,42,0.035)";</fillColor>
-              </drawPath>
-              <drawPath>
-                <condition>const e = parent.element;
-let before = 0;
-for (const t of ["DTO-Field"]) {
-    if (t === element.specialization) break;
-    before += e.getChildren(t).length;
-}
-return $index === 0 &amp;&amp; before &gt; 0;</condition>
-                <path>return `M${x + 12},${y + 0.5} h${w - 24}`;</path>
-                <lineColor>return theme.isDark ? "rgba(201,209,217,0.14)" : "rgba(51,65,85,0.14)";</lineColor>
-                <lineWidth>1</lineWidth>
-              </drawPath>
               <drawText>
-                <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px; color: ${theme.isDark ? "#c9d1d9" : "#334155"};`;</style>
-                <size width="${Math.max(w - 58, 24)}" height="18" />
-                <position x="${x + 46}" y="${y + 2}" />
+                <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px;`;</style>
+                <size width="${Math.max(w - 40, 24)}" height="18" />
+                <position x="${x + 28}" y="${y + 2}" />
               </drawText>
               <drawSvgResource>
                 <path>field.svg</path>
                 <size width="16" height="16" />
-                <position x="${x + 16}" y="${y + 3}" />
+                <position x="${x + 6}" y="${y + 3}" />
               </drawSvgResource>
             </display>
             <stereotypesVisualSettings>
@@ -1295,7 +1152,8 @@ if (otherAttributes.some(x =&gt; x.getName() == getName())) {
         return "typeref";
     }
 }
-const result = [{ text: `${ getName() }${ genericTypes }(` }];
+const result = [{ text: `${ getName() }${ genericTypes }`, cssClass: 'function' }];
+result.push({ text: '(' });
 result.push(...getChildren("Parameter")
     .map(x =&gt; [
         { text: `${ x.name }`, cssClass: "muted", targetId: x.id },
@@ -1700,7 +1558,6 @@ await diagram.enableEditing();</script>
       </targetEnd>
       <visualSettings>
         <lineType>Elbow-Connector</lineType>
-        <lineColor>return '#94a3b8';</lineColor>
         <lineDashArray>return "2,4";</lineDashArray>
         <sourceEnd />
         <targetEnd />
@@ -1753,12 +1610,10 @@ return result;
       </targetEnd>
       <visualSettings>
         <lineType>Elbow-Connector</lineType>
-        <lineColor>return '#ad9271';</lineColor>
         <sourceEnd />
         <targetEnd>
           <pointIndicator>
             <fillColor>return '#ffffff';</fillColor>
-            <lineColor>return '#ad9271';</lineColor>
             <path>return `l 7 10 l -14 0 Z`;</path>
           </pointIndicator>
         </targetEnd>

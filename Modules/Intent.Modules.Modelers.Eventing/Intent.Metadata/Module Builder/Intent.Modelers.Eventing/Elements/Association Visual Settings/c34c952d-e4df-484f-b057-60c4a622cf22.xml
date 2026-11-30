@@ -31,6 +31,7 @@
         <property name="f248a382-66c9-4107-aa92-5ee83dd3d08c" display="Line Width" isActive="true" />
         <property name="93499f0b-8590-42ea-bdbf-e943597e8e1e" display="Line Dash Array" value="return &quot;3,7&quot;;" isActive="true" />
         <property name="85aa1be2-62f1-45d1-84d0-acb5bb5d1752" display="Reverse Flow Direction" value="false" isActive="true" />
+        <property name="c8942d71-4073-4e7d-aec4-65d5ac91d6ed" display="Hide Label" value="false" isActive="true" />
       </properties>
     </stereotype>
   </stereotypes>

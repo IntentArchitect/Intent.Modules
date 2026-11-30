@@ -308,3 +308,5 @@ ModelManifest.xml
 /.*/*/guidance-precedence*.md
 /.*/*/model-is-source-of-truth*.md
 /.*/*/spec-sync*.md
+
+.kiro/settings/mcp.json

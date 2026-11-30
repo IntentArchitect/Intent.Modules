@@ -72,60 +72,6 @@
       <metadata />
       <childElements />
     </childElement>
-    <childElement id="d3c27a09-e798-4876-a1f5-483f3d347ee6" type="Path Draw Settings" typeId="ac56c1f1-b259-4de8-acc9-ce0030ad4f99">
-      <name>Aggregate Rim</name>
-      <display>[draw path]: Aggregate Rim</display>
-      <isAbstract>false</isAbstract>
-      <genericTypes />
-      <isMapped>false</isMapped>
-      <parentFolderId>b3668b13-7c9a-4a2b-81fd-877c387dd1cf</parentFolderId>
-      <packageId>6572b98d-5e13-4d4b-9ffc-820057da974e</packageId>
-      <packageName>Intent.Modelers.Domain</packageName>
-      <stereotypes>
-        <stereotype stereotypeDefinitionId="a82e406f-efc6-4d9c-86ea-6c28d9509da4" name="Path Settings">
-          <addedByDefault>true</addedByDefault>
-          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
-          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
-          <properties>
-            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="return `M${x - 3},${y - 3} h${w + 6} v${h + 6} h-${w + 6} z`;" isActive="true" />
-            <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" value="const isAggregateRoot = !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;return isAggregateRoot;" isActive="true" />
-            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="const acc = theme.isDark ? &quot;9,196,255&quot; : &quot;0,112,192&quot;;&#xA;return `rgba(${acc},${theme.isDark ? 0.16 : 0.14})`;" isActive="true" />
-            <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" value="3" isActive="true" />
-            <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" isActive="true" />
-            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="return &quot;none&quot;;" isActive="true" />
-          </properties>
-        </stereotype>
-      </stereotypes>
-      <metadata />
-      <childElements />
-    </childElement>
-    <childElement id="faecb7a4-ae76-4319-ba05-0d3bee5bba21" type="Path Draw Settings" typeId="ac56c1f1-b259-4de8-acc9-ce0030ad4f99">
-      <name>Outer Rim</name>
-      <display>[draw path]: Outer Rim</display>
-      <isAbstract>false</isAbstract>
-      <genericTypes />
-      <isMapped>false</isMapped>
-      <parentFolderId>b3668b13-7c9a-4a2b-81fd-877c387dd1cf</parentFolderId>
-      <packageId>6572b98d-5e13-4d4b-9ffc-820057da974e</packageId>
-      <packageName>Intent.Modelers.Domain</packageName>
-      <stereotypes>
-        <stereotype stereotypeDefinitionId="a82e406f-efc6-4d9c-86ea-6c28d9509da4" name="Path Settings">
-          <addedByDefault>true</addedByDefault>
-          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
-          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
-          <properties>
-            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="return `M${x - 1.5},${y - 1.5} h${w + 3} v${h + 3} h-${w + 3} z`;" isActive="true" />
-            <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" isActive="true" />
-            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="const isAggregateRoot = !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const acc = theme.isDark ? &quot;9,196,255&quot; : &quot;0,112,192&quot;;&#xA;const a = isAggregateRoot ? (theme.isDark ? 0.34 : 0.3) : (theme.isDark ? 0.14 : 0.12);&#xA;return `rgba(${acc},${a})`;" isActive="true" />
-            <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" value="3" isActive="true" />
-            <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" isActive="true" />
-            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="return &quot;none&quot;;" isActive="true" />
-          </properties>
-        </stereotype>
-      </stereotypes>
-      <metadata />
-      <childElements />
-    </childElement>
     <childElement id="acf423f1-88bc-45ad-bc61-92c772e25ce4" type="Path Draw Settings" typeId="ac56c1f1-b259-4de8-acc9-ce0030ad4f99">
       <name>Body</name>
       <display>[draw path]: Body</display>
@@ -141,12 +87,12 @@
           <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
           <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
           <properties>
-            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="return `M${x},${y} h${w} v${h} h-${w} z`;" isActive="true" />
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const __dm = element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;;&#xA;const __root = !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const __h = ((__m, __hd) =&gt; { if (__m === &quot;All&quot; &amp;&amp; !(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;)) { return h; } const __n = [&quot;Attribute&quot;, &quot;Class Constructor&quot;, &quot;Operation&quot;].flatMap(t =&gt; element.getChildren(t)).filter(__k =&gt; (!((&quot;,&quot; + (__k.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + __k.id + &quot;,&quot;)) &amp;&amp; (__m === &quot;All&quot; || (__m === &quot;Connectable&quot; ? (__k.specialization === &quot;Operation&quot; || __k.specialization === &quot;Class Constructor&quot;) : __m === &quot;Connected&quot; &amp;&amp; __k.getAssociations().length &gt; 0)))).length; return Math.min(h, __n &gt; 0 ? __hd + 6 + __n * 22 + 14 : __hd); })(__dm, 44);&#xA;const __D = (!element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable)) ? 2 : 1;&#xA;const __i = __D / 2, __r = 6 - __i;&#xA;return `M${x + __i + __r},${y + __i} h${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${__h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${__h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`;" isActive="true" />
             <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" isActive="true" />
             <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="return &quot;none&quot;;" isActive="true" />
             <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" isActive="true" />
             <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" isActive="true" />
-            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="return theme.isDark ? &quot;#0d1117&quot; : &quot;#ffffff&quot;;" isActive="true" />
+            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="const root = !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const base = theme.isDark ? (root ? &quot;#23354d&quot; : &quot;#1e2a38&quot;) : (root ? &quot;#dbe8f8&quot; : &quot;#edf4fb&quot;);&#xA;const glyph = theme.isDark ? &quot;#64ccef&quot; : &quot;#2f9ec4&quot;;&#xA;const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));&#xA;const hx = n =&gt; &quot;#&quot; + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,&quot;0&quot;)).join(&quot;&quot;);&#xA;const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));&#xA;const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));&#xA;const hdr = 44;&#xA;const rail = root ? 10 : 6;&#xA;return base;" isActive="true" />
           </properties>
         </stereotype>
       </stereotypes>
@@ -168,12 +114,12 @@
           <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
           <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
           <properties>
-            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const base = 40;&#xA;const hdr = Math.min(base, h);&#xA;return `M${x},${y} h${w} v${hdr} h-${w} z`;" isActive="true" />
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const __dm = element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;;&#xA;const __root = !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const __h = ((__m, __hd) =&gt; { if (__m === &quot;All&quot; &amp;&amp; !(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;)) { return h; } const __n = [&quot;Attribute&quot;, &quot;Class Constructor&quot;, &quot;Operation&quot;].flatMap(t =&gt; element.getChildren(t)).filter(__k =&gt; (!((&quot;,&quot; + (__k.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + __k.id + &quot;,&quot;)) &amp;&amp; (__m === &quot;All&quot; || (__m === &quot;Connectable&quot; ? (__k.specialization === &quot;Operation&quot; || __k.specialization === &quot;Class Constructor&quot;) : __m === &quot;Connected&quot; &amp;&amp; __k.getAssociations().length &gt; 0)))).length; return Math.min(h, __n &gt; 0 ? __hd + 6 + __n * 22 + 14 : __hd); })(__dm, 44);&#xA;const root = !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const base = theme.isDark ? (root ? &quot;#23354d&quot; : &quot;#1e2a38&quot;) : (root ? &quot;#dbe8f8&quot; : &quot;#edf4fb&quot;);&#xA;const glyph = theme.isDark ? &quot;#64ccef&quot; : &quot;#2f9ec4&quot;;&#xA;const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));&#xA;const hx = n =&gt; &quot;#&quot; + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,&quot;0&quot;)).join(&quot;&quot;);&#xA;const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));&#xA;const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));&#xA;const hdr = 44;&#xA;const rail = root ? 10 : 6;&#xA;const __D = (!element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable)) ? 2 : 1;&#xA;const __bh = Math.min(hdr, __h);&#xA;// Inset by the rim. Rounded top corners; when the card is collapsed to its header the band is the whole card.&#xA;if (__bh &gt;= __h) { const __i = __D, __r = 6 - __i;&#xA;return `M${x + __i + __r},${y + __i} h${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${__h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${__h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`; }&#xA;const __r = 6 - __D;&#xA;return `M${x + __D},${y + __D + __r} a${__r},${__r} 0 0 1 ${__r},-${__r} h${w - 2 * __D - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${__bh - __D - __r} h-${w - 2 * __D} z`;" isActive="true" />
             <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" isActive="true" />
             <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="return &quot;none&quot;;" isActive="true" />
             <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" isActive="true" />
             <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" isActive="true" />
-            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="const acc = theme.isDark ? &quot;9,196,255&quot; : &quot;0,112,192&quot;; return `rgba(${acc},${theme.isDark ? 0.16 : 0.18})`;" isActive="true" />
+            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="const root = !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const base = theme.isDark ? (root ? &quot;#23354d&quot; : &quot;#1e2a38&quot;) : (root ? &quot;#dbe8f8&quot; : &quot;#edf4fb&quot;);&#xA;const glyph = theme.isDark ? &quot;#64ccef&quot; : &quot;#2f9ec4&quot;;&#xA;const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));&#xA;const hx = n =&gt; &quot;#&quot; + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,&quot;0&quot;)).join(&quot;&quot;);&#xA;const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));&#xA;const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));&#xA;const hdr = 44;&#xA;const rail = root ? 10 : 6;&#xA;// Only an aggregate root's header carries the entity blue; a child entity's header is a grey that keeps a hint of the body's blue.&#xA;return root ? sh(base, theme.isDark ? 0.07 : -0.05) : (theme.isDark ? &quot;#2b313a&quot; : &quot;#e3e8ee&quot;);" isActive="true" />
           </properties>
         </stereotype>
       </stereotypes>
@@ -195,9 +141,9 @@
           <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
           <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
           <properties>
-            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const base = 40;&#xA;return `M${x},${y + base} h${w}`;" isActive="true" />
-            <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" value="const base = 40;&#xA;const kids = [&quot;Attribute&quot;, &quot;Class Constructor&quot;, &quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return kids &amp;&amp; h &gt; base + 2;" isActive="true" />
-            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="const acc = theme.isDark ? &quot;9,196,255&quot; : &quot;0,112,192&quot;;&#xA;return `rgba(${acc},0.3)`;" isActive="true" />
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const root = !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const base = theme.isDark ? (root ? &quot;#23354d&quot; : &quot;#1e2a38&quot;) : (root ? &quot;#dbe8f8&quot; : &quot;#edf4fb&quot;);&#xA;const glyph = theme.isDark ? &quot;#64ccef&quot; : &quot;#2f9ec4&quot;;&#xA;const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));&#xA;const hx = n =&gt; &quot;#&quot; + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,&quot;0&quot;)).join(&quot;&quot;);&#xA;const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));&#xA;const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));&#xA;const hdr = 44;&#xA;const rail = 4;&#xA;const __D = (!element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable)) ? 2 : 1;&#xA;return `M${x + __D + rail},${y + hdr} h${w - 2 * __D - rail}`;" isActive="true" />
+            <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" value="const __dmc = element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;;&#xA;const __rootc = !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const __h = ((__m, __hd) =&gt; { if (__m === &quot;All&quot; &amp;&amp; !(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;)) { return h; } const __n = [&quot;Attribute&quot;, &quot;Class Constructor&quot;, &quot;Operation&quot;].flatMap(t =&gt; element.getChildren(t)).filter(__k =&gt; (!((&quot;,&quot; + (__k.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + __k.id + &quot;,&quot;)) &amp;&amp; (__m === &quot;All&quot; || (__m === &quot;Connectable&quot; ? (__k.specialization === &quot;Operation&quot; || __k.specialization === &quot;Class Constructor&quot;) : __m === &quot;Connected&quot; &amp;&amp; __k.getAssociations().length &gt; 0)))).length; return Math.min(h, __n &gt; 0 ? __hd + 6 + __n * 22 + 14 : __hd); })(__dmc, 44);&#xA;const __dm = element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;;&#xA;if (__dm === &quot;None&quot;) { return false; }&#xA;const root = !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const base = theme.isDark ? (root ? &quot;#23354d&quot; : &quot;#1e2a38&quot;) : (root ? &quot;#dbe8f8&quot; : &quot;#edf4fb&quot;);&#xA;const glyph = theme.isDark ? &quot;#64ccef&quot; : &quot;#2f9ec4&quot;;&#xA;const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));&#xA;const hx = n =&gt; &quot;#&quot; + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,&quot;0&quot;)).join(&quot;&quot;);&#xA;const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));&#xA;const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));&#xA;const hdr = 44;&#xA;const rail = root ? 10 : 6;&#xA;const kids = [&quot;Attribute&quot;, &quot;Class Constructor&quot;, &quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return kids &amp;&amp; __h &gt; hdr + 2;" isActive="true" />
+            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="const root = !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const base = theme.isDark ? (root ? &quot;#23354d&quot; : &quot;#1e2a38&quot;) : (root ? &quot;#dbe8f8&quot; : &quot;#edf4fb&quot;);&#xA;const glyph = theme.isDark ? &quot;#64ccef&quot; : &quot;#2f9ec4&quot;;&#xA;const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));&#xA;const hx = n =&gt; &quot;#&quot; + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,&quot;0&quot;)).join(&quot;&quot;);&#xA;const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));&#xA;const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));&#xA;const hdr = 44;&#xA;const rail = root ? 10 : 6;&#xA;return sh(base, theme.isDark ? 0.30 : -0.24);" isActive="true" />
             <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" value="1" isActive="true" />
             <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" isActive="true" />
             <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" isActive="true" />
@@ -222,10 +168,10 @@
           <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
           <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
           <properties>
-            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="return `M${x},${y} h${w} v${h} h-${w} z`;" isActive="true" />
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const __dm = element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;;&#xA;const __root = !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const __h = ((__m, __hd) =&gt; { if (__m === &quot;All&quot; &amp;&amp; !(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;)) { return h; } const __n = [&quot;Attribute&quot;, &quot;Class Constructor&quot;, &quot;Operation&quot;].flatMap(t =&gt; element.getChildren(t)).filter(__k =&gt; (!((&quot;,&quot; + (__k.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + __k.id + &quot;,&quot;)) &amp;&amp; (__m === &quot;All&quot; || (__m === &quot;Connectable&quot; ? (__k.specialization === &quot;Operation&quot; || __k.specialization === &quot;Class Constructor&quot;) : __m === &quot;Connected&quot; &amp;&amp; __k.getAssociations().length &gt; 0)))).length; return Math.min(h, __n &gt; 0 ? __hd + 6 + __n * 22 + 14 : __hd); })(__dm, 44);&#xA;const __D = (!element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable)) ? 2 : 1;&#xA;const __i = __D / 2, __r = 6 - __i;&#xA;return `M${x + __i + __r},${y + __i} h${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${__h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${__h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`;" isActive="true" />
             <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" value="return !element.isReference();" isActive="true" />
-            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="const acc = theme.isDark ? &quot;9,196,255&quot; : &quot;0,112,192&quot;;&#xA;return `rgba(${acc},${theme.isDark ? 0.5 : 0.55})`;" isActive="true" />
-            <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" value="1" isActive="true" />
+            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="const root = !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const base = theme.isDark ? (root ? &quot;#23354d&quot; : &quot;#1e2a38&quot;) : (root ? &quot;#dbe8f8&quot; : &quot;#edf4fb&quot;);&#xA;const glyph = theme.isDark ? &quot;#64ccef&quot; : &quot;#2f9ec4&quot;;&#xA;const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));&#xA;const hx = n =&gt; &quot;#&quot; + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,&quot;0&quot;)).join(&quot;&quot;);&#xA;const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));&#xA;const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));&#xA;const hdr = 44;&#xA;const rail = root ? 10 : 6;&#xA;return root ? sh(base, theme.isDark ? 0.24 : -0.20) : sh(base, theme.isDark ? 0.16 : -0.13);" isActive="true" />
+            <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" value="const root = !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const base = theme.isDark ? (root ? &quot;#23354d&quot; : &quot;#1e2a38&quot;) : (root ? &quot;#dbe8f8&quot; : &quot;#edf4fb&quot;);&#xA;const glyph = theme.isDark ? &quot;#64ccef&quot; : &quot;#2f9ec4&quot;;&#xA;const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));&#xA;const hx = n =&gt; &quot;#&quot; + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,&quot;0&quot;)).join(&quot;&quot;);&#xA;const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));&#xA;const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));&#xA;const hdr = 44;&#xA;const rail = root ? 10 : 6;&#xA;return root ? 2 : 1;" isActive="true" />
             <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" isActive="true" />
             <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="return &quot;none&quot;;" isActive="true" />
           </properties>
@@ -249,10 +195,10 @@
           <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
           <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
           <properties>
-            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="return `M${x},${y} h${w} v${h} h-${w} z`;" isActive="true" />
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const __dm = element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;;&#xA;const __root = !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const __h = ((__m, __hd) =&gt; { if (__m === &quot;All&quot; &amp;&amp; !(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;)) { return h; } const __n = [&quot;Attribute&quot;, &quot;Class Constructor&quot;, &quot;Operation&quot;].flatMap(t =&gt; element.getChildren(t)).filter(__k =&gt; (!((&quot;,&quot; + (__k.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + __k.id + &quot;,&quot;)) &amp;&amp; (__m === &quot;All&quot; || (__m === &quot;Connectable&quot; ? (__k.specialization === &quot;Operation&quot; || __k.specialization === &quot;Class Constructor&quot;) : __m === &quot;Connected&quot; &amp;&amp; __k.getAssociations().length &gt; 0)))).length; return Math.min(h, __n &gt; 0 ? __hd + 6 + __n * 22 + 14 : __hd); })(__dm, 44);&#xA;const __D = (!element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable)) ? 2 : 1;&#xA;const __i = __D / 2, __r = 6 - __i;&#xA;return `M${x + __i + __r},${y + __i} h${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${__h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${__h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`;" isActive="true" />
             <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" value="return element.isReference();" isActive="true" />
-            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="const acc = theme.isDark ? &quot;9,196,255&quot; : &quot;0,112,192&quot;;&#xA;return `rgba(${acc},${theme.isDark ? 0.5 : 0.55})`;" isActive="true" />
-            <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" value="1" isActive="true" />
+            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="const root = !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const base = theme.isDark ? (root ? &quot;#23354d&quot; : &quot;#1e2a38&quot;) : (root ? &quot;#dbe8f8&quot; : &quot;#edf4fb&quot;);&#xA;const glyph = theme.isDark ? &quot;#64ccef&quot; : &quot;#2f9ec4&quot;;&#xA;const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));&#xA;const hx = n =&gt; &quot;#&quot; + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,&quot;0&quot;)).join(&quot;&quot;);&#xA;const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));&#xA;const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));&#xA;const hdr = 44;&#xA;const rail = root ? 10 : 6;&#xA;return root ? sh(base, theme.isDark ? 0.24 : -0.20) : sh(base, theme.isDark ? 0.16 : -0.13);" isActive="true" />
+            <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" value="const root = !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const base = theme.isDark ? (root ? &quot;#23354d&quot; : &quot;#1e2a38&quot;) : (root ? &quot;#dbe8f8&quot; : &quot;#edf4fb&quot;);&#xA;const glyph = theme.isDark ? &quot;#64ccef&quot; : &quot;#2f9ec4&quot;;&#xA;const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));&#xA;const hx = n =&gt; &quot;#&quot; + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,&quot;0&quot;)).join(&quot;&quot;);&#xA;const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));&#xA;const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));&#xA;const hdr = 44;&#xA;const rail = root ? 10 : 6;&#xA;return root ? 2 : 1;" isActive="true" />
             <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" value="return &quot;5,4&quot;;" isActive="true" />
             <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="return &quot;none&quot;;" isActive="true" />
           </properties>
@@ -285,45 +231,10 @@
           <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
           <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
           <properties>
-            <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="${x + 10}" isActive="true" />
-            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 6}" isActive="true" />
+            <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="${x + 14}" isActive="true" />
+            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 8}" isActive="true" />
             <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="28" isActive="true" />
             <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="28" isActive="true" />
-          </properties>
-        </stereotype>
-      </stereotypes>
-      <metadata />
-      <childElements />
-    </childElement>
-    <childElement id="ed38adeb-a3d1-4ab5-adc7-77a345efa700" type="Text Draw Settings" typeId="0250c934-455b-4bb6-b5d9-077c6e1ce72c">
-      <name>Header Wash</name>
-      <display>[draw text]: Header Wash</display>
-      <isAbstract>false</isAbstract>
-      <genericTypes />
-      <isMapped>false</isMapped>
-      <parentFolderId>b3668b13-7c9a-4a2b-81fd-877c387dd1cf</parentFolderId>
-      <packageId>6572b98d-5e13-4d4b-9ffc-820057da974e</packageId>
-      <packageName>Intent.Modelers.Domain</packageName>
-      <stereotypes>
-        <stereotype stereotypeDefinitionId="1cb12b3c-f000-4331-b3fc-4250a5ced3fa" name="Text Settings">
-          <addedByDefault>true</addedByDefault>
-          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
-          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
-          <properties>
-            <property name="30a84702-a35a-415d-bd8f-66a20d4c858b" display="Text" value="return &quot;\u00A0&quot;;" isActive="true" />
-            <property name="3b7f711f-8a28-42c0-903d-c683a2eea56e" display="Condition" isActive="true" />
-            <property name="9d47b9f2-f715-4762-b276-1dc702dad067" display="Style" value="const acc = theme.isDark ? &quot;9,196,255&quot; : &quot;0,112,192&quot;;&#xA;const top = theme.isDark ? 0.38 : 0.4;&#xA;const mid = theme.isDark ? 0.1 : 0.11;&#xA;return `display: block; height: 100%; background: linear-gradient(180deg, rgba(${acc},${top}) 0%, rgba(${acc},${mid}) 55%, rgba(${acc},0) 100%);`;" isActive="true" />
-          </properties>
-        </stereotype>
-        <stereotype stereotypeDefinitionId="fc50924a-9e51-40b9-88b6-c7556febdaea" name="Position Settings">
-          <addedByDefault>true</addedByDefault>
-          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
-          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
-          <properties>
-            <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="${x + 1}" isActive="true" />
-            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 1}" isActive="true" />
-            <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="${w - 2}" isActive="true" />
-            <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="${Math.min(40, h) - 1}" isActive="true" />
           </properties>
         </stereotype>
       </stereotypes>
@@ -347,7 +258,7 @@
           <properties>
             <property name="30a84702-a35a-415d-bd8f-66a20d4c858b" display="Text" value="return getName();" isActive="true" />
             <property name="3b7f711f-8a28-42c0-903d-c683a2eea56e" display="Condition" isActive="true" />
-            <property name="9d47b9f2-f715-4762-b276-1dc702dad067" display="Style" value="return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 600; text-align: left; white-space: inherit; color: ${theme.isDark ? &quot;#e6edf3&quot; : &quot;#0f172a&quot;};`;" isActive="true" />
+            <property name="9d47b9f2-f715-4762-b276-1dc702dad067" display="Style" value="const root = !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const base = theme.isDark ? (root ? &quot;#23354d&quot; : &quot;#1e2a38&quot;) : (root ? &quot;#dbe8f8&quot; : &quot;#edf4fb&quot;);&#xA;const glyph = theme.isDark ? &quot;#64ccef&quot; : &quot;#2f9ec4&quot;;&#xA;const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));&#xA;const hx = n =&gt; &quot;#&quot; + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,&quot;0&quot;)).join(&quot;&quot;);&#xA;const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));&#xA;const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));&#xA;const hdr = 44;&#xA;const rail = root ? 10 : 6;&#xA;return `font-size: ${13.5}px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: ${700}; text-align: left; white-space: inherit; color: ${theme.isDark ? &quot;#e6edf3&quot; : &quot;#0f172a&quot;};`;" isActive="true" />
           </properties>
         </stereotype>
         <stereotype stereotypeDefinitionId="fc50924a-9e51-40b9-88b6-c7556febdaea" name="Position Settings">
@@ -356,8 +267,8 @@
           <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
           <properties>
             <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="${x + 46}" isActive="true" />
-            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 4}" isActive="true" />
-            <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="const rw = [&quot;Attribute&quot;, &quot;Class Constructor&quot;, &quot;Operation&quot;].flatMap(t =&gt; element.getChildren(t)).reduce((m, e) =&gt; {&#xA;    const isAttr = e.specialization === &quot;Attribute&quot;;&#xA;    const tr = e.typeReference;&#xA;    const rt = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;    const label = isAttr&#xA;        ? e.getName() + &quot;: &quot; + rt&#xA;        : e.getName() + &quot;(&quot; + e.getChildren(&quot;Parameter&quot;).map(p =&gt; p.getName() + &quot;: &quot; + (p.typeReference?.display ?? &quot;&quot;)).join(&quot;, &quot;) + &quot;)&quot; + (e.specialization === &quot;Operation&quot; ? &quot;: &quot; + (rt || &quot;void&quot;) : &quot;&quot;);&#xA;    return Math.max(m, Math.ceil(label.length * 6.5) + (isAttr ? 28 : 0) + 12);&#xA;}, 0);&#xA;return `${Math.max(w - 74, Math.min(380, Math.max(Math.ceil(element.getName().length * 7.4) + 28, rw)))}`;" isActive="true" />
+            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 20}" isActive="true" />
+            <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="const rw = [&quot;Attribute&quot;, &quot;Class Constructor&quot;, &quot;Operation&quot;].flatMap(t =&gt; element.getChildren(t)).filter((__m =&gt; __k =&gt; (!((&quot;,&quot; + (__k.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + __k.id + &quot;,&quot;)) &amp;&amp; (__m === &quot;All&quot; || (__m === &quot;Connectable&quot; ? (__k.specialization === &quot;Operation&quot; || __k.specialization === &quot;Class Constructor&quot;) : __m === &quot;Connected&quot; &amp;&amp; __k.getAssociations().length &gt; 0))))(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;)).reduce((m, e) =&gt; {&#xA;    const isAttr = e.specialization === &quot;Attribute&quot;;&#xA;    const tr = e.typeReference;&#xA;    const rt = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;    const label = isAttr&#xA;        ? e.getName() + &quot;: &quot; + rt&#xA;        : e.getName() + &quot;(&quot; + e.getChildren(&quot;Parameter&quot;).map(p =&gt; p.getName() + &quot;: &quot; + (p.typeReference?.display ?? &quot;&quot;)).join(&quot;, &quot;) + &quot;)&quot; + (e.specialization === &quot;Operation&quot; ? &quot;: &quot; + (rt || &quot;void&quot;) : &quot;&quot;);&#xA;    return Math.max(m, Math.ceil(label.length * 6.5) + (isAttr ? 28 : 0) + 12);&#xA;}, 0);&#xA;return `${Math.max(w - 74, Math.min(380, Math.max(((__m, __r) =&gt; { const __n = Math.ceil(element.getName().length * 7.4) + 28; if (__m === &quot;All&quot; &amp;&amp; !(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;)) { return __n; } const __bw = 16; return __r ? Math.max(__n, Math.ceil((element.specialization.length + 2) * 6.6) + 6 + __bw + 12) : __n + __bw + 10; })(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;, !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable)), rw)))}`;" isActive="true" />
             <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="17" isActive="true" />
           </properties>
         </stereotype>
@@ -382,7 +293,7 @@
           <properties>
             <property name="30a84702-a35a-415d-bd8f-66a20d4c858b" display="Text" value="return &quot;\u00AB&quot; + element.specialization + &quot;\u00BB&quot;;" isActive="true" />
             <property name="3b7f711f-8a28-42c0-903d-c683a2eea56e" display="Condition" isActive="true" />
-            <property name="9d47b9f2-f715-4762-b276-1dc702dad067" display="Style" value="const acc = theme.isDark ? &quot;9,196,255&quot; : &quot;0,112,192&quot;;&#xA;return `font-size: 10.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 500; text-align: left; white-space: nowrap; line-height: 15px; color: rgba(${acc},0.9);`;" isActive="true" />
+            <property name="9d47b9f2-f715-4762-b276-1dc702dad067" display="Style" value="const root = !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const base = theme.isDark ? (root ? &quot;#23354d&quot; : &quot;#1e2a38&quot;) : (root ? &quot;#dbe8f8&quot; : &quot;#edf4fb&quot;);&#xA;const glyph = theme.isDark ? &quot;#64ccef&quot; : &quot;#2f9ec4&quot;;&#xA;const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));&#xA;const hx = n =&gt; &quot;#&quot; + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,&quot;0&quot;)).join(&quot;&quot;);&#xA;const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));&#xA;const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));&#xA;const hdr = 44;&#xA;const rail = root ? 10 : 6;&#xA;const rgb = theme.isDark ? &quot;230,237,243&quot; : &quot;15,23,42&quot;;&#xA;return `font-size: 10px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 600; letter-spacing: 0.06em; text-align: left; white-space: nowrap; line-height: 15px; color: ${sh(glyph, theme.isDark ? 0.05 : -0.05)};`;" isActive="true" />
           </properties>
         </stereotype>
         <stereotype stereotypeDefinitionId="fc50924a-9e51-40b9-88b6-c7556febdaea" name="Position Settings">
@@ -391,9 +302,90 @@
           <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
           <properties>
             <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="${x + 46}" isActive="true" />
-            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 21}" isActive="true" />
+            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 5}" isActive="true" />
             <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="${Math.ceil((element.specialization.length + 2) * 6.6) + 4}" isActive="true" />
             <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="15" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements />
+    </childElement>
+    <childElement id="ab473301-3e3c-4d3a-9b59-04db40f3b298" type="Path Draw Settings" typeId="ac56c1f1-b259-4de8-acc9-ce0030ad4f99">
+      <name>Rail</name>
+      <display>[draw path]: Rail</display>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>b3668b13-7c9a-4a2b-81fd-877c387dd1cf</parentFolderId>
+      <packageId>6572b98d-5e13-4d4b-9ffc-820057da974e</packageId>
+      <packageName>Intent.Modelers.Domain</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="a82e406f-efc6-4d9c-86ea-6c28d9509da4" name="Path Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const __dm = element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;;&#xA;const __root = !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const __h = ((__m, __hd) =&gt; { if (__m === &quot;All&quot; &amp;&amp; !(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;)) { return h; } const __n = [&quot;Attribute&quot;, &quot;Class Constructor&quot;, &quot;Operation&quot;].flatMap(t =&gt; element.getChildren(t)).filter(__k =&gt; (!((&quot;,&quot; + (__k.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + __k.id + &quot;,&quot;)) &amp;&amp; (__m === &quot;All&quot; || (__m === &quot;Connectable&quot; ? (__k.specialization === &quot;Operation&quot; || __k.specialization === &quot;Class Constructor&quot;) : __m === &quot;Connected&quot; &amp;&amp; __k.getAssociations().length &gt; 0)))).length; return Math.min(h, __n &gt; 0 ? __hd + 6 + __n * 22 + 14 : __hd); })(__dm, 44);&#xA;const root = !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const base = theme.isDark ? (root ? &quot;#23354d&quot; : &quot;#1e2a38&quot;) : (root ? &quot;#dbe8f8&quot; : &quot;#edf4fb&quot;);&#xA;const glyph = theme.isDark ? &quot;#64ccef&quot; : &quot;#2f9ec4&quot;;&#xA;const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));&#xA;const hx = n =&gt; &quot;#&quot; + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,&quot;0&quot;)).join(&quot;&quot;);&#xA;const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));&#xA;const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));&#xA;const hdr = 44;&#xA;const rail = 4;&#xA;const __D = (!element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable)) ? 2 : 1;&#xA;const __r = 6 - __D, __L = x + __D, __T = y + __D, __B = y + __h - __D;&#xA;if (rail &gt;= __r) { return `M${__L + rail},${__T} H${__L + __r} A${__r},${__r} 0 0 0 ${__L},${__T + __r} V${__B - __r} A${__r},${__r} 0 0 0 ${__L + __r},${__B} H${__L + rail} Z`; }&#xA;const __o = __r - Math.sqrt(__r * __r - (__r - rail) * (__r - rail));&#xA;return `M${__L + rail},${__T + __o} A${__r},${__r} 0 0 0 ${__L},${__T + __r} V${__B - __r} A${__r},${__r} 0 0 0 ${__L + rail},${__B - __o} Z`;" isActive="true" />
+            <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" isActive="true" />
+            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="return &quot;none&quot;;" isActive="true" />
+            <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" isActive="true" />
+            <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" isActive="true" />
+            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="const root = !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const base = theme.isDark ? (root ? &quot;#23354d&quot; : &quot;#1e2a38&quot;) : (root ? &quot;#dbe8f8&quot; : &quot;#edf4fb&quot;);&#xA;const glyph = theme.isDark ? &quot;#64ccef&quot; : &quot;#2f9ec4&quot;;&#xA;const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));&#xA;const hx = n =&gt; &quot;#&quot; + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,&quot;0&quot;)).join(&quot;&quot;);&#xA;const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));&#xA;const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));&#xA;const hdr = 44;&#xA;const rail = root ? 10 : 6;&#xA;return mix(base, glyph, 0.55);" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements />
+    </childElement>
+    <childElement id="6fe9276e-70f7-41ce-a1d9-297dc316d830" type="Path Draw Settings" typeId="ac56c1f1-b259-4de8-acc9-ce0030ad4f99">
+      <name>Root Cap</name>
+      <display>[draw path]: Root Cap</display>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>b3668b13-7c9a-4a2b-81fd-877c387dd1cf</parentFolderId>
+      <packageId>6572b98d-5e13-4d4b-9ffc-820057da974e</packageId>
+      <packageName>Intent.Modelers.Domain</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="a82e406f-efc6-4d9c-86ea-6c28d9509da4" name="Path Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const __dm = element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;;&#xA;const __root = !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const __h = ((__m, __hd) =&gt; { if (__m === &quot;All&quot; &amp;&amp; !(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;)) { return h; } const __n = [&quot;Attribute&quot;, &quot;Class Constructor&quot;, &quot;Operation&quot;].flatMap(t =&gt; element.getChildren(t)).filter(__k =&gt; (!((&quot;,&quot; + (__k.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + __k.id + &quot;,&quot;)) &amp;&amp; (__m === &quot;All&quot; || (__m === &quot;Connectable&quot; ? (__k.specialization === &quot;Operation&quot; || __k.specialization === &quot;Class Constructor&quot;) : __m === &quot;Connected&quot; &amp;&amp; __k.getAssociations().length &gt; 0)))).length; return Math.min(h, __n &gt; 0 ? __hd + 6 + __n * 22 + 14 : __hd); })(__dm, 44);&#xA;const hdr = 44, rail = 4;&#xA;const __D = (!element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable)) ? 2 : 1;&#xA;const __ch = Math.min(hdr, __h);&#xA;// Follows the rounded top-left corner; on a card collapsed to its header it is the whole rail.&#xA;const __r = 6 - __D, __L = x + __D, __T = y + __D, __B = y + __ch - (__ch &gt;= __h ? __D : 0), __full = __ch &gt;= __h;&#xA;const __o = rail &gt;= __r ? 0 : __r - Math.sqrt(__r * __r - (__r - rail) * (__r - rail));&#xA;const __top = rail &gt;= __r ? `M${__L + rail},${__T} H${__L + __r} A${__r},${__r} 0 0 0 ${__L},${__T + __r}` : `M${__L + rail},${__T + __o} A${__r},${__r} 0 0 0 ${__L},${__T + __r}`;&#xA;if (!__full) { return `${__top} V${__B} H${__L + rail} Z`; }&#xA;const __bot = rail &gt;= __r ? `V${__B - __r} A${__r},${__r} 0 0 0 ${__L + __r},${__B} H${__L + rail} Z` : `V${__B - __r} A${__r},${__r} 0 0 0 ${__L + rail},${__B - __o} Z`;&#xA;return `${__top} ${__bot}`;" isActive="true" />
+            <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" value="const root = !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;return root;" isActive="true" />
+            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="return &quot;none&quot;;" isActive="true" />
+            <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" isActive="true" />
+            <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" isActive="true" />
+            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="return theme.isDark ? &quot;#64ccef&quot; : &quot;#2f9ec4&quot;;" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements />
+    </childElement>
+    <childElement id="c5047c6d-7473-4f7c-b7e9-33eccaec2a47" type="Path Draw Settings" typeId="ac56c1f1-b259-4de8-acc9-ce0030ad4f99">
+      <name>Mode Icon</name>
+      <display>[draw path]: Mode Icon</display>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>b3668b13-7c9a-4a2b-81fd-877c387dd1cf</parentFolderId>
+      <packageId>6572b98d-5e13-4d4b-9ffc-820057da974e</packageId>
+      <packageName>Intent.Modelers.Domain</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="a82e406f-efc6-4d9c-86ea-6c28d9509da4" name="Path Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const m = element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;;&#xA;const isRoot = !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;// A 14px icon inline after the text, clear of the stereotype icons at the header's top right:&#xA;// it sits after the «Class» caption, on every card.&#xA;const ax = x + 46 + Math.ceil((element.specialization.length + 2) * 6.6) + 4;&#xA;const cy = y + 12.5;&#xA;const circ = (px, py, r, s) =&gt; `M${px - r},${py} a${r},${r} 0 1 ${s} ${2 * r},0 a${r},${r} 0 1 ${s} -${2 * r},0 z`;&#xA;const cx = ax + 4.5;&#xA;// All, with members hidden one by one (&quot;Hide from Diagram&quot;): a disc with a bar knocked out (opposite winding).&#xA;if (m === &quot;All&quot;) { return `${circ(cx, cy, 4.5, 0)} M${cx - 2.6},${cy - 0.85} h5.2 v1.7 h-5.2 z`; }&#xA;// Collapsed: three dots, &quot;members hidden&quot;.&#xA;if (m === &quot;None&quot;) { return [0, 1, 2].map(i =&gt; circ(ax + 2 + i * 5, cy, 1.6, 0)).join(&quot; &quot;); }&#xA;// Connectable: an open port (ring) with a stub. Connected: a filled port with a stub, like a line's source dot.&#xA;const stub = `M${cx + 4.5},${cy - 0.9} h5.5 v1.8 h-5.5 z`;&#xA;return m === &quot;Connectable&quot;&#xA;    ? `${circ(cx, cy, 4.5, 0)} ${circ(cx, cy, 3, 1)} ${stub}`&#xA;    : `${circ(cx, cy, 4.5, 0)} ${stub}`;" isActive="true" />
+            <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" value="const m = element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;;&#xA;if (m !== &quot;All&quot;) { return true; }&#xA;const hid = (element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;).split(&quot;,&quot;).filter(Boolean);&#xA;return hid.length &gt; 0 &amp;&amp; [&quot;Attribute&quot;, &quot;Class Constructor&quot;, &quot;Operation&quot;].flatMap(t =&gt; element.getChildren(t)).some(k =&gt; hid.includes(k.id));" isActive="true" />
+            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="return &quot;none&quot;;" isActive="true" />
+            <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" isActive="true" />
+            <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" isActive="true" />
+            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="return theme.isDark ? &quot;#64ccef&quot; : &quot;#2f9ec4&quot;;" isActive="true" />
           </properties>
         </stereotype>
       </stereotypes>

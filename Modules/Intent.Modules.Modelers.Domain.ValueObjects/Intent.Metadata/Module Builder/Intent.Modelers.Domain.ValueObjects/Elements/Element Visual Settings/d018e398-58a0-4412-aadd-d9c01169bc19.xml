@@ -4,7 +4,7 @@
   <display>[visual]: Attribute</display>
   <isAbstract>false</isAbstract>
   <sort-children>manually</sort-children>
-  <order>11</order>
+  <order>9</order>
   <genericTypes />
   <typeReference id="70b49d82-cc71-4213-9757-d2b972aea199">
     <typeId>0090fb93-483e-41af-a11d-5ad2dc796adf</typeId>
@@ -150,7 +150,7 @@
           <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
           <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
           <properties>
-            <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="${x + 16}" isActive="true" />
+            <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="${x + 10}" isActive="true" />
             <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 3}" isActive="true" />
             <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="16" isActive="true" />
             <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="16" isActive="true" />
@@ -177,7 +177,7 @@
           <properties>
             <property name="30a84702-a35a-415d-bd8f-66a20d4c858b" display="Text" value="" isActive="true" />
             <property name="3b7f711f-8a28-42c0-903d-c683a2eea56e" display="Condition" isActive="true" />
-            <property name="9d47b9f2-f715-4762-b276-1dc702dad067" display="Style" value="return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px; color: ${theme.isDark ? &quot;#c9d1d9&quot; : &quot;#334155&quot;};`;" isActive="true" />
+            <property name="9d47b9f2-f715-4762-b276-1dc702dad067" display="Style" value="return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px;`;" isActive="true" />
           </properties>
         </stereotype>
         <stereotype stereotypeDefinitionId="fc50924a-9e51-40b9-88b6-c7556febdaea" name="Position Settings">
@@ -185,9 +185,9 @@
           <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
           <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
           <properties>
-            <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="${x + 46}" isActive="true" />
+            <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="${x + 32}" isActive="true" />
             <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 2}" isActive="true" />
-            <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="const tr = element.typeReference;&#xA;const t = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;const n = element.getName();&#xA;// Name and type are drawn as two columns, the type right-aligned in this box, so size the&#xA;// box to the content (plus room for a stereotype suffix) rather than the full row width.&#xA;const content = Math.ceil((n.length + 2 + t.length) * 6.9) + 30;&#xA;return `${Math.max(Math.min(content, w - 58), 24)}`;" isActive="true" />
+            <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="const tr = element.typeReference;&#xA;const t = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;const n = element.getName();&#xA;// Name and type are drawn as two columns, the type right-aligned in this box, so size the&#xA;// box to the content (plus room for a stereotype suffix) rather than the full row width.&#xA;const content = Math.ceil((n.length + 2 + t.length) * 6.9) + 30;&#xA;return `${Math.max(Math.min(content, w - 44), 24)}`;" isActive="true" />
             <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="18" isActive="true" />
           </properties>
         </stereotype>

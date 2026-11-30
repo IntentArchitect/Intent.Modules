@@ -12,6 +12,7 @@
   <file path="Api/DiagramModel.cs" deviationsHash="78AE0D3E14582E355D44649536AF5CB615EAA7D2B88A61D2F2857A5AA9E93C06" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
   <file path="Api/DomainPackageModel.cs" deviationsHash="EB60DBDCFB8372BCB7D14E3BDED3178FCD371027F528F81C726CC312C7F2D3A2" templateId="Intent.ModuleBuilder.Templates.Api.ApiPackageModel" />
   <file path="Api/Extensions/AssociationModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" />
+  <file path="Api/Extensions/ClassModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
   <file path="Api/Extensions/CommentAssociationModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" />
   <file path="Api/Extensions/DataContractGeneralizationModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" />
   <file path="Api/Extensions/GeneralizationModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" />

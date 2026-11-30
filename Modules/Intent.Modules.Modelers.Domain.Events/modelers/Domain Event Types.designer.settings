@@ -206,77 +206,164 @@ return [
         <anchorSpread>even</anchorSpread>
         <display>
           <drawPath>
-            <path>return `M${x - 1.5},${y - 1.5} h${w + 3} v${h + 3} h-${w + 3} z`;</path>
-            <lineColor>const acc = theme.isDark ? "242,206,74" : "158,128,8";
-return `rgba(${acc},${theme.isDark ? 0.14 : 0.12})`;</lineColor>
-            <lineWidth>3</lineWidth>
-            <fillColor>return "none";</fillColor>
-          </drawPath>
-          <drawPath>
-            <path>return `M${x},${y} h${w} v${h} h-${w} z`;</path>
+            <path>const __D = 1;
+const __i = __D / 2, __r = 6 - __i;
+return `M${x + __i + __r},${y + __i} h${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`;</path>
             <lineColor>return "none";</lineColor>
-            <fillColor>return theme.isDark ? "#0d1117" : "#ffffff";</fillColor>
+            <fillColor>const g = theme.isDark ? "#f2ce4a" : "#9e8008";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
+const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));
+const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));
+const base = theme.isDark ? mix("#0d1117", g, 0.14) : mix("#ffffff", g, 0.10);
+const hdr = 40;
+const rail = 7;
+return base;</fillColor>
           </drawPath>
           <drawPath>
-            <path>const base = 40;
-const hdr = Math.min(base, h);
-return `M${x},${y} h${w} v${hdr} h-${w} z`;</path>
+            <path>const g = theme.isDark ? "#f2ce4a" : "#9e8008";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
+const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));
+const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));
+const base = theme.isDark ? mix("#0d1117", g, 0.14) : mix("#ffffff", g, 0.10);
+const hdr = 40;
+const rail = 7;
+const __D = 1;
+const __bh = Math.min(hdr, h);
+// Inset by the rim. Rounded top corners; when the card is collapsed to its header the band is the whole card.
+if (__bh &gt;= h) { const __i = __D, __r = 6 - __i;
+return `M${x + __i + __r},${y + __i} h${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`; }
+const __r = 6 - __D;
+return `M${x + __D},${y + __D + __r} a${__r},${__r} 0 0 1 ${__r},-${__r} h${w - 2 * __D - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${__bh - __D - __r} h-${w - 2 * __D} z`;</path>
             <lineColor>return "none";</lineColor>
-            <fillColor>const acc = theme.isDark ? "242,206,74" : "158,128,8"; return `rgba(${acc},${theme.isDark ? 0.16 : 0.18})`;</fillColor>
+            <fillColor>const g = theme.isDark ? "#f2ce4a" : "#9e8008";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
+const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));
+const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));
+const base = theme.isDark ? mix("#0d1117", g, 0.14) : mix("#ffffff", g, 0.10);
+const hdr = 40;
+const rail = 7;
+return sh(base, theme.isDark ? 0.07 : -0.05);</fillColor>
           </drawPath>
           <drawPath>
-            <condition>const base = 40;
+            <condition>const g = theme.isDark ? "#f2ce4a" : "#9e8008";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
+const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));
+const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));
+const base = theme.isDark ? mix("#0d1117", g, 0.14) : mix("#ffffff", g, 0.10);
+const hdr = 40;
+const rail = 7;
 const kids = ["Property"].some(t =&gt; element.getChildren(t).length &gt; 0);
-return kids &amp;&amp; h &gt; base + 2;</condition>
-            <path>const base = 40;
-return `M${x},${y + base} h${w}`;</path>
-            <lineColor>const acc = theme.isDark ? "242,206,74" : "158,128,8";
-return `rgba(${acc},0.3)`;</lineColor>
+return kids &amp;&amp; h &gt; hdr + 2;</condition>
+            <path>const g = theme.isDark ? "#f2ce4a" : "#9e8008";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
+const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));
+const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));
+const base = theme.isDark ? mix("#0d1117", g, 0.14) : mix("#ffffff", g, 0.10);
+const hdr = 40;
+const rail = 7;
+const __D = 1;
+return `M${x + __D + rail},${y + hdr} h${w - 2 * __D - rail}`;</path>
+            <lineColor>const g = theme.isDark ? "#f2ce4a" : "#9e8008";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
+const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));
+const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));
+const base = theme.isDark ? mix("#0d1117", g, 0.14) : mix("#ffffff", g, 0.10);
+const hdr = 40;
+const rail = 7;
+return sh(base, theme.isDark ? 0.30 : -0.24);</lineColor>
             <lineWidth>1</lineWidth>
           </drawPath>
           <drawPath>
             <condition>return !element.isReference();</condition>
-            <path>return `M${x},${y} h${w} v${h} h-${w} z`;</path>
-            <lineColor>const acc = theme.isDark ? "242,206,74" : "158,128,8";
-return `rgba(${acc},${theme.isDark ? 0.5 : 0.55})`;</lineColor>
+            <path>const __D = 1;
+const __i = __D / 2, __r = 6 - __i;
+return `M${x + __i + __r},${y + __i} h${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`;</path>
+            <lineColor>const g = theme.isDark ? "#f2ce4a" : "#9e8008";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
+const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));
+const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));
+const base = theme.isDark ? mix("#0d1117", g, 0.14) : mix("#ffffff", g, 0.10);
+const hdr = 40;
+const rail = 7;
+return sh(base, theme.isDark ? 0.16 : -0.13);</lineColor>
             <lineWidth>1</lineWidth>
             <fillColor>return "none";</fillColor>
           </drawPath>
           <drawPath>
             <condition>return element.isReference();</condition>
-            <path>return `M${x},${y} h${w} v${h} h-${w} z`;</path>
-            <lineColor>const acc = theme.isDark ? "242,206,74" : "158,128,8";
-return `rgba(${acc},${theme.isDark ? 0.5 : 0.55})`;</lineColor>
+            <path>const __D = 1;
+const __i = __D / 2, __r = 6 - __i;
+return `M${x + __i + __r},${y + __i} h${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`;</path>
+            <lineColor>const g = theme.isDark ? "#f2ce4a" : "#9e8008";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
+const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));
+const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));
+const base = theme.isDark ? mix("#0d1117", g, 0.14) : mix("#ffffff", g, 0.10);
+const hdr = 40;
+const rail = 7;
+return sh(base, theme.isDark ? 0.16 : -0.13);</lineColor>
             <lineWidth>1</lineWidth>
             <lineDashArray>return "5,4";</lineDashArray>
             <fillColor>return "none";</fillColor>
           </drawPath>
-          <drawText>
-            <text>return "\u00A0";</text>
-            <style>const acc = theme.isDark ? "242,206,74" : "158,128,8";
-const top = theme.isDark ? 0.38 : 0.4;
-const mid = theme.isDark ? 0.1 : 0.11;
-return `display: block; height: 100%; background: linear-gradient(180deg, rgba(${acc},${top}) 0%, rgba(${acc},${mid}) 55%, rgba(${acc},0) 100%);`;</style>
-            <size width="${w - 2}" height="${Math.min(40, h) - 1}" />
-            <position x="${x + 1}" y="${y + 1}" />
-          </drawText>
+          <drawPath>
+            <path>const g = theme.isDark ? "#f2ce4a" : "#9e8008";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
+const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));
+const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));
+const base = theme.isDark ? mix("#0d1117", g, 0.14) : mix("#ffffff", g, 0.10);
+const hdr = 40;
+const rail = 4;
+const __D = 1;
+const __r = 6 - __D, __L = x + __D, __T = y + __D, __B = y + h - __D;
+if (rail &gt;= __r) { return `M${__L + rail},${__T} H${__L + __r} A${__r},${__r} 0 0 0 ${__L},${__T + __r} V${__B - __r} A${__r},${__r} 0 0 0 ${__L + __r},${__B} H${__L + rail} Z`; }
+const __o = __r - Math.sqrt(__r * __r - (__r - rail) * (__r - rail));
+return `M${__L + rail},${__T + __o} A${__r},${__r} 0 0 0 ${__L},${__T + __r} V${__B - __r} A${__r},${__r} 0 0 0 ${__L + rail},${__B - __o} Z`;</path>
+            <lineColor>return "none";</lineColor>
+            <fillColor>const g = theme.isDark ? "#f2ce4a" : "#9e8008";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
+const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));
+const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));
+const base = theme.isDark ? mix("#0d1117", g, 0.14) : mix("#ffffff", g, 0.10);
+const hdr = 40;
+const rail = 7;
+return mix(base, g, 0.55);</fillColor>
+          </drawPath>
           <drawText>
             <text>return getName();</text>
             <style>return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 600; text-align: left; white-space: inherit; color: ${theme.isDark ? "#e6edf3" : "#0f172a"};`;</style>
             <size width="const rw = [&quot;Property&quot;].flatMap(t =&gt; element.getChildren(t)).reduce((m, e) =&gt; {&#xA;    const tr = e.typeReference;&#xA;    const rt = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;    const label = e.getName() + &quot;: &quot; + rt;&#xA;    return Math.max(m, Math.ceil(label.length * 6.5) + 28 + 12);&#xA;}, 0);&#xA;return `${Math.max(w - 74, Math.min(380, Math.max(Math.ceil(element.getName().length * 7.4) + 28, rw)))}`;" height="17" />
-            <position x="${x + 46}" y="${y + 4}" />
+            <position x="${x + 46}" y="${y + 19}" />
           </drawText>
           <drawText>
             <text>return "\u00AB" + element.specialization + "\u00BB";</text>
-            <style>const acc = theme.isDark ? "242,206,74" : "158,128,8";
-return `font-size: 10.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 500; text-align: left; white-space: nowrap; line-height: 15px; color: rgba(${acc},0.9);`;</style>
+            <style>const g = theme.isDark ? "#f2ce4a" : "#9e8008";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
+const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));
+const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));
+const base = theme.isDark ? mix("#0d1117", g, 0.14) : mix("#ffffff", g, 0.10);
+const hdr = 40;
+const rail = 7;
+const rgb = theme.isDark ? "230,237,243" : "15,23,42";
+return `font-size: 10.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 500; text-align: left; white-space: nowrap; line-height: 15px; color: ${sh(g, theme.isDark ? 0.05 : -0.05)};`;</style>
             <size width="${Math.ceil((element.specialization.length + 2) * 6.6) + 4}" height="15" />
-            <position x="${x + 46}" y="${y + 21}" />
+            <position x="${x + 46}" y="${y + 4}" />
           </drawText>
           <drawSvgResource>
             <path>domain-event.svg</path>
             <size width="28" height="28" />
-            <position x="${x + 10}" y="${y + 6}" />
+            <position x="${x + 14}" y="${y + 6}" />
           </drawSvgResource>
         </display>
         <stereotypesVisualSettings>
@@ -319,14 +406,14 @@ return $index === 0 &amp;&amp; before &gt; 0;</condition>
                 <lineWidth>1</lineWidth>
               </drawPath>
               <drawText>
-                <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px; color: ${theme.isDark ? "#c9d1d9" : "#334155"};`;</style>
-                <size width="const tr = element.typeReference;&#xA;const t = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;const n = element.getName();&#xA;// Name and type are drawn as two columns, the type right-aligned in this box, so size the&#xA;// box to the content (plus room for a stereotype suffix) rather than the full row width.&#xA;const content = Math.ceil((n.length + 2 + t.length) * 6.9) + 30;&#xA;return `${Math.max(Math.min(content, w - 58), 24)}`;" height="18" />
-                <position x="${x + 46}" y="${y + 2}" />
+                <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px;`;</style>
+                <size width="const tr = element.typeReference;&#xA;const t = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;const n = element.getName();&#xA;// Name and type are drawn as two columns, the type right-aligned in this box, so size the&#xA;// box to the content (plus room for a stereotype suffix) rather than the full row width.&#xA;const content = Math.ceil((n.length + 2 + t.length) * 6.9) + 30;&#xA;return `${Math.max(Math.min(content, w - 44), 24)}`;" height="18" />
+                <position x="${x + 32}" y="${y + 2}" />
               </drawText>
               <drawSvgResource>
                 <path>attribute.svg</path>
                 <size width="16" height="16" />
-                <position x="${x + 16}" y="${y + 3}" />
+                <position x="${x + 10}" y="${y + 3}" />
               </drawSvgResource>
             </display>
             <stereotypesVisualSettings>
@@ -531,18 +618,15 @@ if (namingConvention == "pascal-case") {
       </targetEnd>
       <visualSettings type="Domain Event Association" typeId="8014b71d-627b-4349-b6d7-5011dfa1bb09">
         <lineType>Curved</lineType>
-        <lineColor>return '#c8a729';</lineColor>
         <sourceEnd>
           <pointIndicator>
-            <fillColor>return '#c8a729';</fillColor>
-            <lineColor>return '#c8a729';</lineColor>
+            <fillColor>return 'gray';</fillColor>
             <path>return `a 4,4 0 1,0 0,8 a 4,4 0 1,0 0,-8 Z`;</path>
           </pointIndicator>
         </sourceEnd>
         <targetEnd>
           <pointIndicator>
-            <fillColor>return '#c8a729';</fillColor>
-            <lineColor>return '#c8a729';</lineColor>
+            <fillColor>return 'gray';</fillColor>
             <path>return `l 5 10 l -5 -2.5 l -5 2.5 Z`;</path>
           </pointIndicator>
         </targetEnd>
@@ -596,12 +680,10 @@ return result;
       </targetEnd>
       <visualSettings>
         <lineType>Curved</lineType>
-        <lineColor>return '#c8a729';</lineColor>
         <sourceEnd />
         <targetEnd>
           <pointIndicator>
             <fillColor>return `#ffffff`;</fillColor>
-            <lineColor>return '#c8a729';</lineColor>
             <path>return `l 7 10 l -14 0 Z`;</path>
           </pointIndicator>
         </targetEnd>
@@ -662,19 +744,16 @@ return result;
       </targetEnd>
       <visualSettings type="Domain Event Origin Association" typeId="4c0cc50b-8a9d-43cd-b731-9f354f69f3c9">
         <lineType>Curved</lineType>
-        <lineColor>return getMappings()[0] || !association.typeReference.isTypeFound() ? "#c8a729" : "gray";</lineColor>
         <lineDashArray>return "2,4";</lineDashArray>
         <sourceEnd>
           <pointIndicator>
-            <fillColor>return '#c8a729';</fillColor>
-            <lineColor>return '#c8a729';</lineColor>
+            <fillColor>return 'gray';</fillColor>
             <path>return `a 4,4 0 1,0 0,8 a 4,4 0 1,0 0,-8 Z`;</path>
           </pointIndicator>
         </sourceEnd>
         <targetEnd>
           <pointIndicator>
-            <fillColor>return '#c8a729';</fillColor>
-            <lineColor>return '#c8a729';</lineColor>
+            <fillColor>return 'gray';</fillColor>
             <path>return `l 5 10 l -5 -2.5 l -5 2.5 Z`;</path>
           </pointIndicator>
         </targetEnd>

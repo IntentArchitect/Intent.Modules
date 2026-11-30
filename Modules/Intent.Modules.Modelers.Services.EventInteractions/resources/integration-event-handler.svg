@@ -6,6 +6,10 @@
       <stop offset="1" stop-color="#6836c4"/>
     </linearGradient>
   </defs>
+  <!-- The bolt and its handling arc run from x = 11 to x = 46, so the pair sits right of the canvas centre.
+       Shift left so the composition centres in its disc. -->
+  <g transform="translate(-4,0)">
   <path d="M25,5 11,26H21L19,45 33,24H23Z" fill="url(#integration-event-handler-fill)"/>
   <path d="M37,11.5A17,17 0 0 1 37,38.5" fill="none" stroke="url(#integration-event-handler-fill)" stroke-width="5" stroke-linecap="round"/>
+  </g>
 </svg>

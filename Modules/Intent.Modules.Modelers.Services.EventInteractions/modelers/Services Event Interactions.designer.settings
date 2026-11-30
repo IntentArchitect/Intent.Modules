@@ -11,7 +11,7 @@
         <createElement type="element">
           <text>New Integration Event Handler</text>
           <shortcut>ctrl + shift + i</shortcut>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDUwIDUwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iaW50ZWdyYXRpb24tZXZlbnQtaGFuZGxlci1maWxsIiB4MT0iMjUiIHkxPSI1IiB4Mj0iMjUiIHkyPSI0NSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNhYTgyZjYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNjgzNmM0Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cGF0aCBkPSJNMjUsNSAxMSwyNkgyMUwxOSw0NSAzMywyNEgyM1oiIGZpbGw9InVybCgjaW50ZWdyYXRpb24tZXZlbnQtaGFuZGxlci1maWxsKSIvPgogIDxwYXRoIGQ9Ik0zNywxMS41QTE3LDE3IDAgMCAxIDM3LDM4LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNpbnRlZ3JhdGlvbi1ldmVudC1oYW5kbGVyLWZpbGwpIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K" />
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDUwIDUwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iaW50ZWdyYXRpb24tZXZlbnQtaGFuZGxlci1maWxsIiB4MT0iMjUiIHkxPSI1IiB4Mj0iMjUiIHkyPSI0NSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNhYTgyZjYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNjgzNmM0Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8IS0tIFRoZSBib2x0IGFuZCBpdHMgaGFuZGxpbmcgYXJjIHJ1biBmcm9tIHggPSAxMSB0byB4ID0gNDYsIHNvIHRoZSBwYWlyIHNpdHMgcmlnaHQgb2YgdGhlIGNhbnZhcyBjZW50cmUuCiAgICAgICBTaGlmdCBsZWZ0IHNvIHRoZSBjb21wb3NpdGlvbiBjZW50cmVzIGluIGl0cyBkaXNjLiAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNCwwKSI+CiAgPHBhdGggZD0iTTI1LDUgMTEsMjZIMjFMMTksNDUgMzMsMjRIMjNaIiBmaWxsPSJ1cmwoI2ludGVncmF0aW9uLWV2ZW50LWhhbmRsZXItZmlsbCkiLz4KICA8cGF0aCBkPSJNMzcsMTEuNUExNywxNyAwIDAgMSAzNywzOC41IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjaW50ZWdyYXRpb24tZXZlbnQtaGFuZGxlci1maWxsKSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8L2c+Cjwvc3ZnPgo=" />
           <specializationType>Integration Event Handler</specializationType>
           <specializationTypeId>c0582230-22f5-4f74-8eb0-ec6fc9364900</specializationTypeId>
           <defaultName>NewIntegrationEventHandler</defaultName>
@@ -22,7 +22,7 @@
         <option type="element">
           <text>New Integration Event Handler</text>
           <shortcut>ctrl + shift + i</shortcut>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDUwIDUwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iaW50ZWdyYXRpb24tZXZlbnQtaGFuZGxlci1maWxsIiB4MT0iMjUiIHkxPSI1IiB4Mj0iMjUiIHkyPSI0NSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNhYTgyZjYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNjgzNmM0Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cGF0aCBkPSJNMjUsNSAxMSwyNkgyMUwxOSw0NSAzMywyNEgyM1oiIGZpbGw9InVybCgjaW50ZWdyYXRpb24tZXZlbnQtaGFuZGxlci1maWxsKSIvPgogIDxwYXRoIGQ9Ik0zNywxMS41QTE3LDE3IDAgMCAxIDM3LDM4LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNpbnRlZ3JhdGlvbi1ldmVudC1oYW5kbGVyLWZpbGwpIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K" />
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDUwIDUwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iaW50ZWdyYXRpb24tZXZlbnQtaGFuZGxlci1maWxsIiB4MT0iMjUiIHkxPSI1IiB4Mj0iMjUiIHkyPSI0NSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNhYTgyZjYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNjgzNmM0Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8IS0tIFRoZSBib2x0IGFuZCBpdHMgaGFuZGxpbmcgYXJjIHJ1biBmcm9tIHggPSAxMSB0byB4ID0gNDYsIHNvIHRoZSBwYWlyIHNpdHMgcmlnaHQgb2YgdGhlIGNhbnZhcyBjZW50cmUuCiAgICAgICBTaGlmdCBsZWZ0IHNvIHRoZSBjb21wb3NpdGlvbiBjZW50cmVzIGluIGl0cyBkaXNjLiAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNCwwKSI+CiAgPHBhdGggZD0iTTI1LDUgMTEsMjZIMjFMMTksNDUgMzMsMjRIMjNaIiBmaWxsPSJ1cmwoI2ludGVncmF0aW9uLWV2ZW50LWhhbmRsZXItZmlsbCkiLz4KICA8cGF0aCBkPSJNMzcsMTEuNUExNywxNyAwIDAgMSAzNywzOC41IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjaW50ZWdyYXRpb24tZXZlbnQtaGFuZGxlci1maWxsKSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8L2c+Cjwvc3ZnPgo=" />
           <specializationType>Integration Event Handler</specializationType>
           <specializationTypeId>c0582230-22f5-4f74-8eb0-ec6fc9364900</specializationTypeId>
           <defaultName>NewIntegrationEventHandler</defaultName>
@@ -40,7 +40,7 @@
       <implements>
         <trait id="2b6729eb-e2ae-4b5f-86fe-4f611d1f912e" name="[Processing Handler]" />
       </implements>
-      <icon type="UrlImagePath" source="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDUwIDUwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iaW50ZWdyYXRpb24tZXZlbnQtaGFuZGxlci1maWxsIiB4MT0iMjUiIHkxPSI1IiB4Mj0iMjUiIHkyPSI0NSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNhYTgyZjYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNjgzNmM0Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cGF0aCBkPSJNMjUsNSAxMSwyNkgyMUwxOSw0NSAzMywyNEgyM1oiIGZpbGw9InVybCgjaW50ZWdyYXRpb24tZXZlbnQtaGFuZGxlci1maWxsKSIvPgogIDxwYXRoIGQ9Ik0zNywxMS41QTE3LDE3IDAgMCAxIDM3LDM4LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNpbnRlZ3JhdGlvbi1ldmVudC1oYW5kbGVyLWZpbGwpIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K" />
+      <icon type="UrlImagePath" source="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDUwIDUwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iaW50ZWdyYXRpb24tZXZlbnQtaGFuZGxlci1maWxsIiB4MT0iMjUiIHkxPSI1IiB4Mj0iMjUiIHkyPSI0NSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNhYTgyZjYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNjgzNmM0Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8IS0tIFRoZSBib2x0IGFuZCBpdHMgaGFuZGxpbmcgYXJjIHJ1biBmcm9tIHggPSAxMSB0byB4ID0gNDYsIHNvIHRoZSBwYWlyIHNpdHMgcmlnaHQgb2YgdGhlIGNhbnZhcyBjZW50cmUuCiAgICAgICBTaGlmdCBsZWZ0IHNvIHRoZSBjb21wb3NpdGlvbiBjZW50cmVzIGluIGl0cyBkaXNjLiAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNCwwKSI+CiAgPHBhdGggZD0iTTI1LDUgMTEsMjZIMjFMMTksNDUgMzMsMjRIMjNaIiBmaWxsPSJ1cmwoI2ludGVncmF0aW9uLWV2ZW50LWhhbmRsZXItZmlsbCkiLz4KICA8cGF0aCBkPSJNMzcsMTEuNUExNywxNyAwIDAgMSAzNywzOC41IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjaW50ZWdyYXRpb24tZXZlbnQtaGFuZGxlci1maWxsKSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8L2c+Cjwvc3ZnPgo=" />
       <saveAsOwnFile>true</saveAsOwnFile>
       <allowRename>true</allowRename>
       <nameMustBeUnique>true</nameMustBeUnique>
@@ -112,7 +112,7 @@
         <contextMenuOptions>
           <createElement type="element">
             <text>New Integration Event Handler</text>
-            <icon type="UrlImagePath" source="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDUwIDUwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iaW50ZWdyYXRpb24tZXZlbnQtaGFuZGxlci1maWxsIiB4MT0iMjUiIHkxPSI1IiB4Mj0iMjUiIHkyPSI0NSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNhYTgyZjYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNjgzNmM0Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cGF0aCBkPSJNMjUsNSAxMSwyNkgyMUwxOSw0NSAzMywyNEgyM1oiIGZpbGw9InVybCgjaW50ZWdyYXRpb24tZXZlbnQtaGFuZGxlci1maWxsKSIvPgogIDxwYXRoIGQ9Ik0zNywxMS41QTE3LDE3IDAgMCAxIDM3LDM4LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNpbnRlZ3JhdGlvbi1ldmVudC1oYW5kbGVyLWZpbGwpIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K" />
+            <icon type="UrlImagePath" source="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDUwIDUwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iaW50ZWdyYXRpb24tZXZlbnQtaGFuZGxlci1maWxsIiB4MT0iMjUiIHkxPSI1IiB4Mj0iMjUiIHkyPSI0NSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNhYTgyZjYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNjgzNmM0Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8IS0tIFRoZSBib2x0IGFuZCBpdHMgaGFuZGxpbmcgYXJjIHJ1biBmcm9tIHggPSAxMSB0byB4ID0gNDYsIHNvIHRoZSBwYWlyIHNpdHMgcmlnaHQgb2YgdGhlIGNhbnZhcyBjZW50cmUuCiAgICAgICBTaGlmdCBsZWZ0IHNvIHRoZSBjb21wb3NpdGlvbiBjZW50cmVzIGluIGl0cyBkaXNjLiAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNCwwKSI+CiAgPHBhdGggZD0iTTI1LDUgMTEsMjZIMjFMMTksNDUgMzMsMjRIMjNaIiBmaWxsPSJ1cmwoI2ludGVncmF0aW9uLWV2ZW50LWhhbmRsZXItZmlsbCkiLz4KICA8cGF0aCBkPSJNMzcsMTEuNUExNywxNyAwIDAgMSAzNywzOC41IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjaW50ZWdyYXRpb24tZXZlbnQtaGFuZGxlci1maWxsKSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8L2c+Cjwvc3ZnPgo=" />
             <specializationType>Integration Event Handler</specializationType>
             <specializationTypeId>c0582230-22f5-4f74-8eb0-ec6fc9364900</specializationTypeId>
             <defaultName>NewIntegrationEventHandler</defaultName>
@@ -133,73 +133,39 @@ return [
             <anchorSpread>even</anchorSpread>
             <display>
               <drawPath>
-                <path>return `M${x + 6},${y - 1.5} h${w - 12} a7.5,7.5 0 0 1 7.5,7.5 v${h - 12} a7.5,7.5 0 0 1 -7.5,7.5 h-${w - 12} a7.5,7.5 0 0 1 -7.5,-7.5 v-${h - 12} a7.5,7.5 0 0 1 7.5,-7.5 z`;</path>
-                <lineColor>const acc = theme.isDark ? "170,130,246" : "104,54,196";
-return `rgba(${acc},${theme.isDark ? 0.14 : 0.12})`;</lineColor>
-                <lineWidth>3</lineWidth>
-                <fillColor>return "none";</fillColor>
-              </drawPath>
-              <drawPath>
                 <path>return `M${x + 6},${y} h${w - 12} a6,6 0 0 1 6,6 v${h - 12} a6,6 0 0 1 -6,6 h-${w - 12} a6,6 0 0 1 -6,-6 v-${h - 12} a6,6 0 0 1 6,-6 z`;</path>
                 <lineColor>return "none";</lineColor>
-                <fillColor>return theme.isDark ? "#0d1117" : "#ffffff";</fillColor>
+                <fillColor>return "none";</fillColor>
               </drawPath>
               <drawPath>
-                <path>return `M${x + 6},${y} a6,6 0 0 0 -6,6 v${h - 12} a6,6 0 0 0 6,6 v-${h} z`;</path>
+                <path>const gy = 7.5;
+const cx = x + 28, cy = y + gy + 18, r = 23;
+return `M${cx - r},${cy} a${r},${r} 0 1 0 ${2 * r},0 a${r},${r} 0 1 0 -${2 * r},0 z`;</path>
                 <lineColor>return "none";</lineColor>
-                <fillColor>const acc = theme.isDark ? "170,130,246" : "104,54,196"; return `rgb(${acc})`;</fillColor>
+                <fillColor>const g = theme.isDark ? "#aa82f6" : "#6836c4";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+return `rgba(${ch(g).join(",")},${theme.isDark ? 0.18 : 0.14})`;</fillColor>
               </drawPath>
-              <drawPath>
-                <condition>const base = 40;
-const kids = ["Subscribe Integration Event Target End", "Subscribe Integration Command Target End"].some(t =&gt; element.getChildren(t).length &gt; 0);
-return kids &amp;&amp; h &gt; base + 2;</condition>
-                <path>const base = 40;
-return `M${x},${y + base} h${w}`;</path>
-                <lineColor>return theme.isDark ? "rgba(201,209,217,0.14)" : "rgba(51,65,85,0.14)";</lineColor>
-                <lineWidth>1</lineWidth>
-              </drawPath>
-              <drawPath>
-                <condition>return !element.isReference();</condition>
-                <path>return `M${x + 6},${y} h${w - 12} a6,6 0 0 1 6,6 v${h - 12} a6,6 0 0 1 -6,6 h-${w - 12} a6,6 0 0 1 -6,-6 v-${h - 12} a6,6 0 0 1 6,-6 z`;</path>
-                <lineColor>const acc = theme.isDark ? "170,130,246" : "104,54,196";
-return `rgba(${acc},${theme.isDark ? 0.5 : 0.55})`;</lineColor>
-                <lineWidth>1</lineWidth>
-                <fillColor>return "none";</fillColor>
-              </drawPath>
-              <drawPath>
-                <condition>return element.isReference();</condition>
-                <path>return `M${x + 6},${y} h${w - 12} a6,6 0 0 1 6,6 v${h - 12} a6,6 0 0 1 -6,6 h-${w - 12} a6,6 0 0 1 -6,-6 v-${h - 12} a6,6 0 0 1 6,-6 z`;</path>
-                <lineColor>const acc = theme.isDark ? "170,130,246" : "104,54,196";
-return `rgba(${acc},${theme.isDark ? 0.5 : 0.55})`;</lineColor>
-                <lineWidth>1</lineWidth>
-                <lineDashArray>return "5,4";</lineDashArray>
-                <fillColor>return "none";</fillColor>
-              </drawPath>
-              <drawText>
-                <condition>return false;</condition>
-                <text>return "\u00A0";</text>
-                <style>const acc = theme.isDark ? "170,130,246" : "104,54,196";
-return `display: block; height: 100%; border-top-left-radius: 5px; border-top-right-radius: 5px; background: radial-gradient(ellipse 60% 120% at 0 0, rgba(${acc},${theme.isDark ? 0.13 : 0.14}), rgba(${acc},0) 100%); -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent);`;</style>
-                <size width="${w - 2}" height="35" />
-                <position x="${x + 1}" y="${y + 1}" />
-              </drawText>
               <drawText>
                 <text>return getName();</text>
-                <style>return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 600; text-align: left; white-space: inherit; color: ${element.isReference() ? (theme.isDark ? "#8b949e" : "#64748b") : (theme.isDark ? "#e6edf3" : "#0f172a")};`;</style>
-                <size width="const rw = [&quot;Subscribe Integration Event Target End&quot;, &quot;Subscribe Integration Command Target End&quot;].flatMap(t =&gt; element.getChildren(t)).reduce((m, e) =&gt; {&#xA;    const isAttr = [].indexOf(e.specialization) &gt;= 0;&#xA;    const tr = e.typeReference;&#xA;    const rt = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;    const label = isAttr&#xA;        ? e.getName()&#xA;        : e.getName() + &quot;(&quot; + e.getChildren(&quot;Parameter&quot;).map(p =&gt; p.getName() + &quot;: &quot; + (p.typeReference?.display ?? &quot;&quot;)).join(&quot;, &quot;) + &quot;)&quot; + (e.specialization === &quot;Operation&quot; ? &quot;: &quot; + (rt || &quot;void&quot;) : &quot;&quot;);&#xA;    const t = isAttr ? rt : &quot;&quot;;&#xA;    return Math.max(m, Math.ceil(label.length * 6.5) + (t ? Math.ceil(t.length * 6.6) + 20 : 0) + 12);&#xA;}, 0);&#xA;return `${Math.max(w - 74, Math.min(380, Math.max(Math.ceil(element.getName().length * 7.4) + 28, rw)))}`;" height="17" />
-                <position x="${x + 46}" y="${y + 4}" />
+                <style>return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 700; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: ${theme.isDark ? "#e6edf3" : "#0f172a"};`;</style>
+                <size width="let n = 0;&#xA;try { n = element.getStereotypes().length; } catch (e) { }&#xA;const gutter = 28 + n * 18;&#xA;const want = Math.min(320, Math.ceil((element.getName() || &quot;&quot;).length * 7.4) + 10);&#xA;return `${Math.max(w - 54 - gutter, want + gutter, 24)}`;" height="17" />
+                <position x="${x + 54}" y="${y + 24}" />
               </drawText>
               <drawText>
                 <text>return "\u00AB" + element.specialization + "\u00BB";</text>
-                <style>const acc = theme.isDark ? "170,130,246" : "104,54,196";
-return `font-size: 10.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 500; text-align: left; white-space: nowrap; line-height: 15px; color: rgba(${acc},0.9);`;</style>
-                <size width="${Math.ceil((element.specialization.length + 2) * 6.6) + 4}" height="15" />
-                <position x="${x + 46}" y="${y + 21}" />
+                <style>const g = theme.isDark ? "#aa82f6" : "#6836c4";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
+const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));
+return `font-size: 9.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 600; letter-spacing: 0.06em; text-align: left; white-space: nowrap; color: ${sh(g, theme.isDark ? 0.05 : -0.05)};`;</style>
+                <size width="${w - 62}" height="14" />
+                <position x="${x + 54}" y="${y + 10}" />
               </drawText>
               <drawSvgResource>
                 <path>integration-event-handler.svg</path>
-                <size width="28" height="28" />
-                <position x="${x + 10}" y="${y + 6}" />
+                <size width="36" height="36" />
+                <position x="${x + 10}" y="${y + 7.5}" />
               </drawSvgResource>
             </display>
             <stereotypesVisualSettings>
@@ -211,7 +177,7 @@ return `font-size: 10.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif
             <childElementVisualSettings>
               <childElementVisualSetting type="Subscribe Integration Command Target End" typeId="efa73bdb-69b7-4f52-aa10-15c19874b394">
                 <size width="${parent.w}" height="22" />
-                <position x="${parent.x}" y="const g = (typeof parent !== &quot;undefined&quot; &amp;&amp; parent.elements) ? parent.elements[&quot;Subscribe Integration Event Target End&quot;] : null;&#xA;const before = g ? Math.round(g.size.height / 22) : 0;&#xA;return `${parent.y + 40 + 6 + (before + $index) * 22}`;" />
+                <position x="${parent.x}" y="const g = (typeof parent !== &quot;undefined&quot; &amp;&amp; parent.elements) ? parent.elements[&quot;Subscribe Integration Event Target End&quot;] : null;&#xA;const before = g ? Math.round(g.size.height / 22) : 0;&#xA;return `${parent.y + 54 + (before + $index) * 22}`;" />
                 <anchorPointsFunction>return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];</anchorPointsFunction>
                 <anchorSegmentsFunction>const points = (() =&gt; {
 return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];
@@ -220,28 +186,20 @@ return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];
                   <drawPath>
                     <condition>const g = (typeof parent !== "undefined" &amp;&amp; parent.elements) ? parent.elements["Subscribe Integration Event Target End"] : null;
 const before = g ? Math.round(g.size.height / 22) : 0;
-return (before + $index) % 2 === 1;</condition>
-                    <path>return `M${x + 8},${y + 1} h${w - 16} a3,3 0 0 1 3,3 v14 a3,3 0 0 1 -3,3 h-${w - 16} a3,3 0 0 1 -3,-3 v-14 a3,3 0 0 1 3,-3 z`;</path>
-                    <lineColor>return "none";</lineColor>
-                    <fillColor>return theme.isDark ? "rgba(255,255,255,0.035)" : "rgba(15,23,42,0.035)";</fillColor>
-                  </drawPath>
-                  <drawPath>
-                    <condition>const g = (typeof parent !== "undefined" &amp;&amp; parent.elements) ? parent.elements["Subscribe Integration Event Target End"] : null;
-const before = g ? Math.round(g.size.height / 22) : 0;
 return $index === 0 &amp;&amp; before &gt; 0;</condition>
-                    <path>return `M${x + 12},${y + 0.5} h${w - 24}`;</path>
+                    <path>return `M${x + 6},${y + 0.5} h${w - 18}`;</path>
                     <lineColor>return theme.isDark ? "rgba(201,209,217,0.14)" : "rgba(51,65,85,0.14)";</lineColor>
                     <lineWidth>1</lineWidth>
                   </drawPath>
                   <drawText>
-                    <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px; color: ${theme.isDark ? "#c9d1d9" : "#334155"};`;</style>
-                    <size width="${Math.max(w - 58, 24)}" height="18" />
-                    <position x="${x + 46}" y="${y + 2}" />
+                    <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px;`;</style>
+                    <size width="${Math.max(w - 40, 24)}" height="18" />
+                    <position x="${x + 28}" y="${y + 2}" />
                   </drawText>
                   <drawSvgResource>
                     <path>method.svg</path>
                     <size width="16" height="16" />
-                    <position x="${x + 16}" y="${y + 3}" />
+                    <position x="${x + 6}" y="${y + 3}" />
                   </drawSvgResource>
                 </display>
                 <stereotypesVisualSettings>
@@ -254,7 +212,7 @@ return $index === 0 &amp;&amp; before &gt; 0;</condition>
               </childElementVisualSetting>
               <childElementVisualSetting type="Subscribe Integration Event Target End" typeId="16fa2952-79e6-4150-b5ab-45aa4c106de4">
                 <size width="${parent.w}" height="22" />
-                <position x="${parent.x}" y="const before = 0;&#xA;return `${parent.y + 40 + 6 + (before + $index) * 22}`;" />
+                <position x="${parent.x}" y="const before = 0;&#xA;return `${parent.y + 54 + (before + $index) * 22}`;" />
                 <anchorPointsFunction>return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];</anchorPointsFunction>
                 <anchorSegmentsFunction>const points = (() =&gt; {
 return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];
@@ -262,27 +220,20 @@ return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];
                 <display>
                   <drawPath>
                     <condition>const before = 0;
-return (before + $index) % 2 === 1;</condition>
-                    <path>return `M${x + 8},${y + 1} h${w - 16} a3,3 0 0 1 3,3 v14 a3,3 0 0 1 -3,3 h-${w - 16} a3,3 0 0 1 -3,-3 v-14 a3,3 0 0 1 3,-3 z`;</path>
-                    <lineColor>return "none";</lineColor>
-                    <fillColor>return theme.isDark ? "rgba(255,255,255,0.035)" : "rgba(15,23,42,0.035)";</fillColor>
-                  </drawPath>
-                  <drawPath>
-                    <condition>const before = 0;
 return $index === 0 &amp;&amp; before &gt; 0;</condition>
-                    <path>return `M${x + 12},${y + 0.5} h${w - 24}`;</path>
+                    <path>return `M${x + 6},${y + 0.5} h${w - 18}`;</path>
                     <lineColor>return theme.isDark ? "rgba(201,209,217,0.14)" : "rgba(51,65,85,0.14)";</lineColor>
                     <lineWidth>1</lineWidth>
                   </drawPath>
                   <drawText>
-                    <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px; color: ${theme.isDark ? "#c9d1d9" : "#334155"};`;</style>
-                    <size width="${Math.max(w - 58, 24)}" height="18" />
-                    <position x="${x + 46}" y="${y + 2}" />
+                    <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px;`;</style>
+                    <size width="${Math.max(w - 40, 24)}" height="18" />
+                    <position x="${x + 28}" y="${y + 2}" />
                   </drawText>
                   <drawSvgResource>
                     <path>method.svg</path>
                     <size width="16" height="16" />
-                    <position x="${x + 16}" y="${y + 3}" />
+                    <position x="${x + 6}" y="${y + 3}" />
                   </drawSvgResource>
                 </display>
                 <stereotypesVisualSettings>
@@ -295,6 +246,183 @@ return $index === 0 &amp;&amp; before &gt; 0;</condition>
               </childElementVisualSetting>
             </childElementVisualSettings>
           </visualSettings>
+          <visualSettings type="Eventing DTO" typeId="544f1d57-27ce-4985-a4ec-cc01568d72b0">
+            <size width="${w}" height="120" />
+            <position x="${x}" y="${y}" />
+            <anchorSegmentsFunction>const d = getDimensions(), r = 8;
+return [
+    [{x: d.left + r, y: d.top}, {x: d.right - r, y: d.top}],
+    [{x: d.left + r, y: d.bottom}, {x: d.right - r, y: d.bottom}],
+    [{x: d.left, y: d.top + r}, {x: d.left, y: d.bottom - r}],
+    [{x: d.right, y: d.top + r}, {x: d.right, y: d.bottom - r}]];</anchorSegmentsFunction>
+            <anchorSpread>even</anchorSpread>
+            <display>
+              <drawPath>
+                <path>return `M${x + 6},${y} h${w - 12} a6,6 0 0 1 6,6 v${h - 12} a6,6 0 0 1 -6,6 h-${w - 12} a6,6 0 0 1 -6,-6 v-${h - 12} a6,6 0 0 1 6,-6 z`;</path>
+                <lineColor>return "none";</lineColor>
+                <fillColor>return "none";</fillColor>
+              </drawPath>
+              <drawPath>
+                <path>const gy = 7.5;
+const cx = x + 28, cy = y + gy + 18, R = 24, r = 22, n = 12, step = 2 * Math.PI / n, seg = step * 0.6;
+const p = (rad, a) =&gt; `${(cx + rad * Math.cos(a)).toFixed(2)},${(cy + rad * Math.sin(a)).toFixed(2)}`;
+let d = "";
+for (let i = 0; i &lt; n; i++) {
+    const a0 = i * step - Math.PI / 2, a1 = a0 + seg;
+    d += `M${p(R, a0)} A${R},${R} 0 0 1 ${p(R, a1)} L${p(r, a1)} A${r},${r} 0 0 0 ${p(r, a0)} Z `;
+}
+return d;</path>
+                <lineColor>return "none";</lineColor>
+                <fillColor>return theme.isDark ? "#d6cc96" : "#8c7e4e";</fillColor>
+              </drawPath>
+              <drawText>
+                <text>return getName();</text>
+                <style>return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 700; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: ${theme.isDark ? "#e6edf3" : "#0f172a"};`;</style>
+                <size width="let n = 0;&#xA;try { n = element.getStereotypes().length; } catch (e) { }&#xA;const gutter = 28 + n * 18;&#xA;const want = Math.min(320, Math.ceil((element.getName() || &quot;&quot;).length * 7.4) + 10);&#xA;return `${Math.max(w - 54 - gutter, want + gutter, 24)}`;" height="17" />
+                <position x="${x + 54}" y="${y + 24}" />
+              </drawText>
+              <drawText>
+                <text>return "\u00AB" + element.specialization + "\u00BB";</text>
+                <style>const g = theme.isDark ? "#d6cc96" : "#8c7e4e";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
+const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));
+return `font-size: 9.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 600; letter-spacing: 0.06em; text-align: left; white-space: nowrap; color: ${sh(g, theme.isDark ? 0.05 : -0.05)};`;</style>
+                <size width="${w - 62}" height="14" />
+                <position x="${x + 54}" y="${y + 10}" />
+              </drawText>
+              <drawSvgResource>
+                <path>eventing-dto.svg</path>
+                <size width="36" height="36" />
+                <position x="${x + 10}" y="${y + 7.5}" />
+              </drawSvgResource>
+            </display>
+            <stereotypesVisualSettings>
+              <size width="${w - 4}" height="18" />
+              <position x="${x}" y="${y + 11}" />
+            </stereotypesVisualSettings>
+            <defaultSize width="${x}" height="120" />
+            <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
+            <childElementVisualSettings />
+          </visualSettings>
+          <visualSettings type="Integration Command" typeId="7f01ca8e-0e3c-4735-ae23-a45169f71625">
+            <size width="${w}" height="120" />
+            <position x="${x}" y="${y}" />
+            <anchorSegmentsFunction>const d = getDimensions(), r = 8;
+return [
+    [{x: d.left + r, y: d.top}, {x: d.right - r, y: d.top}],
+    [{x: d.left + r, y: d.bottom}, {x: d.right - r, y: d.bottom}],
+    [{x: d.left, y: d.top + r}, {x: d.left, y: d.bottom - r}],
+    [{x: d.right, y: d.top + r}, {x: d.right, y: d.bottom - r}]];</anchorSegmentsFunction>
+            <anchorSpread>even</anchorSpread>
+            <display>
+              <drawPath>
+                <path>return `M${x + 6},${y} h${w - 12} a6,6 0 0 1 6,6 v${h - 12} a6,6 0 0 1 -6,6 h-${w - 12} a6,6 0 0 1 -6,-6 v-${h - 12} a6,6 0 0 1 6,-6 z`;</path>
+                <lineColor>return "none";</lineColor>
+                <fillColor>return "none";</fillColor>
+              </drawPath>
+              <drawPath>
+                <path>const gy = 7.5;
+const cx = x + 28, cy = y + gy + 18, R = 24, r = 22, n = 12, step = 2 * Math.PI / n, seg = step * 0.6;
+const p = (rad, a) =&gt; `${(cx + rad * Math.cos(a)).toFixed(2)},${(cy + rad * Math.sin(a)).toFixed(2)}`;
+let d = "";
+for (let i = 0; i &lt; n; i++) {
+    const a0 = i * step - Math.PI / 2, a1 = a0 + seg;
+    d += `M${p(R, a0)} A${R},${R} 0 0 1 ${p(R, a1)} L${p(r, a1)} A${r},${r} 0 0 0 ${p(r, a0)} Z `;
+}
+return d;</path>
+                <lineColor>return "none";</lineColor>
+                <fillColor>return theme.isDark ? "#9ad94a" : "#60a01c";</fillColor>
+              </drawPath>
+              <drawText>
+                <text>return getName();</text>
+                <style>return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 700; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: ${theme.isDark ? "#e6edf3" : "#0f172a"};`;</style>
+                <size width="let n = 0;&#xA;try { n = element.getStereotypes().length; } catch (e) { }&#xA;const gutter = 28 + n * 18;&#xA;const want = Math.min(320, Math.ceil((element.getName() || &quot;&quot;).length * 7.4) + 10);&#xA;return `${Math.max(w - 54 - gutter, want + gutter, 24)}`;" height="17" />
+                <position x="${x + 54}" y="${y + 24}" />
+              </drawText>
+              <drawText>
+                <text>return "\u00AB" + element.specialization + "\u00BB";</text>
+                <style>const g = theme.isDark ? "#9ad94a" : "#60a01c";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
+const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));
+return `font-size: 9.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 600; letter-spacing: 0.06em; text-align: left; white-space: nowrap; color: ${sh(g, theme.isDark ? 0.05 : -0.05)};`;</style>
+                <size width="${w - 62}" height="14" />
+                <position x="${x + 54}" y="${y + 10}" />
+              </drawText>
+              <drawSvgResource>
+                <path>integration-command.svg</path>
+                <size width="36" height="36" />
+                <position x="${x + 10}" y="${y + 7.5}" />
+              </drawSvgResource>
+            </display>
+            <stereotypesVisualSettings>
+              <size width="${w - 4}" height="18" />
+              <position x="${x}" y="${y + 11}" />
+            </stereotypesVisualSettings>
+            <defaultSize width="${x}" height="120" />
+            <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
+            <childElementVisualSettings />
+          </visualSettings>
+          <visualSettings type="Message" typeId="cbe970af-5bad-4d92-a3ed-a24b9fdaa23e">
+            <size width="${w}" height="120" />
+            <position x="${x}" y="${y}" />
+            <anchorSegmentsFunction>const d = getDimensions(), r = 8;
+return [
+    [{x: d.left + r, y: d.top}, {x: d.right - r, y: d.top}],
+    [{x: d.left + r, y: d.bottom}, {x: d.right - r, y: d.bottom}],
+    [{x: d.left, y: d.top + r}, {x: d.left, y: d.bottom - r}],
+    [{x: d.right, y: d.top + r}, {x: d.right, y: d.bottom - r}]];</anchorSegmentsFunction>
+            <anchorSpread>even</anchorSpread>
+            <display>
+              <drawPath>
+                <path>return `M${x + 6},${y} h${w - 12} a6,6 0 0 1 6,6 v${h - 12} a6,6 0 0 1 -6,6 h-${w - 12} a6,6 0 0 1 -6,-6 v-${h - 12} a6,6 0 0 1 6,-6 z`;</path>
+                <lineColor>return "none";</lineColor>
+                <fillColor>return "none";</fillColor>
+              </drawPath>
+              <drawPath>
+                <path>const gy = 7.5;
+const cx = x + 28, cy = y + gy + 18, R = 24, r = 22, n = 12, step = 2 * Math.PI / n, seg = step * 0.6;
+const p = (rad, a) =&gt; `${(cx + rad * Math.cos(a)).toFixed(2)},${(cy + rad * Math.sin(a)).toFixed(2)}`;
+let d = "";
+for (let i = 0; i &lt; n; i++) {
+    const a0 = i * step - Math.PI / 2, a1 = a0 + seg;
+    d += `M${p(R, a0)} A${R},${R} 0 0 1 ${p(R, a1)} L${p(r, a1)} A${r},${r} 0 0 0 ${p(r, a0)} Z `;
+}
+return d;</path>
+                <lineColor>return "none";</lineColor>
+                <fillColor>return theme.isDark ? "#f08246" : "#be4e14";</fillColor>
+              </drawPath>
+              <drawText>
+                <text>return getName();</text>
+                <style>return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 700; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: ${theme.isDark ? "#e6edf3" : "#0f172a"};`;</style>
+                <size width="let n = 0;&#xA;try { n = element.getStereotypes().length; } catch (e) { }&#xA;const gutter = 28 + n * 18;&#xA;const want = Math.min(320, Math.ceil((element.getName() || &quot;&quot;).length * 7.4) + 10);&#xA;return `${Math.max(w - 54 - gutter, want + gutter, 24)}`;" height="17" />
+                <position x="${x + 54}" y="${y + 24}" />
+              </drawText>
+              <drawText>
+                <text>return "\u00AB" + element.specialization + "\u00BB";</text>
+                <style>const g = theme.isDark ? "#f08246" : "#be4e14";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
+const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));
+return `font-size: 9.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 600; letter-spacing: 0.06em; text-align: left; white-space: nowrap; color: ${sh(g, theme.isDark ? 0.05 : -0.05)};`;</style>
+                <size width="${w - 62}" height="14" />
+                <position x="${x + 54}" y="${y + 10}" />
+              </drawText>
+              <drawSvgResource>
+                <path>message.svg</path>
+                <size width="36" height="36" />
+                <position x="${x + 10}" y="${y + 7.5}" />
+              </drawSvgResource>
+            </display>
+            <stereotypesVisualSettings>
+              <size width="${w - 4}" height="18" />
+              <position x="${x}" y="${y + 11}" />
+            </stereotypesVisualSettings>
+            <defaultSize width="${x}" height="120" />
+            <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
+            <childElementVisualSettings />
+          </visualSettings>
         </elementVisualSettings>
         <associationVisualSettings />
       </diagramSettings>
@@ -304,7 +432,7 @@ return $index === 0 &amp;&amp; before &gt; 0;</condition>
         <createElement type="element">
           <text>New Integration Event Handler</text>
           <shortcut>ctrl + shift + i</shortcut>
-          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDUwIDUwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iaW50ZWdyYXRpb24tZXZlbnQtaGFuZGxlci1maWxsIiB4MT0iMjUiIHkxPSI1IiB4Mj0iMjUiIHkyPSI0NSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNhYTgyZjYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNjgzNmM0Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cGF0aCBkPSJNMjUsNSAxMSwyNkgyMUwxOSw0NSAzMywyNEgyM1oiIGZpbGw9InVybCgjaW50ZWdyYXRpb24tZXZlbnQtaGFuZGxlci1maWxsKSIvPgogIDxwYXRoIGQ9Ik0zNywxMS41QTE3LDE3IDAgMCAxIDM3LDM4LjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNpbnRlZ3JhdGlvbi1ldmVudC1oYW5kbGVyLWZpbGwpIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K" />
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDUwIDUwIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iaW50ZWdyYXRpb24tZXZlbnQtaGFuZGxlci1maWxsIiB4MT0iMjUiIHkxPSI1IiB4Mj0iMjUiIHkyPSI0NSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNhYTgyZjYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNjgzNmM0Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8IS0tIFRoZSBib2x0IGFuZCBpdHMgaGFuZGxpbmcgYXJjIHJ1biBmcm9tIHggPSAxMSB0byB4ID0gNDYsIHNvIHRoZSBwYWlyIHNpdHMgcmlnaHQgb2YgdGhlIGNhbnZhcyBjZW50cmUuCiAgICAgICBTaGlmdCBsZWZ0IHNvIHRoZSBjb21wb3NpdGlvbiBjZW50cmVzIGluIGl0cyBkaXNjLiAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNCwwKSI+CiAgPHBhdGggZD0iTTI1LDUgMTEsMjZIMjFMMTksNDUgMzMsMjRIMjNaIiBmaWxsPSJ1cmwoI2ludGVncmF0aW9uLWV2ZW50LWhhbmRsZXItZmlsbCkiLz4KICA8cGF0aCBkPSJNMzcsMTEuNUExNywxNyAwIDAgMSAzNywzOC41IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjaW50ZWdyYXRpb24tZXZlbnQtaGFuZGxlci1maWxsKSIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8L2c+Cjwvc3ZnPgo=" />
           <specializationType>Integration Event Handler</specializationType>
           <specializationTypeId>c0582230-22f5-4f74-8eb0-ec6fc9364900</specializationTypeId>
           <defaultName>NewIntegrationEventHandler</defaultName>
@@ -439,19 +567,17 @@ return $index === 0 &amp;&amp; before &gt; 0;</condition>
       </targetEnd>
       <visualSettings>
         <lineType>Curved</lineType>
-        <lineColor>return '#d7682d';</lineColor>
+        <lineColor>return getMappings()[0]
+    ? theme.isDark ? "#FFD479" : "#977c00" // Remote Reference (Soft Yellow)
+    : "gray";</lineColor>
         <lineDashArray>return "2,4";</lineDashArray>
         <sourceEnd>
           <pointIndicator>
-            <fillColor>return '#d7682d';</fillColor>
-            <lineColor>return '#d7682d';</lineColor>
             <path>return `a 4,4 0 1,0 0,8 a 4,4 0 1,0 0,-8 Z`;</path>
           </pointIndicator>
         </sourceEnd>
         <targetEnd>
           <pointIndicator>
-            <fillColor>return '#d7682d';</fillColor>
-            <lineColor>return '#d7682d';</lineColor>
             <path>return `l 5 10 l -5 -2.5 l -5 2.5 Z`;</path>
           </pointIndicator>
         </targetEnd>
@@ -524,19 +650,17 @@ return $index === 0 &amp;&amp; before &gt; 0;</condition>
       </targetEnd>
       <visualSettings>
         <lineType>Curved</lineType>
-        <lineColor>return '#7dbd33';</lineColor>
+        <lineColor>return getMappings()[0]
+    ? theme.isDark ? "#FFD479" : "#977c00" // Remote Reference (Soft Yellow)
+    : "gray";</lineColor>
         <lineDashArray>return "2,4";</lineDashArray>
         <sourceEnd>
           <pointIndicator>
-            <fillColor>return '#7dbd33';</fillColor>
-            <lineColor>return '#7dbd33';</lineColor>
             <path>return `a 4,4 0 1,0 0,8 a 4,4 0 1,0 0,-8 Z`;</path>
           </pointIndicator>
         </sourceEnd>
         <targetEnd>
           <pointIndicator>
-            <fillColor>return '#7dbd33';</fillColor>
-            <lineColor>return '#7dbd33';</lineColor>
             <path>return `l 5 10 l -5 -2.5 l -5 2.5 Z`;</path>
           </pointIndicator>
         </targetEnd>
@@ -668,21 +792,17 @@ return $index === 0 &amp;&amp; before &gt; 0;</condition>
       </targetEnd>
       <visualSettings type="Subscribe Integration Command" typeId="f485e4aa-a032-4b9a-aa85-5d2c62d75799">
         <lineType>Curved</lineType>
-        <lineColor>return '#7dbd33';</lineColor>
+        <lineColor>return theme.isDark ? "#FFD479" : "#977c00"; // Remote Reference (Soft Yellow)</lineColor>
         <lineDashArray>return "2,4";</lineDashArray>
         <flowDirectionReversed>true</flowDirectionReversed>
         <sourceEnd>
           <pointIndicator>
-            <fillColor>return '#7dbd33';</fillColor>
-            <lineColor>return '#7dbd33';</lineColor>
-            <path>return `a 4,4 0 1,0 0,8 a 4,4 0 1,0 0,-8 Z`;</path>
+            <path>return `l 5 10 l -5 -2.5 l -5 2.5 Z`;</path>
           </pointIndicator>
         </sourceEnd>
         <targetEnd>
           <pointIndicator>
-            <fillColor>return '#7dbd33';</fillColor>
-            <lineColor>return '#7dbd33';</lineColor>
-            <path>return `l 5 10 l -5 -2.5 l -5 2.5 Z`;</path>
+            <path>return `a 4,4 0 1,0 0,8 a 4,4 0 1,0 0,-8 Z`;</path>
           </pointIndicator>
         </targetEnd>
       </visualSettings>
@@ -828,21 +948,17 @@ if (handler.getAssociations("Subscribe Integration Event").length == 0 &amp;&amp
       </targetEnd>
       <visualSettings type="Subscribe Integration Event" typeId="80aa7f6d-64e5-4d24-a81e-6bc212925ca7">
         <lineType>Curved</lineType>
-        <lineColor>return '#d7682d';</lineColor>
+        <lineColor>return theme.isDark ? "#FFD479" : "#977c00"; // Remote Reference (Soft Yellow)</lineColor>
         <lineDashArray>return "2,4";</lineDashArray>
         <flowDirectionReversed>true</flowDirectionReversed>
         <sourceEnd>
           <pointIndicator>
-            <fillColor>return '#d7682d';</fillColor>
-            <lineColor>return '#d7682d';</lineColor>
-            <path>return `a 4,4 0 1,0 0,8 a 4,4 0 1,0 0,-8 Z`;</path>
+            <path>return `l 5 10 l -5 -2.5 l -5 2.5 Z`;</path>
           </pointIndicator>
         </sourceEnd>
         <targetEnd>
           <pointIndicator>
-            <fillColor>return '#d7682d';</fillColor>
-            <lineColor>return '#d7682d';</lineColor>
-            <path>return `l 5 10 l -5 -2.5 l -5 2.5 Z`;</path>
+            <path>return `a 4,4 0 1,0 0,8 a 4,4 0 1,0 0,-8 Z`;</path>
           </pointIndicator>
         </targetEnd>
       </visualSettings>

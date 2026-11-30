@@ -1,11 +1,7 @@
 ### Version 4.5.0
 
-- Improvement: `Domain Event` and `Domain Event Handler` cards now have square corners and a gold / violet header that shades — a soft tint fading downward into the card rather than a flat band — capped at the usual ~40px header height, matching the Domain designer's own distinct identity. Title keeps its original colour. See `Intent.Modelers.Domain`'s release notes for the reasoning.
-- Fixed: The `Domain Event` card shown on a Services diagram had been left behind by the restyle — rounded corners, the old faint header and a greyed-out name — so the same event looked like two different things depending which designer you opened. It now matches the Domain card. It still shows the event's name and type only, without its properties, which is deliberate on an interaction diagram. The `Domain Event Handler` card in the same place was already correct.
-- Improvement: `Domain Event` and `Domain Event Handler` are now drawn as cards matching the rest of the Domain designer, and the four event association lines share its colour and dash vocabulary. An unmapped Domain Event Origin Association is still drawn grey.
-- Improvement: `Domain Event` takes gold, the colour it wore in the tree for years, shared with `Message` as the "something happened" family. `Domain Event Handler` moves to violet, the "reacts to an event" family it shares with `Integration Event Handler` — the two handlers previously shared one sea green and were told apart by shape alone, and now differ in hue as well. The handler loses the amber it wore previously: a family is one band of the colour wheel, and its two members started at opposite ends of it, so one of them had to move.
-- Improvement: The `Domain Event` and `Domain Event Handler` icons have been redrawn to match their card accents — a gold bolt and a violet bolt in a rounded badge — and the tree icons now match the icons drawn on the cards.
-- Improvement: Minimum supported Intent Architect version raised to 5.1. The restyled cards are built with Module Builder 3.21.1 and use the same card features as the rest of the Domain designer, which require that version; the module previously declared 4.5, which understated what it needs.
+- Improvement: Updated the element visuals for `Domain Event` and `Domain Event Handler` to the new card style on Domain and Services diagrams, with redrawn icons that match the tree.
+- Improvement: Requires Intent Architect 5.1 or later.
 
 ### Version 4.4.8
 

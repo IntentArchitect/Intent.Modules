@@ -72,33 +72,6 @@
       <metadata />
       <childElements />
     </childElement>
-    <childElement id="380b82f7-95e4-43c4-8182-37008d38526a" type="Path Draw Settings" typeId="ac56c1f1-b259-4de8-acc9-ce0030ad4f99">
-      <name>Outer Rim</name>
-      <display>[draw path]: Outer Rim</display>
-      <isAbstract>false</isAbstract>
-      <genericTypes />
-      <isMapped>false</isMapped>
-      <parentFolderId>047d2c97-4681-4a19-8a08-36a7fa2b4294</parentFolderId>
-      <packageId>31710880-215c-4fed-9c79-a129a4b9cdb1</packageId>
-      <packageName>Intent.Modelers.Domain.Events</packageName>
-      <stereotypes>
-        <stereotype stereotypeDefinitionId="a82e406f-efc6-4d9c-86ea-6c28d9509da4" name="Path Settings">
-          <addedByDefault>true</addedByDefault>
-          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
-          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
-          <properties>
-            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="return `M${x - 1.5},${y - 1.5} h${w + 3} v${h + 3} h-${w + 3} z`;" isActive="true" />
-            <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" isActive="true" />
-            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="const acc = theme.isDark ? &quot;242,206,74&quot; : &quot;158,128,8&quot;;&#xA;return `rgba(${acc},${theme.isDark ? 0.14 : 0.12})`;" isActive="true" />
-            <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" value="3" isActive="true" />
-            <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" isActive="true" />
-            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="return &quot;none&quot;;" isActive="true" />
-          </properties>
-        </stereotype>
-      </stereotypes>
-      <metadata />
-      <childElements />
-    </childElement>
     <childElement id="87323563-8cd5-49e8-af6d-1dae79272b2e" type="Path Draw Settings" typeId="ac56c1f1-b259-4de8-acc9-ce0030ad4f99">
       <name>Body</name>
       <display>[draw path]: Body</display>
@@ -114,12 +87,12 @@
           <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
           <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
           <properties>
-            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="return `M${x},${y} h${w} v${h} h-${w} z`;" isActive="true" />
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const __D = 1;&#xA;const __i = __D / 2, __r = 6 - __i;&#xA;return `M${x + __i + __r},${y + __i} h${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`;" isActive="true" />
             <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" isActive="true" />
             <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="return &quot;none&quot;;" isActive="true" />
             <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" isActive="true" />
             <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" isActive="true" />
-            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="return theme.isDark ? &quot;#0d1117&quot; : &quot;#ffffff&quot;;" isActive="true" />
+            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="const g = theme.isDark ? &quot;#f2ce4a&quot; : &quot;#9e8008&quot;;&#xA;const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));&#xA;const hx = n =&gt; &quot;#&quot; + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,&quot;0&quot;)).join(&quot;&quot;);&#xA;const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));&#xA;const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));&#xA;const base = theme.isDark ? mix(&quot;#0d1117&quot;, g, 0.14) : mix(&quot;#ffffff&quot;, g, 0.10);&#xA;const hdr = 40;&#xA;const rail = 7;&#xA;return base;" isActive="true" />
           </properties>
         </stereotype>
       </stereotypes>
@@ -141,12 +114,12 @@
           <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
           <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
           <properties>
-            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const base = 40;&#xA;const hdr = Math.min(base, h);&#xA;return `M${x},${y} h${w} v${hdr} h-${w} z`;" isActive="true" />
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const g = theme.isDark ? &quot;#f2ce4a&quot; : &quot;#9e8008&quot;;&#xA;const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));&#xA;const hx = n =&gt; &quot;#&quot; + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,&quot;0&quot;)).join(&quot;&quot;);&#xA;const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));&#xA;const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));&#xA;const base = theme.isDark ? mix(&quot;#0d1117&quot;, g, 0.14) : mix(&quot;#ffffff&quot;, g, 0.10);&#xA;const hdr = 40;&#xA;const rail = 7;&#xA;const __D = 1;&#xA;const __bh = Math.min(hdr, h);&#xA;// Inset by the rim. Rounded top corners; when the card is collapsed to its header the band is the whole card.&#xA;if (__bh &gt;= h) { const __i = __D, __r = 6 - __i;&#xA;return `M${x + __i + __r},${y + __i} h${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`; }&#xA;const __r = 6 - __D;&#xA;return `M${x + __D},${y + __D + __r} a${__r},${__r} 0 0 1 ${__r},-${__r} h${w - 2 * __D - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${__bh - __D - __r} h-${w - 2 * __D} z`;" isActive="true" />
             <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" isActive="true" />
             <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="return &quot;none&quot;;" isActive="true" />
             <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" isActive="true" />
             <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" isActive="true" />
-            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="const acc = theme.isDark ? &quot;242,206,74&quot; : &quot;158,128,8&quot;; return `rgba(${acc},${theme.isDark ? 0.16 : 0.18})`;" isActive="true" />
+            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="const g = theme.isDark ? &quot;#f2ce4a&quot; : &quot;#9e8008&quot;;&#xA;const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));&#xA;const hx = n =&gt; &quot;#&quot; + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,&quot;0&quot;)).join(&quot;&quot;);&#xA;const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));&#xA;const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));&#xA;const base = theme.isDark ? mix(&quot;#0d1117&quot;, g, 0.14) : mix(&quot;#ffffff&quot;, g, 0.10);&#xA;const hdr = 40;&#xA;const rail = 7;&#xA;return sh(base, theme.isDark ? 0.07 : -0.05);" isActive="true" />
           </properties>
         </stereotype>
       </stereotypes>
@@ -168,9 +141,9 @@
           <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
           <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
           <properties>
-            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const base = 40;&#xA;return `M${x},${y + base} h${w}`;" isActive="true" />
-            <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" value="const base = 40;&#xA;const kids = [&quot;Property&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return kids &amp;&amp; h &gt; base + 2;" isActive="true" />
-            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="const acc = theme.isDark ? &quot;242,206,74&quot; : &quot;158,128,8&quot;;&#xA;return `rgba(${acc},0.3)`;" isActive="true" />
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const g = theme.isDark ? &quot;#f2ce4a&quot; : &quot;#9e8008&quot;;&#xA;const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));&#xA;const hx = n =&gt; &quot;#&quot; + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,&quot;0&quot;)).join(&quot;&quot;);&#xA;const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));&#xA;const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));&#xA;const base = theme.isDark ? mix(&quot;#0d1117&quot;, g, 0.14) : mix(&quot;#ffffff&quot;, g, 0.10);&#xA;const hdr = 40;&#xA;const rail = 7;&#xA;const __D = 1;&#xA;return `M${x + __D + rail},${y + hdr} h${w - 2 * __D - rail}`;" isActive="true" />
+            <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" value="const g = theme.isDark ? &quot;#f2ce4a&quot; : &quot;#9e8008&quot;;&#xA;const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));&#xA;const hx = n =&gt; &quot;#&quot; + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,&quot;0&quot;)).join(&quot;&quot;);&#xA;const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));&#xA;const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));&#xA;const base = theme.isDark ? mix(&quot;#0d1117&quot;, g, 0.14) : mix(&quot;#ffffff&quot;, g, 0.10);&#xA;const hdr = 40;&#xA;const rail = 7;&#xA;const kids = [&quot;Property&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return kids &amp;&amp; h &gt; hdr + 2;" isActive="true" />
+            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="const g = theme.isDark ? &quot;#f2ce4a&quot; : &quot;#9e8008&quot;;&#xA;const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));&#xA;const hx = n =&gt; &quot;#&quot; + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,&quot;0&quot;)).join(&quot;&quot;);&#xA;const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));&#xA;const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));&#xA;const base = theme.isDark ? mix(&quot;#0d1117&quot;, g, 0.14) : mix(&quot;#ffffff&quot;, g, 0.10);&#xA;const hdr = 40;&#xA;const rail = 7;&#xA;return sh(base, theme.isDark ? 0.30 : -0.24);" isActive="true" />
             <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" value="1" isActive="true" />
             <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" isActive="true" />
             <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" isActive="true" />
@@ -195,9 +168,9 @@
           <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
           <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
           <properties>
-            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="return `M${x},${y} h${w} v${h} h-${w} z`;" isActive="true" />
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const __D = 1;&#xA;const __i = __D / 2, __r = 6 - __i;&#xA;return `M${x + __i + __r},${y + __i} h${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`;" isActive="true" />
             <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" value="return !element.isReference();" isActive="true" />
-            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="const acc = theme.isDark ? &quot;242,206,74&quot; : &quot;158,128,8&quot;;&#xA;return `rgba(${acc},${theme.isDark ? 0.5 : 0.55})`;" isActive="true" />
+            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="const g = theme.isDark ? &quot;#f2ce4a&quot; : &quot;#9e8008&quot;;&#xA;const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));&#xA;const hx = n =&gt; &quot;#&quot; + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,&quot;0&quot;)).join(&quot;&quot;);&#xA;const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));&#xA;const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));&#xA;const base = theme.isDark ? mix(&quot;#0d1117&quot;, g, 0.14) : mix(&quot;#ffffff&quot;, g, 0.10);&#xA;const hdr = 40;&#xA;const rail = 7;&#xA;return sh(base, theme.isDark ? 0.16 : -0.13);" isActive="true" />
             <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" value="1" isActive="true" />
             <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" isActive="true" />
             <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="return &quot;none&quot;;" isActive="true" />
@@ -222,9 +195,9 @@
           <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
           <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
           <properties>
-            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="return `M${x},${y} h${w} v${h} h-${w} z`;" isActive="true" />
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const __D = 1;&#xA;const __i = __D / 2, __r = 6 - __i;&#xA;return `M${x + __i + __r},${y + __i} h${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`;" isActive="true" />
             <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" value="return element.isReference();" isActive="true" />
-            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="const acc = theme.isDark ? &quot;242,206,74&quot; : &quot;158,128,8&quot;;&#xA;return `rgba(${acc},${theme.isDark ? 0.5 : 0.55})`;" isActive="true" />
+            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="const g = theme.isDark ? &quot;#f2ce4a&quot; : &quot;#9e8008&quot;;&#xA;const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));&#xA;const hx = n =&gt; &quot;#&quot; + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,&quot;0&quot;)).join(&quot;&quot;);&#xA;const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));&#xA;const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));&#xA;const base = theme.isDark ? mix(&quot;#0d1117&quot;, g, 0.14) : mix(&quot;#ffffff&quot;, g, 0.10);&#xA;const hdr = 40;&#xA;const rail = 7;&#xA;return sh(base, theme.isDark ? 0.16 : -0.13);" isActive="true" />
             <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" value="1" isActive="true" />
             <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" value="return &quot;5,4&quot;;" isActive="true" />
             <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="return &quot;none&quot;;" isActive="true" />
@@ -258,45 +231,10 @@
           <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
           <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
           <properties>
-            <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="${x + 10}" isActive="true" />
+            <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="${x + 14}" isActive="true" />
             <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 6}" isActive="true" />
             <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="28" isActive="true" />
             <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="28" isActive="true" />
-          </properties>
-        </stereotype>
-      </stereotypes>
-      <metadata />
-      <childElements />
-    </childElement>
-    <childElement id="ba742ba8-bb20-404a-99f6-2db0c6338949" type="Text Draw Settings" typeId="0250c934-455b-4bb6-b5d9-077c6e1ce72c">
-      <name>Header Wash</name>
-      <display>[draw text]: Header Wash</display>
-      <isAbstract>false</isAbstract>
-      <genericTypes />
-      <isMapped>false</isMapped>
-      <parentFolderId>047d2c97-4681-4a19-8a08-36a7fa2b4294</parentFolderId>
-      <packageId>31710880-215c-4fed-9c79-a129a4b9cdb1</packageId>
-      <packageName>Intent.Modelers.Domain.Events</packageName>
-      <stereotypes>
-        <stereotype stereotypeDefinitionId="1cb12b3c-f000-4331-b3fc-4250a5ced3fa" name="Text Settings">
-          <addedByDefault>true</addedByDefault>
-          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
-          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
-          <properties>
-            <property name="30a84702-a35a-415d-bd8f-66a20d4c858b" display="Text" value="return &quot;\u00A0&quot;;" isActive="true" />
-            <property name="3b7f711f-8a28-42c0-903d-c683a2eea56e" display="Condition" isActive="true" />
-            <property name="9d47b9f2-f715-4762-b276-1dc702dad067" display="Style" value="const acc = theme.isDark ? &quot;242,206,74&quot; : &quot;158,128,8&quot;;&#xA;const top = theme.isDark ? 0.38 : 0.4;&#xA;const mid = theme.isDark ? 0.1 : 0.11;&#xA;return `display: block; height: 100%; background: linear-gradient(180deg, rgba(${acc},${top}) 0%, rgba(${acc},${mid}) 55%, rgba(${acc},0) 100%);`;" isActive="true" />
-          </properties>
-        </stereotype>
-        <stereotype stereotypeDefinitionId="fc50924a-9e51-40b9-88b6-c7556febdaea" name="Position Settings">
-          <addedByDefault>true</addedByDefault>
-          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
-          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
-          <properties>
-            <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="${x + 1}" isActive="true" />
-            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 1}" isActive="true" />
-            <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="${w - 2}" isActive="true" />
-            <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="${Math.min(40, h) - 1}" isActive="true" />
           </properties>
         </stereotype>
       </stereotypes>
@@ -329,7 +267,7 @@
           <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
           <properties>
             <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="${x + 46}" isActive="true" />
-            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 4}" isActive="true" />
+            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 19}" isActive="true" />
             <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="const rw = [&quot;Property&quot;].flatMap(t =&gt; element.getChildren(t)).reduce((m, e) =&gt; {&#xA;    const tr = e.typeReference;&#xA;    const rt = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;    const label = e.getName() + &quot;: &quot; + rt;&#xA;    return Math.max(m, Math.ceil(label.length * 6.5) + 28 + 12);&#xA;}, 0);&#xA;return `${Math.max(w - 74, Math.min(380, Math.max(Math.ceil(element.getName().length * 7.4) + 28, rw)))}`;" isActive="true" />
             <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="17" isActive="true" />
           </properties>
@@ -355,7 +293,7 @@
           <properties>
             <property name="30a84702-a35a-415d-bd8f-66a20d4c858b" display="Text" value="return &quot;\u00AB&quot; + element.specialization + &quot;\u00BB&quot;;" isActive="true" />
             <property name="3b7f711f-8a28-42c0-903d-c683a2eea56e" display="Condition" isActive="true" />
-            <property name="9d47b9f2-f715-4762-b276-1dc702dad067" display="Style" value="const acc = theme.isDark ? &quot;242,206,74&quot; : &quot;158,128,8&quot;;&#xA;return `font-size: 10.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 500; text-align: left; white-space: nowrap; line-height: 15px; color: rgba(${acc},0.9);`;" isActive="true" />
+            <property name="9d47b9f2-f715-4762-b276-1dc702dad067" display="Style" value="const g = theme.isDark ? &quot;#f2ce4a&quot; : &quot;#9e8008&quot;;&#xA;const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));&#xA;const hx = n =&gt; &quot;#&quot; + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,&quot;0&quot;)).join(&quot;&quot;);&#xA;const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));&#xA;const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));&#xA;const base = theme.isDark ? mix(&quot;#0d1117&quot;, g, 0.14) : mix(&quot;#ffffff&quot;, g, 0.10);&#xA;const hdr = 40;&#xA;const rail = 7;&#xA;const rgb = theme.isDark ? &quot;230,237,243&quot; : &quot;15,23,42&quot;;&#xA;return `font-size: 10.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 500; text-align: left; white-space: nowrap; line-height: 15px; color: ${sh(g, theme.isDark ? 0.05 : -0.05)};`;" isActive="true" />
           </properties>
         </stereotype>
         <stereotype stereotypeDefinitionId="fc50924a-9e51-40b9-88b6-c7556febdaea" name="Position Settings">
@@ -364,9 +302,36 @@
           <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
           <properties>
             <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="${x + 46}" isActive="true" />
-            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 21}" isActive="true" />
+            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 4}" isActive="true" />
             <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="${Math.ceil((element.specialization.length + 2) * 6.6) + 4}" isActive="true" />
             <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="15" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements />
+    </childElement>
+    <childElement id="4c95413f-8c25-43f6-a730-df199725dfd1" type="Path Draw Settings" typeId="ac56c1f1-b259-4de8-acc9-ce0030ad4f99">
+      <name>Rail</name>
+      <display>[draw path]: Rail</display>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>047d2c97-4681-4a19-8a08-36a7fa2b4294</parentFolderId>
+      <packageId>31710880-215c-4fed-9c79-a129a4b9cdb1</packageId>
+      <packageName>Intent.Modelers.Domain.Events</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="a82e406f-efc6-4d9c-86ea-6c28d9509da4" name="Path Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const g = theme.isDark ? &quot;#f2ce4a&quot; : &quot;#9e8008&quot;;&#xA;const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));&#xA;const hx = n =&gt; &quot;#&quot; + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,&quot;0&quot;)).join(&quot;&quot;);&#xA;const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));&#xA;const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));&#xA;const base = theme.isDark ? mix(&quot;#0d1117&quot;, g, 0.14) : mix(&quot;#ffffff&quot;, g, 0.10);&#xA;const hdr = 40;&#xA;const rail = 4;&#xA;const __D = 1;&#xA;const __r = 6 - __D, __L = x + __D, __T = y + __D, __B = y + h - __D;&#xA;if (rail &gt;= __r) { return `M${__L + rail},${__T} H${__L + __r} A${__r},${__r} 0 0 0 ${__L},${__T + __r} V${__B - __r} A${__r},${__r} 0 0 0 ${__L + __r},${__B} H${__L + rail} Z`; }&#xA;const __o = __r - Math.sqrt(__r * __r - (__r - rail) * (__r - rail));&#xA;return `M${__L + rail},${__T + __o} A${__r},${__r} 0 0 0 ${__L},${__T + __r} V${__B - __r} A${__r},${__r} 0 0 0 ${__L + rail},${__B - __o} Z`;" isActive="true" />
+            <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" isActive="true" />
+            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="return &quot;none&quot;;" isActive="true" />
+            <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" isActive="true" />
+            <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" isActive="true" />
+            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="const g = theme.isDark ? &quot;#f2ce4a&quot; : &quot;#9e8008&quot;;&#xA;const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));&#xA;const hx = n =&gt; &quot;#&quot; + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,&quot;0&quot;)).join(&quot;&quot;);&#xA;const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));&#xA;const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));&#xA;const base = theme.isDark ? mix(&quot;#0d1117&quot;, g, 0.14) : mix(&quot;#ffffff&quot;, g, 0.10);&#xA;const hdr = 40;&#xA;const rail = 7;&#xA;return mix(base, g, 0.55);" isActive="true" />
           </properties>
         </stereotype>
       </stereotypes>

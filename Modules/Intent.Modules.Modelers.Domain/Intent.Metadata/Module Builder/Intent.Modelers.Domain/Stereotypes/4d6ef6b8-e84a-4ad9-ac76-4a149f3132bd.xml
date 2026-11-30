@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<stereotypeDefinition id="4d6ef6b8-e84a-4ad9-ac76-4a149f3132bd" version="3.1.0">
+  <comment>PARKED: targets nothing (filter element =&gt; false) and the Toggle Members / Hide from Diagram / Show on Diagram options are hidden, so the member filtering is disabled. To re-enable: set the target back to elements-of-type Class and delete the 'Parked' lines from those options' Is Option Visible Function. Per-element diagram display for Class cards. Mode: All, Connectable (members a diagram line can attach to: operations and constructors), Connected (members that have an association) or None. Hidden Members: the members hidden one by one with Hide from Diagram. Always applied and hidden: both fields are inactive, so the values are only changed by the Toggle Members, Hide from Diagram and Show on Diagram context-menu options. The Class card visuals read them to filter and collapse the member rows.</comment>
+  <name>Diagram Display</name>
+  <targetMode>filter-function</targetMode>
+  <targetTypes>
+    <type id="04e12b51-ed12-42a3-9667-a6aa81bb6d10">Class</type>
+  </targetTypes>
+  <targetReferenceTypes />
+  <targetFilterFunction>// Parked: applies to nothing while the member filtering features are disabled.
+return false;</targetFilterFunction>
+  <traitStorage>package</traitStorage>
+  <applyMode>always</applyMode>
+  <icon type="UrlImagePath" source="./img/icons/common/StereotypeDef_256x.png" />
+  <displayIcon>false</displayIcon>
+  <displayIconFunction>return false;</displayIconFunction>
+  <displayAsAnnotation>false</displayAsAnnotation>
+  <displayAsText>false</displayAsText>
+  <autoAdd>false</autoAdd>
+  <allowMultipleApplies>false</allowMultipleApplies>
+  <parentFolderId>6572b98d-5e13-4d4b-9ffc-820057da974e</parentFolderId>
+  <order>1000</order>
+  <packageId>6572b98d-5e13-4d4b-9ffc-820057da974e</packageId>
+  <packageName>Intent.Modelers.Domain</packageName>
+  <properties>
+    <property id="b10bbe3e-9675-430f-85dc-4ee73bef7e53">
+      <name>Mode</name>
+      <type>string</type>
+      <controlType>select</controlType>
+      <optionsSource>options</optionsSource>
+      <defaultValue>All</defaultValue>
+      <valueOptions>
+        <option>All</option>
+        <option>Connectable</option>
+        <option>Connected</option>
+        <option>None</option>
+      </valueOptions>
+      <isActiveFunction>return false;</isActiveFunction>
+    </property>
+    <property id="8942cd1d-54e6-4480-9633-b3c04a11e566">
+      <comment>Comma-separated ids of the members hidden from the card with Hide from Diagram. Set only by the context-menu options.</comment>
+      <name>Hidden Members</name>
+      <type>string</type>
+      <controlType>text</controlType>
+      <optionsSource>n/a</optionsSource>
+      <isActiveFunction>return false;</isActiveFunction>
+    </property>
+  </properties>
+</stereotypeDefinition>

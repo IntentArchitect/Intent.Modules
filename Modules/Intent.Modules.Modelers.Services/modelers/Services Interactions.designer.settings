@@ -94,34 +94,22 @@ return result;</displayFunction>
       </targetEnd>
       <visualSettings type="Perform Invocation" typeId="3e69085c-fa2f-44bd-93eb-41075fd472f8">
         <lineType>Curved</lineType>
-        <lineColor>if (typeReference.getType()?.isReference() &amp;&amp; typeReference.getType().getPackage()?.applicationId != getPackage()?.applicationId) {
-    return getMappings()[0] ? "#cba83c" : "gray";
-}
-return getMappings()[0] ? "#09a0bb" : "gray";</lineColor>
         <lineDashArray>return getMappings()[0] ? "6,4" : "3,7";</lineDashArray>
         <sourceEnd>
           <pointIndicator>
             <fillColor>if (typeReference.getType()?.isReference() &amp;&amp; typeReference.getType().getPackage()?.applicationId != getPackage()?.applicationId) {
-    return getMappings()[0] ? "#cba83c" : "gray";
+    return getMappings()[0] ? "gray" : "gray";
 }
-return getMappings()[0] ? "#09a0bb" : "gray";</fillColor>
-            <lineColor>if (typeReference.getType()?.isReference() &amp;&amp; typeReference.getType().getPackage()?.applicationId != getPackage()?.applicationId) {
-    return getMappings()[0] ? "#cba83c" : "gray";
-}
-return getMappings()[0] ? "#09a0bb" : "gray";</lineColor>
+return getMappings()[0] ? "gray" : "gray";</fillColor>
             <path>return `a 4,4 0 1,0 0,8 a 4,4 0 1,0 0,-8 Z`;</path>
           </pointIndicator>
         </sourceEnd>
         <targetEnd>
           <pointIndicator>
             <fillColor>if (typeReference.getType()?.isReference() &amp;&amp; typeReference.getType().getPackage()?.applicationId != getPackage()?.applicationId) {
-    return getMappings()[0] ? "#cba83c" : "gray";
+    return getMappings()[0] ? "gray" : "gray";
 }
-return getMappings()[0] ? "#09a0bb" : "gray";</fillColor>
-            <lineColor>if (typeReference.getType()?.isReference() &amp;&amp; typeReference.getType().getPackage()?.applicationId != getPackage()?.applicationId) {
-    return getMappings()[0] ? "#cba83c" : "gray";
-}
-return getMappings()[0] ? "#09a0bb" : "gray";</lineColor>
+return getMappings()[0] ? "gray" : "gray";</fillColor>
             <path>return `l 5 10 l -5 -2.5 l -5 2.5 Z`;</path>
           </pointIndicator>
         </targetEnd>

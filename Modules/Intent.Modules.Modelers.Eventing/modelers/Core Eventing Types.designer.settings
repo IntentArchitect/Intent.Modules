@@ -328,14 +328,14 @@ return `display: block; height: 100%; border-top-left-radius: 5px; border-top-ri
             <text>return getName();</text>
             <style>return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 600; text-align: left; white-space: inherit; color: ${element.isReference() ? (theme.isDark ? "#8b949e" : "#64748b") : (theme.isDark ? "#e6edf3" : "#0f172a")};`;</style>
             <size width="const rw = [&quot;Eventing DTO-Field&quot;].flatMap(t =&gt; element.getChildren(t)).reduce((m, e) =&gt; {&#xA;    const isAttr = [&quot;Eventing DTO-Field&quot;].indexOf(e.specialization) &gt;= 0;&#xA;    const tr = e.typeReference;&#xA;    const rt = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;    const label = isAttr&#xA;        ? e.getName()&#xA;        : e.getName() + &quot;(&quot; + e.getChildren(&quot;Parameter&quot;).map(p =&gt; p.getName() + &quot;: &quot; + (p.typeReference?.display ?? &quot;&quot;)).join(&quot;, &quot;) + &quot;)&quot; + (e.specialization === &quot;Operation&quot; ? &quot;: &quot; + (rt || &quot;void&quot;) : &quot;&quot;);&#xA;    const t = isAttr ? rt : &quot;&quot;;&#xA;    return Math.max(m, Math.ceil(label.length * 6.5) + (t ? Math.ceil(t.length * 6.6) + 20 : 0) + 12);&#xA;}, 0);&#xA;return `${Math.max(w - 74, Math.min(380, Math.max(Math.ceil(element.getName().length * 7.4) + 28, rw)))}`;" height="17" />
-            <position x="${x + 46}" y="${y + 4}" />
+            <position x="${x + 46}" y="${y + 19}" />
           </drawText>
           <drawText>
             <text>return "\u00AB" + element.specialization + "\u00BB";</text>
             <style>const acc = theme.isDark ? "214,204,150" : "140,126,78";
 return `font-size: 10.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 500; text-align: left; white-space: nowrap; line-height: 15px; color: rgb(${acc});`;</style>
             <size width="${Math.ceil((element.specialization.length + 2) * 6.6) + 4}" height="15" />
-            <position x="${x + 46}" y="${y + 21}" />
+            <position x="${x + 46}" y="${y + 4}" />
           </drawText>
           <drawSvgResource>
             <path>eventing-dto.svg</path>
@@ -557,14 +557,14 @@ return `display: block; height: 100%; border-top-left-radius: 5px; border-top-ri
             <text>return getName();</text>
             <style>return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 600; text-align: left; white-space: inherit; color: ${element.isReference() ? (theme.isDark ? "#8b949e" : "#64748b") : (theme.isDark ? "#e6edf3" : "#0f172a")};`;</style>
             <size width="const rw = [&quot;Property&quot;].flatMap(t =&gt; element.getChildren(t)).reduce((m, e) =&gt; {&#xA;    const isAttr = [&quot;Property&quot;].indexOf(e.specialization) &gt;= 0;&#xA;    const tr = e.typeReference;&#xA;    const rt = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;    const label = isAttr&#xA;        ? e.getName()&#xA;        : e.getName() + &quot;(&quot; + e.getChildren(&quot;Parameter&quot;).map(p =&gt; p.getName() + &quot;: &quot; + (p.typeReference?.display ?? &quot;&quot;)).join(&quot;, &quot;) + &quot;)&quot; + (e.specialization === &quot;Operation&quot; ? &quot;: &quot; + (rt || &quot;void&quot;) : &quot;&quot;);&#xA;    const t = isAttr ? rt : &quot;&quot;;&#xA;    return Math.max(m, Math.ceil(label.length * 6.5) + (t ? Math.ceil(t.length * 6.6) + 20 : 0) + 12);&#xA;}, 0);&#xA;return `${Math.max(w - 74, Math.min(380, Math.max(Math.ceil(element.getName().length * 7.4) + 28, rw)))}`;" height="17" />
-            <position x="${x + 46}" y="${y + 4}" />
+            <position x="${x + 46}" y="${y + 19}" />
           </drawText>
           <drawText>
             <text>return "\u00AB" + element.specialization + "\u00BB";</text>
             <style>const acc = theme.isDark ? "154,217,74" : "96,160,28";
 return `font-size: 10.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 500; text-align: left; white-space: nowrap; line-height: 15px; color: rgb(${acc});`;</style>
             <size width="${Math.ceil((element.specialization.length + 2) * 6.6) + 4}" height="15" />
-            <position x="${x + 46}" y="${y + 21}" />
+            <position x="${x + 46}" y="${y + 4}" />
           </drawText>
           <drawSvgResource>
             <path>integration-command.svg</path>
@@ -753,14 +753,14 @@ return `display: block; height: 100%; border-top-left-radius: 5px; border-top-ri
             <text>return getName();</text>
             <style>return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 600; text-align: left; white-space: inherit; color: ${element.isReference() ? (theme.isDark ? "#8b949e" : "#64748b") : (theme.isDark ? "#e6edf3" : "#0f172a")};`;</style>
             <size width="const rw = [&quot;Property&quot;].flatMap(t =&gt; element.getChildren(t)).reduce((m, e) =&gt; {&#xA;    const isAttr = [&quot;Property&quot;].indexOf(e.specialization) &gt;= 0;&#xA;    const tr = e.typeReference;&#xA;    const rt = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;    const label = isAttr&#xA;        ? e.getName()&#xA;        : e.getName() + &quot;(&quot; + e.getChildren(&quot;Parameter&quot;).map(p =&gt; p.getName() + &quot;: &quot; + (p.typeReference?.display ?? &quot;&quot;)).join(&quot;, &quot;) + &quot;)&quot; + (e.specialization === &quot;Operation&quot; ? &quot;: &quot; + (rt || &quot;void&quot;) : &quot;&quot;);&#xA;    const t = isAttr ? rt : &quot;&quot;;&#xA;    return Math.max(m, Math.ceil(label.length * 6.5) + (t ? Math.ceil(t.length * 6.6) + 20 : 0) + 12);&#xA;}, 0);&#xA;return `${Math.max(w - 74, Math.min(380, Math.max(Math.ceil(element.getName().length * 7.4) + 28, rw)))}`;" height="17" />
-            <position x="${x + 46}" y="${y + 4}" />
+            <position x="${x + 46}" y="${y + 19}" />
           </drawText>
           <drawText>
             <text>return "\u00AB" + element.specialization + "\u00BB";</text>
             <style>const acc = theme.isDark ? "240,130,70" : "190,78,20";
 return `font-size: 10.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 500; text-align: left; white-space: nowrap; line-height: 15px; color: rgb(${acc});`;</style>
             <size width="${Math.ceil((element.specialization.length + 2) * 6.6) + 4}" height="15" />
-            <position x="${x + 46}" y="${y + 21}" />
+            <position x="${x + 46}" y="${y + 4}" />
           </drawText>
           <drawSvgResource>
             <path>message.svg</path>
@@ -936,12 +936,10 @@ return $index === 0 &amp;&amp; before &gt; 0;</condition>
       </targetEnd>
       <visualSettings>
         <lineType>Elbow-Connector</lineType>
-        <lineColor>return '#b1a572';</lineColor>
         <sourceEnd />
         <targetEnd>
           <pointIndicator>
             <fillColor>return '#ffffff';</fillColor>
-            <lineColor>return '#b1a572';</lineColor>
             <path>return `l 7 10 l -14 0 Z`;</path>
           </pointIndicator>
         </targetEnd>

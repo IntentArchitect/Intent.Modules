@@ -1,9 +1,7 @@
 ### Version 3.7.0
 
-- Improvement: `Value Object`'s card now has square corners and a blue header that shades — a soft tint fading downward into the card rather than a flat band — capped at the usual ~40px header height, matching the Domain designer's own distinct identity. Title keeps its original colour. See `Intent.Modelers.Domain`'s release notes for the reasoning.
-- Improvement: `Value Object` is now drawn as a blue card matching the rest of the Domain designer, with its attributes listed as rows. Blue is the "model structure" family's hue, shared with `Class`: blue reads as "a type in your domain model", and a Value Object sits a little away from `Class`'s brand blue so the two are still told apart.
-- Improvement: The `Value Object` icon is now drawn entirely in its own blue, and the tree icon matches it. It previously mixed blue and amber, and its ring used `Class`'s exact brand blue, so it read as two unrelated things at once.
-- Improvement: Minimum supported Intent Architect version raised to 5.1, as required by Module Builder 3.21.1.
+- Improvement: Updated the element visual for `Value Object` to the new card style on Domain diagrams, with its attributes listed as rows and an icon that matches its card.
+- Improvement: Requires Intent Architect 5.1 or later.
 
 ### Version 3.6.5
 

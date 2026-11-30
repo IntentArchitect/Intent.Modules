@@ -6,7 +6,11 @@
       <stop offset="1" stop-color="#943c9c"/>
     </linearGradient>
   </defs>
+  <!-- The ink box is centred, but the weight is not: a thin stem on the left, two dots on the right put the
+       mass centre near x = 31. Shift left by half that gap so the fork reads as centred in its disc. -->
+  <g transform="translate(-3,0)">
   <path d="M8,25H23M23,25 38,11.5M23,25 38,38.5" fill="none" stroke="url(#api-gateway-route-fill)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="40" cy="10" r="5" fill="url(#api-gateway-route-fill)"/>
   <circle cx="40" cy="40" r="5" fill="url(#api-gateway-route-fill)"/>
+  </g>
 </svg>

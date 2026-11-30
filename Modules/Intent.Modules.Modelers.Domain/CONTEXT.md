@@ -34,6 +34,109 @@ A domain designer based on UML class diagrams for expressing entity relationship
   rebasing the restyle onto 3.13.4 left two Element Visual Settings for one type. The flat one was deleted
   and the card kept.
 
+- **`Class` has LEFT the accent palette and taken back the designer's original entity fills. Read this
+  before the two bullets below it — it supersedes them for `Class`, and only for `Class` so far.** Team
+  feedback on the restyle was that every diagram had become homogeneous ("it is not obvious which diagram
+  you are on"), and that an aggregate root and a child entity differed only by a slight change of
+  background colour. The decision taken with the developer: colour no longer carries a family meaning in
+  this designer, and the pre-restyle fills come back because they are what made a Domain diagram
+  recognisable — `#1e2a38`/`#edf4fb` for an entity, `#363d4d`/`#dbe7f5` for an aggregate root. Every
+  colour on the card (header band, wash, divider, outline, top band) is now **derived from that one
+  fill** by a small lighten/darken helper inlined into each expression, so there is a single value to
+  change per state and the layers cannot drift apart.
+  - **Root versus child is carried by FOUR signals, deliberately, because tone alone cannot carry it.**
+    The two old fills are both dark slate, and on the dark canvas a drop shadow or a translucency shift is
+    invisible — this was demonstrated in HTML mockups against the app's real stylesheet before any model
+    change, and the first three attempts all failed on exactly that. What originally shipped: header height (44px with
+    a `«Class»` caption above the name, versus 26px with just a name), a header tinted with the type's glyph
+    colour and a 3px bar of that colour at full strength along the top edge, on the root only, a 2px ring
+    versus a 1px hairline, and the lighter root fill.
+    - **Superseded 2026-11-27: the header LAYOUT is now the same for both; only its COLOUR differs.** The
+      maintainer asked for a non-root entity (e.g. `OrderLine`) to have "a more grey header … like the
+      aggregate root (same size and same type added), but without the highlight in the band".
+      - **Same for both:** a 44px header, the 28px `Symbol` at `x + 14, y + 8`, the `«Class»` caption at
+        `y + 5`, a 13.5px/700 title at `y + 20`, and member rows from `y + 44`. Every `? 44 : 26` switch
+        was collapsed to `44`, the `Type` and `Symbol` conditions were removed, and `Symbol (Child)` (the
+        16px icon at `x + 16`) was deleted.
+      - **Root only:** the `Header Band` takes the root's bluer base (`sh(base, 0.07)` →
+        `#324359` / `#d0dcec`). There is also the solid turquoise `Root Cap` on the rail beside the header
+        (the "highlight in the band"), the brighter 2px outline and the lighter body fill.
+      - **Child:** a grey band with a hint of the body's blue, `#2b313a` dark / `#e3e8ee` light, over
+        the child's blue-slate body. The first value, a fully neutral `#30343b` / `#e5e7ea`, read as a
+        separate grey slab sitting on a blue card; the maintainer chose "blend with the body" over darker
+        or lighter neutral greys.
+      - So "is this an aggregate root?" is now answered by colour, the Root Cap and the outline, not by
+        the size of the header. A child card is 18px taller than before.
+  - **A root's header is the type's own glyph colour mixed 30% into the card, shaded in that same hue,
+    with a 3px bar of the colour at FULL strength along the top edge — copy that rule, not the literals,
+    to every other type.** `class.svg` is a gradient from turquoise `#64ccef` down to blue `#406ab3`, and
+    everything here derives from its highlight stop: `#64ccef` dark, darkened to `#2f9ec4` for the light
+    theme so it still reads against the pale card. When `Repository`, `Domain Service`, `Value Object`,
+    `Domain Event`, `Data Contract` and `Stored Procedure` follow, each takes **its own** glyph's
+    highlight stop, which gives every type a recognisable header without reintroducing a colour *family*
+    — the hue means "this is the icon you already know", nothing more.
+    - **A SOLID header of the full-strength colour has now been tried twice and rejected twice. Do not
+      try it a third time.** The first attempt (recorded in the older bullet below as "first attempt,
+      not shipped") used the neon accent literals. The second was this work: built deliberately, on
+      request, in the softer glyph turquoise and with the title colour computed from the header's own
+      luminance rather than hand-picked — i.e. with both of the first attempt's known faults fixed. It
+      still failed, and for a reason neither attempt's notes had isolated: at full strength the colour
+      stops reading as a header and becomes the card, and because every root carries the same hue, a
+      board of them goes uniform again — which is the very complaint ("all the diagrams look the same")
+      that this whole line of work exists to answer. **The saturated colour only works confined to a
+      line.** Four treatments were rendered side by side against the app's real stylesheet before the
+      decision (`intent/.specs/designer-diagram-distinctness/mockups/domain/header-options.html`);
+      keep that file, it is the cheapest way to settle the next one of these.
+    - **The bar is a Path and the shading is a Text, so the shading MUST start below the bar.** The wash
+      runs from `y + 4` with height `Math.min(44, h) - 4`, clearing the 3px bar at `y + 1`. This is the
+      draw-order invariant below, and it has already cost one round trip on this exact pair of layers —
+      a wash starting at `y + 1` silently paints the bar out, because every Path is emitted before every
+      Text whatever the model order says.
+    - **The title and `«Type»` keep the card's normal ink, not a knockout.** Against a 30% tint they read
+      fine, so the luminance-derived `ink()` helper the solid version needed is gone again. Reintroduce
+      it only if a type's glyph is light enough to wash the tint out.
+    - **The memberless-card failure mode from that first attempt is NOT yet disproven, and it will bite
+      on the copy pass, not here.** A card with no members measures ~50px against a 44px header, so a
+      memberless root is very nearly a solid block of its glyph colour with a ~6px strip of body under
+      it. No `Class` in the `Styling.Demo` sandbox is memberless, which is why this looks fine today —
+      but `EmptyService`, `EmptyContract` and `EmptyValueObject` exist there precisely to catch it, and
+      they are in the next six types. Check them on a real diagram before calling the sweep done; if it
+      reads badly, the lever is the header height for a memberless card, NOT letting the band grow to
+      `h` (see the bounded-height invariant below, which breaks the designer outright).
+    - **The glyph sits on a header tinted with its own colour**, which is survivable at 30% — `class.svg`
+      keeps its darker `#406ab3` half to read against. It was NOT survivable at full strength, and that
+      is a second reason the solid version failed. Watch it per type as the sweep proceeds: a type whose
+      glyph is a flat single colour has no darker half to fall back on.
+  - **The aggregate-root fill is NOT the pre-restyle `#363d4d`, and that is deliberate.** The old value is
+    R54 G61 B77 — so close to neutral that every tone lightened out of it (header band, wash, top bar)
+    came out grey, which is exactly what the developer saw on the first build. It is now `#23354d`, the
+    same family pushed back toward the designer's blue. The child entity keeps the original `#1e2a38`
+    untouched. Do not "restore" the old root literal on the grounds that it is the historical one.
+  - **Three things in the approved mockup were NOT implemented, each for a recorded reason.** Do not
+    "finish" them without re-reading this:
+    - **Rounded 6px corners.** Rejected at the time: square corners were this designer family's
+      identity, and rounding `Class` was felt to move it toward the Services silhouette. **Reversed
+      later by the maintainer, who asked for the Domain cards to be rounded.** See the corner bullet
+      under the silhouette decision below.
+    - **Drop shadows under the card.** Rejected: a shadow layer offset 7–14px below the card extends the
+      measured bounds, and an auto-sized card takes its height from the union of its layers. That is the
+      same circularity trap documented below for `Header Band`, and it would also add the offset to every
+      card's height before the 10px grid rounding.
+    - **A centred name and centred `«Class»` line.** Rejected: the card's auto-width is driven by the
+      `Title` layer's measured width (see the cap invariant below). Centring needs the text box to span
+      the card, i.e. `Width = w`, which either kills auto-growth or makes the width depend on itself.
+      Left-aligned at `x + 46` is also what the developer cited as the reference ("similar to the UI
+      designer"), so this is not purely a constraint.
+  - **Member rows were left exactly as they were, on purpose.** The mockup drew name-left / type-right as
+    two columns; that is the regression the "A member row must not set its `Text`" invariant below
+    records and 3.13.x fixed. Confirmed with the developer: keep the platform row. Only the rows' `Y`
+    changed, to follow the new header height.
+  - **The designer is knowingly half-migrated.** Only `Class` has moved; `Repository`, `Domain Service`,
+    `Value Object`, `Domain Event`, `Data Contract`, `Stored Procedure` and the diagram-scoped `Enum`
+    still carry accent cards, as do `Services.DomainInteractions`' copies of `Class` and `Repository` and
+    the Services-diagram `Domain Event` / `Domain Event Handler`. That is a deliberate review checkpoint,
+    not an oversight — but a diagram showing both reads as mixed until the sweep finishes, and the
+    seven-module warning below applies in full when it does.
 - **Every drawn type uses one card visual, and its accent colour is the only thing that varies.** Ported
   from `Intent.Modelers.UI` 2.0.0 — see that module's `CONTEXT.md` for the geometry, the eleven draw
   layers and the normalisation rule for a new hue (OKLCH L 0.71 / C 0.14 dark, L 0.55 / C 0.22 light;
@@ -45,21 +148,107 @@ A domain designer based on UML class diagrams for expressing entity relationship
   an earlier per-designer list in this file drifted out of step with the model and had to be corrected
   against the live visuals. What still belongs here: `Class` takes Intent Architect's brand blue because
   each designer's hero type does, so every other accent must stay clear of that hue, as UI's must; and
-  `Value Object` sits in the blue "model structure" family rather than beside `Data Contract`, so blue
-  reads as "a type in your domain model" and the muted warm hues as "a plain data shape" — it also
-  carries behaviour, which `Data Contract` does not. `Comment` keeps its folded sticky-note shape and is
+  `Value Object` sat in the blue "model structure" family rather than beside `Data Contract`, so blue
+  read as "a type in your domain model" and the muted warm hues as "a plain data shape". (Superseded
+  2026-11-27: at the maintainer's request `Value Object` is now a saturated orange and `Repository` a
+  muted violet. It is told apart from `Data Contract` by chroma; see the palette section of
+  `Intent.Modelers.Services`' `CONTEXT.md`.) `Comment` keeps its folded sticky-note shape and is
   not a card.
 - **Each designer family now has its own silhouette and header treatment, on top of the shared hue
   system above — this is the point at which "one card visual" (the previous bullet) stopped being
-  literally true.** Domain's identity is **square corners + a shaded (gradient) accent header**:
-  `Outer Rim` / `Body` / `Header Band` / `Outline` / `Outline (Referenced)` all switched from a
-  rounded-rect arc formula to a plain box path (`M${x},${y} h${w} v${h} h-${w} z`, with `Outer Rim`
-  outset by 1.5 and `Aggregate Rim` by 3 on every side — same literal offsets as before, just without
-  the arc). `Header Wash` is **active and carries the header's shading** — it spent one iteration
-  hidden behind a flat band, which is why older notes describe it as disabled. Applies to `Class`,
-  `Data Contract` and the Domain-diagram `Enum` here, and from their own modules to `Repository`, `Domain Service`,
-  `Stored Procedure`, `Domain Event`, `Domain Event Handler` and `Value Object` — copy this pattern
-  there rather than reinventing it.
+  literally true.** Domain's identity is **a left rail + a shaded accent header**. It was first square
+  corners as well; the corners are now rounded (next bullet). Applies to `Class`, `Data Contract` and
+  the Domain-diagram `Enum` here, and from their own modules to `Repository`, `Domain Service`,
+  `Stored Procedure`, `Domain Event` and `Value Object`. Copy this pattern there rather than
+  reinventing it.
+  - **Corners are rounded at `R = 6`, on every layer that touches the card's edge.** The maintainer
+    reversed the square-corner decision. Square corners had been chosen to tell Domain apart from the
+    rounded UI and Services cards; the rail and the shaded header now carry that difference on their
+    own.
+    - **`Body`, `Outline` and `Outline (Referenced)`:** a rounded rectangle with radius 6, starting at
+      `x + 6` with `a6,6` corner arcs.
+    - **`Outer Rim` and `Aggregate Rim`:** removed. They were first outset (radius 7.5 / 9), then
+      drawn inward, then deleted; see the "single border" bullet below.
+    - **`Header Band`:** top corners rounded. When the band reaches the drawn bottom (`Math.min(hdr, B)
+      >= B`, where `B` is `__h` on `Class` and `h` elsewhere) it is a full rounded rectangle, so a
+      collapsed card has no square corners poking out. On `Class`, the `Body` layer's `__h` lines are
+      prefixed into `Header Band` and `Root Cap` to compute this. The band's extent is unchanged
+      (`[y, y + Math.min(hdr, …)]`), so the "never size a layer from `h`" invariant below still holds.
+    - **`Rail` (4px) and `Root Cap`:** they follow the corner circle instead of being a rectangle. The
+      path is `M x+rail, y+o  A6,6 0 0 0 x, y+6  V y+H-6  A6,6 0 0 0 x+rail, y+H-o  Z`, where
+      `o = 6 - sqrt(36 - (6 - rail)²)` (0.34 for a 4px rail) is where the corner curve crosses
+      `x + rail`. `Root Cap` uses the top arc only, and both arcs when the card is collapsed to its
+      header.
+    - **Not changed:** `Header Divider` sits at `y + hdr`, far from the corners. `Anchor Segments`
+      already kept lines 8px clear of the corners. Member rows sit inside the body.
+  - **Member rows: 16px icon at `x + 10`, text at `x + 32`, so a 6px gap (maintainer's calls,
+    2026-11-27).** Two steps, both reported as too much space:
+    - The icon-to-text gap went from 14px to 6px (text from `x + 46` to `x + 38`).
+    - The left padding before the row icon was then cut by 6px: the icon from `x + 16` to `x + 10`, and
+      the text with it.
+    - **Result:** the icon now starts about 4–5px clear of the left rail (the rail ends at `x + 5` on a
+      child, `x + 6` on a root).
+    - Each row's `Text` Width grew by both shifts, 14px in all: a plain `Math.max(w - K, 24)`, or the
+      `w - K` term inside `Attribute`'s two-column width script (`w - 58`, now `w - 44`). This covers
+      every Domain card in all six modules; the Services-diagram cards are separate (see
+      `Intent.Modelers.Services`' `CONTEXT.md`).
+    - The header `Symbol` stays at `x + 14`, so the row icons now sit 4px left of it.
+  - **The `«Type»` caption sits ABOVE the name, in the card's glyph accent (maintainer's call,
+    2026-11-27).** This matches the Services cards, which already coloured it
+    `sh(g, theme.isDark ? 0.05 : -0.05)`. Domain now uses the same expression: `g` on the satellite cards,
+    and `glyph` (`#64ccef` / `#2f9ec4`) on `Class`. It was muted text, `rgba(text, 0.78)`.
+    - **Geometry:** the caption is at `y + 4` (15px tall), the title at `y + 19`. The block still ends at
+      `y + 36`, so the header height did not change.
+    - **`Class`:** the caption is at `y + 5` and the title at `y + 20`, on every card. The caption was
+      first root-only, but child entities got it too in the same change (see "Root versus child"). The
+      parked `Mode Icon` sits inline after the caption at `y + 12.5` (it was `y + 30.5`).
+    - Services' half of this decision is in `Intent.Modelers.Services`' `CONTEXT.md`.
+  - **A Domain card has ONE border, the `Outline`, sitting exactly on its bounds; there are no glow
+    rims.** Everything a card draws stays inside `[x, x + w] × [y, y + h]`.
+    - **Current geometry.** `__D` is the outline width: 1, or 2 on an aggregate-root `Class`
+      (root-aware in each `Class` layer). `Body`, `Outline` and `Outline (Referenced)` share one
+      path at inset `__D / 2` (radius `6 - __D / 2`), so the stroke's outer edge is the bounds with
+      a 6px corner. `Header Band`, `Rail`, `Root Cap` and `Header Divider` are inset by `__D`
+      (radius `6 - __D`), just inside the line.
+    - **Why the rims went (2026-11-27).** Drawn inward, the rims left three bands at the edge:
+      `Aggregate Rim` (lightest), `Outer Rim` (mid) and the `Outline` (light again). The maintainer
+      saw that as "an odd double border". It had the same banding when outset; it just read as a halo
+      off the card. A single outline is what the maintainer asked for. An aggregate root still has
+      the brighter 2px outline, `Root Cap`, lighter base and two-line header.
+    - **History of the edge, so it isn't retried.**
+      1. Rims outset 1.5 / 3px past the bounds. Every elbow line ends on the bounds, so arrowheads
+         landed inside the ring; the maintainer saw them as "touching inside the border".
+      2. Anchors pushed outward. That failed for the reason in the next bullet.
+      3. Rims drawn inward at a `__D` inset of 3 / 4.5. That fixed the arrowheads but produced the
+         double border.
+      4. Rims deleted, outline on the bounds (current).
+    - **Elbow connectors ignore `Anchor Segments`.** That is why moving the anchors failed. In the
+      client renderer (`app.asar`), only the `curve` path type reads `anchorSegments`
+      (`curveEnd` → `AnchorSpread.positions`). `elbow-lines` routes from the bounding box
+      (`createLinkPath`, then `connectAutoElbowToPrefPoint` clamps to its edges). Entity
+      `Association` and `Generalization` are elbow lines. An attempt to push the anchors outward
+      by 3 / 4.5px moved only the curved lines, and was reverted to the original dimensions-only
+      anchors.
+    - **Every shape is concentric with the 6px outer corner**, so its radius is `6 - inset`. On a
+      root the rail is as wide as that inner radius, so it takes the whole corner curve
+      (`rail >= __r` branch).
+    - **Content positions never moved** through any of these steps. Shifting content to make room
+      for a border was rejected: it grows every card and touches every row position.
+    - **Applied by matching the exact path text** (the `const __D = …` line and `const __i = __D,`)
+      on visuals with an `Outer Rim` layer whose `Body` carried `__D`. That left the borderless
+      Services-diagram copies alone.
+    - **The radius is a literal in every path.** The transform that applied it, a script run in each
+      of the six Module Builder designers, matched the square path strings exactly. To change the
+      radius, rewrite the arcs in all six modules: `Intent.Modelers.Domain` ×3,
+      `.Domain.ValueObjects`, `.Domain.Repositories`, `.Domain.Services`, `.Domain.StoredProcedures`
+      and `.Domain.Events`.
+    - **The Services-diagram copies were deliberately left alone.** `Services.DomainInteractions`'
+      cards and the `Domain Event` / `Domain Event Handler` cards in `Domain.Events`' Services
+      extension are borderless Glyph cards. Their invisible `Body` paths matched the transform and
+      were reverted on purpose.
+  - **There is no `Header Wash` layer any more.** The wash notes below describe an earlier stage.
+    `Header Band` alone now carries the header fill, and nothing on the card draws with CSS
+    `border-radius`.
   - **A Domain card restyle is a SEVEN-module change, and three of the copies are easy to miss
     because they are not on a Domain diagram at all.** Every one of these drifted during this work
     and was caught by a user looking at a diagram, never by a check:
@@ -73,7 +262,8 @@ A domain designer based on UML class diagrams for expressing entity relationship
       Domain diagram at all.
     After any change to the family silhouette, sweep the generated `.designer.settings` for drift
     rather than trusting that it propagated — walk each `<visualSettings type="…">` block and flag
-    any Domain-family type whose block still contains a rounded `a6,6 0 0 1` arc, a
+    any Domain-family type whose block still contains a square box path
+    (`h${w} v${h} h-${w} z`, now that the corners are rounded), a
     `rgba(${acc},0.07)` header fill, a `#8b949e` muted title, or the superseded
     `kids ? base : h` header branch. (That last one legitimately survives in `Intent.Common.Types`,
     `Intent.Metadata.ApiGateway`, `Intent.Modelers.Eventing` and `Intent.Modelers.UI`, whose faint
@@ -109,8 +299,8 @@ A domain designer based on UML class diagrams for expressing entity relationship
       point and collapsed the shape. Reverted. The same rule binds `Header Wash`'s
       `Height` (`${Math.min(40, h) - 1}`), and any future layer sized from `h`.
       - **Known, accepted cosmetic cost:** the platform rounds an auto-sized card's height up to a
-        **10px grid**, and a memberless card measures ~43px (40px header plus `Outer Rim`'s 1.5px
-        outset top and bottom), so it is allotted 50px and shows a ~10px strip of bare body colour
+        **10px grid**, and a memberless card measured ~43px when `Outer Rim` overshot by 1.5px top
+        and bottom (that rim is now gone, so re-measure before relying on this), so it is allotted 50px and shows a ~10px strip of bare body colour
         under the header. Every card has the same rounding slack; rows merely hide it. Removing it
         by letting the header grow into the strip is the circular trap above, so a real fix has to
         come from the measured content instead — e.g. trimming `Outer Rim`'s vertical overshoot so
@@ -167,7 +357,7 @@ A domain designer based on UML class diagrams for expressing entity relationship
     muted-versus-saturated is what separates the Data shapes family from Events where their hues overlap.
     Amber also had to go because `Api Gateway Route` shared the identical value, and no two types may.
 - **The two states the `Class` visual used to carry in fill and outline were re-homed, because the accent
-  now owns both.** An aggregate root is a brighter, thicker Outer Rim rather than a lighter fill; a
+  now owns both.** An aggregate root was a brighter, thicker Outer Rim rather than a lighter fill; a
   referenced class is a dashed outline rather than an amber/azure outline. The muted title that
   originally accompanied that dash was **removed**: on a Services or Domain Interactions diagram every
   domain type is referenced, so it fired on all of them, read as "disabled" rather than "from another
@@ -176,9 +366,22 @@ A domain designer based on UML class diagrams for expressing entity relationship
   aggregate-root detection expression (no incoming required single-valued `Association` end) is preserved
   verbatim — only what it returns changed. Rejected for aggregate root: a header badge, which collides
   with the Stereotype Icons strip — on a Domain diagram almost every `Class` carries the RDBMS `Table`
-  stereotype with `displayIcon` on, so that corner is rarely free. Accepted cost: the Outer Rim already
-  makes every card look selected (visual scripts get no selection state), so rim intensity is a second
-  meaning on an already-loud part.
+  stereotype with `displayIcon` on, so that corner is rarely free. (Superseded: the rims were later
+  removed, see "A Domain card has ONE border". A root now shows as a brighter 2px `Outline` instead of
+  a brighter rim.)
+- **Superseded: association lines are colourless again, in every Domain and Services designer
+  module.** The maintainer asked for all association lines to be the default grey. On every
+  association visual, every `Line Color` (line, end point and navigable indicator) is now unset, which
+  is what draws the client's default grey. That matches the pre-restyle `Association`, which had no
+  Line Color. Filled end markers that carried an accent now `return 'gray'`. The UML hollow-and-filled
+  vocabulary (`#ffffff` / `#000000` triangle and diamond fills) is untouched. The colour-by-target
+  rule in the next bullet no longer applies; its notes on dash, curve and UML markers still do. The
+  mapped-versus-unmapped colour branch (Entity Actions, `Perform Invocation`,
+  `Domain Event Origin Association`) went with it. Unmapped is now told only by the `3,7` dash where a
+  line has one. Modules swept: Domain, Domain.Events, Domain.StoredProcedures, Services,
+  Services.DomainInteractions, Services.EventInteractions, Metadata.ApiGateway. Services.CQRS,
+  Services.ProxyInteractions and Types.ServiceProxies had no coloured association visuals. The
+  Eventing designer's own lines were deliberately left alone.
 - **Lines take the accent of the card they land on, as a single literal for both themes.** Association
   scripts expose only `name`, `typeReference`, `association` and `getOtherEnd()` — referencing `theme`
   there is a load failure. Dash says the kind of relationship: solid for structure and inheritance, `6,4`
@@ -257,8 +460,276 @@ A domain designer based on UML class diagrams for expressing entity relationship
   readable; curved means a flow. So `Association`, `Generalization`, `Data Contract Generalization` and
   `Comment Association` stay orthogonal, while the Domain.Events lines and `Stored Procedure Invocation`
   are curved. Reversible in one property per line if one line type throughout is preferred.
+- **Every Spine rail is the quiet one: 4px wide, the accent mixed 55% into the card base.** The
+  maintainer found the full-strength rail too prominent. That was the 10px solid-glyph rail on an
+  aggregate root, and the 7px solid-accent rail on every other Domain card. All of them first took the
+  treatment a child entity (e.g. `OrderLine`) already had, `rail = 6` with `return mix(base, g, 0.55)`.
+  The width was then narrowed to `rail = 4` on request ("even more subtle"). The `Root Cap` and
+  `Class`'s `Header Divider` follow the same 4px.
+  This covers the `Rail` layer on `Class`, `Data Contract` and `Enum` here, and on `Value Object`,
+  `Domain Service`, `Repository`, `Domain Event` and `Stored Procedure` in their satellite modules.
+  Only the `Rail` layer's own `rail` constant changed. Other layers still declare `rail = 7` in their
+  shared prelude, which is harmless except where a layer positions against it. `Class`'s
+  `Header Divider` did, and was moved with the rail so it still meets it.
+  - **The aggregate root needed a new rail signal, because the rail had been its loudest one.** It
+    keeps the other root signals: the lighter base, the 2px outline and the
+    two-line header. On top of those, a conditional `Root Cap` draws a **solid glyph-turquoise** cap
+    (`#64ccef` / `#2f9ec4`) over the rail for the header height only (`min(44, h)`). It uses the same
+    aggregate-root expression as every other root layer. A root therefore reads as "rail starts loud,
+    then goes quiet", and a child entity as "quiet all the way". Rejected: a header badge, for the same
+    Stereotype Icons collision noted above.
+
+- **Member-row Text styles declare no `color`, so the syntax highlighting shows.** Attribute,
+  constructor, operation, enum-literal and property display functions emit `keyword` / `typeref` /
+  `muted` / `annotation` tokens, and **any** `color` in the row's Style flattens them to one ink. The
+  restyle had given every row `color: #c9d1d9 / #334155`. The result was a wall of muted grey that the
+  maintainer reported as "harder to read". The colour was removed from every member row in this module
+  and its satellites (`Value Object`, `Domain Service`, `Repository`, `Domain Event`,
+  `Stored Procedure`). The `Comment` card's text keeps its colour, because it has no tokens. This is
+  the same invariant `Intent.Modelers.Services` and `Intent.Modelers.Domain.Events` record for Service
+  operations. Still open: rows use `'Segoe UI'` 12px where the pre-restyle rows used `Helvetica`
+  (Arial on Windows). Segoe's smaller x-height reads thinner at the same size, so if rows still feel
+  light, revisit the row font before touching colour again.
+
+- **PARKED (current state): all the member-filtering features below are disabled for now, at the
+  maintainer's request.** That covers the `Toggle Members` modes, `Hide from Diagram` /
+  `Show on Diagram` / `Show Hidden Members`, and the mode icon. The drawing code is left in place;
+  the features are switched off at two points:
+  - **Every option's `Is Option Visible Function` begins with a `// Parked …` comment and
+    `return false;`.** Seven options carry it: `Toggle Members`, which hides its whole submenu, and
+    `Hide from Diagram` / `Show on Diagram` on each of `Attribute`, `Class Constructor` and
+    `Operation`. The original visibility check follows, unreachable.
+  - **`Diagram Display` targets `filter-function` with a body of `return false;`, so no Class carries
+    it.** Every card script then reads `Mode` as `All` and `Hidden Members` as empty, so cards draw in
+    full and the mode icon never shows. Its definition comment says the same.
+  - **A Target Filter Function is a function BODY, and it must `return`.** The first park set it to
+    `element => false`. As a body, that is a bare expression that returns `undefined`, and the
+    designer treated `undefined` as "applies". Combined with Apply Mode `Always`, the stereotype
+    stamped itself onto every element the designers touched:
+    - every Module Builder element in this module, saved to 38 metadata files;
+    - every element in the Module Builder designers of `.ValueObjects`, `.Repositories`,
+      `.Domain.Services`, `.StoredProcedures` and `.Events`, which see the definition through their
+      reference to this package. `.ValueObjects` then failed its Software Factory run with
+      "Stereotype Definition Diagram Display could not be found".
+
+    Changing the body to `return false;` removed the stamps in this module's designer. In the other
+    five, a script calling `removeStereotype(<definition id>)` on every element removed them. All
+    metadata was then re-saved, and only the definition file mentions the id. **Every other filter
+    function in the repo uses `return …`; copy that form.** The history note below says the first
+    park used `element => false` too. That park probably had the same latent bug, unnoticed because
+    the Apply Mode was not `Always` then.
+  - **To re-enable:** set the target back to elements-of-type `Class`, delete the two `Parked` lines
+    from each option, and restore the two "New Feature" release-note bullets. They were removed while
+    the features are hidden.
+  - **Leftover values stay inert while parked.** A consumer whose classes already got the
+    stereotype, while `Always` targeted `Class`, may still have it stored. Styling.Demo's `Order` had
+    hidden members; they were cleared before parking.
+  - **This is the second time the feature has been parked.** The first, as a trait, used the same
+    two switches.
+
+- **`Toggle Members` is the only way to change a Class's display mode. The `Diagram Display`
+  stereotype behind it is deliberately hidden from the user.** The `Class` card's member rows read
+  `Diagram Display` → `Mode`. A hidden row gets zero height, sits at the header line and draws
+  nothing, so the visible rows close up beneath it:
+
+  | Mode | Shows |
+  |---|---|
+  | `All` | every row |
+  | `Connectable` | `Operation` and `Class Constructor` rows |
+  | `Connected` | rows whose element has at least one association (`getAssociations().length > 0`) |
+  | `None` | no rows; the card collapses to its header |
+
+  `Toggle Members` is a submenu with one Run Script Option per mode. Each option hides itself when its
+  mode is already active, so the menu offers only the other three. The maintainer wanted no way to
+  apply or edit the stereotype by hand, so its definition is set as follows:
+  - **Apply Mode `Always`, targeting `Class`.** Every Class carries it from the start. It never
+    appears in *Add Stereotype* and cannot be removed.
+  - **`Mode` has Is Active Function `return false;`.** The field never shows in the Properties panel.
+    The `Toggle Members` Run Script Option flips it with `setProperty`, and a script write to an
+    inactive property does take effect (verified in Styling.Demo).
+  - **Icon display `return false;`, no display text, Order 1000.** The stereotype draws nothing on the
+    card or tree, and sits at the bottom of the Properties panel.
+
+  **No definition setting hides the stereotype itself.** The scripting API's stereotype-definition
+  members have nothing for it. The panel may therefore still show an empty "Diagram Display" heading.
+  Accepted costs:
+  - `Always` writes the stereotype into every Class's metadata in every consumer application on its
+    next save, which makes a noisy one-off diff.
+  - The value is per element, not per diagram, so a class collapsed on one diagram is collapsed on all.
+  - The stereotype generates typed accessors in `Api/Extensions/ClassModelStereotypeExtensions.cs`,
+    which is public module API.
+
+  **A collapsed card draws at header height even when its stored size is taller.** Zeroing the
+  member rows alone was not enough. A manually resized card has auto-resize off and keeps its stored
+  size (OrderLine stayed 280×160), so it showed a tall empty body. Neither obvious lever works:
+  - **A computed root `Position Settings` → `Height` is not honoured.** It was tried, and the visual
+    still reported its stored 160. The root visual's height comes from the stored or auto size. A size
+    expression works only on child row visuals, which have no stored size.
+  - **Scripts cannot resize a visual.** `IElementVisualApi` exposes `getSize()` and
+    `isAutoResizeEnabled()` but no setter, and the macro APIs have nothing to resize or refresh with.
+
+  So the **drawing** is clamped instead. Every full-height layer (`Body`, `Outline`, `Outline (Referenced)`, `Rail`) computes
+  `__h` (`h` in `All`, otherwise clamped to the visible rows; see the filtered modes below) and uses
+  `${__h}` where it used `${h}`.
+  `Header Divider` uses `__h` in its condition, so it doesn't draw on a collapsed card.
+  - **One script syntax error makes every `Class` unrenderable, with no error shown.** The
+    collapse change prefixed the `Header Divider` condition with `const __dm = …`, but that condition
+    already declared `const __dm` for the row-collapse logic. The duplicate declaration is a
+    `SyntaxError`, and the client then silently refused to create any `Class` visual: cards vanished
+    and could not be added to a diagram. **When prefixing an existing visual script, check its
+    existing locals first, and compile-check every script before reinstalling.** Feed each decoded
+    `<path>` / `<condition>` / colour / size / anchor value in the generated `.designer.settings`
+    through `new Function(...)` in node. `new Function` is refused inside designer scripts ("Code
+    generation from strings disallowed"), so this check has to run outside.
+  - **`Toggle Members` re-adds a manually sized card to restore auto-resize on the current diagram.**
+    Clamping the drawing left the selection box and hit area at the stored size. The visual API
+    cannot resize, but `hideVisual` followed by `addElement(id, samePosition)` with no size brings
+    the card back with auto-resize **on**. Tested on OrderLine: 280×160 manual became 250×40 auto.
+    The script then re-adds every connection line whose id the diagram knew before the hide
+    (checking the end id, the other end id and `getAssociation().id`). It only does this when
+    `isAutoResizeEnabled()` is false, inside a `try`, so a failure never blocks the toggle.
+    Consequences:
+    - A manual width is reset too.
+    - Re-added lines lose any hand-routed points.
+    - Only the **current** diagram is refreshed. On other diagrams a manually sized card relies on the
+      drawing clamp, and keeps its stored bounds until toggled there.
+  - **Anchors were reverted to the original as a precaution.** An attempt to move the
+    `Anchor Segments` bottom edge up for a collapsed card read `element`. It shipped together with the
+    duplicate-declaration bug, so it is unproven whether anchor scripts get `element` at all. Until
+    that is tested on its own, keep `Anchor Segments` dimensions-only. On a collapsed card that was
+    resized by hand, lines on the bottom and side edges therefore still attach to the stored bounds.
+  **Accepted limitation:** the visual's real bounds stay at the stored size. The selection outline
+  and the click area therefore still cover the invisible lower part of a collapsed card that was
+  resized by hand. Toggling back draws at the stored size again, so a manual size comes back
+  unchanged. Any future full-height layer added to the `Class` card must use `__h` too, or it will
+  poke out below a collapsed card.
+
+  **How the filtered modes are built:**
+  - **"Connectable" is a hard-coded list, not read from the schema.** A visual script cannot see
+    association settings. Every row type declares anchor points, so anchors cannot tell the types
+    apart either. The list comes from the association settings that end on a Class member in the
+    Domain designer family:
+    - `Domain Event Origin Association` (`Intent.Modelers.Domain.Events`) starts from an `Operation`
+      or a `Class Constructor`.
+    - `Stored Procedure Invocation` (`Intent.Modelers.Domain.StoredProcedures`) starts from an
+      `Operation`.
+    - No association ends on an `Attribute`.
+
+    If a module adds an association to or from a Class member, add that member's type to the
+    predicate in every row script, the root clamp and the `Title` width.
+  - **"Connected" is model-level, not per diagram.** A row shows when its element has any
+    association, whether or not the line is drawn on the current diagram. Visual scripts have no
+    diagram access.
+  - **Row order and zebra striping use the index among visible rows.** The row's
+    `before + $index` became visible-rows-of-earlier-types plus visible same-type siblings before
+    `$index`. The `Group Separator` draws on the first *visible* row of its type when visible rows
+    come before it.
+  - **Height clamp.** In a filtered mode a manually sized card is clamped to
+    `hdr + 6 + n × 22 + 14`, where `n` is the visible row count. With `n = 0` it is clamped to the
+    header, as for `None`. Auto-size measured in Styling.Demo is the content height plus 4, rounded
+    up to a multiple of 10. That gives 80/100/120/150/230 for 1/2/3/4/8 rows on a root card. The
+    `+14` overshoots that on purpose, so an auto-sized card is never clipped. A manual card may keep
+    up to about 10px of spare body. `All` is never clamped.
+  - **`Title` width counts only visible rows.** A filtered or collapsed card is sized to what it
+    shows. This also makes a `None` card narrower than before; it used to keep its full-members
+    width.
+  - **A card not in `All` carries a small mode icon.** It is a single `Mode Icon` path layer, about
+    14 × 9px, filled in the class glyph's turquoise. Without it, a filtered card looks like a class
+    that simply has fewer members. `All` draws nothing, so ordinary cards stay clean.
+
+    | Mode | Icon | Reads as |
+    |---|---|---|
+    | `Connectable` | hollow ring plus stub | an open port |
+    | `Connected` | filled dot plus stub | the dot a line's source end draws |
+    | `None` | three dots | members hidden |
+
+    - **The ring is a filled donut**, made of two opposite-winding circles; the stub is a filled
+      rectangle. Strokes were avoided because zero-area strokes clip in this renderer.
+    - **It replaced a text pill** (`connectable` / `connected` / `collapsed`) at the maintainer's
+      request. The pill was wider and noisier.
+    - **It sits inline, never at the header's top right.** That corner belongs to the stereotype
+      icons (`Stereotype Icons` is right-aligned from `y + 11`). The first badge was placed there and
+      overlapped them. Every card places the icon on the `«Class»` caption line, starting at
+      `x + 46 + ceil((spec + 2) × 6.6) + 4`, centred on `y + 12.5`. That position is a text-width
+      estimate. (It used to sit on `y + 30.5` when the caption was below the name. A child card, which
+      had no caption, put it after the name instead.)
+    - **The `Title` width reserves room for the icon when the mode isn't `All`**, using a constant
+      `__bw = 16`. On a root card it is `max(name term, caption + 6 + 16 + 12)`. On a child card it is
+      `name term + 16 + 10`. Change the icon's size and that constant must change too.
+    - A narrow card the user sized by hand can still clip the icon. That is accepted.
+    - **The menu options carry 16px SVG versions of the same icons**, base64-embedded in each Run
+      Script Option's `Option Settings` → `Icon`:
+      - `Connectable`: a ring with a stub;
+      - `Connected`: a dot with a stub;
+      - `None`: three dots;
+      - `All`: three rows;
+      - the parent `Toggle Members`: a filter funnel.
+
+      They use one fixed turquoise, `#2fa6d0`, because a menu icon can't follow the theme. They are
+      hand-set copies, like every Run Script Option icon. Change the card's `Mode Icon` shapes and
+      these must be redrawn to match.
+  - The `Header Divider` keeps its own `None` check. Its `__h` clamp already hides it when no rows
+    are visible.
+
+  **Hiding individual members: `Hide from Diagram` / `Show on Diagram`.** The maintainer asked for
+  a "remove from diagram" on a member, like the one a Class card itself has.
+  - **A true per-diagram removal is not possible from a module.** A member row is not a stored
+    diagram visual. Its visual id is derived (`memberId|parentVisualId`), and the renderer draws one
+    row per child every time. Drawing scripts get no diagram context, and `IElementVisualApi` has
+    nowhere to keep a list. So Delete on a selected row can only delete the element, and per-diagram
+    hiding would need an Intent Architect change.
+  - **What was built instead is per class**, the same trade-off as `Mode`.
+    - `Diagram Display` gained a second inactive property, `Hidden Members`: a comma-separated list
+      of member ids.
+    - `Hide from Diagram` and `Show on Diagram` are Run Script Options on the `Attribute`,
+      `Class Constructor` and `Operation` element types. `Attribute` had no context menu, so one was
+      added.
+    - Those types are shared with other owners (`Value Object`, `Domain Service`, `Repository` and
+      others), so both options are visible only when `element.getParent()?.specialization === "Class"`.
+    - `Hide` shows when the member is not in the list; `Show` shows when it is. A hidden member has no
+      visible row, so `Show on Diagram` is used from the model tree.
+    - `Toggle Members` → `Show Hidden Members` clears the list. It appears only while the list names
+      a member that still exists.
+    - `Hide` and `Show` prune ids of deleted members as they write.
+  - **Hidden is checked inside the row-visibility test, so it combines with every mode.** Each test
+    is `!hidden(k) && (mode test)`. The hidden test reads the list through `k.getParent()`, so the
+    same expression works in every row, clamp and title script, whatever local each script uses for
+    the class. Row height, position, zebra striping, separators, the height clamp, `Title` width and
+    `Header Divider` all follow without any special case.
+  - **`All` is no longer always unclamped.** The clamp and the `Title` badge reservation treat
+    "`All` with a non-empty `Hidden Members`" like a filtered mode.
+  - **The `Mode Icon` also shows in `All` when the list names an existing member.** It is drawn as a
+    disc with a bar knocked out (`circ(…, 0)` plus a clockwise rectangle, so the bar is a hole under
+    either fill rule). In other modes the mode's own icon takes precedence.
+  - **The menu icons are a minus-in-circle (Hide) and a plus-in-circle (Show, Show Hidden Members)**,
+    hand-set base64 SVGs in `#2fa6d0`, like the other `Toggle Members` icons.
+  - **Verified in Styling.Demo:** hiding `Customer.Name` took the auto-sized card from 100px to 80px
+    and the row to zero height, and Show restored it.
+
+  History: it was first a trait (which generated an `IDiagramDisplayModel` interface, since removed).
+  It was then parked, with the option hidden and the target filter `element => false`, before being
+  unparked in this form.
 
 ## Invariants & Constraints
+- **A layer's order among its siblings in the Module Builder is NOT its draw order. The Software Factory
+  emits every `drawPath` first, then every `drawText`, then every `drawSvgResource`, whatever order the
+  layers sit in in the model.** So a Path can never paint over a Text, however far down you put it. This
+  cost a round trip: `Class`'s `Top Band` (a 4px bright bar at `y + 1`) was added as the last child of
+  the visual and was still invisible on a real diagram, because `Header Wash` — a Text layer carrying the
+  header gradient from `y + 1` at up to 85% alpha — is emitted after every path and painted straight over
+  it. The fix was to start the wash at `y + 5`, below the bar, rather than to reorder anything. **Check
+  the emitted order, not the model's, whenever two layers overlap**: read `<display>` in the generated
+  `.designer.settings` and list the child tags in sequence. If a Path genuinely must sit on top of a
+  Text, it has to become a Text layer with a CSS `background` (which is how `Header Wash` draws a
+  gradient in the first place).
+- **An expression that embeds the shared colour prelude is a copy, and the dead ones drift silently.**
+  Each draw layer's expressions are standalone scripts, so `Class`'s root/child fill prelude is pasted
+  into roughly twenty of them — including `Condition` and `Line Width` expressions that declare `base`
+  and never use it. When the fills changed, those inert copies kept the superseded literal and a grep for
+  the old colour still hit eight times. They were harmless only until someone edited one to use `base`.
+  **Re-set every expression carrying the prelude when the fills change, then grep the generated output
+  for the old literal and require zero hits** — the same discipline the embedded-icon note below
+  describes, for the same reason.
 - **`Association`'s dash no longer encodes nullability.** It previously derived a dash from the far end's
   nullability and collection-ness and logged `console.warn('unable to determine')` when it could not.
   Under the dash vocabulary above a dash means the *kind* of relationship, and the multiplicity label and

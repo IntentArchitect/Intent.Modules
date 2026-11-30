@@ -1,10 +1,7 @@
 ### Version 2.1.0
 
-- Improvement: `Integration Event Handler`'s card keeps its rounded corners but drops the shared header band for a neutral header and a 6px accent stripe running the full height of the left edge, matching the Services designer's own distinct identity. See `Intent.Modelers.Services`'s release notes for the reasoning.
-- Improvement: `Integration Command` and `Message` now draw their full Eventing cards on an Event Interactions diagram. They were previously overridden with a bare icon and caption that hid the card the Eventing designer already defines.
-- Improvement: `Integration Event Handler` is drawn as a card for the first time — violet, with its subscribed events and commands as rows. Violet is the "reacts to an event" family it shares with `Domain Event Handler`, which takes a neighbouring violet: the two are now told apart by hue as well as by shape, where previously they shared one sea green and only their glyphs differed.
-- Improvement: The four integration association lines are now curved `2,4` lines, each taking the colour of the card it lands on: orange for `Publish Integration Event` and `Subscribe Integration Event`, following `Message`, and green for `Send Integration Command` and `Subscribe Integration Command`, following `Integration Command`. An event and a command are still told apart by colour.
-- Improvement: Minimum supported Intent Architect version raised to 5.1, as required by Module Builder 3.21.1.
+- Improvement: Updated the element visuals for `Integration Event Handler`, `Message`, `Integration Command` and `Eventing DTO` on Services diagrams to the new card style, and restyled the publish and subscribe lines, which keep their existing colours.
+- Improvement: Requires Intent Architect 5.1 or later.
 
 ### Version 2.0.8
 

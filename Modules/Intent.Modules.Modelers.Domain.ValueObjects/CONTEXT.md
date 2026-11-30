@@ -9,19 +9,18 @@ Adds the `Value Object` element to the Domain designer, and extends the Domain d
   - Superseded the first 3.6.5 decision to keep `Class` targets for the new menu. That was the agent's inference, made before checking downstream modules.
 
 - **The `Value Object` card visual is a copy of the Domain designer's `Class` card with the accent pair
-  swapped to Orchid.** It carries no styling decisions of its own; the card layout, the accent families and
-  the reason Value Object sits in the blue/violet "domain model" family rather than beside `Data Contract`
-  are all recorded in Intent.Modelers.Domain's `CONTEXT.md`. Restyle `Class` there first and copy from it,
+  swapped to its own orange (`#f5a24a` / `#b8660f`, the maintainer's choice on 2026-11-27; previously
+  blue).** It carries no styling decisions of its own. The card layout is recorded in
+  Intent.Modelers.Domain's `CONTEXT.md`, and the palette, including why orange is accepted next to
+  `Data Contract`'s tan, in Intent.Modelers.Services' `CONTEXT.md`. `value-object.svg`'s ring was
+  recoloured to the same orange, and the element's tree icon is a base64 copy of that file. Restyle `Class` there first and copy from it,
   rather than editing this visual independently and letting the two drift. This now includes Domain's own
-  silhouette — square corners and a shaded accent header (a soft base tint under a vertical gradient
-  that fades out by the divider), capped at the usual ~40px header height —
-  not just the accent colour; see that same `CONTEXT.md` entry for the
-  square-corner path formula (it replaces the rounded-rect arc path outright with a plain box
-  (`M${x},${y} h${w} v${h} h-${w} z`), it does not just zero out the old arc's radius — a zero-radius arc
-  is a straight line **to the arc's own shortened endpoint**, which chamfers the corner rather than
-  squaring it off), for the two superseded header treatments and why the gradient replaced them, and
-  for the fact that the header's square corners come from the wash carrying **no `border-radius`**
-  rather than from the path. Title is left at its original colour rather than a knockout.
+  look, not just the accent colour: a left rail, a shaded accent header capped at the usual ~40px, and
+  corners rounded at 6px. There is no glow rim: a single 1px outline sits on the card's edge, and the
+  rail follows the corner curve. See that same
+  `CONTEXT.md` entry for the rounded path formulas, which replaced an earlier square-corner design at
+  the maintainer's request, and for the two superseded header treatments. Title is left at its
+  original colour rather than a knockout.
 
 ## Invariants & Constraints
 - **A Value Object at the target end is always owned by exactly one source.** The `Association Extension`'s `on-changed` macro sets the source end to non-collection and non-nullable whenever the target end's type is a `Value Object`. That holds whichever menu option created the association.
