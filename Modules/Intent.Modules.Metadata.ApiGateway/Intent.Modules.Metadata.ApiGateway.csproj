@@ -3,7 +3,7 @@
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
-    <Version>1.0.0-pre.0</Version>
+    <Version>1.0.0</Version>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
     <Authors>Intent Architect</Authors>
     <Description>Package for accessing the Api Gateway elements.</Description>
@@ -17,7 +17,7 @@
   <ItemGroup>
     <PackageReference Include="Intent.Modules.Common" Version="3.8.0" />
     <PackageReference Include="Intent.Modules.Common.Types" Version="3.4.0" />
-    <PackageReference Include="Intent.Modules.Metadata.WebApi" Version="4.7.4-pre.0" />
+    <PackageReference Include="Intent.Modules.Metadata.WebApi" Version="4.8.1" />
     <PackageReference Include="Intent.Modules.Modelers.Services" Version="4.0.0" />
     <PackageReference Include="Intent.Modules.Modelers.Services.CQRS" Version="6.0.9" />
     <PackageReference Include="Intent.Packager" Version="3.6.1">
