@@ -1423,7 +1423,7 @@ return validateOperation(lookup(id));
           <allowGenericTypes>true</allowGenericTypes>
           <allowMapping>false</allowMapping>
           <allowSorting>true</allowSorting>
-          <sortChildren>by-type-then-manually</sortChildren>
+          <sortChildren>manually</sortChildren>
           <allowFindInView>false</allowFindInView>
           <allowTypeReference>true</allowTypeReference>
           <allowConvertToType p6:nil="true" xmlns:p6="http://www.w3.org/2001/XMLSchema-instance" />

@@ -490,6 +490,16 @@ longer models how a UI is built.
   same floor. Rejected: keeping 4.6.0, which is safe only if verified on a 4.6 client.
 
 ## Invariants & Constraints
+- **A Component Operation's children are sorted manually, never by type (2026-11-30).** Their tree order is
+  persisted as each child's and association end's `<order>`, and framework modules turn it into statement
+  order: Intent.Blazor's `GetProcessingActions` emits Invocations, Call Service Operations, Navigations and
+  Show Dialogs in exactly that order. Under "By type then manually" the designer grouped them by type, and in
+  2.0 Navigation sorted above Call Service Operation. Re-saving a 1.x model rewrote `<order>` to match, so
+  `OnSaveClicked` in MudBlazor.ExampleApp navigated away before calling the service, and the tree couldn't
+  be reordered back. "Save, then navigate" and "navigate, then save" are both legitimate, so no type order
+  can be right. The cost is that Parameters are no longer pinned to the top of the tree; their order within
+  the signature is unaffected. Only Component Operation sequences actions: Page, Dialog, Store and the other
+  hosts of Call Service Operation keep their own sort.
 - **Every `<interoperability>` detect rule must name a version that exists and is built for Modelers.UI
   2.0.** A detect rule's install target is a hard requirement: when the detected module is installed,
   installing this module also installs that exact version, and fails if it can't be found. The Blazor

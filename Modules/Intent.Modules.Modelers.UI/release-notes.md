@@ -6,6 +6,7 @@
 
 - New Feature: Support for new element types, including Page, Dialog, Region, Store, View Model, UI Service, Behaviour, App Event, Background Process and Proxy.
 - Improvement: Updated the designer's visuals: elements are drawn as colour-coded cards that list their members and show composed and used elements as tiles, with consistent, colour-coded association lines.
+- Improvement: A Component Operation's Parameters, Invocations, Call Service Operations, Navigations and Show Dialogs are now ordered manually in the tree, rather than grouped by type. Their order is the order of the statements generated for the operation, so a service call can be placed before the Navigation that follows it.
 
 ### Version 1.1.6
 
