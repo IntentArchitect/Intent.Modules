@@ -29,12 +29,17 @@
     <PackageReference Include="Intent.Modules.Common.Types" Version="4.1.2" />
 	  <!-- We don't want this depencendy that module is the base for Component modules -->
 	  <!--    <PackageReference Include="Intent.Modules.Modelers.UI.Core" Version="1.0.0-beta.15" />-->
+    <PackageReference Include="Intent.Persistence.SDK" Version="1.0.3" />
     <PackageReference Include="Intent.Packager" Version="3.6.1">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="Intent.RoslynWeaver.Attributes" Version="3.0.0" />
     <PackageReference Include="Intent.SoftwareFactory.SDK" Version="3.11.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Intent.Modules.Modelers.UI.Tests" />
   </ItemGroup>
 
 </Project>

@@ -19,9 +19,26 @@ longer models how a UI is built.
   Operation, Contract and Enum, with Navigation, Composition, Show Dialog, Call Service Operation, Uses,
   Publishes and Subscribes. Anything
   framework-specific (Electron IPC channels, Pinia conventions, activity bars, route syntax, file naming)
-  belongs in a framework module that extends this designer. View trees, controls, bindings, mappings, operation signatures and
+  belongs in a framework module that extends this designer. View trees, controls, bindings, view mappings and
   library layout regions were deleted, not moved. The rejected alternative, splitting everything into
   extension modules with no model loss, is recorded in the `2026-11-06-neutral-modelers-ui-split` plan.
+- **The Component Operation signature came back (2.0.0 development).** 2.0.0 first made Component Operation a
+  signature-less named action and UI.Core re-declared Parameter, Return and Invocation over the same element
+  type. That put the three things every generated operation method needs — its return type, its parameters and
+  its invocations — behind a module `Intent.Blazor` cannot reference, because D6 uses "UI.Core is installed" as
+  its component-library marker (`TemplateHelper.ShipsAppCss`). A method signature is a concept every UI stack
+  has, so it clears the "generic concepts only" bar: Parameter, Return, Invocation and the three mappings
+  Invocation cannot work without (Invocation Mapping, Call Service Mapping, Call Service Response Mapping) now
+  live here, with the four Mappable Elements Packages they walk. The mappings that bind *controls* — View
+  Binding, Open Dialog Mapping, Navigation Mapping — stay in UI.Core, which still extends the relocated
+  mappable trees through its own Mappable Elements Package Extensions, so the dependency keeps pointing
+  inwards. The relocation preserved every id, so existing models bind straight through; the designer scripting
+  API cannot create an element at a chosen id, so this was done by moving the metadata files themselves.
+- **Add Parameter targets Common Types' Parameter (`c26d8d0a…`), not Services' (`00208d20…`).** Both 1.x and
+  UI.Core's extension wired it to the Services Parameter while real models (ProductApp) held Common Types
+  Parameters, so `Parameters` returned an empty list and Add Parameter created a type unlike the ones already
+  there. `c26d8d0a…` is what Proxy Operation and Event Emitter already use in this designer, and it needs no
+  dependency change.
 - **Every element type can be created at the package root; folders are guidance, not a restriction.**
   The package menu offers the same element types as the Folder menu. It first offered only Layout,
   Store, UI Service and Utility, so the app shell and app-wide modules (`App.vue`, a theme or session
@@ -54,6 +71,20 @@ longer models how a UI is built.
   Composition from a Region, whichever of View or Page it places; its label and activity-bar metadata are
   the core Entry stereotype on that Composition's end (below). Named Region rather than Slot because the name reaches the API
   (`RegionModel`, `[Region Host]`); renaming it later is another breaking change.
+- **The 1.x named layout regions are converted to Region by the 2.0 migration, keeping name and id.**
+  `Layout Header`, `Sider`, `Body`, `Footer` and `Profile Menu` were deleted here and re-declared by
+  UI.Core 2.0, so an upgraded model still *loads* — but `LayoutModel.Regions` only returns Region
+  children, so every 2.0 consumer saw an upgraded Layout as having **no regions at all**. That silent
+  emptiness, not an orphan, is what the migration fixes. The name is deliberately not rewritten: a
+  region is already named "Header", and a Region is by definition a user-named placement point, so the
+  name carries exactly what the element type used to. Keeping the id keeps Compositions, View Bindings
+  and diagram visuals resolving. The ids live in `Migration_02_00_00_Pre_00.Ids.LegacyLayoutRegionTypeIds`
+  and are guarded by a test, because 2.0 defines none of those types — a typo there cannot fail loudly,
+  it just leaves the region behind.
+  **The consequence for framework modules: which region this is is now a *name*, not a type.** A module
+  that generated one file per `Layout Header` must match on the name instead, and nothing stops a user
+  renaming a region. Intent.Blazor is the first to need this; it previously planned to declare private
+  copies of the four region models to keep compiling, which this removes the need for.
 - **Three ways to reach an API, one association.** Call Service Operation straight to a backend operation;
   through a Proxy whose Proxy Operations each call one backend operation; or to a Proxy Operation that
   describes an API not modelled in Intent, with its HTTP Request stereotype (Verb, Route). Proxy Operation
@@ -70,8 +101,9 @@ longer models how a UI is built.
   completely, and the AI rules mark Utilities, Regions and Proxies over an Intent backend as optional.
 - **A Store holds Properties (its state shape), nothing else.** State fields are the part of a store
   that other elements depend on and that every stack shares; ArchitectElectron's Preference Sections
-  and their Preferences needed them. Actions and getters are not modelled, for the same reason Component
-  Operations carry no signature: they are behaviour, written from the comment. UI Service, Utility and
+  and their Preferences needed them. Actions and getters are not modelled: they are behaviour, written from
+  the comment. (Component Operation was reasoned about the same way until its signature came back — see the
+  decision above.) UI Service, Utility and
   Behaviour hold no Properties: they have no state to describe.
 - **Behaviour is a core client module, not an Angular-module type.** Reusable behaviour attached to an
   existing element with no UI of its own exists almost everywhere: Vue and Angular directives, Svelte
@@ -230,15 +262,21 @@ longer models how a UI is built.
     - Known overlaps the developer chose to leave: App Event's bolt is Domain Event's in another
       colour, Event Emitter matches the Eventing Package icon, and Navigation / Show Dialog and
       Composition / Uses share icons.
-  - The icon is a plain 28×28 Symbol at (x+10, y+6) with no tile. Line 1 is the name (Title, 13px 600)
-    at (x+46, y+4). Line 2 at y+21 is `«` + `element.specialization` + `»` (Type, 10.5px in the accent),
-    then any detail in 11px monospace: a Page's Route, a Proxy's Base URL. The detail text is hidden when
-    empty.
+  - The icon is a plain 28×28 Symbol with no tile. Line 1 at (x+46, y+4) is `«` + `element.specialization`
+    + `»` (Type, 10.5px in the accent); line 2 at y+19 is the name (Title, 13px 600), the order the
+    Services designer's Command card uses (the user asked for it from a screenshot of one). Line 3 at
+    y+36 is the detail in 11px monospace: a Page's Route, a Proxy's Base URL, or the verb and route of a
+    Command or Query with Http Settings on a UI diagram (a draw named Http Route). It is hidden when
+    empty. The detail used to sit beside the «type» on line 2.
   - Text was cut off when the Route sat beside the name, because auto-resize only grows a box to fit
     the text boxes that are visible, and a fixed `w - 70` width never grows. So each text's Width is
     computed from its content (name × 7.4px, type × 6px, detail × 6.6px) plus 28px kept clear for
-    Stereotype Icons. The detail's X follows the computed Type width. The card then widens to fit.
-  - The header is always 40px. Every Header Band and Divider lists that visual's member-row types in a
+    Stereotype Icons. The card then widens to fit.
+  - The header is 40px, or 54px on a Page, Proxy, Command or Query card when its detail line shows. The
+    detail check is repeated in each such card's Header Band, Header Divider, Header Wash height
+    (`hdr - 5`), Symbol Y (`(hdr - 28) / 2`), Stereotype Icons Y (`(hdr - 18) / 2`) and, on Page and Proxy,
+    in every child visual's `hdr` (member rows, tiles, Regions, Proxy Operation rows), reading
+    `parent.element` there. Change the detail condition in all of them together. Every Header Band and Divider lists that visual's member-row types in a
     `kids` check. With no members, the band covers the whole card and the divider is hidden, so a card
     with no members has no empty strip at the bottom. A card that still auto-sizes to just its header
     also falls back to the full rounded band once `h <= hdr + 2`.
@@ -271,8 +309,9 @@ longer models how a UI is built.
     nullable and collection markers already come through `typeReference.display`.
     Operation rows (Component Operation, Proxy Operation and the Services Operation) have one column,
     the whole signature written the Services designer's way: `name(param: type, …): ReturnType`, or
-    `: void` when there is no return type (always, for a Component Operation, whose type reference is
-    disabled). The user asked for this format, which replaced an earlier right-hand return-type column
+    `: void` when there is no return type. A Component Operation's type reference is Optional, so its row
+    ends in its Return Type when one is set and `: void` otherwise, the same as the other two.
+    The user asked for this format, which replaced an earlier right-hand return-type column
     on operations. The signature is built in the Text draw rather than taken from the display function,
     so it can be highlighted. Both kinds of row are 12px Segoe UI in a neutral colour, at x+46 under the
     card's name, ending in an ellipsis, except on Proxy and Service cards. There the signature sets no
@@ -303,6 +342,27 @@ longer models how a UI is built.
   - Type uses the specialization name, so a framework type sharing a visual still shows its own name.
     The foreign Service, Command and Query visuals keep their default display text; it carries the
     operation signature.
+  - Uses are drawn as tiles too (the user's request: a card should show what it is made of, not only
+    what it places). Layout, Page, Dialog and Component each nest a `Uses Target End Visual` that
+    shares one grid with the Composition tiles, in tree order. Both tile visuals number themselves by
+    walking `getPreviousVisual()` and counting the tiles before them, because previous visuals follow
+    the element's children (tree) order and the client re-sorts them when an item is moved in the tree.
+    `getChildren(...)` must not be used for order: for association ends it comes from a map in load or
+    creation order, so the first attempt drew SubmitCheckout first while the tree listed it last.
+    `$index` is in tree order but counts Proxy Uses, which would leave gaps. In the walk an end's
+    `element.specialization` is its association's type ("Composition", "Uses"), not the end's type.
+    The tile has a `4,3` dashed outline (dashes mean a dependency, as on the Uses line) and takes the used
+    type's accent and icon: Store, View Model, UI Service, Utility, Behaviour. The Header Band / Divider
+    `kids` check and every Region `n0` count the non-Proxy Uses ends as tiles.
+    - The client adds a child visual for every model child that has child visual settings, on every
+      diagram; there is no per-diagram "show inside" toggle. Composition tiles work the same way. The
+      used element can still be added on its own, and the Uses line runs between the two element
+      cards: association lines attach by the ends' type ids, never to the end's tile.
+    - Proxy is excluded by the user's choice. A visual matches an association-end type, not the
+      target's type, so a Proxy Uses still gets a child visual. Its draws are all conditioned off and it
+      is parked inside the header's top-right corner, because child visuals are at least 30×30 and a box
+      outside the card would widen it. It may still take clicks there. If that proves a problem, the
+      agreed fallback is to let Proxy tiles show.
   - Composition tiles and Regions don't get a «type» line. Tiles take an accent from the composed
     element's type (Page blue, Dialog indigo, otherwise Component violet), with a flat `rgba(acc,.10)`
     fill and a `rgba(acc,.55)` outline behind the 600-weight name. There is no solid fill or accent bar,
@@ -401,13 +461,51 @@ longer models how a UI is built.
   is a follow-up.
 - **No migration for removed data (2.0.0).** Observed on a 1.1.6 model upgraded to 2.0.0-pre.0: the
   Software Factory runs over orphaned data with no errors; a Model Definition loads as a Contract and keeps
-  its operations; Page, Dialog and Composable stereotypes stay on Components; Convert to type keeps Route
+  its operations; Page, Dialog and Composable stereotypes stay on Components (superseded: the 2.0.0-pre.0
+  Version Migration now retypes those Components to Page or Dialog and removes the Dialog and Composable
+  stereotypes, so this held only before it was written; the README and release notes said otherwise until
+  2026-11-26, which led Intent.Blazor.Authentication to write a redundant migration); Convert to type keeps Route
   and Title but refuses an element holding an orphaned child (a Component View) until it is deleted. Any
   designer edit that refreshes errors on a node carrying an orphaned advanced mapping throws
   "AdvancedMappingModelManager cannot be initialized without settings" (the change still applies), and the
   scripting API can't read or delete orphaned children. The release notes tell users to clear orphans.
+- **A 1.x Blazor application without UI.Core is not a supported upgrade (2026-11-27, developer decision).**
+  Modelers.UI 1.1.6 defined View Binding and Navigation Mapping itself, and published Intent.Blazor 2.1's
+  template content gives the layout a View Binding mapping. Only MudBlazor 2.1 brought UI.Core 1.0.4, so a
+  1.x Blazor application without MudBlazor upgrades to 2.0 without UI.Core. That leaves the mapping with no
+  definition, and every edit touching the layout throws the error above (E2E matrix finding F4, reproduced
+  on E02, E08 and E10). Upgrading such an application is out of scope. Rejected: making Intent.Blazor 3.0
+  depend on UI.Core, and a migration deleting the orphaned mappings where UI.Core is absent.
+
+- **Supported client range is `[5.1.0-a, 6.0.0-a)` (2026-11-30).** The SDK (3.11.0) alone allows
+  4.5.18, and 2.0 first declared 4.6.0. It was raised to 5.1.0 for three reasons:
+  - **The 1.x → 2.0 migration.** It takes an injected `IPersistenceLoader` and uses
+    `Intent.Persistence.V2`, the pattern only proven on 5.x clients.
+  - **The interoperability rules.** They install Blazor 3.0, MudBlazor 3.0, Authentication 3.0,
+    FluentValidation 2.0 and UI.Guardrails.Contracts, all `[5.1.0-a, …)`, so on an older client
+    the upgrade of any app with those modules would fail anyway.
+  - **No testing below 5.5.** Nothing was ever tested on an older client.
+
+  Intent.Modelers.UI.Core 2.0 and Intent.Blazor.HttpClients 5.0, which depend on this module, carry the
+  same floor. Rejected: keeping 4.6.0, which is safe only if verified on a 4.6 client.
 
 ## Invariants & Constraints
+- **Every `<interoperability>` detect rule must name a version that exists and is built for Modelers.UI
+  2.0.** A detect rule's install target is a hard requirement: when the detected module is installed,
+  installing this module also installs that exact version, and fails if it can't be found. The Blazor
+  Authentication and FluentValidation rules first named 2.1.1-pre.0 and 1.5.1-pre.1, which were never built,
+  so Modelers.UI 2.0 couldn't be installed into any application that had either module. When both were
+  installed, upgrading either one alone failed on the other's rule (E2E matrix finding F3, 2026-11-27). They
+  now name 3.0.0-pre.0 and 2.0.0-pre.0, the versions ported to 2.0. The section is hand-maintained; the
+  Module Builder model doesn't hold it.
+- **The Intent.Blazor and Intent.Blazor.Components.MudBlazor detect rules must stay (2026-11-28).** They
+  were commented out while those 3.0 builds didn't exist, and the upgrade-path run showed the cost (finding
+  F31): Intent.Blazor 2.1 compiles against 1.x API types this version removed (`ModelDefinitionModel`), so
+  beside Modelers.UI 2.0 its plugin fails to load and the Software Factory stages deletion of every
+  Blazor-owned file (77 destructive changes on a no-auth app). Only Authentication's rule raised Blazor, so
+  every app without Blazor.Authentication was exposed, silently: the install reported success. Rejected:
+  documenting "install Blazor 3.0 yourself" instead, since "latest compatible" resolves to 2.1 while 3.0 is a
+  pre-release.
 - **Proxy Operation signature compatibility is a drift-report rule, not a designer validation.** When a
   Proxy Operation calls a backend operation, parameters match by position, not name; a Contract matches a
   DTO when every Contract field exists on the DTO (by name, ignoring case), so a client may omit fields the
@@ -424,9 +522,11 @@ longer models how a UI is built.
   visual failed to load with "theme is not defined". The client's association context declares
   `name`, `typeReference`, `association` and `getOtherEnd()` but no `theme`, so every line, marker and
   label script uses literal colours only.
-- The Component Operation duplicate-signature invariant is retired (2.0.0): Component Operations have no
-  parameters, so name uniqueness replaced it. Intent.Modelers.Services' `CONTEXT.md` still lists this
-  module among the copies; removing that is a follow-up.
+- The Component Operation duplicate-signature invariant is back (2.0.0 development). It was retired earlier in
+  2.0.0, when Component Operations had no parameters and name uniqueness replaced it; parameters make genuine
+  overloads expressible again, so the validation is restored and `Name Must Be Unique` is off. It carries the
+  1.1.6 fix for collections, value-type nullability and generic arguments. Intent.Modelers.Services'
+  `CONTEXT.md` still lists this module among the copies; that listing is correct again.
 
 ## Cross-Module Relationships
 - **Intent.Modelers.Services** — design-time package reference only, so Call Service Operation can target

@@ -14,7 +14,7 @@ namespace Intent.Modelers.UI.Api
     public class ShowDialogModel : IMetadataModel
     {
         public const string SpecializationType = "Show Dialog";
-        public const string SpecializationTypeId = "b2246a4c-5c87-4d9d-ab88-28837bb7c8d5";
+        public const string SpecializationTypeId = "2a309fb2-c487-4c00-9462-16dac9824731";
         protected readonly IAssociation _association;
         protected ShowDialogSourceEndModel _sourceEnd;
         protected ShowDialogTargetEndModel _targetEnd;
@@ -69,7 +69,7 @@ namespace Intent.Modelers.UI.Api
     [IntentManaged(Mode.Fully)]
     public class ShowDialogSourceEndModel : ShowDialogEndModel
     {
-        public const string SpecializationTypeId = "1c4848f3-5a77-49f6-9e32-58be6eb24562";
+        public const string SpecializationTypeId = "ad3de626-cb72-4dde-966b-122a6b386fb7";
         public const string SpecializationType = "Show Dialog Source End";
 
         public ShowDialogSourceEndModel(IAssociationEnd associationEnd, ShowDialogModel association) : base(associationEnd, association)
@@ -80,7 +80,7 @@ namespace Intent.Modelers.UI.Api
     [IntentManaged(Mode.Fully)]
     public class ShowDialogTargetEndModel : ShowDialogEndModel, IInvokableModel
     {
-        public const string SpecializationTypeId = "a84b4375-cb57-4a1e-bef2-b51655e050e1";
+        public const string SpecializationTypeId = "c44a7969-abfa-4073-ab2c-d2d0f1f6bd2f";
         public const string SpecializationType = "Show Dialog Target End";
 
         public ShowDialogTargetEndModel(IAssociationEnd associationEnd, ShowDialogModel association) : base(associationEnd, association)

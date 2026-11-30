@@ -1,6 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <deviationsLog>
-  <files />
+  <files>
+    <file>
+      <correlationId>Intent.ModuleBuilder.Templates.Api.ApiElementModel#e030c97a-e066-40a7-8188-808c275df3cb</correlationId>
+      <path>Api/ComponentOperationModel.cs</path>
+      <count>1</count>
+      <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>JP Seini</updatedByDisplayName>
+      <updatedAt>2026-11-25T06:05:35.4835426Z</updatedAt>
+      <deviationsHash>30CFD6A2739F858119A98BF4221E36E4CDB6A745ACAE895B61802C6DEB981231</deviationsHash>
+    </file>
+  </files>
   <customFiles>
     <customFile>
       <path>Modules/Intent.Modules.Modelers.UI/CONTEXT.md</path>

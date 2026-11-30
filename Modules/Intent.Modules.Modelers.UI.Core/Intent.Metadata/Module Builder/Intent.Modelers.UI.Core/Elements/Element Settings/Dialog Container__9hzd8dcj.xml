@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <class id="1260ae89-b0cc-4ae0-b21c-7e26d45f16a5" type="Element Settings" typeId="727577aa-3e07-4b41-be7d-7359bb1e48c8">
-  <name>Dialog</name>
-  <display>Dialog</display>
+  <name>Dialog Container</name>
+  <display>Dialog Container</display>
   <isAbstract>false</isAbstract>
   <sort-children>by-type-then-manually</sort-children>
   <genericTypes />

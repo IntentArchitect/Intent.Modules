@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<class id="b2246a4c-5c87-4d9d-ab88-28837bb7c8d5" type="Association Settings" typeId="16d21684-d5ea-4fde-b648-f88d292fa272">
+<class id="2a309fb2-c487-4c00-9462-16dac9824731" type="Association Settings" typeId="16d21684-d5ea-4fde-b648-f88d292fa272">
   <comment>Opens a Dialog from a UI element or one of its operations.</comment>
   <name>Show Dialog</name>
   <display>Show Dialog</display>
@@ -22,13 +22,13 @@
   </stereotypes>
   <metadata />
   <childElements>
-    <childElement id="1c4848f3-5a77-49f6-9e32-58be6eb24562" type="Association Source End Settings" typeId="32aac8b7-3eac-4a15-87cb-7fb98fdfdf37">
+    <childElement id="ad3de626-cb72-4dde-966b-122a6b386fb7" type="Association Source End Settings" typeId="32aac8b7-3eac-4a15-87cb-7fb98fdfdf37">
       <name>Show Dialog Source End</name>
       <display>Show Dialog Source End</display>
       <isAbstract>false</isAbstract>
       <genericTypes />
       <isMapped>false</isMapped>
-      <parentFolderId>b2246a4c-5c87-4d9d-ab88-28837bb7c8d5</parentFolderId>
+      <parentFolderId>2a309fb2-c487-4c00-9462-16dac9824731</parentFolderId>
       <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
       <packageName>Intent.Modelers.UI</packageName>
       <stereotypes>
@@ -62,13 +62,13 @@
       <metadata />
       <childElements />
     </childElement>
-    <childElement id="a84b4375-cb57-4a1e-bef2-b51655e050e1" type="Association Destination End Settings" typeId="c4c61fdc-464d-41d2-8e0e-5a734d588302">
+    <childElement id="c44a7969-abfa-4073-ab2c-d2d0f1f6bd2f" type="Association Destination End Settings" typeId="c4c61fdc-464d-41d2-8e0e-5a734d588302">
       <name>Show Dialog Target End</name>
       <display>Show Dialog Target End</display>
       <isAbstract>false</isAbstract>
       <genericTypes />
       <isMapped>false</isMapped>
-      <parentFolderId>b2246a4c-5c87-4d9d-ab88-28837bb7c8d5</parentFolderId>
+      <parentFolderId>2a309fb2-c487-4c00-9462-16dac9824731</parentFolderId>
       <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
       <packageName>Intent.Modelers.UI</packageName>
       <traits>
@@ -117,7 +117,7 @@
       <isAbstract>false</isAbstract>
       <genericTypes />
       <isMapped>false</isMapped>
-      <parentFolderId>b2246a4c-5c87-4d9d-ab88-28837bb7c8d5</parentFolderId>
+      <parentFolderId>2a309fb2-c487-4c00-9462-16dac9824731</parentFolderId>
       <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
       <packageName>Intent.Modelers.UI</packageName>
       <stereotypes />

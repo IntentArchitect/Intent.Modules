@@ -37,7 +37,7 @@
           <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
           <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
           <properties>
-            <property name="a43f67e1-742f-46c7-b6eb-e73c3d7232dd" display="Root Element Function" value="return element.getParent(&quot;Component&quot;).id;" isActive="true" />
+            <property name="a43f67e1-742f-46c7-b6eb-e73c3d7232dd" display="Root Element Function" value="return [&quot;Component&quot;, &quot;Page&quot;, &quot;Dialog&quot;, &quot;Layout&quot;].includes(element.specialization) ? element.id : (element.getParent(&quot;Component&quot;) ?? element.getParent(&quot;Page&quot;) ?? element.getParent(&quot;Dialog&quot;) ?? element.getParent(&quot;Layout&quot;))?.id;" isActive="true" />
           </properties>
         </stereotype>
       </stereotypes>
@@ -54,8 +54,8 @@
             <isNullable>false</isNullable>
             <isCollection>false</isCollection>
             <isRequired>true</isRequired>
-            <typePackageName>Intent.Modelers.UI</typePackageName>
-            <typePackageId>5c4628ec-679e-4f3d-afda-137c978deae0</typePackageId>
+            <typePackageName>Intent.Modelers.UI.Core</typePackageName>
+            <typePackageId>a2a95421-3e55-43c7-96ad-355610b43c4d</typePackageId>
             <stereotypes />
             <genericTypeParameters />
           </typeReference>
@@ -69,7 +69,7 @@
         </childElement>
         <childElement id="86c39237-21a1-4085-ac1a-856e7f92a6e9" type="Mappable Element Settings" typeId="62e5b1a9-0d36-4969-9d22-ce748155afbf">
           <name>Calling Operation</name>
-          <display>Calling Operation: Component Operation</display>
+          <display>Calling Operation: Operation</display>
           <isAbstract>false</isAbstract>
           <sort-children>by-type-then-manually</sort-children>
           <genericTypes />
@@ -79,8 +79,8 @@
             <isNullable>false</isNullable>
             <isCollection>false</isCollection>
             <isRequired>true</isRequired>
-            <typePackageName>Intent.Modelers.UI</typePackageName>
-            <typePackageId>5c4628ec-679e-4f3d-afda-137c978deae0</typePackageId>
+            <typePackageName>Intent.Modelers.Services</typePackageName>
+            <typePackageId>4ba53041-59f9-4446-a207-6da4fbdf86fe</typePackageId>
             <stereotypes />
             <genericTypeParameters />
           </typeReference>
@@ -184,8 +184,8 @@
                 <isNullable>false</isNullable>
                 <isCollection>false</isCollection>
                 <isRequired>true</isRequired>
-                <typePackageName>Intent.Modelers.UI.Core</typePackageName>
-                <typePackageId>a2a95421-3e55-43c7-96ad-355610b43c4d</typePackageId>
+                <typePackageName>Intent.Modelers.UI</typePackageName>
+                <typePackageId>5c4628ec-679e-4f3d-afda-137c978deae0</typePackageId>
                 <stereotypes />
                 <genericTypeParameters />
               </typeReference>
@@ -230,7 +230,7 @@
         </childElement>
         <childElement id="e609bf66-1e00-497d-a34c-c455565912e5" type="Mappable Element Settings" typeId="62e5b1a9-0d36-4969-9d22-ce748155afbf">
           <name>Callable Operation</name>
-          <display>Callable Operation: Component Operation</display>
+          <display>Callable Operation: Operation</display>
           <isAbstract>false</isAbstract>
           <genericTypes />
           <typeReference id="62198103-9f82-4c2e-82b9-8dbc9da73bbb">
@@ -239,8 +239,8 @@
             <isNullable>false</isNullable>
             <isCollection>false</isCollection>
             <isRequired>true</isRequired>
-            <typePackageName>Intent.Modelers.UI</typePackageName>
-            <typePackageId>5c4628ec-679e-4f3d-afda-137c978deae0</typePackageId>
+            <typePackageName>Intent.Modelers.Services</typePackageName>
+            <typePackageId>4ba53041-59f9-4446-a207-6da4fbdf86fe</typePackageId>
             <stereotypes />
             <genericTypeParameters />
           </typeReference>
@@ -306,13 +306,13 @@
       <metadata />
       <childElements>
         <childElement id="89ebeb19-5549-4171-becc-2fe0e58379d6" type="Mappable Element Settings" typeId="62e5b1a9-0d36-4969-9d22-ce748155afbf">
-          <name>Component</name>
-          <display>Component: Component</display>
+          <name>Dialog</name>
+          <display>Dialog: Dialog</display>
           <isAbstract>false</isAbstract>
           <sort-children>by-type-then-manually</sort-children>
           <genericTypes />
           <typeReference id="08d0176e-0af5-4a23-a23a-c0e5f79eb496">
-            <typeId>b1c481e1-e91e-4c29-9817-00ab9cad4b6b</typeId>
+            <typeId>bc977ede-0660-4fa1-ae56-bac572b2808a</typeId>
             <isNavigable>true</isNavigable>
             <isNullable>false</isNullable>
             <isCollection>false</isCollection>

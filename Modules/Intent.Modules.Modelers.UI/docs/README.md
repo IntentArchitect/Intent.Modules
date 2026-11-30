@@ -29,7 +29,7 @@ A Store's Properties describe the state it holds, typed as a basic type, Enum, C
 
 A View Model is state that belongs to the element that creates it, usually with `new`, and lives as long as that element needs it. The elements that create or use it have a Uses to it. State shared across the UI is a Store, and reusable logic with no state of its own is a UI Service. Add Properties only for the state other elements read, and describe its methods, who creates it and how long it lives in its comment.
 
-A **Component Operation** is a named action, such as "Save" or "Refresh". Write a behavioural comment on every Layout, Page, Dialog and Component: it is the main context code is written from.
+A **Component Operation** is a named action, such as "Save" or "Refresh". It can take Parameters, return a type, and hold Invocations of other operations. Write a behavioural comment on every Layout, Page, Dialog and Component: it is the main context code is written from.
 
 Convert to type changes an element between Component, Page and Dialog.
 
@@ -114,11 +114,15 @@ Each trait generates an interface (`IServiceCallerModel`, `IUsableModel` and so 
 
 ## Upgrading from 1.x
 
-Version 2 removes the view, mapping and layout-library concepts of 1.x, and there is no migration:
+Version 2 removes the view, view-mapping and layout-library concepts of 1.x. Operation signatures and their mappings are kept. Screens and the fixed Layout regions are converted when the module updates; the rest is not:
 
-- Existing pages and dialogs load as Components that still carry the old Page or Dialog stereotype. Convert them with **Convert to type**; a converted Page keeps its Route and Title. Navigations and Show Dialogs pointing at them fail validation until they are converted.
-- Convert to type refuses an element that still holds a child of a removed type, such as a Component View. Delete those children first.
-- Mappings, Component Views and their controls, the fixed Layout regions, Invocations and Returns, and Component Operation parameters stay in the package files with no definition. The Software Factory runs over them, but editing an element that still carries an orphaned mapping can raise errors in the designer, so remove them before you carry on modelling.
+- Updating the module also updates Intent.Blazor, Intent.Blazor.Components.MudBlazor, Intent.Blazor.Authentication (all to 3.0) and Intent.Blazor.FluentValidation (to 2.0) where they are installed. Don't keep Intent.Blazor on 2.x: it can't load beside this version, and the next Software Factory run would remove every Blazor file it had generated. Then follow those modules' own upgrade notes.
+
+- Existing pages and dialogs are converted when the module updates. A Component carrying the Page stereotype becomes a Page, keeping its Route and Title; one carrying the Dialog stereotype becomes a Dialog, and the stereotype is removed. Both keep their ids, so Navigations, Show Dialogs and diagrams that point at them still resolve. The Composable stereotype is removed from every element.
+- Convert to type (between Component, Page and Dialog) refuses an element that still holds a child of a removed type, such as a Component View. Delete those children first.
+- The fixed Layout regions (Layout Header, Sider, Body, Footer and Profile Menu) are converted to Regions when the module updates, keeping their name and id. A Region is a user-named placement point, so the name is what now says which region it is: a `Layout Header` named "Header" becomes a Region named "Header".
+- Component Operation parameters, Invocations, Returns and the Invocation, Call Service and Call Service Response mappings all carry over: they keep the definitions and ids they had in 1.x, so they load and validate as they did before.
+- Component Views and their controls, and the view mappings that bound them (View Binding and the layout bindings), stay in the package files with no definition. The Software Factory runs over them, but editing an element that still carries an orphaned mapping can raise errors in the designer, so remove them before you carry on modelling.
 - Model Definitions load as Contracts and keep any operations they had; remove them.
 - Properties typed as a Command or Query are no longer valid. Retype them, or use Call Service Operation.
 - Show Dialog is now defined in this module with new ids. Show Dialog associations created with Intent.Modelers.UI.Core resolve only while that module is installed.

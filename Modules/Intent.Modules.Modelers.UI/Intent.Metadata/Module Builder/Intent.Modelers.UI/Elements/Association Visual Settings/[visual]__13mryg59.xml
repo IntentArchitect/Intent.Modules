@@ -6,7 +6,7 @@
   <sort-children>by-type-then-manually</sort-children>
   <genericTypes />
   <typeReference id="3e97f265-f5b0-47f8-aa42-6608a5e63d78">
-    <typeId>b2246a4c-5c87-4d9d-ab88-28837bb7c8d5</typeId>
+    <typeId>2a309fb2-c487-4c00-9462-16dac9824731</typeId>
     <isNavigable>true</isNavigable>
     <isNullable>false</isNullable>
     <isCollection>false</isCollection>
@@ -17,7 +17,7 @@
     <genericTypeParameters />
   </typeReference>
   <isMapped>false</isMapped>
-  <parentFolderId>b2246a4c-5c87-4d9d-ab88-28837bb7c8d5</parentFolderId>
+  <parentFolderId>2a309fb2-c487-4c00-9462-16dac9824731</parentFolderId>
   <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
   <packageName>Intent.Modelers.UI</packageName>
   <stereotypes>

@@ -86,6 +86,8 @@ namespace Intent.Modelers.UI.Api
         public CallServiceOperationActionTargetEndModel(IAssociationEnd associationEnd, CallServiceOperationActionModel association) : base(associationEnd, association)
         {
         }
+
+        public IEnumerable<IElementToElementMapping> Mappings => _associationEnd.Mappings;
     }
 
     [IntentManaged(Mode.Fully)]

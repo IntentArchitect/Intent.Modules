@@ -8,7 +8,7 @@
   <file path="Api/CallServiceOperationActionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModel" />
   <file path="Api/CallServiceOperationActionModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" />
   <file path="Api/ComponentModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/ComponentOperationModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
+  <file path="Api/ComponentOperationModel.cs" deviationsHash="30CFD6A2739F858119A98BF4221E36E4CDB6A745ACAE895B61802C6DEB981231" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
   <file path="Api/CompositionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModel" />
   <file path="Api/CompositionModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" />
   <file path="Api/CompositionTargetEndModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
@@ -31,6 +31,7 @@
   <file path="Api/IServiceCallerModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiTraitModel" />
   <file path="Api/IUIElementModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiTraitModel" />
   <file path="Api/IUsableModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiTraitModel" />
+  <file path="Api/InvocationModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
   <file path="Api/LayoutModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
   <file path="Api/NavigationModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModel" />
   <file path="Api/NavigationModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" />
@@ -45,6 +46,7 @@
   <file path="Api/PublishesModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModel" />
   <file path="Api/PublishesModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" />
   <file path="Api/RegionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
+  <file path="Api/ReturnModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
   <file path="Api/ShowDialogModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModel" />
   <file path="Api/ShowDialogModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" />
   <file path="Api/StoreModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
@@ -63,6 +65,7 @@
   <file path="ApiMetadataProviderExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiMetadataProviderExtensions" />
   <file path="Intent.Modelers.UI.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
   <file path="Intent.Modules.Modelers.UI.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Migrations/Migration_02_00_00_Pre_00.cs" templateId="Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration" />
   <file path="modelers/User Interface Core Types.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" />
   <file path="modelers/User Interface Packages.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" />
   <file path="modelers/User Interface.designer.config" templateId="Intent.ModuleBuilder.DesignerConfig" />
