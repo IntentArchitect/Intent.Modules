@@ -23,9 +23,9 @@ namespace Accelerators.Api.Controllers
         /// <summary>
         /// Regression anchor: a GET with no return type. It must model without a validation error, and the endpoint answers 204 No Content.
         /// </summary>
-        /// <response code="200">Returns the specified .</response>
+        /// <response code="204">Successful request, no content returned.</response>
         [HttpGet("ping")]
-        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status204NoContent)]
         [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
         public async Task<ActionResult> Ping(CancellationToken cancellationToken = default)
         {
