@@ -533,11 +533,21 @@ Service Settings group whose naming conventions rename those elements as users c
 - **`Anchor Segments` and `Hide Label` need Module Builder 3.21.1 or later** to model, which puts every
   module in this family at a minimum client of 5.1. Older clients ignore segments and fall back to edge
   midpoints — the behaviour users had before — so the degradation is not a regression.
-- **A Service Operation row no longer shows its HTTP verb and route on a second line.** Rows are a uniform
-  22px under the shared card, so the old `18 + (hasStereotype("Http Settings") ? 18 : 0)` variable height
-  and its conditional `drawText` are gone. Recoverable with variable-height rows and a cumulative-offset
-  `Y` if it is missed; the verb and route are still shown on the card header of a `Command`, `Query` or
-  `Service`.
+- **A Service Operation row shows its HTTP verb and full route on a line above its signature (restored
+  2026-12-01, the maintainer's request).** The card restyle first made every row a uniform 22px and dropped
+  that line, leaving only the Service's route prefix in the header; the maintainer missed seeing each
+  operation's URL. A row is now `22 + 14` tall when its `Http Settings` has a Verb, and rows stack with
+  `getPreviousVisual()` (`prev.y + prev.h`, the first at `parent.y + 64`) instead of `$index * 22`. The icon,
+  signature text and stereotype icons move down 14px on such a row. The route line is 10px Helvetica at
+  `x + 28, y + 3`, the verb in the `keyword` class and the quoted route in `function`, the same as
+  Intent.Modelers.UI draws a Service card's rows.
+  - The route is the Service's `Http Service Settings` Route joined to the operation's `Http Settings` Route
+    path to path, with any query string after both (split at `?`, queries joined with `&`), and a `~/`
+    operation route ignores the Service route as ASP.NET does. So `api/catalog?api-version={version}` +
+    `items` shows `api/catalog/items?api-version={version}`. The 4.0.x expression
+    `removeSuffix(a ?? "" + "/" + b, "/")` bound as `a ?? ("/" + b)` and showed only the Service route
+    whenever the Service had one. Intent.Modelers.UI's Service card uses the same join; change both together.
+    Intent.Metadata.WebApi's `HttpEndpointModelFactory.GetRoute` still joins the whole strings (a follow-up).
 
 ## Module Interactions
 - **Intent.Modelers.Services.CQRS** and **Intent.Metadata.WebApi**: their Command/Query

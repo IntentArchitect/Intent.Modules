@@ -1,6 +1,7 @@
 ### Version 4.1.0
 
-- Improvement: Updated the element visuals on Services diagrams to the new card style. `Service`, `DTO` and `Enum` are drawn as cards, a `DTO` now lists its fields, a `Service` shows its route prefix, and association lines share one consistent style.
+- Improvement: Updated the element visuals on Services diagrams to the new card style. `Service`, `DTO` and `Enum` are drawn as cards, a `DTO` now lists its fields, a `Service` shows its route prefix, and association lines share one consistent style. Each Service `Operation` with `Http Settings` shows its verb and full route above its signature.
+- Fixed: A Service `Operation`'s route on a diagram was replaced by the Service's route whenever the Service had one, and a Service route with a query string (for example `api/catalog?api-version={version}`) put the operation's path after the query string. The operation's path now follows the Service's path, with any query string after both.
 - Improvement: A `Diagram` can no longer be placed on another diagram. Requires Intent Architect 5.1 or later.
 
 ### Version 4.0.17

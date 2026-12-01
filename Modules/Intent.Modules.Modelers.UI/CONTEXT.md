@@ -327,7 +327,14 @@ longer models how a UI is built.
     rather than `$index * 22`. The HTTP line sits above the signature: the verb in the `keyword` class
     and the quoted route in `function`, in 10px Helvetica as the Services designer has it (a monospace
     route line read as dense and heavy next to it, so the user found it less readable). A Services route joins the service's
-    Http Service Settings Route and the operation's Route with `/`. The Services designer's own
+    Http Service Settings Route and the operation's Route with `/`, path to path, and appends any query
+    string after them (2026-12-01): each route is split at `?`, the paths are joined, and the two queries
+    follow joined with `&`, so `api/catalog?api-version={version}` + `items` shows
+    `api/catalog/items?api-version={version}`. It used to join the whole strings, putting the operation's
+    path after the query. An operation route starting `~/` ignores the service route, as ASP.NET does.
+    Metadata.WebApi's `HttpEndpointModelFactory.GetRoute` still joins whole strings, so the real endpoint
+    route of such a model is still wrong there (a follow-up; a `?` in a route template is also not valid
+    ASP.NET). The Services designer's own
     expression does not: `a ?? "" + "/" + b` binds as `a ?? ("/" + b)`, so it drops the operation's
     route whenever the service has one. Proxies and Services hold no other row types, so nothing else
     is offset by their row heights.

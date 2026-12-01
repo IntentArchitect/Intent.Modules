@@ -39,9 +39,9 @@
       <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
       <properties>
         <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="${parent.x}" isActive="true" />
-        <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="const e = parent.element;&#xA;let before = 0;&#xA;for (const t of [&quot;Operation&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;return `${parent.y + 64 + (before + $index) * 22}`;" isActive="true" />
+        <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="const prev = getPreviousVisual(); // rows vary in height, so each starts where the previous one ends&#xA;if (prev) { return `${prev.y + prev.h}`; }&#xA;return `${parent.y + 64}`;" isActive="true" />
         <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="${parent.w}" isActive="true" />
-        <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="22" isActive="true" />
+        <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="return `${22 + (!!element.getStereotype(&quot;Http Settings&quot;)?.getProperty(&quot;Verb&quot;)?.value ? 14 : 0)}`;" isActive="true" />
       </properties>
     </stereotype>
   </stereotypes>
@@ -63,7 +63,7 @@
           <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
           <properties>
             <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="${x}" isActive="true" />
-            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 2}" isActive="true" />
+            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="return `${y + 2 + (!!element.getStereotype(&quot;Http Settings&quot;)?.getProperty(&quot;Verb&quot;)?.value ? 14 : 0)}`;" isActive="true" />
             <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="${w}" isActive="true" />
             <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="18" isActive="true" />
           </properties>
@@ -124,7 +124,7 @@
           <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
           <properties>
             <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="${x + 6}" isActive="true" />
-            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 3}" isActive="true" />
+            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="return `${y + 3 + (!!element.getStereotype(&quot;Http Settings&quot;)?.getProperty(&quot;Verb&quot;)?.value ? 14 : 0)}`;" isActive="true" />
             <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="16" isActive="true" />
             <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="16" isActive="true" />
           </properties>
@@ -159,9 +159,44 @@
           <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
           <properties>
             <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="${x + 28}" isActive="true" />
-            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 2}" isActive="true" />
+            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="return `${y + 2 + (!!element.getStereotype(&quot;Http Settings&quot;)?.getProperty(&quot;Verb&quot;)?.value ? 14 : 0)}`;" isActive="true" />
             <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="${Math.max(w - 40, 24)}" isActive="true" />
             <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="18" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements />
+    </childElement>
+    <childElement id="4aa7f55d-0de3-4556-aa14-2f16adef0422" type="Text Draw Settings" typeId="0250c934-455b-4bb6-b5d9-077c6e1ce72c">
+      <name>Http Route</name>
+      <display>[draw text]: Http Route</display>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>e5c81540-5fa3-4551-9a1d-ac8b60792960</parentFolderId>
+      <packageId>4ba53041-59f9-4446-a207-6da4fbdf86fe</packageId>
+      <packageName>Intent.Modelers.Services</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="1cb12b3c-f000-4331-b3fc-4250a5ced3fa" name="Text Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="30a84702-a35a-415d-bd8f-66a20d4c858b" display="Text" value="const s = element.getStereotype(&quot;Http Settings&quot;);&#xA;const verb = s.getProperty(&quot;Verb&quot;)?.value ?? &quot;&quot;;&#xA;let base = element.getParent()?.getStereotype(&quot;Http Service Settings&quot;)?.getProperty(&quot;Route&quot;)?.value ?? &quot;&quot;;&#xA;let sub = s.getProperty(&quot;Route&quot;)?.value ?? &quot;&quot;;&#xA;if (sub.startsWith(&quot;~/&quot;)) { base = &quot;&quot;; sub = sub.slice(2); } // &quot;~/&quot; ignores the service route, as in ASP.NET&#xA;const split = r =&gt; { const i = r.indexOf(&quot;?&quot;); return i &lt; 0 ? [r, &quot;&quot;] : [r.slice(0, i), r.slice(i + 1)]; };&#xA;const [basePath, baseQuery] = split(base);&#xA;const [subPath, subQuery] = split(sub);&#xA;const path = [basePath, subPath].filter(x =&gt; x).join(&quot;/&quot;).replace(/\/{2,}/g, &quot;/&quot;).replace(/\/$/, &quot;&quot;);&#xA;const query = [baseQuery, subQuery].filter(x =&gt; x).join(&quot;&amp;&quot;);&#xA;const full = query ? path + &quot;?&quot; + query : path;&#xA;return [{ text: verb, cssClass: &quot;keyword&quot; }, { text: &quot; \&quot;&quot; + full + &quot;\&quot;&quot;, cssClass: &quot;function&quot; }];" isActive="true" />
+            <property name="3b7f711f-8a28-42c0-903d-c683a2eea56e" display="Condition" value="return !!element.getStereotype(&quot;Http Settings&quot;)?.getProperty(&quot;Verb&quot;)?.value;" isActive="true" />
+            <property name="9d47b9f2-f715-4762-b276-1dc702dad067" display="Style" value="return `font-size: 10px; font-family: Helvetica; font-weight: normal; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 14px;`;" isActive="true" />
+          </properties>
+        </stereotype>
+        <stereotype stereotypeDefinitionId="fc50924a-9e51-40b9-88b6-c7556febdaea" name="Position Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="${x + 28}" isActive="true" />
+            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 3}" isActive="true" />
+            <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="${Math.max(w - 40, 24)}" isActive="true" />
+            <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="14" isActive="true" />
           </properties>
         </stereotype>
       </stereotypes>

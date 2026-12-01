@@ -448,8 +448,8 @@ return `font-size: 9.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif;
             <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
             <childElementVisualSettings>
               <childElementVisualSetting type="Operation" typeId="e030c97a-e066-40a7-8188-808c275df3cb">
-                <size width="${parent.w}" height="22" />
-                <position x="${parent.x}" y="const e = parent.element;&#xA;let before = 0;&#xA;for (const t of [&quot;Operation&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;return `${parent.y + 64 + (before + $index) * 22}`;" />
+                <size width="${parent.w}" height="return `${22 + (!!element.getStereotype(&quot;Http Settings&quot;)?.getProperty(&quot;Verb&quot;)?.value ? 14 : 0)}`;" />
+                <position x="${parent.x}" y="const prev = getPreviousVisual(); // rows vary in height, so each starts where the previous one ends&#xA;if (prev) { return `${prev.y + prev.h}`; }&#xA;return `${parent.y + 64}`;" />
                 <anchorPointsFunction>return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];</anchorPointsFunction>
                 <anchorSegmentsFunction>const points = (() =&gt; {
 return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];
@@ -468,21 +468,39 @@ return $index === 0 &amp;&amp; before &gt; 0;</condition>
                     <lineWidth>1</lineWidth>
                   </drawPath>
                   <drawText>
+                    <condition>return !!element.getStereotype("Http Settings")?.getProperty("Verb")?.value;</condition>
+                    <text>const s = element.getStereotype("Http Settings");
+const verb = s.getProperty("Verb")?.value ?? "";
+let base = element.getParent()?.getStereotype("Http Service Settings")?.getProperty("Route")?.value ?? "";
+let sub = s.getProperty("Route")?.value ?? "";
+if (sub.startsWith("~/")) { base = ""; sub = sub.slice(2); } // "~/" ignores the service route, as in ASP.NET
+const split = r =&gt; { const i = r.indexOf("?"); return i &lt; 0 ? [r, ""] : [r.slice(0, i), r.slice(i + 1)]; };
+const [basePath, baseQuery] = split(base);
+const [subPath, subQuery] = split(sub);
+const path = [basePath, subPath].filter(x =&gt; x).join("/").replace(/\/{2,}/g, "/").replace(/\/$/, "");
+const query = [baseQuery, subQuery].filter(x =&gt; x).join("&amp;");
+const full = query ? path + "?" + query : path;
+return [{ text: verb, cssClass: "keyword" }, { text: " \"" + full + "\"", cssClass: "function" }];</text>
+                    <style>return `font-size: 10px; font-family: Helvetica; font-weight: normal; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 14px;`;</style>
+                    <size width="${Math.max(w - 40, 24)}" height="14" />
+                    <position x="${x + 28}" y="${y + 3}" />
+                  </drawText>
+                  <drawText>
                     <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px;`;</style>
                     <size width="${Math.max(w - 40, 24)}" height="18" />
-                    <position x="${x + 28}" y="${y + 2}" />
+                    <position x="${x + 28}" y="return `${y + 2 + (!!element.getStereotype(&quot;Http Settings&quot;)?.getProperty(&quot;Verb&quot;)?.value ? 14 : 0)}`;" />
                   </drawText>
                   <drawSvgResource>
                     <path>method.svg</path>
                     <size width="16" height="16" />
-                    <position x="${x + 6}" y="${y + 3}" />
+                    <position x="${x + 6}" y="return `${y + 3 + (!!element.getStereotype(&quot;Http Settings&quot;)?.getProperty(&quot;Verb&quot;)?.value ? 14 : 0)}`;" />
                   </drawSvgResource>
                 </display>
                 <stereotypesVisualSettings>
                   <size width="${w}" height="18" />
-                  <position x="${x}" y="${y + 2}" />
+                  <position x="${x}" y="return `${y + 2 + (!!element.getStereotype(&quot;Http Settings&quot;)?.getProperty(&quot;Verb&quot;)?.value ? 14 : 0)}`;" />
                 </stereotypesVisualSettings>
-                <defaultSize width="${parent.w}" height="22" />
+                <defaultSize width="${parent.w}" height="return `${22 + (!!element.getStereotype(&quot;Http Settings&quot;)?.getProperty(&quot;Verb&quot;)?.value ? 14 : 0)}`;" />
                 <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
                 <childElementVisualSettings />
               </childElementVisualSetting>

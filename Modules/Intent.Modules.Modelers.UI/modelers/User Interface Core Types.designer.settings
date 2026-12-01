@@ -2163,7 +2163,18 @@ getCurrentDiagram().layoutVisuals(result.elementIds, getCurrentDiagram().mousePo
                   </drawPath>
                   <drawText>
                     <condition>return !!element.getStereotype("Http Settings")?.getProperty("Verb")?.value;</condition>
-                    <text>const s = element.getStereotype("Http Settings"); const verb = s.getProperty("Verb")?.value ?? ""; const base = element.getParent()?.getStereotype("Http Service Settings")?.getProperty("Route")?.value ?? ""; const route = [base, s.getProperty("Route")?.value ?? ""].filter(x =&gt; x).join("/").replace(/\/{2,}/g, "/").replace(/\/$/, ""); return [{ text: verb, cssClass: "keyword" }, { text: " \"" + route + "\"", cssClass: "function" }];</text>
+                    <text>const s = element.getStereotype("Http Settings");
+const verb = s.getProperty("Verb")?.value ?? "";
+let base = element.getParent()?.getStereotype("Http Service Settings")?.getProperty("Route")?.value ?? "";
+let sub = s.getProperty("Route")?.value ?? "";
+if (sub.startsWith("~/")) { base = ""; sub = sub.slice(2); } // "~/" ignores the service route, as in ASP.NET
+const split = r =&gt; { const i = r.indexOf("?"); return i &lt; 0 ? [r, ""] : [r.slice(0, i), r.slice(i + 1)]; };
+const [basePath, baseQuery] = split(base);
+const [subPath, subQuery] = split(sub);
+const path = [basePath, subPath].filter(x =&gt; x).join("/").replace(/\/{2,}/g, "/").replace(/\/$/, "");
+const query = [baseQuery, subQuery].filter(x =&gt; x).join("&amp;");
+const route = query ? path + "?" + query : path;
+return [{ text: verb, cssClass: "keyword" }, { text: " \"" + route + "\"", cssClass: "function" }];</text>
                     <style>`font-size: 10px; font-family: Helvetica; font-weight: normal; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 14px;`</style>
                     <size width="${Math.max(w - 58, 24)}" height="14" />
                     <position x="${x + 46}" y="${y + 3}" />
