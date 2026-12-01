@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using Intent.Metadata.Models;
 using Intent.Modules.Common;
@@ -5,12 +6,17 @@ using Intent.Modules.Common;
 namespace Intent.Modelers.UI.Api
 {
     /// <summary>
-    /// Accessors for the Implementation and Secured stereotypes.
+    /// Accessors for the Implementation, Secured and Unsecured stereotypes.
     /// <para>
-    /// Both stereotypes target element types through a trait filter (<c>[Implementable]</c> and
-    /// <c>[UI Element]</c>), so Module Builder generates no typed accessors for them. These are
-    /// hand-written on <see cref="IHasStereotypes"/> so they work on any element, including element
+    /// These stereotypes target element types through a filter function (the <c>[Implementable]</c> and
+    /// <c>[UI Element]</c> traits, plus User Interface folders and packages for Secured and Unsecured), so
+    /// Module Builder generates no typed accessors for them. These are hand-written on
+    /// <see cref="IHasStereotypes"/> so they work on any element, folder or package, including element
     /// types added to the User Interface designer by framework modules.
+    /// </para>
+    /// <para>
+    /// To decide whether an element is secured, use <see cref="UISecurityExtensions.GetSecurity(IElement)"/>,
+    /// which also reads its folders and package. These accessors read one element only.
     /// </para>
     /// </summary>
     public static class UIStereotypeExtensions
@@ -58,6 +64,40 @@ namespace Intent.Modelers.UI.Api
             }
 
             stereotype = new Secured(model.GetStereotype(Secured.DefinitionId));
+            return true;
+        }
+
+        /// <summary>
+        /// Every Secured stereotype applied to this element, folder or package. Secured can be applied more
+        /// than once (one per policy), and each one is a separate requirement that must be met.
+        /// </summary>
+        public static IReadOnlyCollection<Secured> GetSecureds(this IHasStereotypes model)
+        {
+            return model.GetStereotypes(Secured.DefinitionId)
+                .Select(stereotype => new Secured(stereotype))
+                .ToArray();
+        }
+
+        public static Unsecured GetUnsecured(this IHasStereotypes model)
+        {
+            var stereotype = model.GetStereotype(Unsecured.DefinitionId);
+            return stereotype != null ? new Unsecured(stereotype) : null;
+        }
+
+        public static bool HasUnsecured(this IHasStereotypes model)
+        {
+            return model.HasStereotype(Unsecured.DefinitionId);
+        }
+
+        public static bool TryGetUnsecured(this IHasStereotypes model, out Unsecured stereotype)
+        {
+            if (!HasUnsecured(model))
+            {
+                stereotype = null;
+                return false;
+            }
+
+            stereotype = new Unsecured(model.GetStereotype(Unsecured.DefinitionId));
             return true;
         }
 
@@ -129,6 +169,19 @@ namespace Intent.Modelers.UI.Api
             {
                 return _stereotype.GetProperty<string>("Policy");
             }
+        }
+
+        public class Unsecured
+        {
+            private readonly IStereotype _stereotype;
+            public const string DefinitionId = "ae2baa78-59f4-4cac-ba2d-61763e00c727";
+
+            public Unsecured(IStereotype stereotype)
+            {
+                _stereotype = stereotype;
+            }
+
+            public string Name => _stereotype.Name;
         }
     }
 }

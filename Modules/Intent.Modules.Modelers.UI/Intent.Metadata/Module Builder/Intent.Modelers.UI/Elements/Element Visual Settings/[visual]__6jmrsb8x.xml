@@ -116,7 +116,7 @@
           <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
           <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
           <properties>
-            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const base = 40; const kids = [&quot;Property&quot;, &quot;Event Emitter&quot;, &quot;Component Operation&quot;, &quot;Composition Target End&quot;, &quot;Region&quot;].some(t =&gt; element.getChildren(t).length &gt; 0) || element.getChildren(&quot;Uses Target End&quot;).some(u =&gt; u.typeReference?.getType()?.specialization !== &quot;Proxy&quot;); const hdr = kids ? base : h; if (h &lt;= hdr + 2) { return `M${x + 6},${y} h${w - 12} a6,6 0 0 1 6,6 v${h - 12} a6,6 0 0 1 -6,6 h-${w - 12} a6,6 0 0 1 -6,-6 v-${h - 12} a6,6 0 0 1 6,-6 z`; } return `M${x + 6},${y} h${w - 12} a6,6 0 0 1 6,6 v${hdr - 6} h-${w} v-${hdr - 6} a6,6 0 0 1 6,-6 z`;" isActive="true" />
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const base = 40; const kids = [&quot;Property&quot;, &quot;Event Emitter&quot;, &quot;Component Operation&quot;, &quot;Composition Target End&quot;, &quot;Region&quot;].some(t =&gt; element.getChildren(t).length &gt; 0) || element.getChildren(&quot;Uses Target End&quot;).some(u =&gt; [&quot;View Model&quot;, &quot;Behaviour&quot;].includes(u.typeReference?.getType()?.specialization)); const hdr = kids ? base : h; if (h &lt;= hdr + 2) { return `M${x + 6},${y} h${w - 12} a6,6 0 0 1 6,6 v${h - 12} a6,6 0 0 1 -6,6 h-${w - 12} a6,6 0 0 1 -6,-6 v-${h - 12} a6,6 0 0 1 6,-6 z`; } return `M${x + 6},${y} h${w - 12} a6,6 0 0 1 6,6 v${hdr - 6} h-${w} v-${hdr - 6} a6,6 0 0 1 6,-6 z`;" isActive="true" />
             <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" isActive="true" />
             <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="return &quot;none&quot;;" isActive="true" />
             <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" isActive="true" />
@@ -144,11 +144,38 @@
           <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
           <properties>
             <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const base = 40; return `M${x},${y + base} h${w}`;" isActive="true" />
-            <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" value="const base = 40; const kids = [&quot;Property&quot;, &quot;Event Emitter&quot;, &quot;Component Operation&quot;, &quot;Composition Target End&quot;, &quot;Region&quot;].some(t =&gt; element.getChildren(t).length &gt; 0) || element.getChildren(&quot;Uses Target End&quot;).some(u =&gt; u.typeReference?.getType()?.specialization !== &quot;Proxy&quot;); return kids &amp;&amp; h &gt; base + 2;" isActive="true" />
+            <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" value="const base = 40; const kids = [&quot;Property&quot;, &quot;Event Emitter&quot;, &quot;Component Operation&quot;, &quot;Composition Target End&quot;, &quot;Region&quot;].some(t =&gt; element.getChildren(t).length &gt; 0) || element.getChildren(&quot;Uses Target End&quot;).some(u =&gt; [&quot;View Model&quot;, &quot;Behaviour&quot;].includes(u.typeReference?.getType()?.specialization)); return kids &amp;&amp; h &gt; base + 2;" isActive="true" />
             <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="const acc = theme.isDark ? &quot;168,143,243&quot; : &quot;122,73,223&quot;; return `rgba(${acc},0.3)`;" isActive="true" />
             <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" isActive="true" />
             <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" isActive="true" />
             <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements />
+    </childElement>
+    <childElement id="d63959e0-12cd-405b-8f04-9495b2799adf" type="Path Draw Settings" typeId="ac56c1f1-b259-4de8-acc9-ce0030ad4f99">
+      <name>Tiles Divider</name>
+      <display>[draw path]: Tiles Divider</display>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>9197945e-4ef1-4815-8137-6e9001f5decb</parentFolderId>
+      <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
+      <packageName>Intent.Modelers.UI</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="a82e406f-efc6-4d9c-86ea-6c28d9509da4" name="Path Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const base = 40; const rows = [&quot;Property&quot;, &quot;Event Emitter&quot;, &quot;Component Operation&quot;].reduce((n, t) =&gt; n + element.getChildren(t).length, 0); return `M${x},${y + base + 6 + rows * 22 + 3.5} h${w}`;" isActive="true" />
+            <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" value="const rows = [&quot;Property&quot;, &quot;Event Emitter&quot;, &quot;Component Operation&quot;].reduce((n, t) =&gt; n + element.getChildren(t).length, 0); const tiles = element.getChildren(&quot;Composition Target End&quot;).length + element.getChildren(&quot;Region&quot;).length + element.getChildren(&quot;Uses Target End&quot;).filter(u =&gt; [&quot;View Model&quot;, &quot;Behaviour&quot;].includes(u.typeReference?.getType()?.specialization)).length; return rows &gt; 0 &amp;&amp; tiles &gt; 0;" isActive="true" />
+            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="return theme.isDark ? &quot;rgba(201,209,217,0.14)&quot; : &quot;rgba(51,65,85,0.14)&quot;;" isActive="true" />
+            <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" value="1" isActive="true" />
+            <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" isActive="true" />
+            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="return &quot;none&quot;;" isActive="true" />
           </properties>
         </stereotype>
       </stereotypes>

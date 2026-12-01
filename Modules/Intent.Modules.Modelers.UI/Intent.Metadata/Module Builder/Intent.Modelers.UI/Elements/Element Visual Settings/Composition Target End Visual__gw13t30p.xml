@@ -4,7 +4,7 @@
   <display>[visual]: Composition Target End</display>
   <isAbstract>false</isAbstract>
   <sort-children>manually</sort-children>
-  <order>13</order>
+  <order>14</order>
   <genericTypes />
   <typeReference id="b2974ab0-db4e-4e75-a587-d2a2724ffffa">
     <typeId>15131ce2-31a6-461a-9889-42ec0f8f980b</typeId>
@@ -38,8 +38,8 @@
       <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
       <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
       <properties>
-        <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="let idx = 0; for (let p = getPreviousVisual(); p; p = p.getPreviousVisual()) { const k = p.element?.specialization; if (k === &quot;Composition&quot; || (k === &quot;Uses&quot; &amp;&amp; p.element.typeReference?.getType()?.specialization !== &quot;Proxy&quot;)) idx++; } const cols = Math.max(1, Math.floor((parent.w - 8) / 168)); const tw = (parent.w - 16 - (cols - 1) * 8) / cols; return `${parent.x + 8 + (idx % cols) * (tw + 8)}`;" isActive="true" />
-        <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="let idx = 0; for (let p = getPreviousVisual(); p; p = p.getPreviousVisual()) { const k = p.element?.specialization; if (k === &quot;Composition&quot; || (k === &quot;Uses&quot; &amp;&amp; p.element.typeReference?.getType()?.specialization !== &quot;Proxy&quot;)) idx++; } const cols = Math.max(1, Math.floor((parent.w - 8) / 168)); const e = parent.element; const hdr = ((e.getStereotype(&quot;Page&quot;)?.getProperty(&quot;Route&quot;)?.value ?? &quot;&quot;).length &gt; 0) ? 54 : 40; const rows = [&quot;Property&quot;, &quot;Event Emitter&quot;, &quot;Component Operation&quot;].reduce((n, t) =&gt; n + e.getChildren(t).length, 0); let top = parent.y + hdr + 6 + rows * 22 + (rows ? 6 : 0); return `${top + Math.floor(idx / cols) * 38}`;" isActive="true" />
+        <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="let idx = 0; for (let p = getPreviousVisual(); p; p = p.getPreviousVisual()) { const k = p.element?.specialization; if (k === &quot;Composition&quot; || (k === &quot;Uses&quot; &amp;&amp; [&quot;View Model&quot;, &quot;Behaviour&quot;].includes(p.element.typeReference?.getType()?.specialization))) idx++; } const cols = Math.max(1, Math.floor((parent.w - 8) / 168)); const tw = (parent.w - 16 - (cols - 1) * 8) / cols; return `${parent.x + 8 + (idx % cols) * (tw + 8)}`;" isActive="true" />
+        <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="let idx = 0; for (let p = getPreviousVisual(); p; p = p.getPreviousVisual()) { const k = p.element?.specialization; if (k === &quot;Composition&quot; || (k === &quot;Uses&quot; &amp;&amp; [&quot;View Model&quot;, &quot;Behaviour&quot;].includes(p.element.typeReference?.getType()?.specialization))) idx++; } const cols = Math.max(1, Math.floor((parent.w - 8) / 168)); const e = parent.element; const hdr = ((e.getStereotype(&quot;Page&quot;)?.getProperty(&quot;Route&quot;)?.value ?? &quot;&quot;).length &gt; 0) ? 54 : 40; const rows = [&quot;Property&quot;, &quot;Event Emitter&quot;, &quot;Component Operation&quot;].reduce((n, t) =&gt; n + e.getChildren(t).length, 0); let top = parent.y + hdr + 6 + rows * 22 + (rows ? 6 : 0); return `${top + Math.floor(idx / cols) * 38}`;" isActive="true" />
         <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="const cols = Math.max(1, Math.floor((parent.w - 8) / 168)); return `${(parent.w - 16 - (cols - 1) * 8) / cols}`;" isActive="true" />
         <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="30" isActive="true" />
       </properties>
@@ -47,6 +47,60 @@
   </stereotypes>
   <metadata />
   <childElements>
+    <childElement id="bc5b9f72-3c98-4cc0-97b4-30e7534b19d6" type="Path Draw Settings" typeId="ac56c1f1-b259-4de8-acc9-ce0030ad4f99">
+      <name>Dialog Shadow</name>
+      <display>[draw path]: Dialog Shadow</display>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>61e52fd7-91ae-42b1-a92b-4b8943af6054</parentFolderId>
+      <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
+      <packageName>Intent.Modelers.UI</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="a82e406f-efc6-4d9c-86ea-6c28d9509da4" name="Path Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const tw = w - 3, th = h - 3; return `M${x + 7},${y + 3} h${tw - 8} a4,4 0 0 1 4,4 v${th - 8} a4,4 0 0 1 -4,4 h-${tw - 8} a4,4 0 0 1 -4,-4 v-${th - 8} a4,4 0 0 1 4,-4 z`;" isActive="true" />
+            <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" value="return element.typeReference?.getType()?.specialization === &quot;Dialog&quot;;" isActive="true" />
+            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="return &quot;none&quot;;" isActive="true" />
+            <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" isActive="true" />
+            <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" isActive="true" />
+            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="return theme.isDark ? &quot;rgba(0,0,0,0.55)&quot; : &quot;rgba(15,23,42,0.16)&quot;;" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements />
+    </childElement>
+    <childElement id="09a0b591-f8ce-42f1-86da-4ddbfce729a1" type="Path Draw Settings" typeId="ac56c1f1-b259-4de8-acc9-ce0030ad4f99">
+      <name>Dialog Body</name>
+      <display>[draw path]: Dialog Body</display>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>61e52fd7-91ae-42b1-a92b-4b8943af6054</parentFolderId>
+      <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
+      <packageName>Intent.Modelers.UI</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="a82e406f-efc6-4d9c-86ea-6c28d9509da4" name="Path Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const tw = w - 3, th = h - 3; return `M${x + 4},${y} h${tw - 8} a4,4 0 0 1 4,4 v${th - 8} a4,4 0 0 1 -4,4 h-${tw - 8} a4,4 0 0 1 -4,-4 v-${th - 8} a4,4 0 0 1 4,-4 z`;" isActive="true" />
+            <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" value="return element.typeReference?.getType()?.specialization === &quot;Dialog&quot;;" isActive="true" />
+            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="return &quot;none&quot;;" isActive="true" />
+            <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" isActive="true" />
+            <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" isActive="true" />
+            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="return theme.isDark ? &quot;#0d1117&quot; : &quot;#ffffff&quot;;" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements />
+    </childElement>
     <childElement id="be3f9806-2d6b-42fd-994a-27b4ec6eb1ba" type="Path Draw Settings" typeId="ac56c1f1-b259-4de8-acc9-ce0030ad4f99">
       <name>Tile</name>
       <display>[draw path]: Tile</display>
@@ -62,7 +116,7 @@
           <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
           <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
           <properties>
-            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="return `M${x + 4},${y} h${w - 8} a4,4 0 0 1 4,4 v${h - 8} a4,4 0 0 1 -4,4 h-${w - 8} a4,4 0 0 1 -4,-4 v-${h - 8} a4,4 0 0 1 4,-4 z`;" isActive="true" />
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const d = element.typeReference?.getType()?.specialization === &quot;Dialog&quot; ? 3 : 0; const tw = w - d, th = h - d; return `M${x + 4},${y} h${tw - 8} a4,4 0 0 1 4,4 v${th - 8} a4,4 0 0 1 -4,4 h-${tw - 8} a4,4 0 0 1 -4,-4 v-${th - 8} a4,4 0 0 1 4,-4 z`;" isActive="true" />
             <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" isActive="true" />
             <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="const k = element.typeReference?.getType()?.specialization; const acc = k === &quot;Page&quot; ? (theme.isDark ? &quot;9,196,255&quot; : &quot;0,112,192&quot;) : k === &quot;Dialog&quot; ? (theme.isDark ? &quot;128,156,252&quot; : &quot;68,93,235&quot;) : (theme.isDark ? &quot;168,143,243&quot; : &quot;122,73,223&quot;); return `rgba(${acc},0.55)`;" isActive="true" />
             <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" isActive="true" />
@@ -89,7 +143,7 @@
           <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
           <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
           <properties>
-            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="return `M${x + 5},${y + 3} h${w - 10} a2,2 0 0 1 2,2 v${h - 10} a2,2 0 0 1 -2,2 h-${w - 10} a2,2 0 0 1 -2,-2 v-${h - 10} a2,2 0 0 1 2,-2 z`;" isActive="true" />
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="return `M${x + 5},${y + 3} h${w - 13} a2,2 0 0 1 2,2 v${h - 13} a2,2 0 0 1 -2,2 h-${w - 13} a2,2 0 0 1 -2,-2 v-${h - 13} a2,2 0 0 1 2,-2 z`;" isActive="true" />
             <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" value="return element.typeReference?.getType()?.specialization === &quot;Dialog&quot;;" isActive="true" />
             <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="const k = element.typeReference?.getType()?.specialization; const acc = k === &quot;Page&quot; ? (theme.isDark ? &quot;9,196,255&quot; : &quot;0,112,192&quot;) : k === &quot;Dialog&quot; ? (theme.isDark ? &quot;128,156,252&quot; : &quot;68,93,235&quot;) : (theme.isDark ? &quot;168,143,243&quot; : &quot;122,73,223&quot;); return `rgba(${acc},0.4)`;" isActive="true" />
             <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" value="1" isActive="true" />

@@ -40,7 +40,7 @@ Every element type can be created directly under the package or in a folder. As 
 | Association | From | To |
 | --- | --- | --- |
 | **Navigation** | Layout, Page, Dialog, Component, Component Operation | Page |
-| **Composition** | Layout, Page, Dialog, Component, Region | Component; Page or Dialog only from a Region |
+| **Composition** | Layout, Page, Dialog, Component, Region | Component or Dialog; Page only from a Region |
 | **Show Dialog** | Layout, Page, Dialog, Component, Component Operation | Dialog |
 | **Call Service Operation** | Layout, Page, Dialog, Component, Component Operation, Store, View Model, UI Service, Utility, Behaviour, Background Process, Proxy Operation | A backend operation in the Services designer, or a Proxy Operation |
 | **Uses** | Layout, Page, Dialog, Component, Store, View Model, UI Service, Utility, Behaviour, Background Process | Store, View Model, UI Service, Utility, Behaviour, Proxy |
@@ -49,15 +49,17 @@ Every element type can be created directly under the package or in a folder. As 
 
 A Behaviour is applied to the element it attaches to with a Uses from that element (the Layout, Page, Dialog or Component), the same association as for any other client module.
 
+A Dialog is always opened with a Show Dialog from the element or Component Operation that opens it. Compose it as well only when its host declares it in its own markup, for example React's `<Dialog open>`, Vue's `<v-dialog>` or an inline MudDialog, or from a Region that hosts overlays. A Dialog opened through a dialog service is not composed.
+
 An App Event is not an Event Emitter. An Event Emitter is an output of a Dialog or Component that only its parent binds to; an App Event is broadcast app-wide, and any element can publish or subscribe to it without knowing the others. Its payload, when it has one, is its Properties. Comment each App Event with when it is raised. On a diagram it is drawn as a card listing its payload. Publishes and Subscribes are both dotted rose lines: Publishes has its arrowhead at the event, and Subscribes has its arrowhead at the subscriber.
 
 A Background Process talks to the UI through App Events, never through Uses: nothing imports it. Add one only when the app has one, and describe in its comment what it does, what starts it and how long it lives. Asynchronous work that shares the UI's state, such as a timer, a promise or a task on the UI's own thread pool, is not a Background Process.
 
 Apply **Entry** to a Composition when the placed element is presented as a tab, activity bar item, side-panel switcher or menu entry. Set only the fields that apply: the **Label** the user sees (leave it empty when it is the element's name), the **Icon** identifier the code uses, the keyboard **Shortcut** that opens it, and the **Key** the code opens or selects it by. It sits on the Composition, not the element, because the same element can be placed in several places under different labels.
 
-On a diagram, every element is drawn as a card outlined in its type's accent colour, with its members listed below the header. The header shows the icon, then the name on the first line and the «type» on the second. A Page's Route or a Proxy's Base URL follows the «type» on that line, and the card widens to fit the full name and detail. Each member row shows its name (an operation's with its parameters) on the left and its type on the right. Each Component, Page or Dialog it composes appears as a tile inside it, or inside the Region that composes it, so a screen's structure can be read without following lines.
+On a diagram, every element is drawn as a card outlined in its type's accent colour, with its members listed below the header. The header shows the icon, then the name on the first line and the «type» on the second. A Page's Route or a Proxy's Base URL follows the «type» on that line, and the card widens to fit the full name and detail. Each member row shows its name (an operation's with its parameters) on the left and its type on the right. A card shows what the element is made of. Each Component, Page or Dialog it composes appears as a tile inside it, or inside the Region that composes it, so a screen's structure can be read without following lines. A View Model it uses appears as a tile too, because it belongs to the element that creates it, and so does a Behaviour it applies. Stores, UI Services, Utilities and Proxies are shared dependencies, not parts of the element, so they are shown only by the Uses line to their own card.
 
-A Dialog's tile has an inner frame, so it can be told apart from a Page's. Regions are drawn as lightly shaded boxes with an uppercase label, side by side in their order within the host element, sharing its width (a Region with more tiles gets more of it) and resizing with it. When the host is too narrow for every Region to fit a tile, they stack vertically at its full width instead. Drag them in the model tree to reorder them. The Compositions inside a Region can be reordered the same way, and its tiles follow.
+A Dialog's tile is drawn as a floating window, with an inner frame and a shadow, because a dialog opens over its host rather than in its layout. Regions are drawn as lightly shaded boxes with an uppercase label, side by side in their order within the host element, sharing its width (a Region with more tiles gets more of it) and resizing with it. When the host is too narrow for every Region to fit a tile, they stack vertically at its full width instead. Drag them in the model tree to reorder them. The Compositions inside a Region can be reordered the same way, and its tiles follow.
 
 A Contract is drawn as a card listing its properties, so the shapes a Proxy sends and receives can sit beside it.
 
@@ -85,9 +87,21 @@ To call a backend operation, reference the backend Services package with **Conne
 | **Persisted** | Store | none |
 | **Entry** | Composition (its target end) | Label, Icon, Shortcut, Key |
 | **Implementation** | Any element whose type implements `[Implementable]` | Path (only when the file breaks the framework's convention), Owned Files |
-| **Secured** | Any element whose type implements `[UI Element]` | Roles, Policy |
+| **Secured** | Any element whose type implements `[UI Element]`, a folder, or the package | Roles, Policy |
+| **Unsecured** | Any element whose type implements `[UI Element]`, a folder, or the package | none |
 | **HTTP Request** | Proxy Operation | Verb, Route |
 | **Base URL** | Proxy | Url |
+
+### Securing elements
+
+**Secured** and **Unsecured** work the same way as in the Services designer ([Intent.Metadata.Security](https://docs.intentarchitect.com/articles/application-development/modelling/services-designer/securing-services/securing-services.html)):
+
+- **Secured** means the user must be signed in. Set **Roles** (comma-separated, any one of them is enough) or **Policy** only when they're needed, and apply Secured again for each further policy.
+- **Unsecured** means anyone may use the element without signing in, such as a login, registration or public landing page.
+- Applied to a folder or the package, either one covers every element inside it that doesn't say otherwise.
+- An element's security is every Secured on it, on its folders and on its package, read outwards and stopping at the first Unsecured. So an Unsecured Login page inside a Secured package is public, and a Secured Admin folder inside a Secured package needs both requirements.
+- Applying both to the same element, folder or package is an error.
+- With neither anywhere, the model says nothing, and the framework module's own default applies.
 
 ## Building a framework module on this designer
 
@@ -110,7 +124,7 @@ A framework module can:
 - extend core types with stereotypes, AI rules, validation and child types;
 - add its own traits to core types through element extensions, so core types can take part in the framework module's own associations.
 
-Each trait generates an interface (`IServiceCallerModel`, `IUsableModel` and so on) in `Intent.Modules.Modelers.UI.Api`. Module Builder writes these by short name without a `using`, so a module implementing a core trait needs `global using Intent.Modules.Modelers.UI.Api;`. Read Implementation and Secured with the extension methods on `IHasStereotypes` (`GetImplementation()`, `HasImplementation()`, `TryGetImplementation()`, and the same for Secured), which work for core and framework elements alike.
+Each trait generates an interface (`IServiceCallerModel`, `IUsableModel` and so on) in `Intent.Modules.Modelers.UI.Api`. Module Builder writes these by short name without a `using`, so a module implementing a core trait needs `global using Intent.Modules.Modelers.UI.Api;`. Read Implementation, Secured and Unsecured with the extension methods on `IHasStereotypes` (`GetImplementation()`, `HasImplementation()`, `TryGetImplementation()`, the same for Secured and Unsecured, and `GetSecureds()` for every Secured on an element), which work for core and framework elements alike. To decide whether an element is secured, call `element.GetSecurity()` (in `Intent.Modelers.UI.Api`), which applies the folder and package rules above and returns `IsSecured`, `IsUnsecured` or `IsUnspecified`, with the `Requirements` to enforce.
 
 ## Upgrading from 1.x
 

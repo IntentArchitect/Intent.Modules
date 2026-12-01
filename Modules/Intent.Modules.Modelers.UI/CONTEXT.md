@@ -66,11 +66,22 @@ longer models how a UI is built.
   The Dialog and Composable stereotypes were deleted.
 - **Region is a user-named placement point and a Composition source.** It maps to Vue named slots and
   router-views, Angular projection and outlets, React children and `Outlet`, Blazor `RenderFragment` and
-  `SectionOutlet`, and WPF Prism / VS Code regions. Only a Region may compose a Page or Dialog (a tab host
-  or outlet); a Component or Page composing a Page directly is invalid. ArchitectElectron's Panel maps to a
+  `SectionOutlet`, and WPF Prism / VS Code regions. Only a Region may compose a Page (a tab host
+  or outlet); a Component or Page composing a Page directly is invalid. A Dialog may be composed
+  directly into the Layout, Page, Dialog or Component that declares it (see the decision below). ArchitectElectron's Panel maps to a
   Composition from a Region, whichever of View or Page it places; its label and activity-bar metadata are
   the core Entry stereotype on that Composition's end (below). Named Region rather than Slot because the name reaches the API
   (`RegionModel`, `[Region Host]`); renaming it later is another breaking change.
+- **A Dialog is composed into the element that declares it, as well as opened with Show Dialog
+  (2026-12-01, the developer's decision).** Stacks place dialogs three ways: declared inline in a
+  host's markup (React `<Dialog open>`, Vue `<v-dialog>`, an inline MudDialog, a WPF Popup), opened
+  from code through a dialog service (`MatDialog.open`, `IDialogService.Show`), or rendered into a
+  modal outlet or portal target. Only the last is "in a Region", yet the earlier rule allowed a Dialog
+  only there, which forbade the commonest case. Now the Composition Target End's Validate Function
+  restricts only Page to a Region. Show Dialog still says who opens the Dialog; Composition adds where
+  it is declared, and only for inline or outlet-hosted dialogs. The AI rules on Composition, Dialog and
+  the designer say so. Rejected: replacing Show Dialog with Composition for inline dialogs, which would
+  lose who opens it, and leaving Region-only, which misdescribes declarative stacks.
 - **The 1.x named layout regions are converted to Region by the 2.0 migration, keeping name and id.**
   `Layout Header`, `Sider`, `Body`, `Footer` and `Profile Menu` were deleted here and re-declared by
   UI.Core 2.0, so an upgraded model still *loads* — but `LayoutModel.Regions` only returns Region
@@ -177,6 +188,32 @@ longer models how a UI is built.
   `[Implementable]`, Secured on `[UI Element]`. Module Builder generates no accessors for a filter-mode
   stereotype, so `Api/UIStereotypeExtensions.cs` hand-writes get / has / try-get on `IHasStereotypes`,
   which serve core and framework elements alike. Verified at runtime with a test module's own type.
+- **Secured and Unsecured mirror Intent.Metadata.Security (2026-12-01, the developer's request).** Before this
+  the designer had only Secured, on elements, so a public page under an app-wide default (a login page) had
+  no way to say so, and a whole area could be secured only element by element.
+  - Unsecured is this module's own stereotype, with no properties and one application per element. Secured
+    keeps its id and its free-text Roles and Policy, so existing models and Intent.Blazor's reading of them
+    are unchanged.
+  - Both target `[UI Element]` types, Folders of a User Interface package, and the User Interface package.
+    The Folder type is Common Types' shared `Folder`, the same one the Services designer uses, so the filter
+    checks `element.getPackage().specialization === "User Interface Package"`; without that, these
+    stereotypes would be offered on Services folders beside Metadata.Security's own. The Services-folder
+    case is untested: no application to hand had both designers' folders.
+  - The effective rule is Metadata.Security's `SecurityModelHelpers.GetSecurityModels`, not Ocelot's
+    closest-wins `IsUnsecured`: read the element, its folders and its package outwards, collect every
+    Secured, stop at the first Unsecured, and error on both at one level. It is implemented once, in
+    `Api/UISecurityExtensions.cs` (`GetSecurity()` returning `UISecurity`), so framework modules don't each
+    re-implement the walk, with unit tests in `Intent.Modules.Modelers.UI.Tests`. Requirements are
+    innermost first; a requirement with no roles and no policy means "signed in".
+  - The result is three-state: Secured, Unsecured, or Unspecified. Unspecified means the model is silent and
+    the framework module's default (such as a "secured by default" setting) decides; it is not the same as
+    Unsecured.
+  - Rejected: depending on Intent.Metadata.Security and extending its stereotypes to UI types, as
+    Metadata.Security does for API Gateway Routes. Its Secured has Security Roles and Policies lookups that
+    live in the Services designer's Security Configuration, which a User Interface package can't reference,
+    and Intent.Blazor already reads this module's Secured by id.
+  - Not mirrored: Metadata.Security's `+` in Roles (AND groups of roles). Apply Secured more than once
+    instead.
 - **Compositions are drawn as tiles inside their source.** Each `[visual]` of Layout, Page, Dialog and
   Component nests an Element Visual Settings typed to the Composition association's target end, both
   directly and under its Region visual. The client hands association ends to a source's visual as model
@@ -333,7 +370,12 @@ longer models how a UI is built.
   - Odd rows get a faint inset Zebra fill (3.5% white or slate), counted across the whole card on host
     types, so the stripes don't restart at each group. The first Event Emitter and the first Component
     Operation row on a host get a Group Separator hairline when rows of another group come before them.
-    Both need the same `before` count as the host row Y. The user asked for this row treatment in their
+    Both need the same `before` count as the host row Y. The separator runs the card's full width, like
+    the Header Divider: it was inset 12px, which the developer saw as a line that stopped short, at a
+    different inset from both the divider and the 8px zebra. A host also draws a Tiles Divider, the same
+    neutral full-width hairline, midway in the 6px gap between its last member row and its tiles or
+    Regions, when it has both; without it a chip or tile under the rows looked detached from the card.
+    It repeats the shown-Uses literal, so it changes with the others. The user asked for this row treatment in their
     mockup brief (name left, muted monospace type right, zebra rows), later changed for Contracts only
     (see above).
   - Each card's Title Width also covers its widest member row (left text × 6.5px + type × 6.6px +
@@ -342,27 +384,45 @@ longer models how a UI is built.
   - Type uses the specialization name, so a framework type sharing a visual still shows its own name.
     The foreign Service, Command and Query visuals keep their default display text; it carries the
     operation signature.
-  - Uses are drawn as tiles too (the user's request: a card should show what it is made of, not only
-    what it places). Layout, Page, Dialog and Component each nest a `Uses Target End Visual` that
-    shares one grid with the Composition tiles, in tree order. Both tile visuals number themselves by
-    walking `getPreviousVisual()` and counting the tiles before them, because previous visuals follow
-    the element's children (tree) order and the client re-sorts them when an item is moved in the tree.
-    `getChildren(...)` must not be used for order: for association ends it comes from a map in load or
-    creation order, so the first attempt drew SubmitCheckout first while the tree listed it last.
-    `$index` is in tree order but counts Proxy Uses, which would leave gaps. In the walk an end's
-    `element.specialization` is its association's type ("Composition", "Uses"), not the end's type.
-    The tile has a `4,3` dashed outline (dashes mean a dependency, as on the Uses line) and takes the used
-    type's accent and icon: Store, View Model, UI Service, Utility, Behaviour. The Header Band / Divider
-    `kids` check and every Region `n0` count the non-Proxy Uses ends as tiles.
+  - **Inside the card means "part of"; a line means "depends on" (2026-12-01, the developer's
+    decision).** A card shows what the element is made of: its Regions, the Components, Pages and
+    Dialogs it composes, the View Models it creates and the Behaviours it applies. Shared dependencies
+    (Store, UI Service, Utility, Proxy, and any framework type that implements `[Usable]`) are shown
+    only by the Uses line between the two cards. The test is framework-agnostic: composition is
+    rendering inside, in every stack's view tree; a View Model is created with `new` and owned by its
+    creator; a Behaviour attaches to an element of its host. Imports, injections and hook calls of a
+    shared module are not containment. Drawing them inside implied ownership or copies (a Store used by
+    ten Pages drew ten tiles, though Store by definition says shared), drew the dependency twice
+    (tile and line), and grew every card with its dependency count.
+    - Superseded: every Uses target was first drawn as a dashed tile (the user's earlier request that a
+      card show what it is made of), with Proxy alone excluded. Excluding Proxy but not UI Service had
+      no conceptual basis: both are an injected or imported module.
+    - Layout, Page, Dialog and Component each nest a `Uses Target End Visual` that shares one grid
+      with the Composition tiles, in tree order. Both tile visuals number themselves by walking
+      `getPreviousVisual()` and counting the tiles before them, because previous visuals follow the
+      element's children (tree) order and the client re-sorts them when an item is moved in the tree.
+      `getChildren(...)` must not be used for order: for association ends it comes from a map in load
+      or creation order, so the first attempt drew SubmitCheckout first while the tree listed it last.
+      `$index` is in tree order but counts hidden Uses, which would leave gaps. In the walk an end's
+      `element.specialization` is its association's type ("Composition", "Uses"), not the end's type.
+    - Which Uses targets are drawn is one literal, `["View Model", "Behaviour"]`, repeated in every
+      tile X/Y walk, the Uses visual's own position, size, Tile and Name conditions, the Header Band /
+      Divider `kids` check and every Region `n0`. Change it everywhere at once by replacing text across
+      the four hosts' visuals, never one copy.
+    - A visual matches an association-end type, not the target's type, so a hidden Uses still gets a
+      child visual. Its draws are conditioned off and it is parked inside the header's top-right corner
+      (`const hidden = …`), because child visuals are at least 30×30 and a box outside the card would
+      widen it. It may still take clicks there. Only Store, UI Service and Utility had icon draws in
+      the tile; they were deleted rather than left conditioned on a type that is never drawn.
+    - The View Model tile is solid, like a Composition tile: dashes mean a dependency, and an owned
+      View Model is not one. A Behaviour tile is drawn exactly like a Composition tile (full cell
+      width, 30px, radius-4 corners); only its sea-green accent and icon set it apart (the developer's
+      choice). Two pill shapes were tried and rejected: a full-width 30px pill read as heavy and
+      disjointed, and a compact 22px name-width chip read as out of place beside the tiles.
     - The client adds a child visual for every model child that has child visual settings, on every
-      diagram; there is no per-diagram "show inside" toggle. Composition tiles work the same way. The
-      used element can still be added on its own, and the Uses line runs between the two element
-      cards: association lines attach by the ends' type ids, never to the end's tile.
-    - Proxy is excluded by the user's choice. A visual matches an association-end type, not the
-      target's type, so a Proxy Uses still gets a child visual. Its draws are all conditioned off and it
-      is parked inside the header's top-right corner, because child visuals are at least 30×30 and a box
-      outside the card would widen it. It may still take clicks there. If that proves a problem, the
-      agreed fallback is to let Proxy tiles show.
+      diagram; there is no per-diagram "show inside" toggle. The used element can still be added on
+      its own, and the Uses line runs between the two element cards: association lines attach by the
+      ends' type ids, never to the end's tile.
   - Composition tiles and Regions don't get a «type» line. Tiles take an accent from the composed
     element's type (Page blue, Dialog indigo, otherwise Component violet), with a flat `rgba(acc,.10)`
     fill and a `rgba(acc,.55)` outline behind the 600-weight name. There is no solid fill or accent bar,
@@ -375,6 +435,14 @@ longer models how a UI is built.
     in light mode). Moving the two hues apart was rejected because the accents were picked by the
     developer from mockups. Lines are not an option either: dashes already mean a dependency or a
     Region.
+  - A Dialog tile is also drawn floating (2026-12-01): a dialog opens over its host rather than in
+    its layout, so a flat tile in the grid misdescribed it. The tile, Dialog Frame and an opaque Dialog
+    Body (the card's body colour, so the shadow doesn't show through the translucent tint) are inset
+    3px from the right and bottom, and a Dialog Shadow fills that 3px offset. The shadow is drawn
+    inside the 30px tile box, not outside it, because nothing shows that a child visual's draws are
+    not clipped to its box. Path draws have no blur, so the shadow is a flat offset fill
+    (`rgba(0,0,0,.55)` dark / `rgba(15,23,42,.16)` light). Shadow and Body must stay the first two
+    draw children: draw order is child order.
   - Regions are a solid `rgba(slate,.35 / .3)` hairline with a faint `rgba(slate,.05 / .04)` fill and
     a 10px uppercase 600-weight muted label. They used to be dashed with a strong grey outline, but once
     Uses lines became dashed, a Uses line crossing a Region was easy to mistake for its edge.
