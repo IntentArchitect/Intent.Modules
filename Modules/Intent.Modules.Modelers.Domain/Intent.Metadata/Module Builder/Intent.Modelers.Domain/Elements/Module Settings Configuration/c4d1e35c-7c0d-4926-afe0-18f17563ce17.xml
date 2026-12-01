@@ -237,5 +237,77 @@
         </childElement>
       </childElements>
     </childElement>
+    <childElement id="cc4b19f3-25fd-4568-97b4-72cccf502982" type="Module Settings Field Configuration" typeId="88e29cab-1342-40c7-b052-5fcd68ffafec">
+      <name>Parameter Naming Convention</name>
+      <display>Parameter Naming Convention</display>
+      <isAbstract>false</isAbstract>
+      <sort-children>manually</sort-children>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>c4d1e35c-7c0d-4926-afe0-18f17563ce17</parentFolderId>
+      <packageId>6572b98d-5e13-4d4b-9ffc-820057da974e</packageId>
+      <packageName>Intent.Modelers.Domain</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="4805c791-5be3-4049-b929-6046d7be9944" name="Field Configuration">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="e33ce4e3-a3c5-4a3c-a6b8-96418be03de0" display="Control Type" value="Select" isActive="true" />
+            <property name="7070a9ce-ff31-422e-9cff-d82876c5efdf" display="Is Required" value="false" isActive="false" />
+            <property name="01489021-8311-43d5-b41b-e7628a512c1d" display="Hint" value="Convention applied when creating and renaming operation parameters." isActive="true" />
+            <property name="653d889c-626f-45c5-a6e6-72b74a2f805c" display="Default Value" value="camel-case" isActive="true" />
+            <property name="c3456e79-0607-41a5-9b85-e0712f4f4834" display="Is Active Function" isActive="true" />
+            <property name="fa54329f-d4e5-48bc-8027-e17206e9fc89" display="Is Required Function" isActive="true" />
+            <property name="29696a13-bf1d-4fbd-bdf3-adb802430cb4" display="Order Priority" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements>
+        <childElement id="e1d5d1e1-7055-439e-95f6-d63861ce6d5a" type="Module Settings Field Option" typeId="1592709a-89b1-4cb0-9801-ce9d3b94545a">
+          <name>Manual</name>
+          <display>Manual = manual</display>
+          <isAbstract>false</isAbstract>
+          <value>manual</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>cc4b19f3-25fd-4568-97b4-72cccf502982</parentFolderId>
+          <packageId>6572b98d-5e13-4d4b-9ffc-820057da974e</packageId>
+          <packageName>Intent.Modelers.Domain</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="9ada8575-b7bd-4a90-8f1e-80159dd4aa2d" type="Module Settings Field Option" typeId="1592709a-89b1-4cb0-9801-ce9d3b94545a">
+          <name>Pascal Case</name>
+          <display>Pascal Case = pascal-case</display>
+          <isAbstract>false</isAbstract>
+          <value>pascal-case</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>cc4b19f3-25fd-4568-97b4-72cccf502982</parentFolderId>
+          <packageId>6572b98d-5e13-4d4b-9ffc-820057da974e</packageId>
+          <packageName>Intent.Modelers.Domain</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="a52e32e4-04fe-40f2-846e-252c9ea30318" type="Module Settings Field Option" typeId="1592709a-89b1-4cb0-9801-ce9d3b94545a">
+          <name>Camel Case</name>
+          <display>Camel Case = camel-case</display>
+          <isAbstract>false</isAbstract>
+          <value>camel-case</value>
+          <genericTypes />
+          <isMapped>false</isMapped>
+          <parentFolderId>cc4b19f3-25fd-4568-97b4-72cccf502982</parentFolderId>
+          <packageId>6572b98d-5e13-4d4b-9ffc-820057da974e</packageId>
+          <packageName>Intent.Modelers.Domain</packageName>
+          <stereotypes />
+          <metadata />
+          <childElements />
+        </childElement>
+      </childElements>
+    </childElement>
   </childElements>
 </class>

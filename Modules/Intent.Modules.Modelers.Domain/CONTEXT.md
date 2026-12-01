@@ -4,6 +4,28 @@
 A domain designer based on UML class diagrams for expressing entity relationships.
 
 ## Architectural Decisions
+- **Naming conventions go through one shared script (3.14.0).** The `Class`, `Attribute`, `Operation` and
+  `Parameter` naming handlers call `applyNamingConvention(element, "<field title>")` from the `Naming
+  Convention Scripts` Script element under the Domain Types designer settings, declared as each handler's
+  dependency. This is the pattern `Intent.Modelers.Services` adopted in 4.0.17; see its `CONTEXT.md`. Rejected:
+  the previous per-handler copies that looked the field up by raw GUID. `Class` On Name Changed keeps its
+  extra line that refreshes the class's constructors after the rename.
+- **Fields are looked up by title; the settings group by id.** About fifteen scripts across modules already
+  read `Attribute Naming Convention` by title (Services CQRS, DomainInteractions, WebApi, RDBMS, the
+  `DesignerMacros` helpers), so the field titles were already a contract before this change. Rejected: ids,
+  which survive a title rename but would have diverged from Services and from those readers. Consequence: see
+  the invariant below.
+- **Parameters name themselves, and `Parameter Naming Convention` defaults to Camel Case.** Before 3.14.0 the
+  `Parameter` On Created handler camel-cased unconditionally and there was no On Name Changed handler, so a
+  rename to `OrderId` stuck while a new `OrderId` did not. Camel Case keeps what every existing app got on
+  creation. Rejected: Manual as the default, which fixes the complaint with no action but silently changes
+  behaviour for every existing app. The handler sits on the shared `Parameter` type, so it covers `Class`
+  operations, `Class Constructor`s and Repository operations alike (all verified in the Accelerators test
+  app); Domain Service operations use the same type but were not exercised.
+- **The new field needs no seeding migration.** Updating the module adds a missing field to an app's Domain
+  Settings with its default (verified: Accelerators gained `Parameter Naming Convention = camel-case` on the
+  update from 3.14.0-pre.0, with no migration). So an unset field, which the script treats as Manual, is not
+  reached on upgrade.
 - **Diagrams keep the name they are created with, like every other element.** The user-facing `New
   Diagram` options are Run Script Options. They create the Diagram named after its parent, load it and call
   `enableEditing()`, the same pattern as the UI designer's `New Page`. The original Element Creation
@@ -724,6 +746,10 @@ A domain designer based on UML class diagrams for expressing entity relationship
   Intent.Modelers.Services' `CONTEXT.md`), so an agent sees it whether it starts from the contract or from the field.
 
 ## Invariants & Constraints
+- **The naming field titles in Domain Settings are a contract.** Renaming `Attribute`, `Entity`, `Operation`
+  or `Parameter Naming Convention` silently stops that naming from being applied, here and in every other
+  module's script that reads the field by title. Renaming `Entity Naming Convention` would also rename the
+  generated `EntityNamingConvention()` accessor.
 - **A layer's order among its siblings in the Module Builder is NOT its draw order. The Software Factory
   emits every `drawPath` first, then every `drawText`, then every `drawSvgResource`, whatever order the
   layers sit in in the model.** So a Path can never paint over a Text, however far down you put it. This

@@ -1052,15 +1052,12 @@ return element.getIsStatic();</condition>
       </visualSettings>
       <macros>
         <macro trigger="on-name-changed">
-          <script>var namingConvention = application.getSettings("c4d1e35c-7c0d-4926-afe0-18f17563ce17")?.getField("dcb5114c-39d0-4880-b6c6-312bbb3ceac1")?.value;
+          <dependencies>
+            <dependency name="Naming Convention Scripts" id="775b281c-252f-46dd-906c-9feda902e23a" />
+          </dependencies>
+          <script>applyNamingConvention(element, "Entity Naming Convention");
 
-if (namingConvention == "pascal-case") {
-    element.setName(toPascalCase(element.getName()))
-} else if (namingConvention == "camel-case") {
-    element.setName(toCamelCase(element.getName()))
-}
-
-element.getChildren("Class Constructor").forEach(x =&gt; x.refresh ? x.refresh() : null)</script>
+element.getChildren("Class Constructor").forEach(x =&gt; x.refresh ? x.refresh() : null);</script>
         </macro>
       </macros>
       <childElementSettings>
@@ -1192,22 +1189,16 @@ try {
           <mappingSettings />
           <macros>
             <macro trigger="on-created">
-              <script>var namingConvention = application.getSettings("c4d1e35c-7c0d-4926-afe0-18f17563ce17")?.getField("c3789138-6649-47e4-901b-5f6469583cb7")?.value;
-
-if (namingConvention == "pascal-case") {
-    element.setName(toPascalCase(element.getName()))
-} else if (namingConvention == "camel-case") {
-    element.setName(toCamelCase(element.getName()))
-}</script>
+              <dependencies>
+                <dependency name="Naming Convention Scripts" id="775b281c-252f-46dd-906c-9feda902e23a" />
+              </dependencies>
+              <script>applyNamingConvention(element, "Attribute Naming Convention");</script>
             </macro>
             <macro trigger="on-name-changed">
-              <script>var namingConvention = application.getSettings("c4d1e35c-7c0d-4926-afe0-18f17563ce17")?.getField("c3789138-6649-47e4-901b-5f6469583cb7")?.value;
-
-if (namingConvention == "pascal-case") {
-    element.setName(toPascalCase(element.getName()))
-} else if (namingConvention == "camel-case") {
-    element.setName(toCamelCase(element.getName()))
-}</script>
+              <dependencies>
+                <dependency name="Naming Convention Scripts" id="775b281c-252f-46dd-906c-9feda902e23a" />
+              </dependencies>
+              <script>applyNamingConvention(element, "Attribute Naming Convention");</script>
             </macro>
           </macros>
         </childElementSetting>
@@ -1726,13 +1717,10 @@ if (isStaticConstructor(element)) {
 }</script>
             </macro>
             <macro trigger="on-name-changed">
-              <script>var namingConvention = application.getSettings("c4d1e35c-7c0d-4926-afe0-18f17563ce17")?.getField("128d9880-cbf7-469f-a5af-915bc3d71874")?.value;
-
-if (namingConvention == "pascal-case") {
-    element.setName(toPascalCase(element.getName()))
-} else if (namingConvention == "camel-case") {
-    element.setName(toCamelCase(element.getName()))
-}</script>
+              <dependencies>
+                <dependency name="Naming Convention Scripts" id="775b281c-252f-46dd-906c-9feda902e23a" />
+              </dependencies>
+              <script>applyNamingConvention(element, "Operation Naming Convention");</script>
             </macro>
           </macros>
           <childElementSettings>
@@ -1787,7 +1775,16 @@ return result;</displayFunction>
               <mappingSettings />
               <macros>
                 <macro trigger="on-created">
-                  <script>element.setName(toCamelCase(element.getName()));</script>
+                  <dependencies>
+                    <dependency name="Naming Convention Scripts" id="775b281c-252f-46dd-906c-9feda902e23a" />
+                  </dependencies>
+                  <script>applyNamingConvention(element, "Parameter Naming Convention");</script>
+                </macro>
+                <macro trigger="on-name-changed">
+                  <dependencies>
+                    <dependency name="Naming Convention Scripts" id="775b281c-252f-46dd-906c-9feda902e23a" />
+                  </dependencies>
+                  <script>applyNamingConvention(element, "Parameter Naming Convention");</script>
                 </macro>
               </macros>
             </childElementSetting>
@@ -2939,5 +2936,27 @@ return result;
   <mappingSettings />
   <mappableElementPackages />
   <mappableElementPackageExtensions />
-  <scripts />
+  <scripts>
+    <script name="Naming Convention Scripts" id="775b281c-252f-46dd-906c-9feda902e23a">
+      <script>/**
+ * Renames the element according to the naming convention selected for it in
+ * Domain Settings. "manual" (or an unset field) leaves the name untouched.
+ *
+ * namingConventionField: the field's title in Domain Settings, e.g. "Attribute Naming Convention".
+ */
+function applyNamingConvention(element, namingConventionField) {
+    const domainSettingsId = "c4d1e35c-7c0d-4926-afe0-18f17563ce17";
+    const namingConvention = application.getSettings(domainSettingsId)?.getField(namingConventionField)?.value;
+
+    switch (namingConvention) {
+        case "pascal-case":
+            element.setName(toPascalCase(element.getName()));
+            break;
+        case "camel-case":
+            element.setName(toCamelCase(element.getName()));
+            break;
+    }
+}</script>
+    </script>
+  </scripts>
 </settings>

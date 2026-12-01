@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="775b281c-252f-46dd-906c-9feda902e23a" type="Script" typeId="101fd5b6-3159-4810-9490-a103ef323e9c">
+  <name>Naming Convention Scripts</name>
+  <display>Naming Convention Scripts</display>
+  <isAbstract>false</isAbstract>
+  <genericTypes />
+  <isMapped>false</isMapped>
+  <parentFolderId>db2f5755-5256-46d1-bb45-72bf2c7cde42</parentFolderId>
+  <packageId>6572b98d-5e13-4d4b-9ffc-820057da974e</packageId>
+  <packageName>Intent.Modelers.Domain</packageName>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="da7d632f-b07f-4c83-ab01-bc6175006aa5" name="Script Settings">
+      <addedByDefault>true</addedByDefault>
+      <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+      <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+      <properties>
+        <property name="4708b6ef-0671-4ea1-a920-ccec2c9eb3ea" display="Type" value="Inline Script" isActive="true" />
+        <property name="3256efdd-5d71-46f3-bd51-ef08a8d95526" display="Script" value="/**&#xA; * Renames the element according to the naming convention selected for it in&#xA; * Domain Settings. &quot;manual&quot; (or an unset field) leaves the name untouched.&#xA; *&#xA; * namingConventionField: the field's title in Domain Settings, e.g. &quot;Attribute Naming Convention&quot;.&#xA; */&#xA;function applyNamingConvention(element, namingConventionField) {&#xA;    const domainSettingsId = &quot;c4d1e35c-7c0d-4926-afe0-18f17563ce17&quot;;&#xA;    const namingConvention = application.getSettings(domainSettingsId)?.getField(namingConventionField)?.value;&#xA;&#xA;    switch (namingConvention) {&#xA;        case &quot;pascal-case&quot;:&#xA;            element.setName(toPascalCase(element.getName()));&#xA;            break;&#xA;        case &quot;camel-case&quot;:&#xA;            element.setName(toCamelCase(element.getName()));&#xA;            break;&#xA;    }&#xA;}" isActive="true" />
+        <property name="41cc0d56-3141-40fe-ae97-c024866d441e" display="File Path" isActive="false" />
+        <property name="540780ad-f54e-4bd5-95f3-20a58fd59105" display="Dependencies" isActive="true" />
+      </properties>
+    </stereotype>
+  </stereotypes>
+  <metadata />
+  <childElements />
+</class>

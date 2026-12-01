@@ -56,6 +56,15 @@
             <option value="camel-case" description="Camel Case" />
           </options>
         </setting>
+        <setting id="cc4b19f3-25fd-4568-97b4-72cccf502982" title="Parameter Naming Convention" type="select">
+          <hint>Convention applied when creating and renaming operation parameters.</hint>
+          <defaultValue>camel-case</defaultValue>
+          <options>
+            <option value="manual" description="Manual" />
+            <option value="pascal-case" description="Pascal Case" />
+            <option value="camel-case" description="Camel Case" />
+          </options>
+        </setting>
       </settings>
     </group>
   </moduleSettings>
