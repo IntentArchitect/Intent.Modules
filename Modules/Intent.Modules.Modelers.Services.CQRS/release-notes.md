@@ -2,6 +2,7 @@
 
 - Improvement: Updated the element visuals for `Command` and `Query` to the new card style. Each has its own colour and sizes itself to its content, and a card with Http Settings shows its verb and route.
 - Improvement: Requires Intent Architect 5.1 or later.
+- Improvement: Command and Query return types can now be any element with the `Data Transfer Type` trait (e.g. a Domain `Data Contract`), matching Service Operation return types. Command and Query properties get the same option from `Intent.Modelers.Services` 4.1.0. This is meant for modelling existing systems that already return or accept a Domain type; for new designs, prefer a DTO. The AI modelling rules on `Command` and `Query` say the same.
 
 ### Version 6.0.9
 

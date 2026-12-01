@@ -3,6 +3,7 @@
 - Improvement: Updated the element visuals on Services diagrams to the new card style. `Service`, `DTO` and `Enum` are drawn as cards, a `DTO` now lists its fields, a `Service` shows its route prefix, and association lines share one consistent style. Each Service `Operation` with `Http Settings` shows its verb and full route above its signature.
 - Fixed: A Service `Operation`'s route on a diagram was replaced by the Service's route whenever the Service had one, and a Service route with a query string (for example `api/catalog?api-version={version}`) put the operation's path after the query string. The operation's path now follows the Service's path, with any query string after both.
 - Improvement: A `Diagram` can no longer be placed on another diagram. Requires Intent Architect 5.1 or later.
+- Improvement: DTO fields (and so Command and Query properties) can now be typed with any element with the `Data Transfer Type` trait (e.g. a Domain `Data Contract`). Domain entities are not offered. This is meant for modelling existing systems whose contracts already expose a Domain type; for new designs, prefer a DTO. The element's AI modelling rules say the same.
 
 ### Version 4.0.17
 

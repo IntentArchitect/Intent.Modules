@@ -1098,6 +1098,7 @@ if (otherAttributes.some(x =&gt; x.getName() == getName())) {
               <type type="DTO" typeId="fee0edca-4aa0-4f77-a524-6bbd84e78734" />
               <type type="Enum" typeId="85fba0e9-9161-4c85-a603-a229ef312beb" />
               <type type="Type-Definition" typeId="d4e577cd-ad05-4180-9a2e-fff4ddea0e1e" />
+              <type type="[Data Transfer Type]" typeId="1a6726c4-7e71-4d1f-a633-82e62f209b22" />
             </targetTypes>
             <defaultTypeId>d384db9c-a279-45e1-801e-e4e8099625f2</defaultTypeId>
             <allowIsNavigable>true</allowIsNavigable>
@@ -1116,6 +1117,8 @@ if (otherAttributes.some(x =&gt; x.getName() == getName())) {
               <script>applyNamingConvention(element, "Property Naming Convention");</script>
             </macro>
           </macros>
+          <rules>- Only type a field with a Domain `Data Contract` when modelling existing code that already exposes that Domain type on this DTO, Command or Query (brownfield / reverse-engineering).
+- For new modelling, never use a Data Contract here: create a DTO (or use primitives) and map to the Domain in code.</rules>
         </childElementSetting>
       </childElementSettings>
     </elementSetting>

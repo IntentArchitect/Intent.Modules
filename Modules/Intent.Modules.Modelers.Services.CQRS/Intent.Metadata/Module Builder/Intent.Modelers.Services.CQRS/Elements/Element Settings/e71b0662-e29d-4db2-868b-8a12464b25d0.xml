@@ -25,7 +25,7 @@
         <property name="07613cf6-d1bf-411c-96db-65daad7d07f4" display="Display Name" isActive="true" />
         <property name="3941cc0b-503e-495a-bef3-9923a6554cee" display="Hint" isActive="true" />
         <property name="b94f760c-0ce7-4176-bbae-97e26914b39c" display="Target Types" value="[&quot;fee0edca-4aa0-4f77-a524-6bbd84e78734&quot;,&quot;d4e577cd-ad05-4180-9a2e-fff4ddea0e1e&quot;,&quot;85fba0e9-9161-4c85-a603-a229ef312beb&quot;]" isActive="true" />
-        <property name="52f3c2e8-6438-494a-b0a7-7a9e61c8aae8" display="Target Traits" isActive="true" />
+        <property name="52f3c2e8-6438-494a-b0a7-7a9e61c8aae8" display="Target Traits" value="[&quot;1a6726c4-7e71-4d1f-a633-82e62f209b22&quot;]" isActive="true" />
         <property name="eedd06e4-e2b8-42f2-b882-c8ae9cecabb8" display="Represents" value="Reference" isActive="true" />
         <property name="ff4b18c5-397b-4639-ba79-89939deb9834" display="Default Type Id" value="fb0a362d-e9e2-40de-b6ff-5ce8167cbe74" isActive="true" />
         <property name="229dcbe7-f000-4ee9-a06a-febad727f7e1" display="Allow Nullable" value="true" isActive="true" />
@@ -77,7 +77,7 @@
       <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
       <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
       <properties>
-        <property name="17477a69-d9a5-4251-9329-0963e8121b5f" display="Rules" value="- The response of the Query is defined by its type-reference (i.e. a DTO).&#xA;- The Query's properties define its request payload and must be defined when creating Queries.&#xA;- Commands are inherently async. Should not return a Task&lt;T&gt;, just the return type or void." isActive="true" />
+        <property name="17477a69-d9a5-4251-9329-0963e8121b5f" display="Rules" value="- The response of the Query is defined by its type-reference (i.e. a DTO).&#xA;- The Query's properties define its request payload and must be defined when creating Queries.&#xA;- Commands are inherently async. Should not return a Task&lt;T&gt;, just the return type or void.&#xA;- Only use a Domain `Data Contract` as this element's return type, or as one of its properties' types, when modelling existing code that already does so (brownfield / reverse-engineering). For new modelling, return a DTO and map to the Domain in code." isActive="true" />
       </properties>
     </stereotype>
   </stereotypes>

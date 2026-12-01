@@ -710,6 +710,19 @@ A domain designer based on UML class diagrams for expressing entity relationship
   It was then parked, with the option hidden and the target filter `element => false`, before being
   unparked in this form.
 
+- **`Data Contract` implements both `[Service Argument]` and `[Data Transfer Type]`; `Class` implements only
+  `[Service Argument]`** (3.14.0). Both traits are owned by Intent.Common (see its `CONTEXT.md`). `[Data Transfer
+  Type]` is what DTO-Fields, Command and Query returns, and Eventing message properties target, so a Data Contract
+  can be a field type there while an entity can't. Don't add `[Data Transfer Type]` to `Class`: DTOs and integration
+  messages must not expose entities. `DataContractModel` therefore implements `IDataTransferTypeModel`, which first
+  exists in Intent.Common 3.11.11, so the `Intent.Common` dependency and NuGet reference sit at 3.11.11 (previously
+  3.11.8 for `IServiceArgumentModel`).
+- **`Data Contract`'s `AI Settings` rules say when it may sit on a data-transfer contract** (user decision
+  2026-12-01). It describes what a Data Contract is for (a parameter object, or a projection or stored-procedure
+  result row), and that using one as a DTO, Command, Query or integration message type is for modelling existing code
+  that already does so. New designs use DTOs or Eventing DTOs. The same rule sits on each target element type (see
+  Intent.Modelers.Services' `CONTEXT.md`), so an agent sees it whether it starts from the contract or from the field.
+
 ## Invariants & Constraints
 - **A layer's order among its siblings in the Module Builder is NOT its draw order. The Software Factory
   emits every `drawPath` first, then every `drawText`, then every `drawSvgResource`, whatever order the

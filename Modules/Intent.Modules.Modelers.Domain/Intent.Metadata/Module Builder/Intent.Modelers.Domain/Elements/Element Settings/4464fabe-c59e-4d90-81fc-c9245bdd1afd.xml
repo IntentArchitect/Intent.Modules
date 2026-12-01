@@ -12,6 +12,7 @@
   <packageName>Intent.Modelers.Domain</packageName>
   <traits>
     <trait id="8b78644d-8b44-48c7-8c13-68255e2252c0" name="[Service Argument]" />
+    <trait id="1a6726c4-7e71-4d1f-a633-82e62f209b22" name="[Data Transfer Type]" />
   </traits>
   <stereotypes>
     <stereotype stereotypeDefinitionId="d8f6f331-d4f0-4c75-aa91-f2e715cd9591" name="Type Reference Settings">
@@ -57,6 +58,20 @@
       <definitionPackageName>Intent.Common</definitionPackageName>
       <definitionPackageId>caccdda9-26f4-49bf-8b73-cadc2220de16</definitionPackageId>
       <properties />
+    </stereotype>
+    <stereotype stereotypeDefinitionId="1a6726c4-7e71-4d1f-a633-82e62f209b22" name="[Data Transfer Type]">
+      <addedByDefault>false</addedByDefault>
+      <definitionPackageName>Intent.Common</definitionPackageName>
+      <definitionPackageId>caccdda9-26f4-49bf-8b73-cadc2220de16</definitionPackageId>
+      <properties />
+    </stereotype>
+    <stereotype stereotypeDefinitionId="14441454-bfe0-4d5d-8dba-d86d74d33a3b" name="AI Settings">
+      <addedByDefault>false</addedByDefault>
+      <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+      <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+      <properties>
+        <property name="17477a69-d9a5-4251-9329-0963e8121b5f" display="Rules" value="- A Data Contract is a non-persisted Domain data shape: a parameter object for Domain operations and constructors, or a projection or stored-procedure result row.&#xA;- It can also be the type of a DTO field, a Command or Query property or return type, or an integration event, integration command or Eventing DTO property. Only use it there when modelling existing code that already exposes this Domain type on that contract (brownfield / reverse-engineering).&#xA;- For new modelling, don't put a Data Contract on DTOs, Commands, Queries or integration messages: create a DTO or Eventing DTO and map to the Domain in code." isActive="true" />
+      </properties>
     </stereotype>
   </stereotypes>
   <metadata />

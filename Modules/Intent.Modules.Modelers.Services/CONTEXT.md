@@ -27,7 +27,23 @@ Service Settings group whose naming conventions rename those elements as users c
   elements in by implementing the trait, so Services lists no foreign element types. Rejected: adding
   each element type to the target types directly, because that would need Services to depend on every
   module that owns one.
-- **Services keeps its `Intent.Common` dependency and client floor where they were.** It refers to the
+- **DTO-Field types target the narrower `[Data Transfer Type]` trait** (4.1.0), not `[Service Argument]`. DTO-Field
+  is also the property element of Commands and Queries, so this one setting covers DTO, Command and Query properties.
+  Only Domain `Data Contract` implements the trait, so a DTO can hold a Data Contract but never a Domain entity or
+  Value Object. Rejected: targeting `[Service Argument]` here, which would offer entities on public contracts.
+- **A Data Contract on a DTO-Field is a brownfield accommodation, not a recommended pattern** (user decision
+  2026-12-01). It exists so an existing system whose DTOs, Commands or Queries already expose a Domain type can be
+  modelled as it is. On new designs it couples the API contract to the Domain (a Domain edit silently changes the
+  API), so `DTO-Field`'s `AI Settings` rules tell a modelling agent to use it only when the code already does, and
+  otherwise to create a DTO and map in code. Rejected: blocking it with a validation warning, which would fire on the
+  brownfield models the feature exists for. The same rule sits on CQRS `Command`/`Query`, Eventing `Property`/`Eventing
+  DTO-Field` and Domain `Data Contract`; keep the wording in step across all of them.
+- **Mapping a Data Contract field is left to code** (user decision 2026-12-01). The Domain Interactions mapping
+  designer can't map a Data Contract-typed field (it isn't a mappable leaf, and has no mappable children as a source).
+  That's accepted: new applications don't get the CRUD modules by default and mapping code is written by AI agents, so
+  the handler passes the value through, or converts it, in code.
+- **Services keeps its `Intent.Common` dependency and client floor where they were.** This holds for
+  `[Data Transfer Type]` too (from Intent.Common 3.11.11). It refers to the
   trait by id only in designer settings, with no code reference. With an older `Intent.Common`, nothing
   implements the trait and no extra types are offered, but nothing fails. Rejected: raising the dependency
   to 3.11.8, because that would raise Services' minimum client to 5.0 for no functional gain.

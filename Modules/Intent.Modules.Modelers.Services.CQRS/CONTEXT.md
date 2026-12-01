@@ -26,6 +26,17 @@ code.
   Eventing's pill) lives in `Intent.Modelers.Services`'s `CONTEXT.md` — copy from `Service`/`DTO` there,
   not from this file.
 
+- **Command and Query return types target the `[Data Transfer Type]` trait** (6.1.0), owned by Intent.Common and
+  implemented by Domain `Data Contract`. Their properties are Services `DTO-Field`s and get the same trait from
+  Intent.Modelers.Services. The trait is referenced by id only in designer settings, so, as Services records for
+  `[Service Argument]`, the `Intent.Common` dependency stays where it was: with an older Intent.Common nothing
+  implements the trait and nothing extra is offered.
+- **Data Contract returns and properties are for brownfield modelling only** (user decision 2026-12-01). The
+  `AI Settings` rules on `Command` and `Query` end with a line telling a modelling agent to use a Domain Data Contract
+  as the return or a property type only when the existing code already does, and to return a DTO otherwise. The
+  reasoning and the matching rules on the other elements are in Intent.Modelers.Services' `CONTEXT.md`; keep the
+  wording in step.
+
 ## Module Interactions
 - **Intent.Application.MediatR** and **Intent.Application.Wolverine**: this module's `<interoperability>` updates them
   to 4.7.6 and 1.1.2 (written against `4.7.6-pre.0` and `1.1.2-pre.0`), the first versions that carry the warning.

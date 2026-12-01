@@ -101,6 +101,7 @@
           <type type="DTO" typeId="fee0edca-4aa0-4f77-a524-6bbd84e78734" />
           <type type="Enum" typeId="85fba0e9-9161-4c85-a603-a229ef312beb" />
           <type type="Type-Definition" typeId="d4e577cd-ad05-4180-9a2e-fff4ddea0e1e" />
+          <type type="[Data Transfer Type]" typeId="1a6726c4-7e71-4d1f-a633-82e62f209b22" />
         </targetTypes>
         <allowIsNavigable>true</allowIsNavigable>
         <allowIsNullable>true</allowIsNullable>
@@ -290,7 +291,8 @@ if (namingConvention == "pascal-case") {
       </macros>
       <rules>- The response of the Command is defined by its type-reference. Default is void (i.e. no response).
 - The Command's properties define its request payload and must be defined when creating Commands.
-- Commands are inherently async. Should not return a Task&lt;T&gt;, just the return type or void.</rules>
+- Commands are inherently async. Should not return a Task&lt;T&gt;, just the return type or void.
+- Only use a Domain `Data Contract` as this element's return type, or as one of its properties' types, when modelling existing code that already does so (brownfield / reverse-engineering). For new modelling, return a DTO and map to the Domain in code.</rules>
     </elementSetting>
     <elementSetting type="Query" typeId="e71b0662-e29d-4db2-868b-8a12464b25d0">
       <comment>Queries defines a request for information that retrieves data without modifying the state of the system.</comment>
@@ -319,6 +321,7 @@ if (namingConvention == "pascal-case") {
           <type type="DTO" typeId="fee0edca-4aa0-4f77-a524-6bbd84e78734" />
           <type type="Enum" typeId="85fba0e9-9161-4c85-a603-a229ef312beb" />
           <type type="Type-Definition" typeId="d4e577cd-ad05-4180-9a2e-fff4ddea0e1e" />
+          <type type="[Data Transfer Type]" typeId="1a6726c4-7e71-4d1f-a633-82e62f209b22" />
         </targetTypes>
         <defaultTypeId>fb0a362d-e9e2-40de-b6ff-5ce8167cbe74</defaultTypeId>
         <allowIsNavigable>true</allowIsNavigable>
@@ -463,7 +466,8 @@ function returnTypesDiffer(queryAction, element){
       </macros>
       <rules>- The response of the Query is defined by its type-reference (i.e. a DTO).
 - The Query's properties define its request payload and must be defined when creating Queries.
-- Commands are inherently async. Should not return a Task&lt;T&gt;, just the return type or void.</rules>
+- Commands are inherently async. Should not return a Task&lt;T&gt;, just the return type or void.
+- Only use a Domain `Data Contract` as this element's return type, or as one of its properties' types, when modelling existing code that already does so (brownfield / reverse-engineering). For new modelling, return a DTO and map to the Domain in code.</rules>
     </elementSetting>
   </elementSettings>
   <elementExtensions>

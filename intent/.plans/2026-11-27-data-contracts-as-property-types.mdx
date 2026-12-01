@@ -1,0 +1,227 @@
+# Data Contracts as property types on DTOs, Commands, Queries and integration messages
+
+## Context
+
+Joel asked for DTOs, integration events and integration commands to accept a Domain **Data Contract** as a property type. It is the top priority of his open requests. Today a property on any of them can only be a DTO (or Eventing DTO), an Enum or a primitive Type-Definition.
+
+**Worked example.** A Domain package has a Data Contract `Address` (Street, City, PostalCode). In the Services designer:
+
+- a `CustomerDto` field `BillingAddress` is typed `Address`;
+- a `CreateCustomerCommand` field `Address` is typed `Address`;
+- a `GetCustomerAddressQuery` returns `Address`;
+- an integration event `CustomerRelocated` has a property `NewAddress` typed `Address`.
+
+The Software Factory generates `public Address BillingAddress { get; set; }` on the DTO and the command with a `using` for the Domain namespace, the query handler returns `Task<Address>`, and everything compiles.
+
+Today the type picker doesn't offer `Address`. Even if a type were forced in, the .NET templates don't register the Data Contract template as a type source, so `CSharpTypeResolver` falls back to the bare name with no `using`, and the generated code doesn't compile.
+
+Domain **enums** already work this way on all of these contracts: the owning application uses the real Domain enum, and an Eventing subscriber generates its own copy. This plan gives Data Contracts the same treatment (see "How subscribers get the contract").
+
+<Callout id="precedent" tone="info" title="The trait approach already exists in the codebase">
+
+Service Operation parameters and return types already accept a Data Contract through the `[Service Argument]` trait (Intent.Common 3.11.8, commit `06b4d3f151`). Services lists no foreign element types; Domain opts its elements in. This plan copies that shape with a narrower trait. One difference: the .NET side of `[Service Argument]` was never done. No contract template registers `Domain.DataContract` as a type source, so an Operation typed with a Data Contract has the same compile gap today. Wave 3 closes it as a side effect.
+
+</Callout>
+
+## Decisions (settled with you)
+
+| Question | Decision |
+| --- | --- |
+| How the field types opt in | A **new, narrow trait** in Intent.Common, implemented by Data Contract only. Reusing `[Service Argument]` was rejected because it would also let DTOs, Commands and messages hold Domain entities (Class) and Value Objects. Adding the Data Contract id directly was rejected, as Services `CONTEXT.md` records. |
+| Eventing | Included. **Subscribers get their own copy of the Data Contract**, the same way they already get copies of the messages, Eventing DTOs and enums they consume. This replaces the warning chosen earlier (see "How subscribers get the contract" below). |
+| Extra element types | **Command and Query return types**, matching Operation return types. |
+| Commands and Queries | Their properties are `DTO-Field`, the same element as DTO fields, so they come in with no extra modelling. |
+
+Considered and left out: Domain `Attribute` typed as another Data Contract (nested contracts). `Attribute` is shared with `Class`, so entities would get it too. UI Component properties are also out, since a Data Contract is a server-side Domain type.
+
+## Approach
+
+One new trait. Domain's `Data Contract` implements it. Five type-reference settings target it. Then the .NET templates that print those types learn to resolve `Domain.DataContract`.
+
+```mermaid
+flowchart LR
+  subgraph IC["Intent.Common"]
+    T["new trait"]
+    SA["Service Argument"]
+  end
+  DC["Data Contract (Domain)"] -- implements --> T
+  DC -- implements --> SA
+  subgraph SV["Services designer"]
+    F["DTO-Field"]
+    CQ["Command / Query return"]
+    P["Message Property"]
+    EF["Eventing DTO-Field"]
+    OP["Operation / Parameter"]
+  end
+  F -- targets --> T
+  CQ -- targets --> T
+  P -- targets --> T
+  EF -- targets --> T
+  OP -- targets --> SA
+  classDef added fill:#d4f7d4,color:#123,stroke:#2a2
+  classDef existing fill:#eef,color:#123,stroke:#88a
+  class T,F,CQ,P,EF added
+  class SA,OP,DC existing
+```
+
+<Callout id="trait-name" tone="decision" title="Settle the trait name first: it is hard to reverse">
+
+The trait id and its generated C# interface become a cross-module contract, like `IServiceArgumentModel`. The proposal is `[Data Transfer Type]`, generating `IDataTransferTypeModel`: "can be the type of a field or return on a data-transfer element (DTO, Command, Query, integration message)". Rename it before the first build if you prefer another name, and never delete and re-create it afterwards. Value Object could implement it later without anything else changing.
+
+</Callout>
+
+## Model changes (Module Builder designers)
+
+<ModelChanges id="model-delta" caption="Proposed Module Builder changes" changes={[
+  { element: "[Data Transfer Type] (Trait)", designer: "Module Builder – Common", change: "added",
+    note: "Beside `[Service Argument]`; generates `IDataTransferTypeModel` in `Metadata/`" },
+  { element: "Data Contract (Element Settings)", designer: "Module Builder – Modelers.Domain", change: "modified",
+    fields: [{ label: "Implements traits", before: "[Service Argument]", after: "[Service Argument], [Data Transfer Type]" }] },
+  { element: "DTO-Field (Element Settings)", designer: "Module Builder – Modelers.Services", change: "modified",
+    note: "Also covers Command and Query properties",
+    fields: [{ label: "Target Traits", before: "—", after: "[Data Transfer Type]" }] },
+  { element: "Command (Element Settings)", designer: "Module Builder – Modelers.Services.CQRS", change: "modified",
+    fields: [{ label: "Return Target Traits", before: "—", after: "[Data Transfer Type]" }] },
+  { element: "Query (Element Settings)", designer: "Module Builder – Modelers.Services.CQRS", change: "modified",
+    fields: [{ label: "Return Target Traits", before: "—", after: "[Data Transfer Type]" }] },
+  { element: "Property (Element Settings, under Message)", designer: "Module Builder – Modelers.Eventing", change: "modified",
+    note: "Shared by Integration Event (Message) and Integration Command",
+    fields: [{ label: "Target Traits", before: "—", after: "[Data Transfer Type]" }] },
+    { element: "Eventing DTO-Field (Element Settings)", designer: "Module Builder – Modelers.Eventing", change: "modified",
+    fields: [{ label: "Target Traits", before: "—", after: "[Data Transfer Type]" }] },
+]} />
+
+## Code changes (Intent.Modules.NET, worktree `workitem/dc-properties`)
+
+Generation can't make these work by modelling alone. Each template below needs `AddTypeSource(TemplateRoles.Domain.DataContract)` in its constructor, beside its existing `Domain.Enum` source. Each owning module gets a patch bump.
+
+| Surface | Templates | Why |
+| --- | --- | --- |
+| Field types | `Application.Dtos` DtoModel; `Application.MediatR` CommandModels, QueryModels; `Eventing.Contracts` IntegrationEventMessage, IntegrationCommand, IntegrationEventDto | They print `GetTypeName(field.TypeReference)` |
+| Command/Query return types | handlers in `Application.MediatR`, `Application.Mediator` and `Application.Wolverine`; `AspNetCore.Controllers`; `FastEndpoints`; Azure Functions and Lambda dispatch; `Application.ServiceCallHandlers`; HttpClients proxies | They print the return type. List generated by finding every template that sources `Domain.Enum` and prints a Command/Query/Operation return |
+| Operation params/returns (existing gap) | `Application.Contracts` ServiceContract; `Application.ServiceImplementations` | Fixes the `[Service Argument]` gap from 3.11.8 |
+| Subscriber copies | `Eventing.Contracts`: new `IntegrationEventDataContract` template, and the enum collection extended | A subscriber has no Domain Data Contract of its own (see "How subscribers get the contract") |
+
+## Steps
+
+1. **Wave 0: scope and version gate.** Read `CONTEXT.md` for Common, Modelers.Domain, Modelers.Services, Modelers.Services.CQRS and Modelers.Eventing. Run the `module-version-increment` gate for each up front, and for each .NET module in the table when you first touch it. Common 3.11.10-pre.0 and Eventing 6.1.0-pre.0 are already pre-releases; check the feed before deciding whether they need another bump.
+2. **Wave 1: trait and Domain.**
+   - Add the trait in the Common Module Builder model, next to `[Service Argument]`, and run the Software Factory to generate the interface.
+   - In Modelers.Domain, add the trait to `Data Contract`, regenerate `DataContractModel.cs`, and raise the Domain `.imodspec` `Intent.Common` dependency to the version that carries the trait. The client floor stays 5.0.
+3. **Wave 2: designer targets.**
+   - Add the trait to the Target Traits of `DTO-Field` (Services), the `Command` and `Query` return types (CQRS), and `Property` and `Eventing DTO-Field` (Eventing).
+   - Services, CQRS and Eventing reference the trait by id only, so they keep their `Intent.Common` dependency, following the decision Services `CONTEXT.md` records for `[Service Argument]`. No Eventing validation warning is needed, because Wave 4 generates the copy.
+4. **Wave 3: .NET type sources.** Add the `Domain.DataContract` type source to every template in the table, following the `Domain.Enum` pattern. Bump, document and write release notes for each module.
+5. **Wave 4: subscriber copies (`Eventing.Contracts`).** Add an `IntegrationEventDataContract` template modelled on `IntegrationEventEnum`, as described under "How subscribers get the contract". Register its template id as a type source on IntegrationEventMessage, IntegrationCommand, IntegrationEventDto and the new template itself, ahead of `Domain.DataContract`. Walk Data Contract attributes in the enum collection as well, so a subscriber also gets the enums a copied Data Contract uses.
+6. **Close-out, per module.** Version confirmation, dependency audit, release notes and README, and `CONTEXT.md` entries: the new trait as a cross-module contract, why it's narrower than `[Service Argument]`, the subscriber-copy rule, and the deferred surfaces below.
+7. **Tell Joel.** This closes the plan items on his work item in the Brain.
+
+## How subscribers get the contract
+
+Every application generates its **own copy** of the integration contracts it touches. Nothing is shared at the code level; only the model is shared, through a package reference to the publisher's Eventing package.
+
+| Contract type | Template (`Eventing.Contracts`) | Models it generates |
+| --- | --- | --- |
+| Integration event | `IntegrationEventMessage` | subscribed, published and associated messages |
+| Integration command | `IntegrationCommand` | associated commands |
+| Eventing DTO | `IntegrationEventDto` | every Eventing DTO those messages reference, followed through base DTOs and nested fields |
+| Enum | `IntegrationEventEnum` | every enum those messages reference, from any package, including another application's Domain package, **except enums in this application's own Domain designer** |
+
+### The precedent: Domain enums are already allowed on public contracts today
+
+- **Modelling.** A `DTO-Field` (so DTO, Command and Query properties) and a message `Property` already accept any Enum element, including one in a Domain package, as long as the Services package references that Domain package.
+- **Generation in the owning application.** The DTO, Command, Query and message templates all register `Domain.Enum` as a type source, so these properties print the real Domain enum.
+- **Generation in a subscriber.** The enum is copied, as below.
+
+An integration event property typed as a Domain enum therefore resolves like this:
+
+- **The publisher** excludes the enum from the copy (`.Except(...GetDesigner(application.Id, "Domain").GetEnumModels())`), so the message resolves through `Domain.Enum` to the real Domain enum. The exclusion was added deliberately in 2023 (commit `239eeba8625`), so that an application subscribing to its own messages, or sharing Domain packages with the publisher, never gets a duplicate enum.
+- **A subscriber** has no such enum in its own Domain designer, so `IntegrationEventEnum` generates a copy. The copy uses that template's default namespace and folder (`this.GetNamespace()` / `this.GetFolderPath()`), not the publisher's package namespace. The subscriber's message resolves to the copy.
+
+The message serialises the same on both sides, because only the shape crosses the wire. **This plan makes Data Contracts behave exactly as Domain enums already do.**
+
+<Callout id="services-enum-quirk" tone="warning" title="Don't copy the Services-enum quirk">
+
+The matching exclusion for the application's own **Services** enums is commented out in `IntegrationEventEnumTemplateRegistration`. So a publisher whose message uses one of its own Services enums still generates a copy, and the message resolves to the copy, because `IntegrationEventEnum` is registered as a type source before `Contracts.Enum`. The Data Contract copy template follows only the Domain rule: it excludes every Data Contract in this application's own Domain designer, so the publisher always uses the real type.
+
+</Callout>
+
+<Callout id="enum-cross-app-untested" tone="warning" title="The cross-application enum case has no test either">
+
+The existing enum test (commit `f1cd0fc8a58`, in `AdvancedMappingCrud.Repositories.Tests`) uses an enum modelled beside its message in the same application. None of the test applications covers a subscriber copying another application's Domain enum. So the open question in "The subscriber has to be able to load the publisher's Domain package" applies to enums today as well, and the two-application test in Verification settles it for both.
+
+</Callout>
+
+A Data Contract gets the same treatment:
+
+```mermaid
+flowchart LR
+subgraph PUB["Publisher application"]
+    PM["CustomerRelocatedEvent"] --> PDC["Address (Domain Data Contract)"]
+end
+subgraph SUB["Subscriber application"]
+    SM["CustomerRelocatedEvent (copy)"] --> SDC["Address (eventing copy)"]
+end
+PM -. "same JSON shape" .-> SM
+classDef added fill:#d4f7d4,color:#123,stroke:#2a2
+classDef existing fill:#eef,color:#123,stroke:#88a
+class SDC added
+class PM,SM,PDC existing
+```
+
+- **New template `IntegrationEventDataContract`.** Its models are the Data Contracts referenced by subscribed, published and associated messages and commands: directly, through Eventing DTO fields, through each Data Contract's base contract, and through attributes that are themselves Data Contracts. It removes the application's own Domain Data Contracts, the same way the enum template removes Domain enums.
+- **Shape.** It mirrors `IntegrationEventDto` (a class with public properties), not the Domain record with its constructor, so serializers handle it the same way as the other eventing types.
+- **Namespace.** It uses the template's default namespace and folder, like the enum copy, not the package-plus-folder rule of `IntegrationEventDto`. The package rule would put a subscriber's copy under the publisher's Domain package name, which reads as though the subscriber owns the publisher's Domain.
+- **Where the collection logic lives.** The model collectors belong in the `Eventing.Contracts` registration, not in `Intent.Modelers.Eventing` or `.EventInteractions`. Putting them in either designer module would make it depend on `Intent.Modelers.Domain` to read `DataContractModel`. The registration identifies a Data Contract by specialization and reads its attribute children from the `IElement`, so `Eventing.Contracts` doesn't gain a Modelers.Domain dependency either. Settle this at implementation with the dependency audit.
+
+<Callout id="subscriber-metadata" tone="warning" title="The subscriber has to be able to load the publisher's Domain package">
+
+A subscriber references the publisher's **Eventing** package. The copied Data Contract lives in the publisher's **Domain** package, which that Eventing package references in turn. The enum code assumes the Software Factory resolves a referenced package's own references, but that isn't documented and no test covers it. Wave 4 verification has to prove it. If it fails, the same gap already affects Domain enums today. Document that a subscriber also adds a package reference to the publisher's Domain package, rather than reintroducing the warning, and report the enum gap alongside it.
+
+</Callout>
+
+<Callout id="value-object-inside-dc" tone="warning" title="A Data Contract holding a Value Object can't be copied">
+
+The Value Objects module adds Value Object to Domain `Attribute` types, so a Data Contract can contain one. The copy template doesn't follow Value Objects. It raises an `ElementException` on the message property naming the Value Object, and suggests an Eventing DTO. This is accepted because copying Value Objects would be a second feature, and the case is rare in messages.
+
+</Callout>
+
+<Callout id="deferred-surfaces" tone="warning" title="Surfaces that skip Data Contract fields (deferred)">
+
+These check `IsDTOModel()` and silently skip a Data Contract field. None of them throws, so they are left out of this cut and recorded in `CONTEXT.md`:
+
+- FluentValidation: no nested `SetValidator`.
+- HttpClient GET query-string expansion: falls back to `ToString()`.
+- Client-side DTO contracts for HttpClients and Blazor: they regenerate DTOs only, so a client won't have the Data Contract type.
+- gRPC proto messages.
+- HotChocolate GraphQL types.
+
+`DataContractMappingTypeResolver` in `Application.DomainInteractions` emits constructor mapping whenever the target is a Data Contract. Wave 3 verification has to check direct assignment from a Command field that is already the same Data Contract.
+
+</Callout>
+
+## Critical files and elements
+
+- Common Module Builder: the `[Service Argument]` trait (pattern) and `Modules/Intent.Modules.Common/Metadata/IServiceArgumentModel.cs`
+- Modelers.Domain: `Data Contract` element settings and `Api/DataContractModel.cs`
+- Modelers.Services: `DTO-Field` element settings (Target Types are DTO, Type-Definition and Enum; no traits)
+- Modelers.Services.CQRS: `Command` and `Query` element settings
+- Modelers.Eventing: `Property` (under `Message`) and `Eventing DTO-Field` element settings
+- .NET: `Intent.Modules.Entities/Templates/DataContract/DataContractTemplatePartial.cs` (role `Domain.DataContract`, constant in `Intent.Modules.Constants/TemplateRoles.cs`) and the templates in the table
+
+## Verification
+
+- Each module builds with `dotnet build --no-incremental` and exits 0. Check the packaged `.imod` carries the trait (Common), the trait implementation (Domain) and the Target Traits (Services, CQRS, Eventing).
+- **Designer, `Accelerators` test app:** install the new versions, then confirm the type picker offers a Data Contract (and not a Domain Class) for a DTO field, a Command field, a Query return, an integration event property and an Eventing DTO field, with no validation errors. After updating, check `getPackageReferences()` for a stale Services package reference, a problem seen in earlier work.
+- **Generated code, `CleanArchitecture.Comprehensive` in Intent.Modules.NET:**
+  - Model the worked example and run the Software Factory.
+  - Read the diff: the DTO, Command, Query handler, Controller and integration event all print `Address` with the Domain `using`.
+  - The solution builds with 0 errors.
+  - Repeat with an Operation parameter typed as a Data Contract to prove the `[Service Argument]` gap is closed.
+  - **Subscriber, two applications in one test solution:**
+  - The publisher publishes `CustomerRelocated`, typed with the Domain `Address`.
+  - The subscriber references only the publisher's Eventing package.
+  - In the publisher, the message uses the Domain `Address` and no copy is generated.
+  - In the subscriber, an `Address` copy is generated next to the message (with any Domain enum it uses), the handler compiles, and the solution builds with 0 errors.
+  - This also settles the transitive package-reference question.
+- **Regression:** existing DTO, Enum and primitive field types generate the same output as before.

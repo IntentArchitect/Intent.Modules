@@ -429,6 +429,7 @@ if (otherAttributes.some(x =&gt; x.getName() == getName())) {
               <type type="Enum" typeId="85fba0e9-9161-4c85-a603-a229ef312beb" />
               <type type="Eventing DTO" typeId="544f1d57-27ce-4985-a4ec-cc01568d72b0" />
               <type type="Type-Definition" typeId="d4e577cd-ad05-4180-9a2e-fff4ddea0e1e" />
+              <type type="[Data Transfer Type]" typeId="1a6726c4-7e71-4d1f-a633-82e62f209b22" />
             </targetTypes>
             <defaultTypeId>d384db9c-a279-45e1-801e-e4e8099625f2</defaultTypeId>
             <allowIsNavigable>true</allowIsNavigable>
@@ -439,6 +440,8 @@ if (otherAttributes.some(x =&gt; x.getName() == getName())) {
             <isCollectionDefault>false</isCollectionDefault>
           </typeReferenceSetting>
           <mappingSettings />
+          <rules>- Only type this with a Domain `Data Contract` when modelling existing code whose integration message already exposes that Domain type (brownfield / reverse-engineering).
+- For new modelling, never use a Data Contract on an integration event, integration command or Eventing DTO: use an Eventing DTO (or primitives) so the message owns its contract and a change to the Domain can't silently change it.</rules>
         </childElementSetting>
       </childElementSettings>
     </elementSetting>
@@ -850,6 +853,7 @@ return $index === 0 &amp;&amp; before &gt; 0;</condition>
               <type type="Enum" typeId="85fba0e9-9161-4c85-a603-a229ef312beb" />
               <type type="Eventing DTO" typeId="544f1d57-27ce-4985-a4ec-cc01568d72b0" />
               <type type="Type-Definition" typeId="d4e577cd-ad05-4180-9a2e-fff4ddea0e1e" />
+              <type type="[Data Transfer Type]" typeId="1a6726c4-7e71-4d1f-a633-82e62f209b22" />
             </targetTypes>
             <defaultTypeId>d384db9c-a279-45e1-801e-e4e8099625f2</defaultTypeId>
             <allowIsNavigable>true</allowIsNavigable>
@@ -860,6 +864,8 @@ return $index === 0 &amp;&amp; before &gt; 0;</condition>
             <isCollectionDefault>false</isCollectionDefault>
           </typeReferenceSetting>
           <mappingSettings />
+          <rules>- Only type this with a Domain `Data Contract` when modelling existing code whose integration message already exposes that Domain type (brownfield / reverse-engineering).
+- For new modelling, never use a Data Contract on an integration event, integration command or Eventing DTO: use an Eventing DTO (or primitives) so the message owns its contract and a change to the Domain can't silently change it.</rules>
         </childElementSetting>
       </childElementSettings>
       <rules>### Ownership

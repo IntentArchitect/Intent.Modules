@@ -7,6 +7,7 @@
   <file path="Intent.Common.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
   <file path="Intent.Modules.Common.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
   <file path="Metadata/IAllowCommentModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiTraitModel" />
+  <file path="Metadata/IDataTransferTypeModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiTraitModel" />
   <file path="Metadata/IInvokableModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiTraitModel" />
   <file path="Metadata/IProcessingActionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiTraitModel" />
   <file path="Metadata/IProcessingHandlerModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiTraitModel" />
