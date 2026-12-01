@@ -43,7 +43,8 @@ namespace Intent.Modules.Common.DriftReporting.Tests
         }
 
         private string SolutionRoot => Path.Combine(_root, "intent");
-        private string ReportFile => Path.Combine(SolutionRoot, ".cache", "drift", "Acme", "DriftReport.mdx");
+        private string ReportFile => Path.Combine(SolutionRoot, ".intent", "drift", "Acme", "DriftReport.mdx");
+        private string LegacyReportFile => Path.Combine(SolutionRoot, ".cache", "drift", "Acme", "DriftReport.mdx");
 
         private static void Step(object extension, IApplication application, string step) => ((IExecutionLifeCycle)extension).OnStep(application, step);
 
@@ -85,7 +86,7 @@ namespace Intent.Modules.Common.DriftReporting.Tests
             Run(application, new DriftChecks(), architecture, domain);
 
             calls.ShouldBe(new[] { "Domain", "Arch" });
-            _tracing.Lines.ShouldBe(new[] { "FriendlyException: Drift found: 1 error, 0 warnings. Report: intent/.cache/drift/Acme/DriftReport.mdx\n- Drift in Architecture: 1 error, 0 warnings" });
+            _tracing.Lines.ShouldBe(new[] { "FriendlyException: Drift found: 1 error, 0 warnings. Report: intent/.intent/drift/Acme/DriftReport.mdx\n- Drift in Architecture: 1 error, 0 warnings" });
             application.ChangeManager.Received(1).AddChange(Path.GetFullPath(ReportFile), Arg.Is<string>(x => x.StartsWith("# Drift report: Acme\n")));
         }
 
@@ -101,7 +102,7 @@ namespace Intent.Modules.Common.DriftReporting.Tests
 
             working.Calls.ShouldBe(1);
             _tracing.Lines[0].ShouldBe($"FriendlyException: The drift reporter {typeof(FakeReporter).FullName} failed, so its checks are missing from this run: InvalidOperationException: no recipe");
-            _tracing.Lines.ShouldContain("Warning: Drift found: 0 errors, 1 warning. Report: intent/.cache/drift/Acme/DriftReport.mdx\n- Drift in Domain: 0 errors, 1 warning");
+            _tracing.Lines.ShouldContain("Warning: Drift found: 0 errors, 1 warning. Report: intent/.intent/drift/Acme/DriftReport.mdx\n- Drift in Domain: 0 errors, 1 warning");
         }
 
         [Fact]
@@ -118,6 +119,21 @@ namespace Intent.Modules.Common.DriftReporting.Tests
             File.Exists(ReportFile).ShouldBeFalse();
             application.ChangeManager.DidNotReceiveWithAnyArgs().AddChange(default, default);
             _tracing.Lines.ShouldBeEmpty();
+        }
+
+        [Fact]
+        public void A_run_deletes_the_report_an_earlier_version_left_in_the_cache_folder()
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(LegacyReportFile)!);
+            File.WriteAllText(LegacyReportFile, "# Drift report: Acme\n");
+            var application = Fakes.Application(SolutionRoot, _root);
+            var drift = new FakeReporter("Domain", 10, c =>
+                c.Area("Domain", DriftCategory.ModelCode).Log(new DriftFinding(DriftCategory.ModelCode, DriftSeverity.Error, "drift", DriftAnchor.Text("x"))));
+
+            Run(application, new DriftChecks(), drift);
+
+            File.Exists(LegacyReportFile).ShouldBeFalse();
+            application.ChangeManager.Received(1).AddChange(Path.GetFullPath(ReportFile), Arg.Any<string>());
         }
 
         [Fact]
@@ -184,20 +200,31 @@ namespace Intent.Modules.Common.DriftReporting.Tests
         [Fact]
         public void The_report_path_is_relative_to_the_folder_holding_the_solution()
         {
-            DriftReports.RelativePath(Fakes.Application(SolutionRoot, _root)).ShouldBe("intent/.cache/drift/Acme/DriftReport.mdx");
+            DriftReports.RelativePath(Fakes.Application(SolutionRoot, _root)).ShouldBe("intent/.intent/drift/Acme/DriftReport.mdx");
         }
 
         [Fact]
         public void The_guidance_path_names_no_application_so_every_application_writes_the_same_guidance()
         {
-            DriftReports.GuidancePath(Fakes.Application(SolutionRoot, _root)).ShouldBe("intent/.cache/drift/<Application Name>/DriftReport.mdx");
+            DriftReports.GuidancePath(Fakes.Application(SolutionRoot, _root)).ShouldBe("intent/.intent/drift/<Application Name>/DriftReport.mdx");
         }
 
         [Fact]
-        public void A_CI_run_is_read_from_the_CLIs_parameter_and_a_host_without_parameters_never_is_one()
+        public void A_CI_run_is_read_from_the_CLIs_parameter()
         {
             DriftChecks.CiParameter.ShouldBe("ensure-no-outstanding-changes");
-            DriftChecks.IsCi(Substitute.For<ISoftwareFactoryExecutionContext>()).ShouldBeFalse();
+
+            var ci = Substitute.For<ISoftwareFactoryExecutionContext>();
+            ci.GetParameter("ensure-no-outstanding-changes").Returns("true");
+            DriftChecks.IsCi(ci).ShouldBeTrue();
+
+            var notSet = Substitute.For<ISoftwareFactoryExecutionContext>();
+            notSet.GetParameter("ensure-no-outstanding-changes").Returns((string)null);
+            DriftChecks.IsCi(notSet).ShouldBeFalse();
+
+            var off = Substitute.For<ISoftwareFactoryExecutionContext>();
+            off.GetParameter("ensure-no-outstanding-changes").Returns("false");
+            DriftChecks.IsCi(off).ShouldBeFalse();
         }
     }
 }

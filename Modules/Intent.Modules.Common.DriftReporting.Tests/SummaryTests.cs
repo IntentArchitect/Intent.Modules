@@ -11,7 +11,7 @@ namespace Intent.Modules.Common.DriftReporting.Tests
 {
     public class SummaryTests
     {
-        private const string Report = "intent/.cache/drift/Acme/DriftReport.mdx";
+        private const string Report = "intent/.intent/drift/Acme/DriftReport.mdx";
 
         /// <summary>The brownfield harness reads each Area's errors from this, in <c>Tests.Brownfield/run.mjs</c>.</summary>
         private static readonly Regex HarnessDriftError = new(@"Drift in ([^:\n]+): (\d+) errors?");

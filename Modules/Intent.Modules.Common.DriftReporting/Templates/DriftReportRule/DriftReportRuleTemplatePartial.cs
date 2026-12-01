@@ -54,7 +54,7 @@ Modules installed in this application check it for drift on every Software Facto
 
 - A run with drift **errors** fails with one error: how many errors and warnings each Area has, e.g. `Drift in Domain: 2 errors, 1 warning`, and where the report is.
 - A run with only drift **warnings** ends with one warning in the same form, and doesn't fail. The results an agent gets may leave warnings out.
-- **The report has every finding in full, warnings included:** `<<ReportPath>>`, where `<Application Name>` is the name of the application the run was for, in the `.cache` folder beside the solution's `.isln` file, which git ignores. The run's drift error or warning gives the report's exact path. A run with findings lists the report in its changes as a new file; a run with none writes no report. A run with errors applies none of its changes, so apply the report with `apply_staged_file_changes` and its path to read it from disk.
+- **The report has every finding in full, warnings included:** `<<ReportPath>>`, where `<Application Name>` is the name of the application the run was for, in the `.intent` folder beside the solution's `.isln` file, which git ignores. The run's drift error or warning gives the report's exact path. A run with findings lists the report in its changes as a new file; a run with none writes no report. A run with errors applies none of its changes, so apply the report with `apply_staged_file_changes` and its path to read it from disk.
 - A CI/CD run (`--param ensure-no-outstanding-changes=true`) never writes the report: its one error lists every finding instead.
 
 ## Reading the report
@@ -68,6 +68,8 @@ The report opens with a summary of the errors and warnings in each **Area**. An 
 A row's **Subject** is what the finding is about (a model element or a file), **Against** is what it was compared with, and **Finding** says what is wrong. `✓ Clean` means the category was checked and nothing was found.
 
 Never edit the report: every run rewrites it. Resolve each error, then run the Software Factory again until it reports no drift.
+
+When an error from the drift engine (Intent.Common.DriftEngine) can't be resolved by correcting the code or the model, extend the engine with house rules, using the `create-house-rules` skill.
 """.Replace("<<ReportPath>>", reportPath);
         }
     }

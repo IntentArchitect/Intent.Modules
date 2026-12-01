@@ -1,3 +1,9 @@
+### Version 1.0.2
+
+- Improvement: The drift report is now written to the `.intent` folder beside the solution's `.isln`, at `.intent/drift/<application>/DriftReport.mdx`, instead of the `.cache` folder, and the drift report AI instruction names that path; a run deletes the report an earlier version left in `.cache/drift`.
+- Improvement: Requires Intent Architect 5.4.1 or later, which tells the module a CI/CD run apart directly.
+- Improvement: The drift report AI instruction says that a drift engine error which correcting the code or the model can't resolve is cleared by extending the engine with house rules, using the `create-house-rules` skill.
+
 ### Version 1.0.1
 
 - Improvement: A finding about a member names it with what owns it, `Order.Total`, each part a link to its element, in the report and in the log.

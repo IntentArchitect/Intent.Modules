@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text;
 using Intent.Engine;
@@ -58,7 +57,8 @@ namespace Intent.Modules.Common.DriftReporting.FactoryExtensions
             application.EventDispatcher.Subscribe<DriftReporterRegistered>(DriftReporterRegistered.EventId, e => run.Register(e.Reporter));
 
             // The last run's report is deleted, so a run with drift stages its report as a new file (the Changes panel hides a
-            // change that matches the disk), and a clean run leaves none behind. Not in a CI/CD run, which never writes one.
+            // change that matches the disk), and a clean run leaves none behind, along with one an earlier version left in
+            // .cache/drift. Not in a CI/CD run, which never writes one.
             if (!onCi)
             {
                 DeleteLastReport(application);
@@ -88,25 +88,10 @@ namespace Intent.Modules.Common.DriftReporting.FactoryExtensions
             FailOnCi(collector, onCi);
         }
 
-        /// <summary>
-        /// Whether this is a CI/CD run (<see cref="CiParameter"/>). <c>GetParameter</c> arrived in SDK 3.16, after the one this
-        /// module builds against, so it is found by reflection: an older host has no parameters, so its runs never are.
-        /// </summary>
+        /// <summary>Whether this is a CI/CD run: the CLI's <see cref="CiParameter"/> is <c>true</c>.</summary>
         [IntentManaged(Mode.Ignore)]
-        internal static bool IsCi(ISoftwareFactoryExecutionContext context)
-        {
-            // TODO: when Intent.SoftwareFactory.SDK 3.16 is published, build against it and replace this reflection with
-            // context.GetParameter(CiParameter).
-            var getParameter = typeof(ISoftwareFactoryExecutionContext).GetMethod("GetParameter", new[] { typeof(string) });
-            try
-            {
-                return string.Equals(getParameter?.Invoke(context, new object[] { CiParameter }) as string, "true", StringComparison.OrdinalIgnoreCase);
-            }
-            catch (TargetInvocationException)
-            {
-                return false;
-            }
-        }
+        internal static bool IsCi(ISoftwareFactoryExecutionContext context) =>
+            string.Equals(context.GetParameter(CiParameter), "true", StringComparison.OrdinalIgnoreCase);
 
         /// <summary>
         /// In a CI/CD run a drift error ends the run with an exception, once every finding is logged, so the pipeline breaks
@@ -244,17 +229,19 @@ namespace Intent.Modules.Common.DriftReporting.FactoryExtensions
         [IntentManaged(Mode.Ignore)]
         private static void DeleteLastReport(IApplication application)
         {
-            var path = DriftReports.FullPath(application);
-            try
+            foreach (var path in new[] { DriftReports.FullPath(application), DriftReports.LegacyFullPath(application) })
             {
-                if (File.Exists(path))
+                try
                 {
-                    File.Delete(path);
+                    if (File.Exists(path))
+                    {
+                        File.Delete(path);
+                    }
                 }
-            }
-            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
-            {
-                Logging.Log.Warning($"The last drift report couldn't be deleted, so this run's may not be listed as a change: {e.Message}");
+                catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+                {
+                    Logging.Log.Warning($"The last drift report, {path}, couldn't be deleted, so this run's may not be listed as a change: {e.Message}");
+                }
             }
         }
 

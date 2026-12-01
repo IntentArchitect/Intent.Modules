@@ -7,17 +7,17 @@
       <count>15</count>
       <updatedByAccountName>joel.turner@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>Joel Turner</updatedByDisplayName>
-      <updatedAt>2026-11-23T07:38:57.7147423Z</updatedAt>
-      <deviationsHash>0825091E636AD2C182586D4705C81688D5E95BADFDC9D19D9886E2C42FD2259D</deviationsHash>
+      <updatedAt>2026-11-26T19:00:34.5435589Z</updatedAt>
+      <deviationsHash>45B73DEAF0908572204627AE8C4FDC3A359801560D4012FC491EC8C0B7BDC0CF</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.ProjectItemTemplate.Partial#afd47995-b5e0-4b99-967d-07c731e5a164</correlationId>
       <path>Templates/DriftReportRule/DriftReportRuleTemplatePartial.cs</path>
       <count>1</count>
-      <updatedByAccountName>dandre.jvv@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>Dandre Jansen van Vuuren</updatedByDisplayName>
-      <updatedAt>2026-11-26T12:16:53.7819792Z</updatedAt>
-      <deviationsHash>B0F5B2E4AD25B72C343F46933932B03F3AE92E0D19CA92115983EB762334850F</deviationsHash>
+      <updatedByAccountName>joel.turner@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>Joel Turner</updatedByDisplayName>
+      <updatedAt>2026-11-26T18:54:54.2748315Z</updatedAt>
+      <deviationsHash>A93BCB25E46B43A2EBB2E37B0F8BB3360E6300C6A5ED8F66A7800216E6433818</deviationsHash>
     </file>
   </files>
 </deviationsLog>
