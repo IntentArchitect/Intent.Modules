@@ -26,6 +26,12 @@ A domain designer based on UML class diagrams for expressing entity relationship
   Settings with its default (verified: Accelerators gained `Parameter Naming Convention = camel-case` on the
   update from 3.14.0-pre.0, with no migration). So an unset field, which the script treats as Manual, is not
   reached on upgrade.
+- **The On-Install and 3.12.2-pre.1 migrations look settings up by `Id` (fixed in 3.14.0).** They compared
+  `s.Title` against a GUID, so their "already present?" guard never matched and always appended (and
+  On-Install's Operation lookup used the Entity id). The fix was gated on a fresh install into a C# app with
+  and without it: both gave Entity and Operation `pascal-case`, Attribute `manual`. So the always-append was
+  not what delivered `pascal-case` to C# apps, and the fix only stops duplicate entries where the field
+  already existed.
 - **Diagrams keep the name they are created with, like every other element.** The user-facing `New
   Diagram` options are Run Script Options. They create the Diagram named after its parent, load it and call
   `enableEditing()`, the same pattern as the UI designer's `New Page`. The original Element Creation

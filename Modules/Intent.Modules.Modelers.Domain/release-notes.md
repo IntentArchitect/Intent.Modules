@@ -4,6 +4,7 @@
 - Improvement: Added support for drawing `Data Contract` and `Enum` as cards on Domain diagrams. A `Diagram` can no longer be placed on another diagram. Requires Intent Architect 5.1 or later.
 - Improvement: `Data Contract` elements now carry the `Data Transfer Type` trait, so they can be used as the type of DTO fields, Command and Query properties and return types, and integration event and command properties. Requires `Intent.Common` 3.11.11. This is meant for modelling existing systems that already expose a Domain type on these contracts; `Data Contract` now carries AI modelling rules saying so, and that new designs should use DTOs or Eventing DTOs.
 - Improvement: Added a `Parameter Naming Convention` setting to Domain Settings (default Camel Case). Operation and constructor parameters now follow it when they are created and when they are renamed, instead of always being camel-cased on creation. Choose Manual to keep parameter names exactly as typed. With the default, renaming a parameter to `OrderId` now gives `orderId`; previously the new name was kept as typed.
+- Fixed: Installing or upgrading the module in an application whose Domain Settings already contained `Entity Naming Convention` or `Operation Naming Convention` added a second copy of that setting.
 
 ### Version 3.13.4
 

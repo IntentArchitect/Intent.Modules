@@ -39,7 +39,7 @@ namespace Intent.Modelers.Domain.Migrations
                 app.ModuleSettingGroups.Add(group);
             }
 
-            var entityConvention = group.Settings.FirstOrDefault(s => s.Title == "dcb5114c-39d0-4880-b6c6-312bbb3ceac1");
+            var entityConvention = group.Settings.FirstOrDefault(s => s.Id == "dcb5114c-39d0-4880-b6c6-312bbb3ceac1");
 
             if (entityConvention == null)
             {
@@ -60,7 +60,7 @@ namespace Intent.Modelers.Domain.Migrations
                 });
             }
 
-            var operationConvention = group.Settings.FirstOrDefault(s => s.Title == "dcb5114c-39d0-4880-b6c6-312bbb3ceac1");
+            var operationConvention = group.Settings.FirstOrDefault(s => s.Id == "128d9880-cbf7-469f-a5af-915bc3d71874");
 
             if (operationConvention == null)
             {
