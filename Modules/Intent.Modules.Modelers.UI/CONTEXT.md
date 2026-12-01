@@ -271,7 +271,8 @@ longer models how a UI is built.
     `9,196,255` / `0,112,192`, Dialog indigo `128,156,252` / `68,93,235`, Component violet, Layout
     orchid `199,132,220` / `161,53,191`); State is warm (Store amber `232,170,78` / `171,115,2`, View
     Model gold `218,188,67` / `151,126,5`); Logic is green (UI Service `86,187,113` / `5,135,61`,
-    Utility olive `142,176,99` / `90,126,27`, Behaviour sea green `39,188,153` / `9,132,105`);
+    Utility olive `142,176,99` / `90,126,27`), with Behaviour tangerine `249,146,98` / `198,81,2` as the
+    one exception (below);
     Integration is cyan (Proxy teal `15,185,186` / `6,129,129`, beside the Services cyan); Events are
     red-pink (App Event rose, Background Process raspberry `228,122,175` / `195,25,130`). Contract Sand
     and Diagram grey stay neutral. The developer chose this from a mockup over the individual picks
@@ -279,6 +280,13 @@ longer models how a UI is built.
     blue, so hue said nothing about the kind of element) and over changing only Layout to gold. Known
     trade-offs: Store and View Model are close in dark mode, and in light mode Dialog indigo sits near
     Page and Component. A new type takes a hue inside its family, clear of its neighbours.
+  - Behaviour left the green family (2026-12-01, the developer's request): its sea green sat between
+    UI Service and Proxy teal (OKLab ΔE 0.054 and 0.052) and was hard to tell from UI Service at a
+    glance. The green family has no room for a third distinct green between Utility olive and Proxy
+    teal, so it moved to the hue furthest from every other accent, tangerine at OKLCH h 45°, with the
+    warm-hue lift above (dark L 0.76, light L 0.58). Its nearest neighbour is now Store (ΔE 0.072 dark,
+    0.087 light). The icon's gradient (`#fdba74` → `#ea580c`, stroke `#c2410c`) changed with it, in both
+    `resources/behaviour.svg` and the base64 tree icon.
   - An element type's icon must not reuse a glyph another designer already gives a different meaning.
     Each icon's SVG is used twice, as the card icon (`resources/*.svg`) and, base64-encoded, as the
     element's tree icon (Settings → Icon), so a change to one must be made to both.
@@ -393,12 +401,14 @@ longer models how a UI is built.
     operation signature.
   - **Inside the card means "part of"; a line means "depends on" (2026-12-01, the developer's
     decision).** A card shows what the element is made of: its Regions, the Components, Pages and
-    Dialogs it composes, the View Models it creates and the Behaviours it applies. Shared dependencies
-    (Store, UI Service, Utility, Proxy, and any framework type that implements `[Usable]`) are shown
+    Dialogs it composes, and the View Models it creates. Everything else a card uses (Store, UI
+    Service, Utility, Behaviour, Proxy, and any framework type that implements `[Usable]`) is shown
     only by the Uses line between the two cards. The test is framework-agnostic: composition is
     rendering inside, in every stack's view tree; a View Model is created with `new` and owned by its
-    creator; a Behaviour attaches to an element of its host. Imports, injections and hook calls of a
-    shared module are not containment. Drawing them inside implied ownership or copies (a Store used by
+    creator. Imports, injections and hook calls of a shared module are not containment.
+    - Behaviour was drawn inside too until later on 2026-12-01, when the developer removed it: a
+      Behaviour is defined once and applied in many places, so it reads as a dependency more than a
+      part. Its line keeps the link. Drawing them inside implied ownership or copies (a Store used by
     ten Pages drew ten tiles, though Store by definition says shared), drew the dependency twice
     (tile and line), and grew every card with its dependency count.
     - Superseded: every Uses target was first drawn as a dashed tile (the user's earlier request that a
@@ -412,20 +422,18 @@ longer models how a UI is built.
       or creation order, so the first attempt drew SubmitCheckout first while the tree listed it last.
       `$index` is in tree order but counts hidden Uses, which would leave gaps. In the walk an end's
       `element.specialization` is its association's type ("Composition", "Uses"), not the end's type.
-    - Which Uses targets are drawn is one literal, `["View Model", "Behaviour"]`, repeated in every
+    - Which Uses targets are drawn is one literal, `["View Model"]`, repeated in every
       tile X/Y walk, the Uses visual's own position, size, Tile and Name conditions, the Header Band /
       Divider `kids` check and every Region `n0`. Change it everywhere at once by replacing text across
       the four hosts' visuals, never one copy.
     - A visual matches an association-end type, not the target's type, so a hidden Uses still gets a
       child visual. Its draws are conditioned off and it is parked inside the header's top-right corner
       (`const hidden = …`), because child visuals are at least 30×30 and a box outside the card would
-      widen it. It may still take clicks there. Only Store, UI Service and Utility had icon draws in
-      the tile; they were deleted rather than left conditioned on a type that is never drawn.
+      widen it. It may still take clicks there. Store, UI Service, Utility and Behaviour had icon draws
+      in the tile; they were deleted rather than left conditioned on a type that is never drawn.
     - The View Model tile is solid, like a Composition tile: dashes mean a dependency, and an owned
-      View Model is not one. A Behaviour tile is drawn exactly like a Composition tile (full cell
-      width, 30px, radius-4 corners); only its sea-green accent and icon set it apart (the developer's
-      choice). Two pill shapes were tried and rejected: a full-width 30px pill read as heavy and
-      disjointed, and a compact 22px name-width chip read as out of place beside the tiles.
+      View Model is not one. (When Behaviour was still drawn, two pill shapes were tried for it and
+      rejected before it was drawn as a plain tile, then removed.)
     - The client adds a child visual for every model child that has child visual settings, on every
       diagram; there is no per-diagram "show inside" toggle. The used element can still be added on
       its own, and the Uses line runs between the two element cards: association lines attach by the
