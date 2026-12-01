@@ -4002,21 +4002,83 @@ if (typeReference) {
     result.push({ text: typeReference.display, cssClass: getTypeReferenceCssClass(typeReference), targetId: typeReference.typeId });
 }
 return result;</displayFunction>
-          <validateFunction>const outbound = getAssociations("Call Service Operation Action").filter(a =&gt; a.isTargetEnd());
-if (outbound.length &gt; 1) {
-    return "A Proxy Operation can call at most one backend operation.";
+          <validateFunction>function validateDuplicateOperation(operation) {
+    var possibleDuplicates = findPeerOperations(operation);
+    let operationSignature = calculateSignature(operation);
+    let duplicate;
+    possibleDuplicates.forEach(possibleDuplicate =&gt; {
+        if (duplicate != null)
+            return;
+        if (operationSignature == calculateSignature(possibleDuplicate)) {
+            duplicate = possibleDuplicate;
+        }
+    });
+    if (duplicate) {
+        return `Duplicate operation ${operation.getName()} - ${operationSignature}`;
+    }
+    return "";
 }
-if (outbound.length === 1) {
+function calculateSignature(operation) {
+    let result = `${operation.getName()}(`;
+    let params = operation.getChildren("Parameter");
+    result += params.map((p) =&gt; calculateTypeSignature(p.typeReference.getType(), p.typeReference.toModel())).join(', ');
+    result += ")";
+    return result;
+}
+// C# only overloads on nullability for value types, and a nullable collection is the collection being nullable.
+function calculateTypeSignature(type, typeReference) {
+    var _a, _b;
+    let result = (_a = type === null || type === void 0 ? void 0 : type.getName()) !== null &amp;&amp; _a !== void 0 ? _a : typeReference.typeId;
+    let genericTypeParameters = (_b = typeReference.genericTypeParameters) !== null &amp;&amp; _b !== void 0 ? _b : [];
+    if (genericTypeParameters.length &gt; 0) {
+        result += `&lt;${genericTypeParameters.map((x) =&gt; calculateTypeSignature(lookup(x.typeId), x)).join(', ')}&gt;`;
+    }
+    if (typeReference.isCollection) {
+        return `${result}[]`;
+    }
+    if (typeReference.isNullable &amp;&amp; isValueType(type)) {
+        result += "?";
+    }
+    return result;
+}
+function isValueType(type) {
+    if (type == null)
+        return false;
+    if (type.specialization == "Enum")
+        return true;
+    // Mirrors CSharpType.NonNullableValueTypes in Intent.Modules.Common.CSharp, using designer type names.
+    let valueTypeNames = ["bool", "byte", "sbyte", "char", "date", "dateonly", "datetime", "datetimeoffset", "decimal", "double", "float", "guid", "int", "uint", "long", "ulong", "short", "ushort", "timeonly", "timespan"];
+    return type.specialization == "Type-Definition" &amp;&amp; valueTypeNames.includes(type.getName().toLowerCase());
+}
+function findPeerOperations(operation) {
+    return operation.getParent().getChildren("Proxy Operation").filter(x =&gt; x.id != operation.id);
+}
+
+// A Proxy Operation calls at most one backend operation, or describes an API not modelled in Intent with HTTP Request.
+function validateCall() {
+    const outbound = getAssociations("Call Service Operation Action").filter(a =&gt; a.isTargetEnd());
+    if (outbound.length &gt; 1) {
+        return "A Proxy Operation can call at most one backend operation.";
+    }
+    if (outbound.length === 1) {
+        return "";
+    }
+    
+    const http = getStereotype("HTTP Request");
+    if (!http || !http.getProperty("Verb")?.getValue() || !http.getProperty("Route")?.getValue()) {
+        return "Apply HTTP Request with a Verb and Route, or add a Call Service Operation to the backend operation this Proxy Operation calls.";
+    }
     return "";
 }
 
-const http = getStereotype("HTTP Request");
-if (!http || !http.getProperty("Verb")?.getValue() || !http.getProperty("Route")?.getValue()) {
-    return "Apply HTTP Request with a Verb and Route, or add a Call Service Operation to the backend operation this Proxy Operation calls.";
+const callError = validateCall();
+if (callError) {
+    return callError;
 }
-return "";</validateFunction>
+return validateDuplicateOperation(lookup(id));
+</validateFunction>
           <allowRename>true</allowRename>
-          <nameMustBeUnique>true</nameMustBeUnique>
+          <nameMustBeUnique>false</nameMustBeUnique>
           <allowAbstract>false</allowAbstract>
           <allowStatic>false</allowStatic>
           <allowGenericTypes>false</allowGenericTypes>

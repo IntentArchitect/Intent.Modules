@@ -605,6 +605,11 @@ longer models how a UI is built.
   overloads expressible again, so the validation is restored and `Name Must Be Unique` is off. It carries the
   1.1.6 fix for collections, value-type nullability and generic arguments. Intent.Modelers.Services'
   `CONTEXT.md` still lists this module among the copies; that listing is correct again.
+- Proxy Operation allows overloads the same way (2026-12-01, the developer's request): `Name Must Be Unique`
+  is off, and its Validate Function runs the same duplicate-signature check over its sibling Proxy
+  Operations, after its own call checks (at most one backend operation, otherwise HTTP Request). An API
+  client with `get(id: int)` and `get(slug: string)` was being rejected on name alone. The check is a copy of
+  Component Operation's with the peer type swapped, so a fix to one belongs in both.
 
 ## Cross-Module Relationships
 - **Intent.Modelers.Services** — design-time package reference only, so Call Service Operation can target
