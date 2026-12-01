@@ -29,27 +29,26 @@ if ($IsWindows) {
 Write-Host "Files to sign: $($files.Count)"
 if ($files.Count -eq 0) { return }
 
-$baseDirectory = [IO.Path]::GetPathRoot($files[0].FullName)
-$fileList = Join-Path ([IO.Path]::GetTempPath()) "sign-files-$([guid]::NewGuid().ToString('N')).txt"
-try {
-    $files | ForEach-Object { [IO.Path]::GetRelativePath($baseDirectory, $_.FullName) -replace '\\', '/' } | Set-Content -Path $fileList
+# Files go on the command line relative to their common folder, keeping it well under Windows' length limit.
+$baseDirectory = $files[0].DirectoryName
+while (@($files | Where-Object { -not $_.FullName.StartsWith($baseDirectory + [IO.Path]::DirectorySeparatorChar) }).Count) {
+    $baseDirectory = Split-Path $baseDirectory -Parent
+}
+$relativePaths = @($files | ForEach-Object { [IO.Path]::GetRelativePath($baseDirectory, $_.FullName) })
 
-    $stopwatch = [Diagnostics.Stopwatch]::StartNew()
-    & sign code azure-key-vault `
-        --file-list $fileList `
-        --base-directory $baseDirectory `
-        --max-concurrency $MaxConcurrency `
-        --description 'Intent Architect' `
-        --description-url $env:AZURE_SIGN_TOOL_DESCRIPTION_URL `
-        --timestamp-url $TimestampUrl `
-        --azure-key-vault-url $env:AZURE_SIGN_TOOL_AZURE_KEY_VAULT_URL `
-        --azure-key-vault-certificate $env:AZURE_SIGN_TOOL_AZURE_KEY_VAULT_CERTIFICATE `
-        --azure-key-vault-client-id $env:AZURE_SIGN_TOOL_AZURE_KEY_VAULT_CLIENT_ID `
-        --azure-key-vault-tenant-id $env:AZURE_SIGN_TOOL_AZURE_KEY_VAULT_TENANT_ID `
-        --azure-key-vault-client-secret $env:AZURE_SIGN_TOOL_AZURE_KEY_VAULT_CLIENT_SECRET
-    if ($LASTEXITCODE -ne 0) { throw "sign exited with code $LASTEXITCODE" }
-    Write-Host "Signed $($files.Count) files in $($stopwatch.Elapsed)"
-}
-finally {
-    Remove-Item $fileList -ErrorAction SilentlyContinue
-}
+# Sign CLI's DefaultAzureCredential reads the service principal from these.
+$env:AZURE_CLIENT_ID = $env:AZURE_SIGN_TOOL_AZURE_KEY_VAULT_CLIENT_ID
+$env:AZURE_TENANT_ID = $env:AZURE_SIGN_TOOL_AZURE_KEY_VAULT_TENANT_ID
+$env:AZURE_CLIENT_SECRET = $env:AZURE_SIGN_TOOL_AZURE_KEY_VAULT_CLIENT_SECRET
+
+$stopwatch = [Diagnostics.Stopwatch]::StartNew()
+& sign code azure-key-vault @relativePaths `
+    --base-directory $baseDirectory `
+    --max-concurrency $MaxConcurrency `
+    --description 'Intent Architect' `
+    --description-url $env:AZURE_SIGN_TOOL_DESCRIPTION_URL `
+    --timestamp-url $TimestampUrl `
+    --azure-key-vault-url $env:AZURE_SIGN_TOOL_AZURE_KEY_VAULT_URL `
+    --azure-key-vault-certificate $env:AZURE_SIGN_TOOL_AZURE_KEY_VAULT_CERTIFICATE
+if ($LASTEXITCODE -ne 0) { throw "sign exited with code $LASTEXITCODE" }
+Write-Host "Signed $($files.Count) files in $($stopwatch.Elapsed)"
