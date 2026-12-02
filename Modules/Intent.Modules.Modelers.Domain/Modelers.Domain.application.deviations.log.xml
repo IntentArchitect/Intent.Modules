@@ -147,9 +147,8 @@
       <count>3</count>
       <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>JP Seini</updatedByDisplayName>
-      <updatedAt>2025-03-14T12:46:15.535578Z</updatedAt>
-      <deviationsHash>5AEB22B40755AE1B1F458BE13F443F65EB4BE2F6440048EA4B65E8E31B54053F</deviationsHash>
-      <fileHash>A5ADE08391FA84335142E439012BF49135709A6347EA7A1FE878FF1478D8095C</fileHash>
+      <updatedAt>2026-12-02T04:35:53.2676946Z</updatedAt>
+      <deviationsHash>CB2284E83FB2A39349A16EE9F47E5FC87311A385BE55EC7FFAB8741035DE9B31</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.Templates.Migrations.OnInstallMigration#757ed2d2-d804-474a-a72d-2b21fbda6842</correlationId>
@@ -157,9 +156,8 @@
       <count>2</count>
       <updatedByAccountName>jp.seini@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>JP Seini</updatedByDisplayName>
-      <updatedAt>2025-03-13T12:45:38.8802002Z</updatedAt>
-      <deviationsHash>60B15F4438A329EF376A24573421236B612DF7AA4C8D71059A913DF6C1A1F6DD</deviationsHash>
-      <fileHash>FA3659EADC4FA0F181C6D74F3D70A3DDE7CA848470F88931A85C518E6947FE22</fileHash>
+      <updatedAt>2026-12-02T04:35:53.2675899Z</updatedAt>
+      <deviationsHash>AD2559B54F6EDAF6B54CABC8EEA839F2977DE91D831A551DCFF3B654A55F9B31</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions#6572b98d-5e13-4d4b-9ffc-820057da974e</correlationId>

@@ -27,8 +27,8 @@
   <file path="ApiMetadataProviderExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiMetadataProviderExtensions" />
   <file path="Intent.Modelers.Domain.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
   <file path="Intent.Modules.Modelers.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Migrations/Migration_03_12_02_Pre_01.cs" deviationsHash="5AEB22B40755AE1B1F458BE13F443F65EB4BE2F6440048EA4B65E8E31B54053F" templateId="Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration" />
-  <file path="Migrations/OnInstallMigration.cs" deviationsHash="60B15F4438A329EF376A24573421236B612DF7AA4C8D71059A913DF6C1A1F6DD" templateId="Intent.ModuleBuilder.Templates.Migrations.OnInstallMigration" />
+  <file path="Migrations/Migration_03_12_02_Pre_01.cs" deviationsHash="CB2284E83FB2A39349A16EE9F47E5FC87311A385BE55EC7FFAB8741035DE9B31" templateId="Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration" />
+  <file path="Migrations/OnInstallMigration.cs" deviationsHash="AD2559B54F6EDAF6B54CABC8EEA839F2977DE91D831A551DCFF3B654A55F9B31" templateId="Intent.ModuleBuilder.Templates.Migrations.OnInstallMigration" />
   <file path="Settings/ModuleSettingsExtensions.cs" deviationsHash="39B9D6CBFE243BFAF4DDBD78A9223AE6D2A1A8A82BC2114209CAD3A692EF1E53" templateId="Intent.ModuleBuilder.Templates.Settings.ModuleSettingsExtensions" />
   <file path="modelers/Domain Types.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" />
   <file path="modelers/Domain.designer.config" templateId="Intent.ModuleBuilder.DesignerConfig" />
