@@ -1,0 +1,186 @@
+# Honour modelled parameter casing in the Domain designer, and make the C# templates safe for it
+
+## Worked example
+
+A user adds a parameter `OrderId` to a Domain `Class` operation.
+
+| Action | Today | After, default (Camel Case) | After, `Parameter Naming Convention` = Manual |
+| --- | --- | --- | --- |
+| Add parameter `OrderId` | `orderId` | `orderId` | `OrderId` |
+| Rename it to `OrderId` | `OrderId` (sticks) | `orderId` | `OrderId` |
+| Generate a mapped entity constructor with parameter `Name` mapped to property `Name` | n/a (only reachable by renaming) | `Name = name;` | `Name = name;` (today this would emit `Name = Name;`) |
+
+The first two rows are the designer fix. The third row is why the .NET modules are in scope: once users can keep PascalCase parameter names, the C# templates must stop writing the raw model name into method bodies.
+
+## Context
+
+Joel reported that the Domain designer forces operation parameters into camelCase. `Intent.Modelers.Services` 4.0.17 fixed the same thing in Services by adding `Parameter Naming Convention` and a shared `applyNamingConvention` script.
+
+The Domain fault is narrower. The `Attribute`, `Class` and `Operation` naming handlers already read Domain Settings. Only `Parameter` is wrong: its On Created handler camel-cases unconditionally, and it has no On Name Changed handler. So adding `OrderId` gives `orderId`, but renaming it back to `OrderId` sticks.
+
+Research found that the Domain fix is the only change needed in the Intent.Modules repo. The Domain extension modules (Domain.Services, Repositories, ValueObjects, Events, StoredProcedures) declare no `Parameter` handlers, so they inherit the new behaviour. In Intent.Modules.NET, nothing reads the Domain naming settings, but four templates emit the raw parameter name. Under the default nothing changes. Under Pascal Case or Manual they produce wrong or uncompilable C#. **Those bugs exist today**, because a renamed PascalCase parameter already sticks. The new setting just makes them easy to hit.
+
+<Callout id="assumed-answers" tone="decision" title="Scope decisions assumed (questions went unanswered)">
+
+The clarifying questions were not answered, so this plan uses the recommended option for each. Change any of these and the plan changes with it.
+
+1. **.NET fixes ship in the same piece of work** as the Domain setting, so Pascal Case and Manual are safe on day one.
+2. **Fields are looked up by title**, as Services does. About 15 scripts across modules already read `Attribute Naming Convention` by title, so the titles are already a de-facto contract. This reverses my earlier review advice to use ids.
+3. **The migration guard fix goes in its own commit**, and is kept only if a fresh C# install produces the same Entity and Operation values with and without it.
+
+</Callout>
+
+## Approach
+
+```mermaid
+flowchart LR
+  subgraph Domain["Intent.Modelers.Domain"]
+    P["Parameter handlers"]
+    O["Class / Attribute / Operation handlers"]
+    S["Naming Convention Scripts"]
+    DS["Domain Settings"]
+  end
+  subgraph NET["Intent.Modules.NET templates"]
+    E["Entities: entity, interface, state"]
+    R["Repositories.Api, EF Repos, Dapper"]
+  end
+  P --> S
+  O --> S
+  S --> DS
+  P -. "names may now be PascalCase" .-> E
+  P -. "names may now be PascalCase" .-> R
+  classDef new fill:#d1fadf,color:#05603a,stroke:#12b76a
+  classDef changed fill:#fef0c7,color:#93370d,stroke:#f79009
+  class S new
+  class P,O,DS,E,R changed
+```
+
+**Part A (Intent.Modules repo, this worktree):** model the setting and the shared script in the Module Builder designer of the `Modelers.Domain` module application, then regenerate. Hand-written C# is limited to the two migrations.
+
+**Part B (Intent.Modules.NET repo, `workitem/domain-casing` worktree):** template code only, no designer changes. Each fix makes the emitted parameter name in the body match the declared parameter name. `ToParameterName()` is the existing helper the class methods already use (the `method.AddParameter(type, parameter, …)` model overload), so the fixes reuse it rather than adding anything new.
+
+## Part A: Intent.Modelers.Domain
+
+<ModelChanges id="domain-model-changes" caption="Module Builder designer, Modelers.Domain application" changes={[
+  { element: "Domain Settings", designer: "Module Builder", change: "modified", note: "New Select field, placed after Operation Naming Convention",
+    fields: [{ label: "Parameter Naming Convention", after: "Manual / Pascal Case / Camel Case, default **Camel Case**, hint: Convention applied when creating and renaming operation parameters." }] },
+  { element: "Naming Convention Scripts", designer: "Module Builder", change: "added", note: "Script element under the Domain Types designer settings, holding `applyNamingConvention` ported from Services with the Domain Settings group id",
+    fields: [{ label: "Script", after: "`applyNamingConvention(element, fieldTitle)`" }] },
+  { element: "Parameter (under Class → Operation)", designer: "Module Builder", change: "modified",
+    fields: [{ label: "On Created", before: "`toCamelCase` unconditionally", after: "`applyNamingConvention(element, \"Parameter Naming Convention\")` + script dependency" },
+             { label: "On Name Changed", before: "—", after: "same call + script dependency" }] },
+  { element: "Class, Attribute, Operation handlers", designer: "Module Builder", change: "modified", note: "Behaviour unchanged. `Operation` On Changed (static-constructor stereotype) is left alone.",
+    fields: [{ label: "Class On Name Changed", before: "inline lookup by field id", after: "`applyNamingConvention(element, \"Entity Naming Convention\")`" },
+             { label: "Attribute On Created / On Name Changed", before: "inline lookup by field id", after: "`applyNamingConvention(element, \"Attribute Naming Convention\")`" },
+             { label: "Operation On Name Changed", before: "inline lookup by field id", after: "`applyNamingConvention(element, \"Operation Naming Convention\")`" }] },
+]} />
+
+<Diff
+  id="parameter-on-created"
+  filename="Parameter → On Created (Domain Types designer settings)"
+  before={`element.setName(toCamelCase(element.getName()));`}
+  after={`applyNamingConvention(element, "Parameter Naming Convention");`}
+/>
+
+<Callout id="all-domain-parameters" tone="warning" title="The handler covers every Domain Parameter">
+
+`Parameter` settings are resolved by type across the designer, so the handler also applies to `Class Constructor`, Repository operation and Domain Service operation parameters. That matches today, where all of them are camel-cased on creation. Part B covers the repository templates for that reason. `Class Constructor` coverage is still an assumption until it is checked in the running designer.
+
+</Callout>
+
+<Callout id="rename-behaviour-change" tone="warning" title="Default Camel Case still changes rename behaviour">
+
+Upgrading changes nothing for newly created parameters. However, renaming a parameter to `OrderId` used to stick and will now become `orderId`. Existing models are not rewritten: only parameters that are renamed are affected. The release note must say so.
+
+</Callout>
+
+<Callout id="unseeded-field" tone="risk" title="An unseeded field behaves as Manual">
+
+`applyNamingConvention` does nothing when the field has no value. If an upgraded app never has `Parameter Naming Convention` written into its settings, it silently gets Manual instead of the default. `Attribute Naming Convention` reaches apps without any migration seeding it, which suggests Intent fills in missing fields from the module default. This must be confirmed on a pre-existing app (see Verification). If it fails, seed the field in a new version migration rather than adding a fallback inside the script.
+
+</Callout>
+
+**Migration guards (hand-written, own commit, conditional).**
+
+- `Migrations/OnInstallMigration.cs` lines 42 and 63 compare `s.Title` against an id, and line 63 uses the Entity id for the Operation lookup. Change both to `s.Id` with the correct id.
+- `Migrations/Migration_03_12_02_Pre_01.cs` lines 42 and 63: `s.Title` becomes `s.Id`.
+- **Gate:** do a fresh install of Domain into a C# test app with the current build and with the fix, and compare `Entity Naming Convention` and `Operation Naming Convention`. If they differ, the always-append is what delivers `pascal-case` today. In that case revert this commit and raise the bug separately.
+
+## Part B: Intent.Modules.NET templates
+
+| Module | Site | Today | Fix |
+| --- | --- | --- | --- |
+| Intent.Entities | `DomainEntityTemplatePartial.cs` mapped constructor (`:142`, `:159-161`) and mapped operation (`:437`), through `GetMappingImplementation` (`:492-515`) | Declared `parameter.Name.ToCamelCase()`, but the mapping falls back to the raw `Element.Name` in the body | Declare with `ToParameterName()`. In `GetMappingImplementation`, add a `SetFromReplacement` for each parameter element pointing at its declared C# name, so mapped paths resolve to the declared parameter. |
+| Intent.Entities | `DomainEntityInterfaceTemplatePartial.cs:136` | raw `parameter.Name` | `parameter.Name.ToParameterName()`, matching the class |
+| Intent.Entities | `DomainEntityStateTemplateBase.cs:194,198` (explicit interface forwarding) | raw in the declaration and the forwarded call | `ToParameterName()` on both |
+| Intent.Entities.Repositories.Api | `CustomRepositoryHelper.cs:47,112` | raw declaration | `ToParameterName()` |
+| Intent.EntityFrameworkCore.Repositories | `EntityFrameworkRepositoryHelpers.cs:302` | body uses `ToCamelCase()` | `ToParameterName()`, matching the declaration |
+| Intent.Dapper | `RepositoryOperationHelper.cs:47,116` and `StoredProcedures/StoredProcedureInvocationHelper.cs:91` | raw declaration, `ToCamelCase()` body | `ToParameterName()` on both |
+
+<Callout id="prove-mapping-fix" tone="decision" title="Prove the mapped-body fix before templating it">
+
+The per-parameter `SetFromReplacement` approach is reasoned from the mapping code, not proven. The table rows are simple renames. The mapping row is a new pattern, so it gets a reference first. Add a probe to a Tests app: a Domain `Class` with a mapped constructor whose parameter is `Name` (mapped to property `Name`), and a mapped operation with a PascalCase parameter. Regenerate on the current modules and capture the broken output (`Name = Name;` or CS0103). Hand-write the correct expected output. Only then change the template, and regenerate until the output matches. If `SetFromReplacement` cannot target parameter elements, stop and report. The root cause then sits in `Intent.Modules.Common.CSharp` (constructor parameters are registered only when they have a default value, and `TryGetReferenceForModel` only searches upward), which is a separate change in another repo.
+
+</Callout>
+
+<Callout id="tojparametername-camel-equivalence" tone="warning" title="No change for today's camelCase names">
+
+Every Part B fix normalises with `ToParameterName()`, which leaves an already camel-cased name unchanged and only adds `@` to C# keywords. Existing apps, whose parameters are all camelCase today, should therefore regenerate with no diff. Confirm that in the Tests solution rather than assuming it.
+
+</Callout>
+
+No .NET module reads the new setting, so no `.imodspec` dependency on `Intent.Modelers.Domain` needs raising. Part B is correct whether or not Part A ships, so either can be merged first.
+
+## Steps
+
+1. **Version gate.** Run `module-version-increment`'s in-flight check for every module in scope:
+   - `Intent.Modelers.Domain` (3.14.0-pre.0 here). The uncommitted `dc-properties` worktree moves it to 3.14.0-pre.1. Whichever change lands second joins the in-flight version and does not bump again.
+   - `Intent.Entities` (5.3.6)
+   - `Intent.Entities.Repositories.Api`
+   - `Intent.EntityFrameworkCore.Repositories` (4.8.8-pre.0)
+   - `Intent.Dapper` (1.1.0)
+2. **Read `CONTEXT.md`** for each of those modules and surface any conflict. Entities' Domain.Guardrails neighbour already relies on raw names deliberately; leave it alone.
+3. **Part A model changes** in the Module Builder designer of `Modelers.Domain`, per the model changes above. Run the Software Factory, then inspect the diff:
+   - `Domain Types.designer.settings`: five handlers call `applyNamingConvention` with the script dependency, and `Parameter` has both triggers.
+   - `ModuleSettingsExtensions.cs`: gains `ParameterNamingConvention()`.
+4. **Part A migrations** in their own commit, then run the fresh-install gate from Part A.
+5. **Part B probe.** Add the PascalCase constructor, operation and stored-procedure repository parameters to a Tests app. Capture the broken output and write the expected output.
+6. **Part B template fixes**, one module at a time, rebuilding each with `dotnet build --no-incremental` and reinstalling it in the Tests app.
+7. **Close out each module.** Dependency audit, release notes, `CONTEXT.md`:
+   - Domain: a "Naming conventions" section recording the title-lookup contract and the Camel Case default.
+   - Entities: that the mapped bodies resolve parameters to their declared names.
+
+## Critical files
+
+| Repo | File | Role |
+| --- | --- | --- |
+| Intent.Modules | `Modules/Intent.Modules.Modelers.Domain/modelers/Domain Types.designer.settings` | Generated: handlers and script element |
+| Intent.Modules | `Modules/Intent.Modules.Modelers.Domain/Settings/ModuleSettingsExtensions.cs` | Generated: new accessor |
+| Intent.Modules | `Modules/Intent.Modules.Modelers.Domain/Migrations/OnInstallMigration.cs`, `Migration_03_12_02_Pre_01.cs` | Hand-written guard fix (conditional) |
+| Intent.Modules | `Modules/Intent.Modules.Modelers.Services/modelers/Services Types.designer.settings` (lines 1425-1436, 1649-1669) | Reference: handler, dependency and script shape to copy |
+| Intent.Modules.NET | `Modules/Intent.Modules.Entities/Templates/DomainEntity/DomainEntityTemplatePartial.cs` | Mapped body fix |
+| Intent.Modules.NET | `Modules/Intent.Modules.Entities/Templates/DomainEntityInterface/DomainEntityInterfaceTemplatePartial.cs`, `Templates/DomainEntityStateTemplateBase.cs` | Interface name alignment |
+| Intent.Modules.NET | `Modules/Intent.Modules.Entities.Repositories.Api/CustomRepositoryHelper.cs`, `Modules/Intent.Modules.EntityFrameworkCore.Repositories/Templates/EntityFrameworkRepositoryHelpers.cs`, `Modules/Intent.Modules.Dapper/Templates/RepositoryOperationHelper.cs` | Repository declaration and body alignment |
+
+## Deliberately out of scope
+
+- **`Intent.Common.Types`.** It has the same `toCamelCase` Parameter handler, but in `Common Types Extensions`, which installs only into the Module Builder designer, so it doesn't reach Domain designer users. A follow-up can read the new Domain field by title, as its Attribute handler already does.
+- **`Intent.Modelers.Domain.Events`** inline handlers: refactoring them is cosmetic only.
+- **The `Intent.Modules.Common.CSharp` mapping lookup** for constructor parameters. It is the root cause behind the Entities workaround, but it lives in another repo, and Part B does not depend on it unless the probe shows it must.
+
+## Verification
+
+<Checklist id="verify" items={[
+  "Domain module builds with dotnet build --no-incremental; reinstalled in a test app and the designer reopened (pickup confirmed, not assumed)",
+  "Pre-existing app, settings untouched: Parameter Naming Convention shows Camel Case and adding OrderId yields orderId",
+  "Camel Case: renaming a parameter to OrderId yields orderId",
+  "Manual: OrderId and order_id are preserved on create and on rename",
+  "Pascal Case: orderId becomes OrderId",
+  "Class Constructor, Repository operation and Domain Service operation parameters behave like Class operation parameters",
+  "Entity, Attribute and Operation naming behave exactly as before",
+  "Migration gate: fresh C# install gives identical Entity/Operation values with and without the guard fix (else commit reverted)",
+  "Probe app: mapped constructor with parameter Name emits Name = name; mapped operation, interface and explicit-interface forwarding use the declared names",
+  "Probe app: EF and Dapper stored-procedure repository operations with PascalCase parameters compile",
+  "Tests solution regenerates with no diff outside the probe, and builds",
+  "Module Builder model has no validation errors; release notes and CONTEXT.md updated for every changed module"
+]} />
