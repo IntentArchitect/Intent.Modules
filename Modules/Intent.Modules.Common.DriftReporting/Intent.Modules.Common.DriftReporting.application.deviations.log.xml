@@ -10,5 +10,14 @@
       <updatedAt>2026-12-03T09:42:08.9874166Z</updatedAt>
       <deviationsHash>49DA7CD999B9D428317B05A1FB30FD71F6A595203BF11D0B3DBC3E00323C6141</deviationsHash>
     </file>
+    <file>
+      <correlationId>Intent.ModuleBuilder.ProjectItemTemplate.Partial#afd47995-b5e0-4b99-967d-07c731e5a164</correlationId>
+      <path>Templates/DriftReportRule/DriftReportRuleTemplatePartial.cs</path>
+      <count>1</count>
+      <updatedByAccountName>joel.turner@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>Joel Turner</updatedByDisplayName>
+      <updatedAt>2026-12-03T10:28:02.0869244Z</updatedAt>
+      <deviationsHash>489D6FF729FA5BCC25934B7F50F27AD25B5368874CDA9AAC08B8490F20FFEAD3</deviationsHash>
+    </file>
   </files>
 </deviationsLog>
