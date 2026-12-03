@@ -37,16 +37,16 @@ namespace Intent.Modules.Common.DriftReporting.Tests
         }
 
         [Fact]
-        public void A_run_with_only_drift_warnings_logs_one_warning()
+        public void A_run_with_only_drift_warnings_logs_nothing()
         {
             var collector = new DriftCollector();
             collector.Area("Domain", new[] { DriftCategory.Code }).Log(new DriftFinding(DriftCategory.Code, DriftSeverity.Warning, "`Order.Legacy` matches nothing", DriftAnchor.Text("x")));
             var tracing = new RecordingTracing();
 
             DriftChecks.LogSummary(collector, tracing, "D:/Repos/Acme", Report);
+            DriftChecks.LogSummary(collector, tracing, "D:/Repos/Acme", reportPath: null);
 
-            tracing.Lines.ShouldBe(new[] { $"Warning: Drift found: 0 errors, 1 warning. Report: {Report}\n- Drift in Domain: 0 errors, 1 warning" });
-            tracing.Failures.ShouldBeEmpty();
+            tracing.Lines.ShouldBeEmpty();
         }
 
         [Fact]

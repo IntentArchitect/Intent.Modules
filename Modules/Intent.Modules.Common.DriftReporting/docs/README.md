@@ -8,10 +8,8 @@ A module adds a check by subclassing `DriftReporterBase`, a factory extension, a
 
 ## After a Software Factory run
 
-- **Drift errors:** the run logs one error with each Area's error and warning counts and the report's path, e.g. `Drift in Domain: 2 errors, 1 warning`.
-- **Only warnings:** the run logs one warning in the same form.
-- **Any findings:** the run stages the report at `.intent/drift/<application>/DriftReport.mdx`, in the folder holding the solution's `.isln`, which git ignores. The report is listed as a new file in the run's changes.
-- **No findings:** the run leaves no report. Every run outside CI/CD starts by deleting the last report, including one an earlier version of this module left at `.cache/drift/<application>/DriftReport.mdx`.
+- **Drift errors:** the run logs one error with each Area's error and warning counts and the report's path, e.g. `Drift in Domain: 2 errors, 1 warning`, and stages the report at `.intent/drift/<application>/DriftReport.mdx`, in the folder holding the solution's `.isln`, which git ignores. The report lists every finding, warnings included, and is listed as a new file in the run's changes.
+- **Only warnings, or no findings:** the run logs nothing and leaves no report. Warnings are context for errors, not something to act on alone. Every run outside CI/CD starts by deleting the last report, including one an earlier version of this module left at `.cache/drift/<application>/DriftReport.mdx`.
 - **CI/CD runs** (`--param ensure-no-outstanding-changes=true`): the run writes no report. Its error lists every finding instead, and a drift error ends the run with an exception, so the pipeline fails.
 
 ## The report

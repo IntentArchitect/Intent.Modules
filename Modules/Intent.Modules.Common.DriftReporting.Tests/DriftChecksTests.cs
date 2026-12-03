@@ -96,13 +96,47 @@ namespace Intent.Modules.Common.DriftReporting.Tests
             var application = Fakes.Application(SolutionRoot, _root);
             var broken = new FakeReporter("Broken", 10, _ => throw new InvalidOperationException("no recipe"));
             var working = new FakeReporter("Working", 20, c =>
-                c.Area("Domain", DriftCategory.ModelCode).Log(new DriftFinding(DriftCategory.ModelCode, DriftSeverity.Warning, "stale", DriftAnchor.Text("x"))));
+                c.Area("Domain", DriftCategory.ModelCode).Log(new DriftFinding(DriftCategory.ModelCode, DriftSeverity.Error, "drift", DriftAnchor.Text("x"))));
 
             Run(application, new DriftChecks(), broken, working);
 
             working.Calls.ShouldBe(1);
             _tracing.Lines[0].ShouldBe($"FriendlyException: The drift reporter {typeof(FakeReporter).FullName} failed, so its checks are missing from this run: InvalidOperationException: no recipe");
-            _tracing.Lines.ShouldContain("Warning: Drift found: 0 errors, 1 warning. Report: intent/.intent/drift/Acme/DriftReport.mdx\n- Drift in Domain: 0 errors, 1 warning");
+            _tracing.Lines.ShouldContain("FriendlyException: Drift found: 1 error, 0 warnings. Report: intent/.intent/drift/Acme/DriftReport.mdx\n- Drift in Domain: 1 error, 0 warnings");
+        }
+
+        [Fact]
+        public void A_run_with_drift_errors_reports_its_warnings_too()
+        {
+            var application = Fakes.Application(SolutionRoot, _root);
+            var reporter = new FakeReporter("Domain", 10, c =>
+            {
+                var area = c.Area("Domain", DriftCategory.ModelCode);
+                area.Log(new DriftFinding(DriftCategory.ModelCode, DriftSeverity.Error, "drift", DriftAnchor.Text("x")));
+                area.Log(new DriftFinding(DriftCategory.ModelCode, DriftSeverity.Warning, "stale", DriftAnchor.Text("y")));
+            });
+
+            Run(application, new DriftChecks(), reporter);
+
+            _tracing.Lines.ShouldBe(new[] { "FriendlyException: Drift found: 1 error, 1 warning. Report: intent/.intent/drift/Acme/DriftReport.mdx\n- Drift in Domain: 1 error, 1 warning" });
+            application.ChangeManager.Received(1).AddChange(Path.GetFullPath(ReportFile), Arg.Is<string>(x => x.Contains("stale")));
+        }
+
+        [Fact]
+        public void A_run_with_only_drift_warnings_logs_nothing_stages_nothing_and_deletes_the_last_report()
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(ReportFile)!);
+            File.WriteAllText(ReportFile, "# Drift report: Acme\n");
+            var application = Fakes.Application(SolutionRoot, _root);
+            var reporter = new FakeReporter("Domain", 10, c =>
+                c.Area("Domain", DriftCategory.ModelCode).Log(new DriftFinding(DriftCategory.ModelCode, DriftSeverity.Warning, "stale", DriftAnchor.Text("x"))));
+
+            Run(application, new DriftChecks(), reporter);
+
+            reporter.Calls.ShouldBe(1);
+            File.Exists(ReportFile).ShouldBeFalse();
+            application.ChangeManager.DidNotReceiveWithAnyArgs().AddChange(default, default);
+            _tracing.Lines.ShouldBeEmpty();
         }
 
         [Fact]
@@ -175,6 +209,23 @@ namespace Intent.Modules.Common.DriftReporting.Tests
             collector.Area("Domain", new[] { DriftCategory.Code }).Log(new DriftFinding(DriftCategory.Code, DriftSeverity.Warning, "stale", DriftAnchor.Text("x")));
 
             Should.NotThrow(() => DriftChecks.FailOnCi(collector, onCi: true));
+        }
+
+        [Fact]
+        public void In_a_CI_run_warnings_alone_log_nothing()
+        {
+            var application = Fakes.Application(SolutionRoot, _root);
+            var checks = new DriftChecks();
+            var reporter = new FakeReporter("Domain", 10, c =>
+                c.Area("Domain", DriftCategory.ModelCode).Log(new DriftFinding(DriftCategory.ModelCode, DriftSeverity.Warning, "stale", DriftAnchor.Text("x"))));
+
+            checks.Start(application, onCi: true);
+            Step(reporter, application, ExecutionLifeCycleSteps.BeforeTemplateRegistrations);
+            Should.NotThrow(() => checks.Finish(application, onCi: true));
+
+            reporter.Calls.ShouldBe(1);
+            _tracing.Lines.ShouldBeEmpty();
+            application.ChangeManager.DidNotReceiveWithAnyArgs().AddChange(default, default);
         }
 
         [Fact]

@@ -25,7 +25,8 @@ namespace Intent.Modules.Common.DriftReporting.FactoryExtensions
     /// The run's drift checks. At the start of the run it subscribes to the reporters' registrations (the run's event
     /// dispatcher only reaches handlers already subscribed, and every extension's start comes before any extension's
     /// registration step). After template execution, when every template's output is built but nothing is staged, it runs
-    /// each registered reporter in order, logs their findings, and stages one drift report when there are any.
+    /// each registered reporter in order and, when they find drift errors, logs them and stages one drift report. Warnings
+    /// are only context for errors: a run with warnings alone logs nothing and writes no report.
     /// </summary>
     [IntentManaged(Mode.Merge)]
     public class DriftChecks : FactoryExtensionBase
@@ -56,9 +57,9 @@ namespace Intent.Modules.Common.DriftReporting.FactoryExtensions
             _runs.AddOrUpdate(application.EventDispatcher, run);
             application.EventDispatcher.Subscribe<DriftReporterRegistered>(DriftReporterRegistered.EventId, e => run.Register(e.Reporter));
 
-            // The last run's report is deleted, so a run with drift stages its report as a new file (the Changes panel hides a
-            // change that matches the disk), and a clean run leaves none behind, along with one an earlier version left in
-            // .cache/drift. Not in a CI/CD run, which never writes one.
+            // The last run's report is deleted, so a run with drift errors stages its report as a new file (the Changes panel
+            // hides a change that matches the disk), and a run without leaves none behind, along with one an earlier version
+            // left in .cache/drift. Not in a CI/CD run, which never writes one.
             if (!onCi)
             {
                 DeleteLastReport(application);
@@ -66,8 +67,8 @@ namespace Intent.Modules.Common.DriftReporting.FactoryExtensions
         }
 
         /// <summary>
-        /// Runs the reporters and logs their findings. Outside CI/CD it stages the report when there are any; in a CI/CD run,
-        /// where a staged report would be an outstanding change, it writes none, and a drift error then ends the run.
+        /// Runs the reporters and, when they find drift errors, logs them. Outside CI/CD it then stages the report; in a CI/CD
+        /// run, where a staged report would be an outstanding change, it writes none, and the drift error ends the run.
         /// </summary>
         [IntentManaged(Mode.Ignore)]
         internal void Finish(IApplication application, bool onCi)
@@ -132,8 +133,9 @@ namespace Intent.Modules.Common.DriftReporting.FactoryExtensions
         }
 
         /// <summary>
-        /// Logs the findings and, when there are any and the run writes the report, stages it. Nothing here may end the run:
-        /// a failure is logged as one error instead.
+        /// When there are drift errors, logs them and, when the run writes the report, stages it, warnings included as their
+        /// context. Warnings alone are neither logged nor reported. Nothing here may end the run: a failure is logged as one
+        /// error instead.
         /// </summary>
         [IntentManaged(Mode.Ignore)]
         internal static void Publish(IApplication application, DriftCollector collector, ITracing log, bool writesReport)
@@ -142,7 +144,7 @@ namespace Intent.Modules.Common.DriftReporting.FactoryExtensions
             {
                 var reportPath = writesReport ? DriftReports.RelativePath(application) : null;
                 LogSummary(collector, log, application.OutputRootDirectory, reportPath);
-                if (writesReport && collector.Findings.Any())
+                if (writesReport && collector.Areas.Any(x => x.Errors > 0))
                 {
                     application.ChangeManager.AddChange(
                         DriftReports.FullPath(application),
@@ -156,19 +158,20 @@ namespace Intent.Modules.Common.DriftReporting.FactoryExtensions
         }
 
         /// <summary>
-        /// One error when the run has drift errors, else one warning when it has drift warnings: each Area's counts and the
-        /// report's path. A run that writes no report (CI/CD) lists the findings in it instead, as its log is all there is.
+        /// One error when the run has drift errors: each Area's error and warning counts and the report's path. A run that
+        /// writes no report (CI/CD) lists the findings in it instead, as its log is all there is. A run with warnings alone
+        /// logs nothing.
         /// </summary>
         [IntentManaged(Mode.Ignore)]
         internal static void LogSummary(DriftCollector collector, ITracing log, string outputRoot, string reportPath)
         {
             var areas = collector.Areas.Where(x => x.Findings.Count > 0).ToList();
-            if (areas.Count == 0)
+            var errors = areas.Sum(x => x.Errors);
+            if (errors == 0)
             {
                 return;
             }
 
-            var errors = areas.Sum(x => x.Errors);
             var message = new StringBuilder($"Drift found: {DriftReportRenderer.Count(errors, "error")}, {DriftReportRenderer.Count(areas.Sum(x => x.Warnings), "warning")}.");
             if (reportPath != null)
             {
@@ -193,15 +196,7 @@ namespace Intent.Modules.Common.DriftReporting.FactoryExtensions
                 }
             }
 
-            if (errors > 0)
-            {
-                log.Failure(new FriendlyException(message.ToString()));
-            }
-            else
-            {
-                // A warning is plain text: the Software Factory's output shows Markdown as literal characters.
-                log.Warning(message.ToString().Replace("`", string.Empty));
-            }
+            log.Failure(new FriendlyException(message.ToString()));
         }
 
         /// <summary>An anchor as the summary names it: an element by name, a file relative to the output root with its line.</summary>

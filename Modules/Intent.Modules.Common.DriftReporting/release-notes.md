@@ -1,5 +1,6 @@
 ### Version 1.0.2
 
+- Fixed: A run with drift warnings but no errors logged a warning and wrote a drift report, so it listed a report as a change every run. Warnings are now reported only alongside an error.
 - Improvement: The drift report is now written to the `.intent` folder beside the solution's `.isln`, at `.intent/drift/<application>/DriftReport.mdx`, instead of the `.cache` folder, and the drift report AI instruction names that path; a run deletes the report an earlier version left in `.cache/drift`.
 - Improvement: Requires Intent Architect 5.4.1 or later, which tells the module a CI/CD run apart directly.
 - Improvement: The drift report AI instruction says that a drift engine error which correcting the code or the model can't resolve is cleared by extending the engine with house rules, using the `create-house-rules` skill.

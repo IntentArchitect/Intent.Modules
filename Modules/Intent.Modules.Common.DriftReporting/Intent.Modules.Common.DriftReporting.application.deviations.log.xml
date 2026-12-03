@@ -7,17 +7,8 @@
       <count>15</count>
       <updatedByAccountName>joel.turner@intentarchitect.com</updatedByAccountName>
       <updatedByDisplayName>Joel Turner</updatedByDisplayName>
-      <updatedAt>2026-11-26T19:00:34.5435589Z</updatedAt>
-      <deviationsHash>45B73DEAF0908572204627AE8C4FDC3A359801560D4012FC491EC8C0B7BDC0CF</deviationsHash>
-    </file>
-    <file>
-      <correlationId>Intent.ModuleBuilder.ProjectItemTemplate.Partial#afd47995-b5e0-4b99-967d-07c731e5a164</correlationId>
-      <path>Templates/DriftReportRule/DriftReportRuleTemplatePartial.cs</path>
-      <count>1</count>
-      <updatedByAccountName>joel.turner@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>Joel Turner</updatedByDisplayName>
-      <updatedAt>2026-12-02T20:27:06.1382041Z</updatedAt>
-      <deviationsHash>426BFFAF0E50F39F5337466E3D34FEA730028C8C1BEF47D89EF951F4B4EDE81E</deviationsHash>
+      <updatedAt>2026-12-03T09:42:08.9874166Z</updatedAt>
+      <deviationsHash>49DA7CD999B9D428317B05A1FB30FD71F6A595203BF11D0B3DBC3E00323C6141</deviationsHash>
     </file>
   </files>
 </deviationsLog>
