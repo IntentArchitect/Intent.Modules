@@ -37,7 +37,10 @@ namespace Intent.Modules.Modelers.UI.Migrations
 
         public void Up()
         {
-            var designer = _persistenceLoader.LoadCurrentApplication().TryGetDesigner(ApiMetadataDesignerExtensions.UserInterfaceDesignerId);
+            // TryGetDesigner throws when the application has no User Interface designer (a Module Builder application
+            // that installs this module for its API only), which failed the update, so look it up instead.
+            var designer = _persistenceLoader.LoadCurrentApplication().GetDesigners()
+                .SingleOrDefault(x => x.Id == ApiMetadataDesignerExtensions.UserInterfaceDesignerId);
             if (designer == null)
             {
                 return;
