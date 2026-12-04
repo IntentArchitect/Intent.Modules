@@ -87,7 +87,9 @@ For example, when a `route` is specified as `api/product/{id}`, a property/param
 
 Placeholders are matched to properties/parameters by name, ignoring case, so `{CacheKey}` and `{cacheKey}` both bind `CacheKey`. Constraints, optional markers, default values and catch-all prefixes are recognised too: `{id:int}`, `{id?}`, `{id=5}`, `{*path}` and `{**path}`.
 
-A property/parameter whose `Parameter Settings` `Source` is `From Route` is appended to the `Route` (as `/{camelCaseName}`) when the route has no placeholder for it. Renaming one updates its placeholder, keeping any constraint, optional marker or catch-all prefix.
+A property/parameter whose `Parameter Settings` `Source` is `From Route` is appended to the `Route` (as `/{camelCaseName}`) when the route has no placeholder for it. For an `Operation`, a placeholder in its `Service`'s `Http Service Settings` `Route` counts too: with a `Service` route of `api/orders/{orderId}/comments`, an `orderId` parameter set to `From Route` leaves the `Operation`'s route as it is. Renaming one updates its placeholder, keeping any constraint, optional marker or catch-all prefix.
+
+A `Route` may include a query string, for example to describe an existing API whose URLs carry one. The endpoint's full route joins the `Service`'s `Http Service Settings` `Route` and the `Operation`'s `Route` path to path, then appends both query strings joined with `&`: `api/catalog?api-version={version}` and `items` give `api/catalog/items?api-version={version}`. A `{version}` in the query string is replaced with the version as modelled (e.g. `2.0`); in the path it becomes a segment such as `v2`. Not every framework accepts a query string in a route template (ASP.NET Core controllers do not), so check the module that generates the endpoint before modelling one.
 
 ![Http Route Parameters](images/http-route-parameter.png)
 
