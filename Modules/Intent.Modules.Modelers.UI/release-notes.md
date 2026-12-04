@@ -8,6 +8,7 @@
 - Improvement: Updated the designer's visuals: elements are drawn as colour-coded cards that list their members and show what they are made of (composed elements and the View Models they create) inside them, with consistent, colour-coded association lines. Stores, UI Services, Utilities, Behaviours and Proxies are shown only by their lines.
 - New Feature: An `Unsecured` stereotype, and `Secured` and `Unsecured` can now be applied to folders and the package as well as to elements, working as they do in the Services designer: an element's security is every `Secured` on it, its folders and its package, up to the first `Unsecured`. Framework modules read the result with `GetSecurity()`.
 - Improvement: A Component Operation's Parameters, Invocations, Call Service Operations, Navigations and Show Dialogs are now ordered manually in the tree, rather than grouped by type. Their order is the order of the statements generated for the operation, so a service call can be placed before the Navigation that follows it.
+- Improvement: Updating an application that has Intent.Angular.Components.Material installed now also updates that module to 2.0.0, its first version built on this designer.
 
 ### Version 1.1.6
 
