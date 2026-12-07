@@ -4,7 +4,7 @@
   <file path="FactoryExtensions/DriftChecks.cs" deviationsHash="49DA7CD999B9D428317B05A1FB30FD71F6A595203BF11D0B3DBC3E00323C6141" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
   <file path="Intent.Common.DriftReporting.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
   <file path="Intent.Modules.Common.DriftReporting.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Templates/DriftReportRule/DriftReportRuleTemplatePartial.cs" deviationsHash="489D6FF729FA5BCC25934B7F50F27AD25B5368874CDA9AAC08B8490F20FFEAD3" templateId="Intent.ModuleBuilder.ProjectItemTemplate.Partial" />
+  <file path="Templates/DriftReportRule/DriftReportRuleTemplatePartial.cs" deviationsHash="A19BCE3F3C8B05342FDD4EFBCFF67DAAC20C79A62C94B8962BB564F81933188C" templateId="Intent.ModuleBuilder.ProjectItemTemplate.Partial" />
   <file path="Templates/DriftReportRule/DriftReportRuleTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
   <file path="release-notes.md" templateId="Intent.ModuleBuilder.Templates.ReleaseNotes" />
 </managedFiles>

@@ -67,7 +67,7 @@ A row's **Subject** is what the finding is about (a model element or a file), **
 
 Never edit the report: every run rewrites it. Resolve each error, then run the Software Factory again until it reports no drift.
 
-When an error from the drift engine (Intent.Common.DriftEngine) can't be resolved by correcting the code or the model, extend the engine with house rules, using the `create-custom-drift-rules` skill.
+When an error from the drift engine (Intent.Common.DriftEngine) can't be resolved by correcting the code or the model, extend the engine with house rules, using the `create-custom-guardrails` skill.
 """.Replace("<<ReportPath>>", reportPath);
         }
     }
