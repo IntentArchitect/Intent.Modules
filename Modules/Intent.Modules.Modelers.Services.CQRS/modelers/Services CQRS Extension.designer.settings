@@ -83,11 +83,60 @@
       </implements>
       <icon type="UrlImagePath" source="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNTAgNTAiPgogIDxkZWZzPgogICAgPHN0eWxlPgogICAgICAuY29tbWFuZC1jbHMtMSB7CiAgICAgICAgZmlsbDogdXJsKCNjb21tYW5kLWxpbmVhci1ncmFkaWVudCk7CiAgICAgIH0KCiAgICAgIC5jb21tYW5kLWNscy0xLCAuY29tbWFuZC1jbHMtMiwgLmNvbW1hbmQtY2xzLTMsIC5jb21tYW5kLWNscy00IHsKICAgICAgICBzdHJva2Utd2lkdGg6IDBweDsKICAgICAgfQoKICAgICAgLmNvbW1hbmQtY2xzLTIgewogICAgICAgIGZpbGw6IHVybCgjY29tbWFuZC1saW5lYXItZ3JhZGllbnQtMik7CiAgICAgIH0KCiAgICAgIC5jb21tYW5kLWNscy0zIHsKICAgICAgICBmaWxsOiB1cmwoI2NvbW1hbmQtbGluZWFyLWdyYWRpZW50LTMpOwogICAgICB9CgogICAgICAuY29tbWFuZC1jbHMtNCB7CiAgICAgICAgZmlsbDogdXJsKCNjb21tYW5kLWxpbmVhci1ncmFkaWVudC00KTsKICAgICAgfQogICAgPC9zdHlsZT4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iY29tbWFuZC1saW5lYXItZ3JhZGllbnQiIHgxPSIxOC4wOSIgeTE9IjIuNzMiIHgyPSIxOC4wOSIgeTI9IjQ3LjY3IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzM3YmVkMyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwYjdiOGMiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImNvbW1hbmQtbGluZWFyLWdyYWRpZW50LTIiIHgxPSIxOC44MiIgeTE9IjIuNzMiIHgyPSIxOC44MiIgeTI9IjQ3LjY3IiB4bGluazpocmVmPSIjY29tbWFuZC1saW5lYXItZ3JhZGllbnQiLz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iY29tbWFuZC1saW5lYXItZ3JhZGllbnQtMyIgeDE9IjM5LjYzIiB5MT0iMi43MyIgeDI9IjM5LjYzIiB5Mj0iNDcuNjciIHhsaW5rOmhyZWY9IiNjb21tYW5kLWxpbmVhci1ncmFkaWVudCIvPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJjb21tYW5kLWxpbmVhci1ncmFkaWVudC00IiB4MT0iMjQuNzgiIHkxPSIyLjczIiB4Mj0iMjQuNzgiIHkyPSI0Ny42NyIgeGxpbms6aHJlZj0iI2NvbW1hbmQtbGluZWFyLWdyYWRpZW50Ii8+CiAgPC9kZWZzPgogIDxwYXRoIGNsYXNzPSJjb21tYW5kLWNscy0xIiBkPSJtOC4zOSwyOC4xYzAtLjE3LS4wMi0uMzQtLjAyLS41MSwwLTguOTgsNy4yNS0xNi4yOSwxNi4yMS0xNi40bC0yLjcxLDIuNywyLjQ4LDIuNDcsNC42NC00LjY0aDBsMi4zLTIuMy02Ljk0LTYuOTQtMi40OCwyLjQ3LDIuNzIsMi43MmMtMTAuNzUuMS0xOS40OCw4Ljc2LTE5LjcxLDE5LjQ4bDEuODMuNDksMS42OC40NVoiLz4KICA8cGF0aCBjbGFzcz0iY29tbWFuZC1jbHMtMiIgZD0ibTMzLjQyLDQxLjUzYy0yLjUxLDEuNTYtNS40NywyLjQ3LTguNjQsMi40Ny01Ljk4LDAtMTEuMjItMy4yMy0xNC4wOC04LjAzbDMuNjguOTguOTEtMy4zOC05LjQ4LTIuNTQtLjM1LDEuMzFoMGwtMi4xOSw4LjE2LDMuMzguOTEsMS0zLjc0YzMuNDYsNS44Niw5Ljg0LDkuODIsMTcuMTMsOS44MiwzLjQ3LDAsNi43NC0uOSw5LjU4LTIuNDZsLS40OS0xLjgzLS40NS0xLjY4WiIvPgogIDxwYXRoIGNsYXNzPSJjb21tYW5kLWNscy0zIiBkPSJtNDYuNzMsMzkuNzdsLS45MS0zLjM4LTMuNzIsMWMxLjY0LTIuODksMi41OC02LjIzLDIuNTgtOS43OSwwLTcuMi0zLjg0LTEzLjUyLTkuNTktMTcuMDJsLTEuMzQsMS4zNC0xLjIzLDEuMjNjNS4xNCwyLjc3LDguNjUsOC4yMSw4LjY1LDE0LjQ1LDAsMi45MS0uNzcsNS42NS0yLjEsOC4wMmwtLjk5LTMuNjktMy4zOC45MSwxLjY5LDYuMzNoMGwuODQsMy4xNSwxLjI5LS4zNGgwbDguMTktMi4xOVoiLz4KICA8cGF0aCBjbGFzcz0iY29tbWFuZC1jbHMtNCIgZD0ibTE3LjMzLDM1LjA0aDE0Ljl2LTE0LjloLTE0Ljl2MTQuOVptMy41LTExLjRoNy45djcuOWgtNy45di03LjlaIi8+Cjwvc3ZnPgo=" />
       <saveAsOwnFile>true</saveAsOwnFile>
+      <displayFunction>const result = [{ text: `${name}${genericTypes}` }];
+if (typeReference) {
+    result.push({ text: ": " });
+    if (typeReference.typeId == null || typeReference.getType()?.specialization == "Type-Definition") {
+        result.push({ text: typeReference.display, cssClass: "keyword" });
+    } else {
+        result.push({ text: typeReference.display, cssClass: "typeref", targetId: typeReference.typeId });
+    }
+}
+return result;</displayFunction>
+      <validateFunction>const el = lookup(id);
+// The base end: the element API names an end by its association type and tells ends apart with isTargetEnd().
+const isBaseEnd = x =&gt; x.specialization == "Generalization Target End" || (x.specialization == "Generalization" &amp;&amp; typeof x.isTargetEnd == "function" &amp;&amp; x.isTargetEnd());
+const kind = el.specialization;
+const bases = el.getAssociations("Generalization").filter(isBaseEnd);
+if (bases.length == 0) {
+    return "";
+}
+if (bases.length &gt; 1) {
+    return kind + " can inherit from only one " + kind + ".";
+}
+const tr = bases[0].typeReference;
+const base = tr.getType();
+if (base == null) {
+    return "";
+}
+if (base.specialization != kind) {
+    return "A " + kind + " can only inherit from another " + kind + ".";
+}
+// Only rules that hold for every stack live here. What a dispatcher can't generate yet (a base with no generic
+// types, generic types of the inheriting request's own, a chain) is that dispatcher's own Command / Query
+// extension's to report.
+const baseGenerics = (base.getGenericTypesDisplay() || "").replace(/[&lt;&gt;\s]/g, "").split(",").filter(x =&gt; x.length &gt; 0);
+const args = tr.toModel().genericTypeParameters || [];
+if (args.length != baseGenerics.length || args.some(x =&gt; !x.typeId)) {
+    return "Set a type for each of " + base.getName() + "'s generic types (" + baseGenerics.join(", ") + ") on the inheritance.";
+}
+const baseReturn = base.typeReference?.toModel();
+if (baseReturn?.typeId) {
+    const closedArg = args.find(x =&gt; x.genericTypeId == baseReturn.typeId);
+    const expectedTypeId = closedArg ? closedArg.typeId : baseReturn.typeId;
+    const actual = el.typeReference?.toModel();
+    if (actual?.typeId != expectedTypeId) {
+        const expected = lookup(expectedTypeId);
+        const expectedName = expected ? expected.getName() : "the type " + base.getName() + " returns for these type arguments";
+        return "Set the return type to " + expectedName + ", the type " + base.getName() + " returns" + (baseGenerics.length &gt; 0 ? " for this closed use." : ".");
+    }
+}
+return "";</validateFunction>
       <allowRename>true</allowRename>
       <nameMustBeUnique>true</nameMustBeUnique>
-      <allowAbstract>false</allowAbstract>
+      <allowAbstract>true</allowAbstract>
       <allowStatic>false</allowStatic>
-      <allowGenericTypes>false</allowGenericTypes>
+      <allowGenericTypes>true</allowGenericTypes>
       <allowMapping>true</allowMapping>
       <allowSorting>true</allowSorting>
       <sortChildren p4:nil="true" xmlns:p4="http://www.w3.org/2001/XMLSchema-instance" />
@@ -124,6 +173,16 @@
           <defaultName>NewDTOField</defaultName>
           <allowMultiple>true</allowMultiple>
         </createElement>
+        <createAssociation group="1" type="association">
+          <text>New Inheritance</text>
+          <shortcut>ctrl + shift + i</shortcut>
+          <icon type="UrlImagePath" source="data:image/png;base64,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" />
+          <bottomDivider>true</bottomDivider>
+          <specializationType>Generalization Target End</specializationType>
+          <specializationTypeId>e1b3d4e4-0ad0-4aec-97fb-780ab9e476db</specializationTypeId>
+          <defaultName>NewGeneralizationTargetEnd</defaultName>
+          <allowMultiple>false</allowMultiple>
+        </createAssociation>
       </contextMenuOptions>
       <mappingSettings>
         <mappingSetting id="735c87d0-06fc-4491-8b5f-5adc6f953c54">
@@ -303,11 +362,60 @@ if (namingConvention == "pascal-case") {
       </implements>
       <icon type="UrlImagePath" source="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNTAgNTAiPgogIDxkZWZzPgogICAgPHN0eWxlPgogICAgICAucXVlcnktY2xzLTEgewogICAgICAgIGZpbGw6IHVybCgjcXVlcnktbGluZWFyLWdyYWRpZW50KTsKICAgICAgfQoKICAgICAgLnF1ZXJ5LWNscy0xLCAucXVlcnktY2xzLTIsIC5xdWVyeS1jbHMtMyB7CiAgICAgICAgc3Ryb2tlLXdpZHRoOiAwcHg7CiAgICAgIH0KCiAgICAgIC5xdWVyeS1jbHMtMiB7CiAgICAgICAgZmlsbDogdXJsKCNxdWVyeS1saW5lYXItZ3JhZGllbnQtMik7CiAgICAgIH0KCiAgICAgIC5xdWVyeS1jbHMtMyB7CiAgICAgICAgZmlsbDogdXJsKCNxdWVyeS1saW5lYXItZ3JhZGllbnQtMyk7CiAgICAgIH0KICAgIDwvc3R5bGU+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InF1ZXJ5LWxpbmVhci1ncmFkaWVudCIgeDE9IjMyLjU3IiB5MT0iMi41MSIgeDI9IjMyLjU3IiB5Mj0iNDcuNTMiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNjRkMGE4Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzFlOGE2ZSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icXVlcnktbGluZWFyLWdyYWRpZW50LTIiIHgxPSIyMS43NSIgeTE9IjIuNSIgeDI9IjIxLjc1IiB5Mj0iNDcuNTIiIHhsaW5rOmhyZWY9IiNxdWVyeS1saW5lYXItZ3JhZGllbnQiLz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icXVlcnktbGluZWFyLWdyYWRpZW50LTMiIHgxPSIzMy4xMSIgeTE9IjIuNTEiIHgyPSIzMy4xMSIgeTI9IjQ3LjUzIiB4bGluazpocmVmPSIjcXVlcnktbGluZWFyLWdyYWRpZW50Ii8+CiAgPC9kZWZzPgogIDxwYXRoIGNsYXNzPSJxdWVyeS1jbHMtMSIgZD0ibTM0LjIsMjUuOTJjLTEuNzYsMS4wNC00LjE1LDEuODktNywyLjM4LS44OCwxLjEtMS4zNiwyLjQxLTEuNDYsMy43NCw0Ljg4LS41NCw5LjA0LTIuMDUsMTEuNzctNC4xN3YyLjY0YzAsMi41OS0zLjk3LDUuNC0xMC4xMyw2LjUxLjExLjEyLjIyLjI1LjMzLjM3LDEuMjEsMS4yMSwyLjgsMS45LDQuNSwxLjk5LDIuNy0uOTQsNC45Mi0yLjIzLDYuNDYtMy43Ny40Ny0uOTQuNzItMS45OC43Mi0zLjA1LDAtMS44My0uNzEtMy41NS0yLTQuODQtLjg5LS44OS0xLjk5LTEuNS0zLjE5LTEuOFoiLz4KICA8cGF0aCBjbGFzcz0icXVlcnktY2xzLTIiIGQ9Im0xNy44OSwyMy4zYy42Ny0xLjA3LDEuNDYtMi4wOCwyLjM5LTMuMDEuMTEtLjExLjIyLS4yMS4zMy0uMzEtOC42Ny0uMjktMTQuNjEtMy44LTE0LjYxLTYuOThzNi40Ny03LDE1Ljc2LTcsMTUuNzYsMy42OSwxNS43Niw3YzAsLjg3LS40NSwxLjc2LTEuMjcsMi42LDEuNjguMzYsMy4yOC45Nyw0Ljc3LDEuOHYtNC40MWMwLTUuODktOC40Ni0xMC41LTE5LjI2LTEwLjVTMi41LDcuMTEsMi41LDEzdjE3LjUxYzAsNS4wNCw2LjIsOS4xNSwxNC43NywxMC4yMy0uNjQtMS4yMS0xLjEzLTIuNDgtMS40Ni0zLjc4LTUuOTgtMS4xNS05LjgtMy45MS05LjgtNi40NXYtMi42NGMyLjI1LDEuNzUsNS40NywzLjA4LDkuMjYsMy44LjA2LTEuMTcuMjMtMi4zMi41My0zLjQ2LTUuOTctMS4xNS05Ljc5LTMuOTEtOS43OS02LjQ1di0yLjY0YzIuNzYsMi4xNCw2Ljk2LDMuNjYsMTEuOSw0LjE5WiIvPgogIDxwYXRoIGNsYXNzPSJxdWVyeS1jbHMtMyIgZD0ibTQzLjQ5LDQxLjAyYzEuODgtMi40MSwyLjktNS4zNiwyLjktOC40NywwLTMuNy0xLjQ0LTcuMTgtNC4wNS05Ljc5LTIuNjEtMi42MS02LjA5LTQuMDUtOS43OS00LjA1cy03LjE3LDEuNDQtOS43OSw0LjA1Yy01LjQsNS40LTUuNCwxNC4xOCwwLDE5LjU4LDIuNjEsMi42MSw2LjA5LDQuMDUsOS43OSw0LjA1LDMuMTEsMCw2LjA1LTEuMDMsOC40Ni0yLjlsNC4wMSw0LjAxLDIuNDctMi40OC00LjAxLTQuMDFabS0zLjYzLTEuMTVjLTEuOTUsMS45NS00LjU1LDMuMDMtNy4zMSwzLjAzcy01LjM2LTEuMDgtNy4zMS0zLjAzYy00LjAzLTQuMDMtNC4wMy0xMC42LDAtMTQuNjMsMS45Ni0xLjk1LDQuNTUtMy4wMyw3LjMxLTMuMDNzNS4zNiwxLjA4LDcuMzEsMy4wM2MxLjk1LDEuOTUsMy4wMyw0LjU1LDMuMDMsNy4zMXMtMS4wOCw1LjM2LTMuMDMsNy4zMVoiLz4KPC9zdmc+Cg==" />
       <saveAsOwnFile>true</saveAsOwnFile>
+      <displayFunction>const result = [{ text: `${name}${genericTypes}` }];
+if (typeReference) {
+    result.push({ text: ": " });
+    if (typeReference.typeId == null || typeReference.getType()?.specialization == "Type-Definition") {
+        result.push({ text: typeReference.display, cssClass: "keyword" });
+    } else {
+        result.push({ text: typeReference.display, cssClass: "typeref", targetId: typeReference.typeId });
+    }
+}
+return result;</displayFunction>
+      <validateFunction>const el = lookup(id);
+// The base end: the element API names an end by its association type and tells ends apart with isTargetEnd().
+const isBaseEnd = x =&gt; x.specialization == "Generalization Target End" || (x.specialization == "Generalization" &amp;&amp; typeof x.isTargetEnd == "function" &amp;&amp; x.isTargetEnd());
+const kind = el.specialization;
+const bases = el.getAssociations("Generalization").filter(isBaseEnd);
+if (bases.length == 0) {
+    return "";
+}
+if (bases.length &gt; 1) {
+    return kind + " can inherit from only one " + kind + ".";
+}
+const tr = bases[0].typeReference;
+const base = tr.getType();
+if (base == null) {
+    return "";
+}
+if (base.specialization != kind) {
+    return "A " + kind + " can only inherit from another " + kind + ".";
+}
+// Only rules that hold for every stack live here. What a dispatcher can't generate yet (a base with no generic
+// types, generic types of the inheriting request's own, a chain) is that dispatcher's own Command / Query
+// extension's to report.
+const baseGenerics = (base.getGenericTypesDisplay() || "").replace(/[&lt;&gt;\s]/g, "").split(",").filter(x =&gt; x.length &gt; 0);
+const args = tr.toModel().genericTypeParameters || [];
+if (args.length != baseGenerics.length || args.some(x =&gt; !x.typeId)) {
+    return "Set a type for each of " + base.getName() + "'s generic types (" + baseGenerics.join(", ") + ") on the inheritance.";
+}
+const baseReturn = base.typeReference?.toModel();
+if (baseReturn?.typeId) {
+    const closedArg = args.find(x =&gt; x.genericTypeId == baseReturn.typeId);
+    const expectedTypeId = closedArg ? closedArg.typeId : baseReturn.typeId;
+    const actual = el.typeReference?.toModel();
+    if (actual?.typeId != expectedTypeId) {
+        const expected = lookup(expectedTypeId);
+        const expectedName = expected ? expected.getName() : "the type " + base.getName() + " returns for these type arguments";
+        return "Set the return type to " + expectedName + ", the type " + base.getName() + " returns" + (baseGenerics.length &gt; 0 ? " for this closed use." : ".");
+    }
+}
+return "";</validateFunction>
       <allowRename>true</allowRename>
       <nameMustBeUnique>true</nameMustBeUnique>
-      <allowAbstract>false</allowAbstract>
+      <allowAbstract>true</allowAbstract>
       <allowStatic>false</allowStatic>
-      <allowGenericTypes>false</allowGenericTypes>
+      <allowGenericTypes>true</allowGenericTypes>
       <allowMapping>true</allowMapping>
       <allowSorting>true</allowSorting>
       <sortChildren p4:nil="true" xmlns:p4="http://www.w3.org/2001/XMLSchema-instance" />
@@ -345,6 +453,16 @@ if (namingConvention == "pascal-case") {
           <defaultName>NewDTOField</defaultName>
           <allowMultiple>true</allowMultiple>
         </createElement>
+        <createAssociation group="1" type="association">
+          <text>New Inheritance</text>
+          <shortcut>ctrl + shift + i</shortcut>
+          <icon type="UrlImagePath" source="data:image/png;base64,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" />
+          <bottomDivider>true</bottomDivider>
+          <specializationType>Generalization Target End</specializationType>
+          <specializationTypeId>e1b3d4e4-0ad0-4aec-97fb-780ab9e476db</specializationTypeId>
+          <defaultName>NewGeneralizationTargetEnd</defaultName>
+          <allowMultiple>false</allowMultiple>
+        </createAssociation>
       </contextMenuOptions>
       <mappingSettings>
         <mappingSetting id="50c4872d-f029-48ec-a818-58b426e8166a">
@@ -536,7 +654,7 @@ return [{ text: label, cssClass: "function" }];</text>
                 <position x="${x + 54}" y="${y + 41}" />
               </drawText>
               <drawText>
-                <text>return getName();</text>
+                <text>return getName() + element.getGenericTypesDisplay();</text>
                 <style>return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 700; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: ${theme.isDark ? "#e6edf3" : "#0f172a"};`;</style>
                 <size width="let n = 0;&#xA;try { n = element.getStereotypes().length; } catch (e) { }&#xA;const gutter = 28 + n * 18;&#xA;const want = Math.min(320, Math.ceil((element.getName() || &quot;&quot;).length * 7.4) + 10);&#xA;return `${Math.max(w - 54 - gutter, want + gutter, 24)}`;" height="17" />
                 <position x="${x + 54}" y="${y + 24}" />
@@ -606,7 +724,7 @@ return [{ text: label, cssClass: "function" }];</text>
                 <position x="${x + 54}" y="${y + 41}" />
               </drawText>
               <drawText>
-                <text>return getName();</text>
+                <text>return getName() + element.getGenericTypesDisplay();</text>
                 <style>return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 700; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: ${theme.isDark ? "#e6edf3" : "#0f172a"};`;</style>
                 <size width="let n = 0;&#xA;try { n = element.getStereotypes().length; } catch (e) { }&#xA;const gutter = 28 + n * 18;&#xA;const want = Math.min(320, Math.ceil((element.getName() || &quot;&quot;).length * 7.4) + 10);&#xA;return `${Math.max(w - 54 - gutter, want + gutter, 24)}`;" height="17" />
                 <position x="${x + 54}" y="${y + 24}" />
@@ -752,6 +870,59 @@ function setIfEmpty(stereotype, propertyName, defaultValue) {
   <associationSettings />
   <associationExtensions>
     <associationExtension type="Comment Association" typeId="eea9b48a-e5e9-48c2-b3ae-cd51d3f7b7bf">
+      <sourceEndExtension>
+        <typeOrder />
+        <typeReferenceExtension>
+          <isRequired>true</isRequired>
+          <targetTypes />
+          <allowIsNavigable>inherit</allowIsNavigable>
+          <allowIsNullable>inherit</allowIsNullable>
+          <allowIsCollection>inherit</allowIsCollection>
+        </typeReferenceExtension>
+      </sourceEndExtension>
+      <targetEndExtension>
+        <typeReferenceExtension>
+          <isRequired>true</isRequired>
+          <targetTypes>
+            <type type="Command" typeId="ccf14eb6-3a55-4d81-b5b9-d27311c70cb9" />
+            <type type="Query" typeId="e71b0662-e29d-4db2-868b-8a12464b25d0" />
+          </targetTypes>
+          <allowIsNavigable>inherit</allowIsNavigable>
+          <allowIsNullable>inherit</allowIsNullable>
+          <allowIsCollection>inherit</allowIsCollection>
+        </typeReferenceExtension>
+      </targetEndExtension>
+      <macros />
+    </associationExtension>
+    <associationExtension type="Generalization" typeId="5ba12bbf-122f-4c3e-af3c-4a88dc554597">
+      <sourceEndExtension>
+        <typeOrder />
+        <typeReferenceExtension>
+          <isRequired>true</isRequired>
+          <targetTypes>
+            <type type="Command" typeId="ccf14eb6-3a55-4d81-b5b9-d27311c70cb9" />
+            <type type="Query" typeId="e71b0662-e29d-4db2-868b-8a12464b25d0" />
+          </targetTypes>
+          <allowIsNavigable>inherit</allowIsNavigable>
+          <allowIsNullable>inherit</allowIsNullable>
+          <allowIsCollection>inherit</allowIsCollection>
+        </typeReferenceExtension>
+      </sourceEndExtension>
+      <targetEndExtension>
+        <typeReferenceExtension>
+          <isRequired>true</isRequired>
+          <targetTypes>
+            <type type="Command" typeId="ccf14eb6-3a55-4d81-b5b9-d27311c70cb9" />
+            <type type="Query" typeId="e71b0662-e29d-4db2-868b-8a12464b25d0" />
+          </targetTypes>
+          <allowIsNavigable>inherit</allowIsNavigable>
+          <allowIsNullable>inherit</allowIsNullable>
+          <allowIsCollection>inherit</allowIsCollection>
+        </typeReferenceExtension>
+      </targetEndExtension>
+      <macros />
+    </associationExtension>
+    <associationExtension type="Perform Invocation" typeId="3e69085c-fa2f-44bd-93eb-41075fd472f8">
       <sourceEndExtension>
         <typeOrder />
         <typeReferenceExtension>

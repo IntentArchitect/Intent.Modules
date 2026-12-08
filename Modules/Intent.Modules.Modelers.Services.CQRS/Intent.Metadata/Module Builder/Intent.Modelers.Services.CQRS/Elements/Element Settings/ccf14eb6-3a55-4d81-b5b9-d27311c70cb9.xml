@@ -40,14 +40,14 @@
         <property name="736b1337-6f35-4e38-85a8-69ff5d69fb7d" display="Icon" value="{&quot;source&quot;:&quot;data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNTAgNTAiPgogIDxkZWZzPgogICAgPHN0eWxlPgogICAgICAuY29tbWFuZC1jbHMtMSB7CiAgICAgICAgZmlsbDogdXJsKCNjb21tYW5kLWxpbmVhci1ncmFkaWVudCk7CiAgICAgIH0KCiAgICAgIC5jb21tYW5kLWNscy0xLCAuY29tbWFuZC1jbHMtMiwgLmNvbW1hbmQtY2xzLTMsIC5jb21tYW5kLWNscy00IHsKICAgICAgICBzdHJva2Utd2lkdGg6IDBweDsKICAgICAgfQoKICAgICAgLmNvbW1hbmQtY2xzLTIgewogICAgICAgIGZpbGw6IHVybCgjY29tbWFuZC1saW5lYXItZ3JhZGllbnQtMik7CiAgICAgIH0KCiAgICAgIC5jb21tYW5kLWNscy0zIHsKICAgICAgICBmaWxsOiB1cmwoI2NvbW1hbmQtbGluZWFyLWdyYWRpZW50LTMpOwogICAgICB9CgogICAgICAuY29tbWFuZC1jbHMtNCB7CiAgICAgICAgZmlsbDogdXJsKCNjb21tYW5kLWxpbmVhci1ncmFkaWVudC00KTsKICAgICAgfQogICAgPC9zdHlsZT4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iY29tbWFuZC1saW5lYXItZ3JhZGllbnQiIHgxPSIxOC4wOSIgeTE9IjIuNzMiIHgyPSIxOC4wOSIgeTI9IjQ3LjY3IiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzM3YmVkMyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwYjdiOGMiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImNvbW1hbmQtbGluZWFyLWdyYWRpZW50LTIiIHgxPSIxOC44MiIgeTE9IjIuNzMiIHgyPSIxOC44MiIgeTI9IjQ3LjY3IiB4bGluazpocmVmPSIjY29tbWFuZC1saW5lYXItZ3JhZGllbnQiLz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iY29tbWFuZC1saW5lYXItZ3JhZGllbnQtMyIgeDE9IjM5LjYzIiB5MT0iMi43MyIgeDI9IjM5LjYzIiB5Mj0iNDcuNjciIHhsaW5rOmhyZWY9IiNjb21tYW5kLWxpbmVhci1ncmFkaWVudCIvPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJjb21tYW5kLWxpbmVhci1ncmFkaWVudC00IiB4MT0iMjQuNzgiIHkxPSIyLjczIiB4Mj0iMjQuNzgiIHkyPSI0Ny42NyIgeGxpbms6aHJlZj0iI2NvbW1hbmQtbGluZWFyLWdyYWRpZW50Ii8+CiAgPC9kZWZzPgogIDxwYXRoIGNsYXNzPSJjb21tYW5kLWNscy0xIiBkPSJtOC4zOSwyOC4xYzAtLjE3LS4wMi0uMzQtLjAyLS41MSwwLTguOTgsNy4yNS0xNi4yOSwxNi4yMS0xNi40bC0yLjcxLDIuNywyLjQ4LDIuNDcsNC42NC00LjY0aDBsMi4zLTIuMy02Ljk0LTYuOTQtMi40OCwyLjQ3LDIuNzIsMi43MmMtMTAuNzUuMS0xOS40OCw4Ljc2LTE5LjcxLDE5LjQ4bDEuODMuNDksMS42OC40NVoiLz4KICA8cGF0aCBjbGFzcz0iY29tbWFuZC1jbHMtMiIgZD0ibTMzLjQyLDQxLjUzYy0yLjUxLDEuNTYtNS40NywyLjQ3LTguNjQsMi40Ny01Ljk4LDAtMTEuMjItMy4yMy0xNC4wOC04LjAzbDMuNjguOTguOTEtMy4zOC05LjQ4LTIuNTQtLjM1LDEuMzFoMGwtMi4xOSw4LjE2LDMuMzguOTEsMS0zLjc0YzMuNDYsNS44Niw5Ljg0LDkuODIsMTcuMTMsOS44MiwzLjQ3LDAsNi43NC0uOSw5LjU4LTIuNDZsLS40OS0xLjgzLS40NS0xLjY4WiIvPgogIDxwYXRoIGNsYXNzPSJjb21tYW5kLWNscy0zIiBkPSJtNDYuNzMsMzkuNzdsLS45MS0zLjM4LTMuNzIsMWMxLjY0LTIuODksMi41OC02LjIzLDIuNTgtOS43OSwwLTcuMi0zLjg0LTEzLjUyLTkuNTktMTcuMDJsLTEuMzQsMS4zNC0xLjIzLDEuMjNjNS4xNCwyLjc3LDguNjUsOC4yMSw4LjY1LDE0LjQ1LDAsMi45MS0uNzcsNS42NS0yLjEsOC4wMmwtLjk5LTMuNjktMy4zOC45MSwxLjY5LDYuMzNoMGwuODQsMy4xNSwxLjI5LS4zNGgwbDguMTktMi4xOVoiLz4KICA8cGF0aCBjbGFzcz0iY29tbWFuZC1jbHMtNCIgZD0ibTE3LjMzLDM1LjA0aDE0Ljl2LTE0LjloLTE0Ljl2MTQuOVptMy41LTExLjRoNy45djcuOWgtNy45di03LjlaIi8+Cjwvc3ZnPgo=&quot;,&quot;type&quot;:0,&quot;absolutePathRelativeTo&quot;:null}" isActive="true" />
         <property name="32086823-bd72-4be0-a765-2d9530f4ce06" display="Expanded Icon" isActive="true" />
         <property name="b966a8e9-f298-4741-8397-fe49f29c248b" display="Icon Function" isActive="true" />
-        <property name="0632053a-6b40-47a0-857f-6840e322344c" display="Display Text Function" value="" isActive="true" />
-        <property name="1e5a5798-220b-4a92-993d-c4ebd4123e53" display="Validate Function" value="" isActive="true" />
+        <property name="0632053a-6b40-47a0-857f-6840e322344c" display="Display Text Function" value="const result = [{ text: `${name}${genericTypes}` }];&#xA;if (typeReference) {&#xA;    result.push({ text: &quot;: &quot; });&#xA;    if (typeReference.typeId == null || typeReference.getType()?.specialization == &quot;Type-Definition&quot;) {&#xA;        result.push({ text: typeReference.display, cssClass: &quot;keyword&quot; });&#xA;    } else {&#xA;        result.push({ text: typeReference.display, cssClass: &quot;typeref&quot;, targetId: typeReference.typeId });&#xA;    }&#xA;}&#xA;return result;" isActive="true" />
+        <property name="1e5a5798-220b-4a92-993d-c4ebd4123e53" display="Validate Function" value="const el = lookup(id);&#xA;// The base end: the element API names an end by its association type and tells ends apart with isTargetEnd().&#xA;const isBaseEnd = x =&gt; x.specialization == &quot;Generalization Target End&quot; || (x.specialization == &quot;Generalization&quot; &amp;&amp; typeof x.isTargetEnd == &quot;function&quot; &amp;&amp; x.isTargetEnd());&#xA;const kind = el.specialization;&#xA;const bases = el.getAssociations(&quot;Generalization&quot;).filter(isBaseEnd);&#xA;if (bases.length == 0) {&#xA;    return &quot;&quot;;&#xA;}&#xA;if (bases.length &gt; 1) {&#xA;    return kind + &quot; can inherit from only one &quot; + kind + &quot;.&quot;;&#xA;}&#xA;const tr = bases[0].typeReference;&#xA;const base = tr.getType();&#xA;if (base == null) {&#xA;    return &quot;&quot;;&#xA;}&#xA;if (base.specialization != kind) {&#xA;    return &quot;A &quot; + kind + &quot; can only inherit from another &quot; + kind + &quot;.&quot;;&#xA;}&#xA;// Only rules that hold for every stack live here. What a dispatcher can't generate yet (a base with no generic&#xA;// types, generic types of the inheriting request's own, a chain) is that dispatcher's own Command / Query&#xA;// extension's to report.&#xA;const baseGenerics = (base.getGenericTypesDisplay() || &quot;&quot;).replace(/[&lt;&gt;\s]/g, &quot;&quot;).split(&quot;,&quot;).filter(x =&gt; x.length &gt; 0);&#xA;const args = tr.toModel().genericTypeParameters || [];&#xA;if (args.length != baseGenerics.length || args.some(x =&gt; !x.typeId)) {&#xA;    return &quot;Set a type for each of &quot; + base.getName() + &quot;'s generic types (&quot; + baseGenerics.join(&quot;, &quot;) + &quot;) on the inheritance.&quot;;&#xA;}&#xA;const baseReturn = base.typeReference?.toModel();&#xA;if (baseReturn?.typeId) {&#xA;    const closedArg = args.find(x =&gt; x.genericTypeId == baseReturn.typeId);&#xA;    const expectedTypeId = closedArg ? closedArg.typeId : baseReturn.typeId;&#xA;    const actual = el.typeReference?.toModel();&#xA;    if (actual?.typeId != expectedTypeId) {&#xA;        const expected = lookup(expectedTypeId);&#xA;        const expectedName = expected ? expected.getName() : &quot;the type &quot; + base.getName() + &quot; returns for these type arguments&quot;;&#xA;        return &quot;Set the return type to &quot; + expectedName + &quot;, the type &quot; + base.getName() + &quot; returns&quot; + (baseGenerics.length &gt; 0 ? &quot; for this closed use.&quot; : &quot;.&quot;);&#xA;    }&#xA;}&#xA;return &quot;&quot;;" isActive="true" />
         <property name="c48d9593-c1f4-4610-9cb3-54de9c2f0c06" display="Allow Rename" value="true" isActive="true" />
         <property name="581e77d6-4587-4041-86f6-880bd57d5848" display="Name Must Be Unique" value="true" isActive="true" />
-        <property name="4b17e907-bd58-4f70-b376-383c6046ad8a" display="Allow Abstract" value="false" isActive="true" />
+        <property name="4b17e907-bd58-4f70-b376-383c6046ad8a" display="Allow Abstract" value="true" isActive="true" />
         <property name="ad2bbaa1-becc-477b-83d2-97179678e4bb" display="Allow Static" value="false" isActive="true" />
         <property name="0eb8bcd6-4120-47c5-ac74-9a9e4a7d4536" display="Allow Set Value" value="false" isActive="true" />
-        <property name="8ad604ab-7edf-4a6c-86a5-e27f0f95dfac" display="Allow Generic Types" value="false" isActive="true" />
+        <property name="8ad604ab-7edf-4a6c-86a5-e27f0f95dfac" display="Allow Generic Types" value="true" isActive="true" />
         <property name="ad5ce0fc-72ab-4aa3-92e9-238954c2aedb" display="Allow Sorting" value="true" isActive="true" />
         <property name="3a68e3cb-8014-4c43-9965-f6fc35589d37" display="Sort Children" isActive="true" />
         <property name="46180320-9a7e-4fe3-8351-f7524612a52c" display="Allow Find in View" value="false" isActive="true" />
@@ -192,6 +192,47 @@
                 <property name="fdea9028-8611-4eb0-b1a5-4d54d267af41" display="Menu Group" isActive="true" />
                 <property name="aeaeff9b-f55b-4888-92e9-5317b5c14016" display="Top Divider" value="false" isActive="true" />
                 <property name="543cc5f5-0b0c-40cc-9df7-3ce45b555dd0" display="Bottom Divider" value="false" isActive="true" />
+              </properties>
+            </stereotype>
+          </stereotypes>
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="291ec6ed-cab5-42c3-a20f-6128efd6d894" type="Association Creation Option" typeId="3dcfa78b-17ee-45b6-be03-8407d089ce76">
+          <name>New Inheritance</name>
+          <display>New Inheritance: Generalization Target End</display>
+          <isAbstract>false</isAbstract>
+          <genericTypes />
+          <typeReference id="ad39a68a-166c-4830-8a87-5f869d079e72">
+            <typeId>e1b3d4e4-0ad0-4aec-97fb-780ab9e476db</typeId>
+            <isNavigable>true</isNavigable>
+            <isNullable>false</isNullable>
+            <isCollection>false</isCollection>
+            <isRequired>true</isRequired>
+            <typePackageName>Intent.Modelers.Services</typePackageName>
+            <typePackageId>4ba53041-59f9-4446-a207-6da4fbdf86fe</typePackageId>
+            <stereotypes />
+            <genericTypeParameters />
+          </typeReference>
+          <isMapped>false</isMapped>
+          <parentFolderId>97bb497f-b10e-4718-9876-8b4b808dcfa8</parentFolderId>
+          <packageId>45fb22e9-f493-4de5-9fe0-845f783aa9d4</packageId>
+          <packageName>Intent.Modelers.Services.CQRS</packageName>
+          <stereotypes>
+            <stereotype stereotypeDefinitionId="9682fe8b-bf51-4c87-b198-5fcfe8983852" name="Option Settings">
+              <addedByDefault>true</addedByDefault>
+              <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+              <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+              <properties>
+                <property name="46678a0e-dbb3-479a-a434-092390ec23ec" display="Shortcut" value="ctrl + shift + i" isActive="true" />
+                <property name="78e777be-eeac-4959-8196-8377fe677cc2" display="Shortcut (macOS)" isActive="true" />
+                <property name="10f05e81-2da2-403f-9c7d-b712c7d202ba" display="Default Name" isActive="true" />
+                <property name="aa9aed36-437b-4f74-896d-5cffef1817a2" display="Allow Multiple" value="false" isActive="true" />
+                <property name="f0268cd4-f075-4743-9d04-9dd4e7752c73" display="Is Option Visible Function" isActive="true" />
+                <property name="eb46bd10-e8b6-4852-8e6b-659f42c82797" display="Type Order" isActive="true" />
+                <property name="da4fd235-9d62-4c1d-afb7-17c856a14715" display="Menu Group" value="1" isActive="true" />
+                <property name="5ca38df4-1f60-4be6-a1f7-18935a05681a" display="Top Divider" value="false" isActive="true" />
+                <property name="cd37f0a2-3a8f-49f5-8b23-6a4544257935" display="Bottom Divider" value="true" isActive="true" />
               </properties>
             </stereotype>
           </stereotypes>
