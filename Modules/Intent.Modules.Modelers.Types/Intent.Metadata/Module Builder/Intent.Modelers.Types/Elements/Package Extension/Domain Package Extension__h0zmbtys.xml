@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="158e7fd9-52d1-4a55-8062-dabf0bf1fda0" type="Package Extension" typeId="ab4152df-3add-4a08-81b6-0fefc7cbb204">
+  <name>Domain Package Extension</name>
+  <display>Domain Package Extension: Domain Package</display>
+  <sort-children>by-type-then-by-name</sort-children>
+  <typeReference id="b8c6a9c7-b511-46b9-81b5-a64101b13eb7">
+    <typeId>1a824508-4623-45d9-accc-f572091ade5a</typeId>
+    <typeName>Domain Package</typeName>
+    <typePackageName>Intent.Modelers.Domain</typePackageName>
+    <typePackageId>6572b98d-5e13-4d4b-9ffc-820057da974e</typePackageId>
+  </typeReference>
+  <parentFolderId>cdaf69a0-6eda-4fae-a6ea-8a8175ecf23a</parentFolderId>
+  <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+  <packageName>Intent.Modelers.Types</packageName>
+  <children>
+    <element id="5da9413c-8ecc-43ec-9fdc-4f2f3ce0c3bc" type="Context Menu" typeId="d45e383d-90ba-4b64-aca7-34ca100cea21">
+      <name>Context Menu</name>
+      <display>[context menu]</display>
+      <sort-children>manually</sort-children>
+      <parentFolderId>158e7fd9-52d1-4a55-8062-dabf0bf1fda0</parentFolderId>
+      <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+      <packageName>Intent.Modelers.Types</packageName>
+      <children>
+        <element id="d984a9fa-f931-4ea1-a169-4429544a89f7" type="Element Creation Option" typeId="5fa12f89-da1e-49c5-b8e9-427b22407f19">
+          <name>New Interface</name>
+          <display>New Interface: Interface</display>
+          <typeReference id="557e2af8-82a8-4f6d-8325-ddd7a145a52a">
+            <typeId>41df2fbc-9dc3-46c4-a514-f9f3235385f4</typeId>
+            <typeName>Interface</typeName>
+            <typePackageName>Intent.Modelers.Types</typePackageName>
+            <typePackageId>617947ae-382d-45e7-aca7-de5468846119</typePackageId>
+          </typeReference>
+          <parentFolderId>5da9413c-8ecc-43ec-9fdc-4f2f3ce0c3bc</parentFolderId>
+          <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+          <packageName>Intent.Modelers.Types</packageName>
+          <stereotypes>
+            <stereotype stereotypeDefinitionId="f4250b35-559d-4c0b-91ee-c3d7aa239814" name="Option Settings">
+              <addedByDefault>true</addedByDefault>
+              <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+              <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+              <properties>
+                <property name="9df41a97-0a8b-42c6-9d95-becf3d6d1e0b" display="Shortcut" />
+                <property name="5572d05e-dd37-47f6-944a-73710c07f4f1" display="Shortcut (macOS)" />
+                <property name="ba8a3ecd-0f08-499e-bb5b-929d40f56a45" display="Default Name" />
+                <property name="8e092aa6-7d1a-4a06-af82-903e7642cef6" display="Allow Multiple" value="true" />
+                <property name="719e9dff-2b8d-407d-912d-fac99a158721" display="Api Model Name" />
+                <property name="77a9993c-40ba-47a9-a2a4-0974548a3f27" display="Is Option Visible Function" />
+                <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" />
+                <property name="fdea9028-8611-4eb0-b1a5-4d54d267af41" display="Menu Group" />
+                <property name="aeaeff9b-f55b-4888-92e9-5317b5c14016" display="Top Divider" value="false" />
+                <property name="543cc5f5-0b0c-40cc-9df7-3ce45b555dd0" display="Bottom Divider" value="false" />
+              </properties>
+            </stereotype>
+          </stereotypes>
+        </element>
+      </children>
+    </element>
+  </children>
+</class>

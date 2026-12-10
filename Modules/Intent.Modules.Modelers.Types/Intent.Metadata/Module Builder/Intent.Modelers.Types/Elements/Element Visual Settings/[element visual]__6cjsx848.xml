@@ -1,0 +1,458 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="2669f902-50e4-4408-9725-f982995eb0fa" type="Element Visual Settings" typeId="5eea5fba-15df-4971-8541-6f19bad4297d">
+  <name>[element visual]</name>
+  <display>[visual]: Interface</display>
+  <sort-children>manually</sort-children>
+  <order>1</order>
+  <typeReference id="84256b75-d5e2-4b88-b7c3-12c63b566edb">
+    <typeId>41df2fbc-9dc3-46c4-a514-f9f3235385f4</typeId>
+    <typeName>Interface</typeName>
+    <typePackageName>Intent.Modelers.Types</typePackageName>
+    <typePackageId>617947ae-382d-45e7-aca7-de5468846119</typePackageId>
+  </typeReference>
+  <parentFolderId>41df2fbc-9dc3-46c4-a514-f9f3235385f4</parentFolderId>
+  <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+  <packageName>Intent.Modelers.Types</packageName>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="96a4fa17-6283-4626-835e-a8f013d98b19" name="Settings">
+      <addedByDefault>true</addedByDefault>
+      <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+      <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+      <properties>
+        <property name="43c4e468-1139-42b3-a064-fb49f679b72b" display="Auto-Resize Default" value="true" />
+        <property name="c5c75dd7-f419-4a03-8b78-e395ede92ddd" display="Anchor Segments" value="const d = getDimensions(), r = 8;&#xA;return [&#xA;    [{x: d.left + r, y: d.top}, {x: d.right - r, y: d.top}],&#xA;    [{x: d.left + r, y: d.bottom}, {x: d.right - r, y: d.bottom}],&#xA;    [{x: d.left, y: d.top + r}, {x: d.left, y: d.bottom - r}],&#xA;    [{x: d.right, y: d.top + r}, {x: d.right, y: d.bottom - r}]];" />
+        <property name="9281a029-6f7c-4ba0-a347-4609a3911993" display="Anchor Spread" value="Even" />
+        <property name="a2f67b96-fbe6-48ce-ac40-0283412d5798" display="Anchor Points" isActive="false" />
+      </properties>
+    </stereotype>
+    <stereotype stereotypeDefinitionId="fc50924a-9e51-40b9-88b6-c7556febdaea" name="Position Settings">
+      <addedByDefault>true</addedByDefault>
+      <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+      <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+      <properties>
+        <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" />
+        <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" />
+        <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" />
+        <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" />
+      </properties>
+    </stereotype>
+  </stereotypes>
+  <children>
+    <element id="13e1f4ce-3708-4507-b131-1ce1d28a6db2" type="Stereotypes Visual Settings" typeId="08620c8b-f6d3-472e-86b6-926fe110d526">
+      <name>Stereotype Icons</name>
+      <display>[stereotypes]: Stereotype Icons</display>
+      <parentFolderId>2669f902-50e4-4408-9725-f982995eb0fa</parentFolderId>
+      <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+      <packageName>Intent.Modelers.Types</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="fc50924a-9e51-40b9-88b6-c7556febdaea" name="Position Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="${x}" />
+            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 11}" />
+            <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="${w - 4}" />
+            <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="18" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="b6f7cfd3-5b13-4603-8d86-19f6ff4c51a2" type="Path Draw Settings" typeId="ac56c1f1-b259-4de8-acc9-ce0030ad4f99">
+      <name>Glow (Outer)</name>
+      <display>[draw path]: Glow (Outer)</display>
+      <parentFolderId>2669f902-50e4-4408-9725-f982995eb0fa</parentFolderId>
+      <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+      <packageName>Intent.Modelers.Types</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="a82e406f-efc6-4d9c-86ea-6c28d9509da4" name="Path Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="return `M${x + 6},${(y - 4)} h${w - 2 * 6} a${10},${10} 0 0 1 ${10},${10} v${(h + 8) - 2 * 10} a${10},${10} 0 0 1 -${10},${10} h-${w - 2 * 6} a${10},${10} 0 0 1 -${10},-${10} v-${(h + 8) - 2 * 10} a${10},${10} 0 0 1 ${10},-${10} z`;" />
+            <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return home === &quot;ui&quot;;" />
+            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `rgba(${srgb},${theme.isDark ? 0.12 : 0.11})`;" />
+            <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" value="8" />
+            <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" />
+            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="return &quot;none&quot;;" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="f36896a5-00ff-4b44-b132-a2bee317b053" type="Path Draw Settings" typeId="ac56c1f1-b259-4de8-acc9-ce0030ad4f99">
+      <name>Glow</name>
+      <display>[draw path]: Glow</display>
+      <parentFolderId>2669f902-50e4-4408-9725-f982995eb0fa</parentFolderId>
+      <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+      <packageName>Intent.Modelers.Types</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="a82e406f-efc6-4d9c-86ea-6c28d9509da4" name="Path Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="return `M${x + 7.5},${(y - 1.5)} h${w - 2 * 7.5} a${7.5},${7.5} 0 0 1 ${7.5},${7.5} v${(h + 3) - 2 * 7.5} a${7.5},${7.5} 0 0 1 -${7.5},${7.5} h-${w - 2 * 7.5} a${7.5},${7.5} 0 0 1 -${7.5},-${7.5} v-${(h + 3) - 2 * 7.5} a${7.5},${7.5} 0 0 1 ${7.5},-${7.5} z`;" />
+            <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return home === &quot;ui&quot;;" />
+            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `rgba(${srgb},${theme.isDark ? 0.40 : 0.36})`;" />
+            <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" value="3" />
+            <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" />
+            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="return &quot;none&quot;;" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="bc1ab3ae-5a29-4d44-b1d9-78fb3e9f1328" type="Path Draw Settings" typeId="ac56c1f1-b259-4de8-acc9-ce0030ad4f99">
+      <name>Body</name>
+      <display>[draw path]: Body</display>
+      <parentFolderId>2669f902-50e4-4408-9725-f982995eb0fa</parentFolderId>
+      <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+      <packageName>Intent.Modelers.Types</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="a82e406f-efc6-4d9c-86ea-6c28d9509da4" name="Path Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="return `M${x + 6},${y} h${w - 2 * 6} a${6},${6} 0 0 1 ${6},${6} v${h - 2 * 6} a${6},${6} 0 0 1 -${6},${6} h-${w - 2 * 6} a${6},${6} 0 0 1 -${6},-${6} v-${h - 2 * 6} a${6},${6} 0 0 1 ${6},-${6} z`;" />
+            <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" />
+            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="return &quot;none&quot;;" />
+            <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" />
+            <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" />
+            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="return theme.isDark ? &quot;#0d1117&quot; : &quot;#ffffff&quot;;" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="c42eefa7-80eb-4c68-8422-a55a29b19eb3" type="Path Draw Settings" typeId="ac56c1f1-b259-4de8-acc9-ce0030ad4f99">
+      <name>Header Band</name>
+      <display>[draw path]: Header Band</display>
+      <parentFolderId>2669f902-50e4-4408-9725-f982995eb0fa</parentFolderId>
+      <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+      <packageName>Intent.Modelers.Types</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="a82e406f-efc6-4d9c-86ea-6c28d9509da4" name="Path Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;const __D = home === &quot;dom&quot; ? 1.5 : 1;&#xA;const __bh = Math.min(hdr, h);&#xA;if (__bh &gt;= h - __D) { const __r = 6 - __D;&#xA;return `M${x + __D + __r},${y + __D} h${w - 2 * __D - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${h - 2 * __D - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __D - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${h - 2 * __D - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`; }&#xA;const __r = 6 - __D;&#xA;return `M${x + __D},${y + __D + __r} a${__r},${__r} 0 0 1 ${__r},-${__r} h${w - 2 * __D - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${__bh - __D - __r} h-${w - 2 * __D} z`;" />
+            <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return home !== &quot;ui&quot;;" />
+            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="return &quot;none&quot;;" />
+            <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" />
+            <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" />
+            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `rgba(${srgb},${home === &quot;svc&quot; ? 0.09 : 0.10})`;" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="4035b8ed-287d-4b2f-8eef-c67da44fbce8" type="Path Draw Settings" typeId="ac56c1f1-b259-4de8-acc9-ce0030ad4f99">
+      <name>Rail</name>
+      <display>[draw path]: Rail</display>
+      <parentFolderId>2669f902-50e4-4408-9725-f982995eb0fa</parentFolderId>
+      <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+      <packageName>Intent.Modelers.Types</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="a82e406f-efc6-4d9c-86ea-6c28d9509da4" name="Path Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;if (home === &quot;svc&quot;) { return `M${x + 6},${y} a6,6 0 0 0 -6,6 v${h - 12} a6,6 0 0 0 6,6 v-${h} z`; }&#xA;const rail = 4, __D = 1.5;&#xA;const __r = 6 - __D, __L = x + __D, __T = y + __D, __B = y + h - __D;&#xA;const __o = __r - Math.sqrt(__r * __r - (__r - rail) * (__r - rail));&#xA;return `M${__L + rail},${__T + __o} A${__r},${__r} 0 0 0 ${__L},${__T + __r} V${__B - __r} A${__r},${__r} 0 0 0 ${__L + rail},${__B - __o} Z`;" />
+            <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return home !== &quot;ui&quot;;" />
+            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="return &quot;none&quot;;" />
+            <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" />
+            <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" />
+            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="return theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="6a0d4f60-8a38-40cd-ba08-b2b5507fab09" type="Path Draw Settings" typeId="ac56c1f1-b259-4de8-acc9-ce0030ad4f99">
+      <name>Header Divider</name>
+      <display>[draw path]: Header Divider</display>
+      <parentFolderId>2669f902-50e4-4408-9725-f982995eb0fa</parentFolderId>
+      <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+      <packageName>Intent.Modelers.Types</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="a82e406f-efc6-4d9c-86ea-6c28d9509da4" name="Path Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;if (home === &quot;svc&quot;) { return `M${x + 6},${y + hdr} h${w - 6}`; }&#xA;if (home === &quot;ui&quot;) { return `M${x},${y + hdr} h${w}`; }&#xA;return `M${x + 1.5 + 4},${y + hdr} h${w - 3 - 4}`;" />
+            <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return kids &amp;&amp; h &gt; hdr + 2;" />
+            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `rgba(${srgb},${home === &quot;ui&quot; ? 0.3 : 0.35})`;" />
+            <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" value="1" />
+            <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" />
+            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="4cbe6bb6-1e3e-448d-8249-50a67414f3c5" type="Path Draw Settings" typeId="ac56c1f1-b259-4de8-acc9-ce0030ad4f99">
+      <name>Outline (Domain)</name>
+      <display>[draw path]: Outline (Domain)</display>
+      <parentFolderId>2669f902-50e4-4408-9725-f982995eb0fa</parentFolderId>
+      <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+      <packageName>Intent.Modelers.Types</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="a82e406f-efc6-4d9c-86ea-6c28d9509da4" name="Path Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;const __i = home === &quot;dom&quot; ? 0.75 : home === &quot;svc&quot; ? 0.5 : 0, __r = 6 - __i;&#xA;return `M${x + __i + __r},${y + __i} h${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`;" />
+            <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" value="return !element.isReference() &amp;&amp; ![&quot;Services Package&quot;,&quot;User Interface Package&quot;].includes(element.getPackage()?.specialization ?? &quot;&quot;);" />
+            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return home === &quot;dom&quot; ? steel : `rgba(${srgb},${home === &quot;svc&quot; ? 0.7 : (theme.isDark ? 0.5 : 0.55)})`;" />
+            <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" value="1.5" />
+            <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" />
+            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="return &quot;none&quot;;" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="4d7faa78-50c9-4db4-b0a6-5a5efd2f127a" type="Path Draw Settings" typeId="ac56c1f1-b259-4de8-acc9-ce0030ad4f99">
+      <name>Outline (Referenced) (Domain)</name>
+      <display>[draw path]: Outline (Referenced) (Domain)</display>
+      <parentFolderId>2669f902-50e4-4408-9725-f982995eb0fa</parentFolderId>
+      <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+      <packageName>Intent.Modelers.Types</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="a82e406f-efc6-4d9c-86ea-6c28d9509da4" name="Path Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;const __i = home === &quot;dom&quot; ? 0.75 : home === &quot;svc&quot; ? 0.5 : 0, __r = 6 - __i;&#xA;return `M${x + __i + __r},${y + __i} h${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`;" />
+            <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" value="return element.isReference() &amp;&amp; ![&quot;Services Package&quot;,&quot;User Interface Package&quot;].includes(element.getPackage()?.specialization ?? &quot;&quot;);" />
+            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return home === &quot;dom&quot; ? steel : `rgba(${srgb},${home === &quot;svc&quot; ? 0.7 : (theme.isDark ? 0.5 : 0.55)})`;" />
+            <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" value="1.5" />
+            <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" value="return &quot;5,4&quot;;" />
+            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="return &quot;none&quot;;" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="8a6d15c8-2333-43a1-85d0-07bba5c661de" type="SVG Resource Draw Settings" typeId="b5566ace-3353-4009-9370-475b561451a0">
+      <name>Symbol (Dark)</name>
+      <display>[draw svg]: Symbol (Dark)</display>
+      <parentFolderId>2669f902-50e4-4408-9725-f982995eb0fa</parentFolderId>
+      <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+      <packageName>Intent.Modelers.Types</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="5dc1fff8-3fe7-4bb3-be4b-b6a26fa7b082" name="SVG Resource Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="8b60333a-8d5a-4ada-a498-2662a43d1c03" display="Resource Path" value="interface-dark.svg" />
+            <property name="6addd9b9-6f48-4054-b74c-f670e3b5f847" display="Condition" value="return theme.isDark &amp;&amp; !(element.getPackage()?.specialization === &quot;Services Package&quot;);" />
+          </properties>
+        </stereotype>
+        <stereotype stereotypeDefinitionId="fc50924a-9e51-40b9-88b6-c7556febdaea" name="Position Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${x + (home === &quot;dom&quot; ? 14 : 10)}`;" />
+            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${y + (home === &quot;svc&quot; ? 13 : home === &quot;ui&quot; ? 6 : 8)}`;" />
+            <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="28" />
+            <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="28" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="b1033107-7c0b-4169-a09d-649517866fc7" type="SVG Resource Draw Settings" typeId="b5566ace-3353-4009-9370-475b561451a0">
+      <name>Symbol (Light)</name>
+      <display>[draw svg]: Symbol (Light)</display>
+      <parentFolderId>2669f902-50e4-4408-9725-f982995eb0fa</parentFolderId>
+      <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+      <packageName>Intent.Modelers.Types</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="5dc1fff8-3fe7-4bb3-be4b-b6a26fa7b082" name="SVG Resource Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="8b60333a-8d5a-4ada-a498-2662a43d1c03" display="Resource Path" value="interface-light.svg" />
+            <property name="6addd9b9-6f48-4054-b74c-f670e3b5f847" display="Condition" value="return !theme.isDark &amp;&amp; !(element.getPackage()?.specialization === &quot;Services Package&quot;);" />
+          </properties>
+        </stereotype>
+        <stereotype stereotypeDefinitionId="fc50924a-9e51-40b9-88b6-c7556febdaea" name="Position Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${x + (home === &quot;dom&quot; ? 14 : 10)}`;" />
+            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${y + (home === &quot;svc&quot; ? 13 : home === &quot;ui&quot; ? 6 : 8)}`;" />
+            <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="28" />
+            <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="28" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="ab32481b-8a8a-4cb7-aecb-9905a0e76404" type="Text Draw Settings" typeId="0250c934-455b-4bb6-b5d9-077c6e1ce72c">
+      <name>Type</name>
+      <display>[draw text]: Type</display>
+      <parentFolderId>2669f902-50e4-4408-9725-f982995eb0fa</parentFolderId>
+      <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+      <packageName>Intent.Modelers.Types</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="1cb12b3c-f000-4331-b3fc-4250a5ced3fa" name="Text Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="30a84702-a35a-415d-bd8f-66a20d4c858b" display="Text" value="return &quot;\u00ABinterface\u00BB&quot;;" />
+            <property name="3b7f711f-8a28-42c0-903d-c683a2eea56e" display="Condition" />
+            <property name="9d47b9f2-f715-4762-b276-1dc702dad067" display="Style" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;if (home === &quot;ui&quot;) { return `font-size: 10.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 500; text-align: left; white-space: nowrap; line-height: 15px; color: ${steel};`; }&#xA;return `font-size: ${home === &quot;svc&quot; ? 9.5 : 10}px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 600; letter-spacing: 0.06em; text-align: left; white-space: nowrap; line-height: 15px; color: ${steel};`;" />
+          </properties>
+        </stereotype>
+        <stereotype stereotypeDefinitionId="fc50924a-9e51-40b9-88b6-c7556febdaea" name="Position Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${x + (home === &quot;svc&quot; ? 54 : 46)}`;" />
+            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${y + (home === &quot;svc&quot; ? 12 : home === &quot;ui&quot; ? 4 : 5)}`;" />
+            <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="${Math.ceil(11 * 6.6) + 8}" />
+            <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="15" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="a42034f4-a37b-443b-b367-f22c139338be" type="Text Draw Settings" typeId="0250c934-455b-4bb6-b5d9-077c6e1ce72c">
+      <name>Title</name>
+      <display>[draw text]: Title</display>
+      <parentFolderId>2669f902-50e4-4408-9725-f982995eb0fa</parentFolderId>
+      <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+      <packageName>Intent.Modelers.Types</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="1cb12b3c-f000-4331-b3fc-4250a5ced3fa" name="Text Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="30a84702-a35a-415d-bd8f-66a20d4c858b" display="Text" value="return getName();" />
+            <property name="3b7f711f-8a28-42c0-903d-c683a2eea56e" display="Condition" />
+            <property name="9d47b9f2-f715-4762-b276-1dc702dad067" display="Style" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `font-size: ${home === &quot;dom&quot; ? 13.5 : 13}px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: ${home === &quot;ui&quot; ? 600 : 700}; font-style: italic; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: ${theme.isDark ? &quot;#e6edf3&quot; : &quot;#0f172a&quot;};`;" />
+          </properties>
+        </stereotype>
+        <stereotype stereotypeDefinitionId="fc50924a-9e51-40b9-88b6-c7556febdaea" name="Position Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${x + (home === &quot;svc&quot; ? 54 : 46)}`;" />
+            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${y + (home === &quot;svc&quot; ? 27 : home === &quot;ui&quot; ? 19 : 20)}`;" />
+            <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;const left = home === &quot;svc&quot; ? 54 : 46;&#xA;const rw = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].flatMap(t =&gt; element.getChildren(t)).reduce((m, e) =&gt; Math.max(m, Math.ceil(e.getName().length * 6.5) + 40), 0);&#xA;return `${Math.max(w - left - 28, Math.min(380, Math.max(Math.ceil(element.getName().length * 7.6) + 28, rw)))}`;" />
+            <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="18" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="1a2b3e7f-66e0-4d81-b63d-c910094bb326" type="SVG Resource Draw Settings" typeId="b5566ace-3353-4009-9370-475b561451a0">
+      <name>Symbol (Dark, Services)</name>
+      <display>[draw svg]: Symbol (Dark, Services)</display>
+      <parentFolderId>2669f902-50e4-4408-9725-f982995eb0fa</parentFolderId>
+      <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+      <packageName>Intent.Modelers.Types</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="5dc1fff8-3fe7-4bb3-be4b-b6a26fa7b082" name="SVG Resource Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="8b60333a-8d5a-4ada-a498-2662a43d1c03" display="Resource Path" value="interface-dark.svg" />
+            <property name="6addd9b9-6f48-4054-b74c-f670e3b5f847" display="Condition" value="return theme.isDark &amp;&amp; (element.getPackage()?.specialization === &quot;Services Package&quot;);" />
+          </properties>
+        </stereotype>
+        <stereotype stereotypeDefinitionId="fc50924a-9e51-40b9-88b6-c7556febdaea" name="Position Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${x + (home === &quot;dom&quot; ? 14 : 10)}`;" />
+            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${y + (home === &quot;svc&quot; ? 13 : home === &quot;ui&quot; ? 6 : 8)}`;" />
+            <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="36" />
+            <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="36" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="ce2b8a10-84ef-4fcd-a894-a98c60211996" type="SVG Resource Draw Settings" typeId="b5566ace-3353-4009-9370-475b561451a0">
+      <name>Symbol (Light, Services)</name>
+      <display>[draw svg]: Symbol (Light, Services)</display>
+      <parentFolderId>2669f902-50e4-4408-9725-f982995eb0fa</parentFolderId>
+      <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+      <packageName>Intent.Modelers.Types</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="5dc1fff8-3fe7-4bb3-be4b-b6a26fa7b082" name="SVG Resource Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="8b60333a-8d5a-4ada-a498-2662a43d1c03" display="Resource Path" value="interface-light.svg" />
+            <property name="6addd9b9-6f48-4054-b74c-f670e3b5f847" display="Condition" value="return !theme.isDark &amp;&amp; (element.getPackage()?.specialization === &quot;Services Package&quot;);" />
+          </properties>
+        </stereotype>
+        <stereotype stereotypeDefinitionId="fc50924a-9e51-40b9-88b6-c7556febdaea" name="Position Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${x + (home === &quot;dom&quot; ? 14 : 10)}`;" />
+            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${y + (home === &quot;svc&quot; ? 13 : home === &quot;ui&quot; ? 6 : 8)}`;" />
+            <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="36" />
+            <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="36" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="7a11ad6a-6e31-4f31-9b8e-a7da620c563a" type="Path Draw Settings" typeId="ac56c1f1-b259-4de8-acc9-ce0030ad4f99">
+      <name>Outline (Services, UI)</name>
+      <display>[draw path]: Outline (Services, UI)</display>
+      <parentFolderId>2669f902-50e4-4408-9725-f982995eb0fa</parentFolderId>
+      <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+      <packageName>Intent.Modelers.Types</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="a82e406f-efc6-4d9c-86ea-6c28d9509da4" name="Path Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;const __i = home === &quot;dom&quot; ? 0.75 : home === &quot;svc&quot; ? 0.5 : 0, __r = 6 - __i;&#xA;return `M${x + __i + __r},${y + __i} h${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`;" />
+            <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" value="return !element.isReference() &amp;&amp; !(![&quot;Services Package&quot;,&quot;User Interface Package&quot;].includes(element.getPackage()?.specialization ?? &quot;&quot;));" />
+            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return home === &quot;dom&quot; ? steel : `rgba(${srgb},${home === &quot;svc&quot; ? 0.7 : (theme.isDark ? 0.8 : 0.8)})`;" />
+            <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" value="1" />
+            <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" />
+            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="return &quot;none&quot;;" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="598afc90-ffcb-4b91-9f0b-bbc2f66bfb4c" type="Path Draw Settings" typeId="ac56c1f1-b259-4de8-acc9-ce0030ad4f99">
+      <name>Outline (Referenced) (Services, UI)</name>
+      <display>[draw path]: Outline (Referenced) (Services, UI)</display>
+      <parentFolderId>2669f902-50e4-4408-9725-f982995eb0fa</parentFolderId>
+      <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+      <packageName>Intent.Modelers.Types</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="a82e406f-efc6-4d9c-86ea-6c28d9509da4" name="Path Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;const __i = home === &quot;dom&quot; ? 0.75 : home === &quot;svc&quot; ? 0.5 : 0, __r = 6 - __i;&#xA;return `M${x + __i + __r},${y + __i} h${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`;" />
+            <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" value="return element.isReference() &amp;&amp; !(![&quot;Services Package&quot;,&quot;User Interface Package&quot;].includes(element.getPackage()?.specialization ?? &quot;&quot;));" />
+            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return home === &quot;dom&quot; ? steel : `rgba(${srgb},${home === &quot;svc&quot; ? 0.7 : (theme.isDark ? 0.8 : 0.8)})`;" />
+            <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" value="1" />
+            <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" value="return &quot;5,4&quot;;" />
+            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="return &quot;none&quot;;" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+  </children>
+</class>

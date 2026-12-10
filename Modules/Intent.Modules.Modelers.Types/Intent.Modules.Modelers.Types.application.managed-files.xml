@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<managedFiles version="1" applicationId="4de3d40e-d6f0-4c4c-bddb-ddfff7215ec3">
+  <file path="../.gitignore" templateId="01d53ae6-d08e-49a7-a13a-b52e03b56dd8" />
+  <file path="../Intent.Modules.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
+  <file path="Api/FolderExtensionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" elementId="40745aad-b113-4c01-b0ee-f616001898ba" />
+  <file path="Api/ImplementsModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModel" elementId="cb45ae41-3f38-49f9-a7ed-b451cf287a90" />
+  <file path="Api/ImplementsModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" elementId="cb45ae41-3f38-49f9-a7ed-b451cf287a90" />
+  <file path="Api/InterfaceModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="41df2fbc-9dc3-46c4-a514-f9f3235385f4" />
+  <file path="ApiMetadataProviderExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiMetadataProviderExtensions" />
+  <file path="Intent.Modelers.Types.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
+  <file path="Intent.Modules.Modelers.Types.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="188c7f07-0742-4359-b116-825f1f5b56c9" />
+  <file path="modelers/Interface Types.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" elementId="cdaf69a0-6eda-4fae-a6ea-8a8175ecf23a" />
+</managedFiles>

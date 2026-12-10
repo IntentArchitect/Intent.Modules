@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="cb45ae41-3f38-49f9-a7ed-b451cf287a90" type="Association Settings" typeId="16d21684-d5ea-4fde-b648-f88d292fa272">
+  <name>Implements</name>
+  <display>Implements</display>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>cdaf69a0-6eda-4fae-a6ea-8a8175ecf23a</parentFolderId>
+  <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+  <packageName>Intent.Modelers.Types</packageName>
+  <children>
+    <element id="2a5be755-2ff1-4e30-a3c8-3e52f144cd47" type="Association Source End Settings" typeId="32aac8b7-3eac-4a15-87cb-7fb98fdfdf37">
+      <name>Implements Source End</name>
+      <display>Implements Source End</display>
+      <parentFolderId>cb45ae41-3f38-49f9-a7ed-b451cf287a90</parentFolderId>
+      <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+      <packageName>Intent.Modelers.Types</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="5a410b57-e6a8-4567-b387-71a89290b2c9" name="Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="dc56596e-b1bd-40d1-ae5e-5aee967fed36" display="Icon" />
+            <property name="763a1f02-cdc2-4b43-a763-5ff38d59af60" display="Target Types" value="[&quot;04e12b51-ed12-42a3-9667-a6aa81bb6d10&quot;,&quot;4464fabe-c59e-4d90-81fc-c9245bdd1afd&quot;,&quot;41df2fbc-9dc3-46c4-a514-f9f3235385f4&quot;,&quot;fee0edca-4aa0-4f77-a524-6bbd84e78734&quot;,&quot;ccf14eb6-3a55-4d81-b5b9-d27311c70cb9&quot;,&quot;e71b0662-e29d-4db2-868b-8a12464b25d0&quot;,&quot;b16578a5-27b1-4047-a8df-f0b783d706bd&quot;,&quot;b1c481e1-e91e-4c29-9817-00ab9cad4b6b&quot;,&quot;bd3941b5-e3b3-4a40-96e6-b9c87cea0101&quot;,&quot;cbe970af-5bad-4d92-a3ed-a24b9fdaa23e&quot;,&quot;544f1d57-27ce-4985-a4ec-cc01568d72b0&quot;]" />
+            <property name="fde5c705-2274-4536-9d47-62029793629d" display="Target Traits" />
+            <property name="b534060a-c8a3-4631-b4a9-db0baeecd1b3" display="Api Property Name" />
+            <property name="65b99db7-ec8e-408d-a0fd-a98245d1fbcc" display="Display Text Function" />
+            <property name="f2b3038c-188e-4777-833b-15969e3923d7" display="Validate Function" />
+            <property name="6bf94b78-382a-4002-ac88-a569b59e16e6" display="Name Accessibility" value="Hidden" />
+            <property name="5e68cf49-e0f7-461a-8f5a-436a5ec91060" display="Default Name Function" />
+            <property name="2d07ed88-82bf-4d30-9280-1488f0f927e0" display="Name Must Be Unique" value="false" />
+            <property name="c81dddd3-8e13-4fe9-b923-1ad339b30746" display="Is Navigable Enabled" value="false" />
+            <property name="9419ab85-5421-4b54-82f2-da502a9651d6" display="Is Nullable Enabled" value="false" />
+            <property name="9b861271-feb0-4d57-ae86-7e053ed441ae" display="Is Collection Enabled" value="false" />
+            <property name="18131f3e-1c29-4c21-a32a-3946204d0d29" display="Is Navigable Default" value="false" />
+            <property name="b1f32c0b-f45f-4cdb-9a4e-ff989f9111e0" display="Is Nullable Default" value="false" />
+            <property name="bb49808b-06e1-45f1-9f6b-08dede577305" display="Is Collection Default" value="false" />
+            <property name="c8c2530e-8048-40aa-838c-7c5d870d492b" display="Allow Set Value" value="false" />
+            <property name="77a800bb-e76a-4b1d-bbc1-32cf7baed608" display="Allow Multiple" value="true" />
+            <property name="a9703eab-0aa4-4c3f-ab68-f9ccba205e5a" display="Allow Sorting" value="true" />
+            <property name="9ae87826-7f34-4cab-b371-5cd2da9331dd" display="Sort Children" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="f005f06e-2374-4a0f-9ebb-3cfdb22d7f6d" type="Association Destination End Settings" typeId="c4c61fdc-464d-41d2-8e0e-5a734d588302">
+      <name>Implements Target End</name>
+      <display>Implements Target End</display>
+      <parentFolderId>cb45ae41-3f38-49f9-a7ed-b451cf287a90</parentFolderId>
+      <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+      <packageName>Intent.Modelers.Types</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="5a410b57-e6a8-4567-b387-71a89290b2c9" name="Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="dc56596e-b1bd-40d1-ae5e-5aee967fed36" display="Icon" />
+            <property name="763a1f02-cdc2-4b43-a763-5ff38d59af60" display="Target Types" value="[&quot;41df2fbc-9dc3-46c4-a514-f9f3235385f4&quot;]" />
+            <property name="fde5c705-2274-4536-9d47-62029793629d" display="Target Traits" />
+            <property name="b534060a-c8a3-4631-b4a9-db0baeecd1b3" display="Api Property Name" />
+            <property name="65b99db7-ec8e-408d-a0fd-a98245d1fbcc" display="Display Text Function" value="const src = getOtherEnd()?.typeReference?.getType();&#xA;const kw = src &amp;&amp; src.specialization === &quot;Interface&quot; ? &quot;extends &quot; : &quot;implements &quot;;&#xA;return [{ text: kw, cssClass: &quot;keyword&quot; }, { text: typeReference.display, cssClass: &quot;typeref&quot; }];" />
+            <property name="f2b3038c-188e-4777-833b-15969e3923d7" display="Validate Function" />
+            <property name="6bf94b78-382a-4002-ac88-a569b59e16e6" display="Name Accessibility" value="Hidden" />
+            <property name="5e68cf49-e0f7-461a-8f5a-436a5ec91060" display="Default Name Function" value="return `interface`;" />
+            <property name="2d07ed88-82bf-4d30-9280-1488f0f927e0" display="Name Must Be Unique" value="false" />
+            <property name="c81dddd3-8e13-4fe9-b923-1ad339b30746" display="Is Navigable Enabled" value="false" />
+            <property name="9419ab85-5421-4b54-82f2-da502a9651d6" display="Is Nullable Enabled" value="false" />
+            <property name="9b861271-feb0-4d57-ae86-7e053ed441ae" display="Is Collection Enabled" value="false" />
+            <property name="18131f3e-1c29-4c21-a32a-3946204d0d29" display="Is Navigable Default" value="true" />
+            <property name="b1f32c0b-f45f-4cdb-9a4e-ff989f9111e0" display="Is Nullable Default" value="false" />
+            <property name="bb49808b-06e1-45f1-9f6b-08dede577305" display="Is Collection Default" value="false" />
+            <property name="c8c2530e-8048-40aa-838c-7c5d870d492b" display="Allow Set Value" value="false" />
+            <property name="77a800bb-e76a-4b1d-bbc1-32cf7baed608" display="Allow Multiple" value="true" />
+            <property name="a9703eab-0aa4-4c3f-ab68-f9ccba205e5a" display="Allow Sorting" value="true" />
+            <property name="9ae87826-7f34-4cab-b371-5cd2da9331dd" display="Sort Children" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+  </children>
+</class>

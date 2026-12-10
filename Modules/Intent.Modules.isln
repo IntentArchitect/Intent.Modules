@@ -57,6 +57,7 @@
     <application id="355da3b4-406d-43fb-9d84-cc49aad1fec8" name="Intent.Modules.ModuleBuilder.AI.Guidelines" solutionFolder="Module Builder" relativePath="Intent.Modules.ModuleBuilder.AI.Guidelines/Intent.Modules.ModuleBuilder.AI.Guidelines.application.config" />
     <application id="eea3aaaf-e684-4faa-80ea-fd7d74f68d47" name="ModuleBuilder.AI.Modelers" solutionFolder="Module Builder" relativePath="Intent.Modules.ModuleBuilder.AI.Modelers/Intent.Modules.ModuleBuilder.AI.Modelers.application.config" />
     <application id="4a7b588b-e9d1-4c76-a009-ded6b9e46921" name="Intent.Modules.Common.DriftReporting" solutionFolder="Common" relativePath="Intent.Modules.Common.DriftReporting/Intent.Modules.Common.DriftReporting.application.config" />
+    <application id="4de3d40e-d6f0-4c4c-bddb-ddfff7215ec3" name="Intent.Modules.Modelers.Types" solutionFolder="Designers" relativePath="Intent.Modules.Modelers.Types/Intent.Modules.Modelers.Types.application.config" />
   </applications>
   <folders>
     <folder path="." />

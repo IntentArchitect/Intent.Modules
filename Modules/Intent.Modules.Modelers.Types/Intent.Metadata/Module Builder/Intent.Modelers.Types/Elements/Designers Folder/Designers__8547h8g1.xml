@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="ff972676-7676-406c-b95a-dc7bd098343d" type="Designers Folder" typeId="dbb71aa5-0db2-4a2a-97a9-501950f36f99">
+  <name>Designers</name>
+  <display>designers</display>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>617947ae-382d-45e7-aca7-de5468846119</parentFolderId>
+  <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+  <packageName>Intent.Modelers.Types</packageName>
+</class>

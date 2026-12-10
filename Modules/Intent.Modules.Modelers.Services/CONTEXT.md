@@ -134,7 +134,7 @@ Service Settings group whose naming conventions rename those elements as users c
   in the warm band and all four have strong colour memory, so rather than move two of them the families
   overlap and separate by saturation: data shapes are muted (~S 40–50), events fully saturated (~S 85–90),
   roughly a 2× chroma difference in OKLCH. Silhouette separates them again — Eventing cards are bounded
-  pills, Domain cards square with a shaded header, Services cards rounded with a left stripe. **This is
+  pills, Domain cards square with a shaded header, Services cards rounded and frameless (see below). **This is
   the weakest join in the design and the first thing to check on a canvas**; if it ever fails, move a
   family rather than compressing the chroma gap further.
 - **Resolved: `Eventing DTO` is a pale gold, and the prose now matches the model.** It previously shipped
@@ -142,8 +142,15 @@ Service Settings group whose naming conventions rename those elements as users c
   inconsistency that sat open for a maintainer decision. It is now neither: it takes its own hue inside
   the Data shapes band, the release note was corrected to match, and the Eventing `Generalization` line
   (which connects two `Eventing DTO`s and had been drawn in `DTO`'s sand) now follows it.
-- **Services' own card identity is a neutral header with a 6px accent stripe running the full height
-  of the left edge, keeping the rounded corners `Intent.Modelers.UI` draws everywhere.** Unlike
+- **The shipped Services card is frameless: a rounded body with no fill and no outline, and its accent
+  appears only on the tinted glyph disc behind the type icon.** This applies to `Service` and `DTO` in
+  `Services Types.designer.settings` since `462589fa2` (2026-11-30, "Modeler restyle follow-ups"). The
+  record below describes the earlier stripe card that the frameless card replaced. Keep it as history,
+  and check the settings before copying either pattern to a new Services card. The `Interface` card in
+  `Intent.Modelers.Types` keeps an approved framed stripe for Services on purpose: it marks an
+  abstract type, not a Services type (team decision, 2026-12-09).
+- **Superseded: Services' card identity was a neutral header with a 6px accent stripe running the full
+  height of the left edge, keeping the rounded corners `Intent.Modelers.UI` draws everywhere.** Unlike
   Domain's solid band, this repurposes the existing `Header Band` layer rather than adding a new one:
   its path became a vertical bar at the left edge and its fill went from a translucent wash to solid
   `rgb(acc)`.
@@ -233,9 +240,11 @@ Service Settings group whose naming conventions rename those elements as users c
   a deliberate, user-made call: `Command` was asked to read as blue as possible, and 188° is the top of
   the Operations band. Hue does no separating work for this pair any more — what distinguishes them is
   **saturation and lightness only** (`Command` `55,190,211` at S 64, `Service` `7,182,207` at S 93, with
-  `Command` the lighter of the two). That is viable here specifically because the Services silhouette
-  draws its accent as a **solid, full-opacity 6px left stripe**, where a saturation difference survives
-  intact; under a low-opacity wash (as the Domain family uses) the two would be indistinguishable. **This
+  `Command` the lighter of the two). That was judged viable while the Services silhouette drew its
+  accent as a **solid, full-opacity 6px left stripe**, where a saturation difference survives intact.
+  The frameless card now in use carries the accent only on a translucent glyph disc (0.18 / 0.14
+  opacity), which is the low-opacity case where the two become hard to tell apart. Re-check this pair
+  on a canvas. **This
   is the single most fragile pair in the palette** — more so than Data shapes against Events, which at
   least differ in hue — and the first thing to re-check if the Services card treatment ever changes.
   - **188° is the ceiling, not a preference.** Past it lies `Class`'s brand blue at 194°, only 6° away;
