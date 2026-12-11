@@ -62,6 +62,65 @@ A domain designer based on UML class diagrams for expressing entity relationship
   rebasing the restyle onto 3.13.4 left two Element Visual Settings for one type. The flat one was deleted
   and the card kept.
 
+- **`Class` card, neutral restyle (3.14.0-pre.3, work item ME-217). Read this first: it supersedes the
+  fill, radius, row-pitch and width-cap details in the bullets below, for `Class` only.** The developer
+  raised five critiques of the shipped card. Each one was checked against the visual code before changing
+  anything:
+  - the cards grew on upgrade (header 44, rows 22, plus padding, so `StockItem` went from about 300px to 372px);
+  - a card could not be made narrower than its longest member label (the `Title` width was fed by member labels);
+  - the separator was invisible (14% opacity and inset);
+  - dark mode was too blue, and light mode had about 1.08:1 contrast;
+  - the corners were too tight.
+
+  Three options were mocked up in HTML. The developer approved **Option A, neutral**. A tinted-body variant
+  ("more of the border blue") was tried and rejected in favour of the neutral one. What shipped:
+  - **Untinted bodies.** Dark mode uses `#252a31` for a root and `#24272c` for a child; light mode uses
+    `#ffffff` for both.
+  - **Root versus child is now carried by the header band, outline and rail, not the body.** The band is
+    `#1f3347` / `#e4eefa` on a root and `#2c3036` / `#f2f4f6` on a child. The outline is `#4f8fb8` /
+    `#5aa9cf` on a root and `#3d434b` / `#c6cdd5` on a child. The rail is the glyph colour on a root and
+    `#3f7f9f` / `#8cc9e0` on a child.
+  - **Corner radius 10**, applied as `__r = 10 - …`. Anchor segments use `r = 12`.
+  - **Rows are 20px, not 22px**, with 4px top padding and 10px bottom padding. Zebra stripes are rounded
+    pills at 4.5% (dark) or 5% (light). The group separator runs the full width at 26% opacity.
+  - **Members size a card once, when it is added. After that, the user owns the width.** The developer
+    asked that a new card fit its members, but that a card resized by hand keep its width. Two client
+    facts shape how:
+    - While auto-resize is on, `TypeVisual.resizeToFitContent` re-fits the card on every update. It
+      takes the union of the *current* width and every layer's extent. So any layer that measures
+      members pushes a dragged width straight back out.
+    - A drag turns auto-resize off only when it changes the *height*
+      (`ElementSelectionViewModel.applyTransform`). A side-handle drag leaves it on.
+
+    So the member measurement moved off the `Title` layer and onto the **Class visual's own `Position
+    Settings` → `Width`**. The client evaluates a root size only once, when a visual is created with
+    no stored size (`TypeVisual` constructor; for later updates it re-evaluates `size` only for child
+    visuals). The width is `max(200, ceil((46 + min(380, max(name, members)) + 4) / 10) * 10)`: Title
+    at `x + 46`, the client's 4px margin, snapped to 10, never under the 200px a new card got before.
+    The `Title` width is now just `max(w - 74, min(380, name))`. Because auto-resize only ever grows
+    from the current width, a dragged width sticks, and the height still follows the rows. In eShop
+    this gives StockItem 420, Order 340, Customer 220 and Wishlist 200.
+  - **Re-measuring means re-adding the visual.** Scripts cannot resize a visual. The 11 member-visibility
+    scripts (Toggle Members' modes, and Show/Hide on Diagram for attributes, operations and
+    constructors) now *always* hide the card and re-add it at the same position, with its lines.
+    Previously they did so only when auto-resize was off. A new **Fit to Members** option on the
+    Class menu does the same on demand. Consequence: toggling members resets a hand-set width and
+    height. That was already true for a card with auto-resize off.
+  - **Rejected: making the client turn auto-resize off on a width-only drag.** It worked, but it also
+    freezes the height after any drag, and it needs a new Intent version. Platform follow-ups are in
+    ME-220: honour `defaultSize`, which is generated but never read by the client; track user width and
+    height separately; and a script API to resize or re-fit a visual.
+
+  **Scope is `Class` only, at the developer's request.** The other Domain card types, and the five sibling
+  modules the radius note below lists, still use radius 6, 22px rows and their tinted fills, so they now
+  differ from `Class`. Rolling the style out to them is a separate decision.
+
+  **Not implemented from the mockup:** the 4px gap either side of the operations separator. The separator
+  sits on the row boundary with no extra spacing, so adding the gap would move every operation row.
+
+  **Platform behaviour seen while verifying:** switching the Intent theme does not repaint a diagram that
+  is already open. Close and reopen the tab to see the other theme.
+
 - **`Class` has LEFT the accent palette and taken back the designer's original entity fills. Read this
   before the two bullets below it — it supersedes them for `Class`, and only for `Class` so far.** Team
   feedback on the restyle was that every diagram had become homogeneous ("it is not obvious which diagram

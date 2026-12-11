@@ -425,14 +425,14 @@ return false;
               <script>const st = element.getStereotype("Diagram Display") ?? element.ensureStereotype("Diagram Display");
 st.setProperty("Mode", "All");
 
-// A card the user resized by hand has auto-resize off and keeps its stored size, so it would not
-// shrink or grow with the change. Scripts cannot resize a visual, but re-adding it to the diagram
-// brings it back with auto-resize on. Its connection lines are re-added the same way.
+// A card's width is measured from its members only when it is added to a diagram, so it would not
+// fit the change. Scripts cannot resize a visual, but re-adding it measures it again, with auto-resize
+// on. Its connection lines are re-added the same way.
 try {
     const diagram = getCurrentDiagram();
     if (diagram &amp;&amp; diagram.isVisual(element.id)) {
         const visual = diagram.getVisual(element.id);
-        if (!visual.isAutoResizeEnabled()) {
+        {
             const position = visual.getPosition();
             const lines = element.getAssociations()
                 .map(end =&gt; [end.id, end.getOtherEnd()?.id, end.getAssociation?.()?.id].filter(Boolean).find(id =&gt; diagram.isVisual(id)))
@@ -455,14 +455,14 @@ try {
               <script>const st = element.getStereotype("Diagram Display") ?? element.ensureStereotype("Diagram Display");
 st.setProperty("Mode", "Connectable");
 
-// A card the user resized by hand has auto-resize off and keeps its stored size, so it would not
-// shrink or grow with the change. Scripts cannot resize a visual, but re-adding it to the diagram
-// brings it back with auto-resize on. Its connection lines are re-added the same way.
+// A card's width is measured from its members only when it is added to a diagram, so it would not
+// fit the change. Scripts cannot resize a visual, but re-adding it measures it again, with auto-resize
+// on. Its connection lines are re-added the same way.
 try {
     const diagram = getCurrentDiagram();
     if (diagram &amp;&amp; diagram.isVisual(element.id)) {
         const visual = diagram.getVisual(element.id);
-        if (!visual.isAutoResizeEnabled()) {
+        {
             const position = visual.getPosition();
             const lines = element.getAssociations()
                 .map(end =&gt; [end.id, end.getOtherEnd()?.id, end.getAssociation?.()?.id].filter(Boolean).find(id =&gt; diagram.isVisual(id)))
@@ -485,14 +485,14 @@ try {
               <script>const st = element.getStereotype("Diagram Display") ?? element.ensureStereotype("Diagram Display");
 st.setProperty("Mode", "Connected");
 
-// A card the user resized by hand has auto-resize off and keeps its stored size, so it would not
-// shrink or grow with the change. Scripts cannot resize a visual, but re-adding it to the diagram
-// brings it back with auto-resize on. Its connection lines are re-added the same way.
+// A card's width is measured from its members only when it is added to a diagram, so it would not
+// fit the change. Scripts cannot resize a visual, but re-adding it measures it again, with auto-resize
+// on. Its connection lines are re-added the same way.
 try {
     const diagram = getCurrentDiagram();
     if (diagram &amp;&amp; diagram.isVisual(element.id)) {
         const visual = diagram.getVisual(element.id);
-        if (!visual.isAutoResizeEnabled()) {
+        {
             const position = visual.getPosition();
             const lines = element.getAssociations()
                 .map(end =&gt; [end.id, end.getOtherEnd()?.id, end.getAssociation?.()?.id].filter(Boolean).find(id =&gt; diagram.isVisual(id)))
@@ -515,14 +515,14 @@ try {
               <script>const st = element.getStereotype("Diagram Display") ?? element.ensureStereotype("Diagram Display");
 st.setProperty("Mode", "None");
 
-// A card the user resized by hand has auto-resize off and keeps its stored size, so it would not
-// shrink or grow with the change. Scripts cannot resize a visual, but re-adding it to the diagram
-// brings it back with auto-resize on. Its connection lines are re-added the same way.
+// A card's width is measured from its members only when it is added to a diagram, so it would not
+// fit the change. Scripts cannot resize a visual, but re-adding it measures it again, with auto-resize
+// on. Its connection lines are re-added the same way.
 try {
     const diagram = getCurrentDiagram();
     if (diagram &amp;&amp; diagram.isVisual(element.id)) {
         const visual = diagram.getVisual(element.id);
-        if (!visual.isAutoResizeEnabled()) {
+        {
             const position = visual.getPosition();
             const lines = element.getAssociations()
                 .map(end =&gt; [end.id, end.getOtherEnd()?.id, end.getAssociation?.()?.id].filter(Boolean).find(id =&gt; diagram.isVisual(id)))
@@ -547,14 +547,14 @@ return ids.length &gt; 0 &amp;&amp; ["Attribute", "Class Constructor", "Operatio
               <script>const st = element.getStereotype("Diagram Display") ?? element.ensureStereotype("Diagram Display");
 st.setProperty("Hidden Members", "");
 
-// A card the user resized by hand has auto-resize off and keeps its stored size, so it would not
-// shrink or grow with the change. Scripts cannot resize a visual, but re-adding it to the diagram
-// brings it back with auto-resize on. Its connection lines are re-added the same way.
+// A card's width is measured from its members only when it is added to a diagram, so it would not
+// fit the change. Scripts cannot resize a visual, but re-adding it measures it again, with auto-resize
+// on. Its connection lines are re-added the same way.
 try {
     const diagram = getCurrentDiagram();
     if (diagram &amp;&amp; diagram.isVisual(element.id)) {
         const visual = diagram.getVisual(element.id);
-        if (!visual.isAutoResizeEnabled()) {
+        {
             const position = visual.getPosition();
             const lines = element.getAssociations()
                 .map(end =&gt; [end.id, end.getOtherEnd()?.id, end.getAssociation?.()?.id].filter(Boolean).find(id =&gt; diagram.isVisual(id)))
@@ -573,12 +573,32 @@ try {
           </subMenuOptions>
           <script>// Opens the submenu; each child option sets one display mode.</script>
         </runScript>
+        <runScript order="21" type="run-script">
+          <text>Fit to Members</text>
+          <icon type="FontAwesome" source="code" />
+          <isOptionVisibleFunction>try { return !!getCurrentDiagram()?.isVisual(element.id); } catch (e) { return false; }</isOptionVisibleFunction>
+          <script>// A card's width is measured from its members only when it is added to a diagram. Scripts cannot
+// resize a visual, so re-add it at the same position to measure it again, with its lines.
+const diagram = getCurrentDiagram();
+if (diagram &amp;&amp; diagram.isVisual(element.id)) {
+    const visual = diagram.getVisual(element.id);
+    const position = visual.getPosition();
+    const lines = element.getAssociations()
+        .map(end =&gt; [end.id, end.getOtherEnd()?.id, end.getAssociation?.()?.id].filter(Boolean).find(id =&gt; diagram.isVisual(id)))
+        .filter(Boolean);
+    diagram.hideVisual(visual.id);
+    diagram.addElement(element.id, position);
+    for (const id of lines) {
+        if (!diagram.isVisual(id)) { diagram.addAssociation(id); }
+    }
+}</script>
+        </runScript>
       </contextMenuOptions>
       <mappingSettings />
       <visualSettings type="Class" typeId="04e12b51-ed12-42a3-9667-a6aa81bb6d10">
-        <size width="${w}" height="${h}" />
+        <size width="// Evaluated once, when the card is added to a diagram (TypeVisual reads a root size only for a new visual).&#xA;// After that, auto-resize only grows a card from its current width, so a width the user drags sticks.&#xA;const rw = [&quot;Attribute&quot;, &quot;Class Constructor&quot;, &quot;Operation&quot;].flatMap(t =&gt; element.getChildren(t)).filter((__m =&gt; __k =&gt; (!((&quot;,&quot; + (__k.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + __k.id + &quot;,&quot;)) &amp;&amp; (__m === &quot;All&quot; || (__m === &quot;Connectable&quot; ? (__k.specialization === &quot;Operation&quot; || __k.specialization === &quot;Class Constructor&quot;) : __m === &quot;Connected&quot; &amp;&amp; __k.getAssociations().length &gt; 0))))(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;)).reduce((m, e) =&gt; {&#xA;    const isAttr = e.specialization === &quot;Attribute&quot;;&#xA;    const tr = e.typeReference;&#xA;    const rt = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;    const label = isAttr&#xA;        ? e.getName() + &quot;: &quot; + rt&#xA;        : e.getName() + &quot;(&quot; + e.getChildren(&quot;Parameter&quot;).map(p =&gt; p.getName() + &quot;: &quot; + (p.typeReference?.display ?? &quot;&quot;)).join(&quot;, &quot;) + &quot;)&quot; + (e.specialization === &quot;Operation&quot; ? &quot;: &quot; + (rt || &quot;void&quot;) : &quot;&quot;);&#xA;    return Math.max(m, Math.ceil(label.length * 6.5) + (isAttr ? 28 : 0) + 12);&#xA;}, 0);&#xA;const __t = Math.min(380, Math.max(((__m, __r) =&gt; { const __n = Math.ceil(element.getName().length * 7.4) + 28; if (__m === &quot;All&quot; &amp;&amp; !(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;)) { return __n; } const __bw = 16; return __r ? Math.max(__n, Math.ceil((element.specialization.length + 2) * 6.6) + 6 + __bw + 12) : __n + __bw + 10; })(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;, !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable)), rw));&#xA;return `${Math.max(200, Math.ceil((46 + __t + 4) / 10) * 10)}`;" height="${h}" />
         <position x="${x}" y="${y}" />
-        <anchorSegmentsFunction>const d = getDimensions(), r = 8;
+        <anchorSegmentsFunction>const d = getDimensions(), r = 12;
 return [
     [{x: d.left + r, y: d.top}, {x: d.right - r, y: d.top}],
     [{x: d.left + r, y: d.bottom}, {x: d.right - r, y: d.bottom}],
@@ -589,13 +609,13 @@ return [
           <drawPath>
             <path>const __dm = element.getStereotype("Diagram Display")?.getProperty("Mode")?.value ?? "All";
 const __root = !element.getAssociations("Association").some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);
-const __h = ((__m, __hd) =&gt; { if (__m === "All" &amp;&amp; !(element.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "")) { return h; } const __n = ["Attribute", "Class Constructor", "Operation"].flatMap(t =&gt; element.getChildren(t)).filter(__k =&gt; (!(("," + (__k.getParent()?.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "") + ",").includes("," + __k.id + ",")) &amp;&amp; (__m === "All" || (__m === "Connectable" ? (__k.specialization === "Operation" || __k.specialization === "Class Constructor") : __m === "Connected" &amp;&amp; __k.getAssociations().length &gt; 0)))).length; return Math.min(h, __n &gt; 0 ? __hd + 6 + __n * 22 + 14 : __hd); })(__dm, 44);
+const __h = ((__m, __hd) =&gt; { if (__m === "All" &amp;&amp; !(element.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "")) { return h; } const __n = ["Attribute", "Class Constructor", "Operation"].flatMap(t =&gt; element.getChildren(t)).filter(__k =&gt; (!(("," + (__k.getParent()?.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "") + ",").includes("," + __k.id + ",")) &amp;&amp; (__m === "All" || (__m === "Connectable" ? (__k.specialization === "Operation" || __k.specialization === "Class Constructor") : __m === "Connected" &amp;&amp; __k.getAssociations().length &gt; 0)))).length; return Math.min(h, __n &gt; 0 ? __hd + 4 + __n * 20 + 10 : __hd); })(__dm, 44);
 const __D = (!element.getAssociations("Association").some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable)) ? 2 : 1;
-const __i = __D / 2, __r = 6 - __i;
+const __i = __D / 2, __r = 10 - __i;
 return `M${x + __i + __r},${y + __i} h${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${__h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${__h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`;</path>
             <lineColor>return "none";</lineColor>
             <fillColor>const root = !element.getAssociations("Association").some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);
-const base = theme.isDark ? (root ? "#23354d" : "#1e2a38") : (root ? "#dbe8f8" : "#edf4fb");
+const base = theme.isDark ? (root ? "#252a31" : "#24272c") : "#ffffff";
 const glyph = theme.isDark ? "#64ccef" : "#2f9ec4";
 const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
 const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
@@ -608,9 +628,9 @@ return base;</fillColor>
           <drawPath>
             <path>const __dm = element.getStereotype("Diagram Display")?.getProperty("Mode")?.value ?? "All";
 const __root = !element.getAssociations("Association").some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);
-const __h = ((__m, __hd) =&gt; { if (__m === "All" &amp;&amp; !(element.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "")) { return h; } const __n = ["Attribute", "Class Constructor", "Operation"].flatMap(t =&gt; element.getChildren(t)).filter(__k =&gt; (!(("," + (__k.getParent()?.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "") + ",").includes("," + __k.id + ",")) &amp;&amp; (__m === "All" || (__m === "Connectable" ? (__k.specialization === "Operation" || __k.specialization === "Class Constructor") : __m === "Connected" &amp;&amp; __k.getAssociations().length &gt; 0)))).length; return Math.min(h, __n &gt; 0 ? __hd + 6 + __n * 22 + 14 : __hd); })(__dm, 44);
+const __h = ((__m, __hd) =&gt; { if (__m === "All" &amp;&amp; !(element.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "")) { return h; } const __n = ["Attribute", "Class Constructor", "Operation"].flatMap(t =&gt; element.getChildren(t)).filter(__k =&gt; (!(("," + (__k.getParent()?.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "") + ",").includes("," + __k.id + ",")) &amp;&amp; (__m === "All" || (__m === "Connectable" ? (__k.specialization === "Operation" || __k.specialization === "Class Constructor") : __m === "Connected" &amp;&amp; __k.getAssociations().length &gt; 0)))).length; return Math.min(h, __n &gt; 0 ? __hd + 4 + __n * 20 + 10 : __hd); })(__dm, 44);
 const root = !element.getAssociations("Association").some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);
-const base = theme.isDark ? (root ? "#23354d" : "#1e2a38") : (root ? "#dbe8f8" : "#edf4fb");
+const base = theme.isDark ? (root ? "#252a31" : "#24272c") : "#ffffff";
 const glyph = theme.isDark ? "#64ccef" : "#2f9ec4";
 const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
 const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
@@ -621,13 +641,13 @@ const rail = root ? 10 : 6;
 const __D = (!element.getAssociations("Association").some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable)) ? 2 : 1;
 const __bh = Math.min(hdr, __h);
 // Inset by the rim. Rounded top corners; when the card is collapsed to its header the band is the whole card.
-if (__bh &gt;= __h) { const __i = __D, __r = 6 - __i;
+if (__bh &gt;= __h) { const __i = __D, __r = 10 - __i;
 return `M${x + __i + __r},${y + __i} h${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${__h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${__h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`; }
-const __r = 6 - __D;
+const __r = 10 - __D;
 return `M${x + __D},${y + __D + __r} a${__r},${__r} 0 0 1 ${__r},-${__r} h${w - 2 * __D - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${__bh - __D - __r} h-${w - 2 * __D} z`;</path>
             <lineColor>return "none";</lineColor>
             <fillColor>const root = !element.getAssociations("Association").some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);
-const base = theme.isDark ? (root ? "#23354d" : "#1e2a38") : (root ? "#dbe8f8" : "#edf4fb");
+const base = theme.isDark ? (root ? "#252a31" : "#24272c") : "#ffffff";
 const glyph = theme.isDark ? "#64ccef" : "#2f9ec4";
 const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
 const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
@@ -636,16 +656,16 @@ const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));
 const hdr = 44;
 const rail = root ? 10 : 6;
 // Only an aggregate root's header carries the entity blue; a child entity's header is a grey that keeps a hint of the body's blue.
-return root ? sh(base, theme.isDark ? 0.07 : -0.05) : (theme.isDark ? "#2b313a" : "#e3e8ee");</fillColor>
+return root ? (theme.isDark ? "#1f3347" : "#e4eefa") : (theme.isDark ? "#2c3036" : "#f2f4f6");</fillColor>
           </drawPath>
           <drawPath>
             <condition>const __dmc = element.getStereotype("Diagram Display")?.getProperty("Mode")?.value ?? "All";
 const __rootc = !element.getAssociations("Association").some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);
-const __h = ((__m, __hd) =&gt; { if (__m === "All" &amp;&amp; !(element.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "")) { return h; } const __n = ["Attribute", "Class Constructor", "Operation"].flatMap(t =&gt; element.getChildren(t)).filter(__k =&gt; (!(("," + (__k.getParent()?.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "") + ",").includes("," + __k.id + ",")) &amp;&amp; (__m === "All" || (__m === "Connectable" ? (__k.specialization === "Operation" || __k.specialization === "Class Constructor") : __m === "Connected" &amp;&amp; __k.getAssociations().length &gt; 0)))).length; return Math.min(h, __n &gt; 0 ? __hd + 6 + __n * 22 + 14 : __hd); })(__dmc, 44);
+const __h = ((__m, __hd) =&gt; { if (__m === "All" &amp;&amp; !(element.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "")) { return h; } const __n = ["Attribute", "Class Constructor", "Operation"].flatMap(t =&gt; element.getChildren(t)).filter(__k =&gt; (!(("," + (__k.getParent()?.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "") + ",").includes("," + __k.id + ",")) &amp;&amp; (__m === "All" || (__m === "Connectable" ? (__k.specialization === "Operation" || __k.specialization === "Class Constructor") : __m === "Connected" &amp;&amp; __k.getAssociations().length &gt; 0)))).length; return Math.min(h, __n &gt; 0 ? __hd + 4 + __n * 20 + 10 : __hd); })(__dmc, 44);
 const __dm = element.getStereotype("Diagram Display")?.getProperty("Mode")?.value ?? "All";
 if (__dm === "None") { return false; }
 const root = !element.getAssociations("Association").some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);
-const base = theme.isDark ? (root ? "#23354d" : "#1e2a38") : (root ? "#dbe8f8" : "#edf4fb");
+const base = theme.isDark ? (root ? "#252a31" : "#24272c") : "#ffffff";
 const glyph = theme.isDark ? "#64ccef" : "#2f9ec4";
 const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
 const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
@@ -656,7 +676,7 @@ const rail = root ? 10 : 6;
 const kids = ["Attribute", "Class Constructor", "Operation"].some(t =&gt; element.getChildren(t).length &gt; 0);
 return kids &amp;&amp; __h &gt; hdr + 2;</condition>
             <path>const root = !element.getAssociations("Association").some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);
-const base = theme.isDark ? (root ? "#23354d" : "#1e2a38") : (root ? "#dbe8f8" : "#edf4fb");
+const base = theme.isDark ? (root ? "#252a31" : "#24272c") : "#ffffff";
 const glyph = theme.isDark ? "#64ccef" : "#2f9ec4";
 const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
 const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
@@ -667,7 +687,7 @@ const rail = 4;
 const __D = (!element.getAssociations("Association").some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable)) ? 2 : 1;
 return `M${x + __D + rail},${y + hdr} h${w - 2 * __D - rail}`;</path>
             <lineColor>const root = !element.getAssociations("Association").some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);
-const base = theme.isDark ? (root ? "#23354d" : "#1e2a38") : (root ? "#dbe8f8" : "#edf4fb");
+const base = theme.isDark ? (root ? "#252a31" : "#24272c") : "#ffffff";
 const glyph = theme.isDark ? "#64ccef" : "#2f9ec4";
 const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
 const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
@@ -675,19 +695,19 @@ const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a))
 const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));
 const hdr = 44;
 const rail = root ? 10 : 6;
-return sh(base, theme.isDark ? 0.30 : -0.24);</lineColor>
+return theme.isDark ? "rgba(201,209,217,0.22)" : "rgba(51,65,85,0.20)";</lineColor>
             <lineWidth>1</lineWidth>
           </drawPath>
           <drawPath>
             <condition>return !element.isReference();</condition>
             <path>const __dm = element.getStereotype("Diagram Display")?.getProperty("Mode")?.value ?? "All";
 const __root = !element.getAssociations("Association").some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);
-const __h = ((__m, __hd) =&gt; { if (__m === "All" &amp;&amp; !(element.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "")) { return h; } const __n = ["Attribute", "Class Constructor", "Operation"].flatMap(t =&gt; element.getChildren(t)).filter(__k =&gt; (!(("," + (__k.getParent()?.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "") + ",").includes("," + __k.id + ",")) &amp;&amp; (__m === "All" || (__m === "Connectable" ? (__k.specialization === "Operation" || __k.specialization === "Class Constructor") : __m === "Connected" &amp;&amp; __k.getAssociations().length &gt; 0)))).length; return Math.min(h, __n &gt; 0 ? __hd + 6 + __n * 22 + 14 : __hd); })(__dm, 44);
+const __h = ((__m, __hd) =&gt; { if (__m === "All" &amp;&amp; !(element.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "")) { return h; } const __n = ["Attribute", "Class Constructor", "Operation"].flatMap(t =&gt; element.getChildren(t)).filter(__k =&gt; (!(("," + (__k.getParent()?.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "") + ",").includes("," + __k.id + ",")) &amp;&amp; (__m === "All" || (__m === "Connectable" ? (__k.specialization === "Operation" || __k.specialization === "Class Constructor") : __m === "Connected" &amp;&amp; __k.getAssociations().length &gt; 0)))).length; return Math.min(h, __n &gt; 0 ? __hd + 4 + __n * 20 + 10 : __hd); })(__dm, 44);
 const __D = (!element.getAssociations("Association").some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable)) ? 2 : 1;
-const __i = __D / 2, __r = 6 - __i;
+const __i = __D / 2, __r = 10 - __i;
 return `M${x + __i + __r},${y + __i} h${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${__h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${__h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`;</path>
             <lineColor>const root = !element.getAssociations("Association").some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);
-const base = theme.isDark ? (root ? "#23354d" : "#1e2a38") : (root ? "#dbe8f8" : "#edf4fb");
+const base = theme.isDark ? (root ? "#252a31" : "#24272c") : "#ffffff";
 const glyph = theme.isDark ? "#64ccef" : "#2f9ec4";
 const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
 const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
@@ -695,9 +715,9 @@ const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a))
 const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));
 const hdr = 44;
 const rail = root ? 10 : 6;
-return root ? sh(base, theme.isDark ? 0.24 : -0.20) : sh(base, theme.isDark ? 0.16 : -0.13);</lineColor>
+return root ? (theme.isDark ? "#4f8fb8" : "#5aa9cf") : (theme.isDark ? "#3d434b" : "#c6cdd5");</lineColor>
             <lineWidth>const root = !element.getAssociations("Association").some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);
-const base = theme.isDark ? (root ? "#23354d" : "#1e2a38") : (root ? "#dbe8f8" : "#edf4fb");
+const base = theme.isDark ? (root ? "#252a31" : "#24272c") : "#ffffff";
 const glyph = theme.isDark ? "#64ccef" : "#2f9ec4";
 const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
 const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
@@ -712,12 +732,12 @@ return root ? 2 : 1;</lineWidth>
             <condition>return element.isReference();</condition>
             <path>const __dm = element.getStereotype("Diagram Display")?.getProperty("Mode")?.value ?? "All";
 const __root = !element.getAssociations("Association").some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);
-const __h = ((__m, __hd) =&gt; { if (__m === "All" &amp;&amp; !(element.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "")) { return h; } const __n = ["Attribute", "Class Constructor", "Operation"].flatMap(t =&gt; element.getChildren(t)).filter(__k =&gt; (!(("," + (__k.getParent()?.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "") + ",").includes("," + __k.id + ",")) &amp;&amp; (__m === "All" || (__m === "Connectable" ? (__k.specialization === "Operation" || __k.specialization === "Class Constructor") : __m === "Connected" &amp;&amp; __k.getAssociations().length &gt; 0)))).length; return Math.min(h, __n &gt; 0 ? __hd + 6 + __n * 22 + 14 : __hd); })(__dm, 44);
+const __h = ((__m, __hd) =&gt; { if (__m === "All" &amp;&amp; !(element.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "")) { return h; } const __n = ["Attribute", "Class Constructor", "Operation"].flatMap(t =&gt; element.getChildren(t)).filter(__k =&gt; (!(("," + (__k.getParent()?.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "") + ",").includes("," + __k.id + ",")) &amp;&amp; (__m === "All" || (__m === "Connectable" ? (__k.specialization === "Operation" || __k.specialization === "Class Constructor") : __m === "Connected" &amp;&amp; __k.getAssociations().length &gt; 0)))).length; return Math.min(h, __n &gt; 0 ? __hd + 4 + __n * 20 + 10 : __hd); })(__dm, 44);
 const __D = (!element.getAssociations("Association").some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable)) ? 2 : 1;
-const __i = __D / 2, __r = 6 - __i;
+const __i = __D / 2, __r = 10 - __i;
 return `M${x + __i + __r},${y + __i} h${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${__h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${__h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`;</path>
             <lineColor>const root = !element.getAssociations("Association").some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);
-const base = theme.isDark ? (root ? "#23354d" : "#1e2a38") : (root ? "#dbe8f8" : "#edf4fb");
+const base = theme.isDark ? (root ? "#252a31" : "#24272c") : "#ffffff";
 const glyph = theme.isDark ? "#64ccef" : "#2f9ec4";
 const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
 const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
@@ -725,9 +745,9 @@ const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a))
 const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));
 const hdr = 44;
 const rail = root ? 10 : 6;
-return root ? sh(base, theme.isDark ? 0.24 : -0.20) : sh(base, theme.isDark ? 0.16 : -0.13);</lineColor>
+return root ? (theme.isDark ? "#4f8fb8" : "#5aa9cf") : (theme.isDark ? "#3d434b" : "#c6cdd5");</lineColor>
             <lineWidth>const root = !element.getAssociations("Association").some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);
-const base = theme.isDark ? (root ? "#23354d" : "#1e2a38") : (root ? "#dbe8f8" : "#edf4fb");
+const base = theme.isDark ? (root ? "#252a31" : "#24272c") : "#ffffff";
 const glyph = theme.isDark ? "#64ccef" : "#2f9ec4";
 const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
 const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
@@ -742,9 +762,9 @@ return root ? 2 : 1;</lineWidth>
           <drawPath>
             <path>const __dm = element.getStereotype("Diagram Display")?.getProperty("Mode")?.value ?? "All";
 const __root = !element.getAssociations("Association").some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);
-const __h = ((__m, __hd) =&gt; { if (__m === "All" &amp;&amp; !(element.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "")) { return h; } const __n = ["Attribute", "Class Constructor", "Operation"].flatMap(t =&gt; element.getChildren(t)).filter(__k =&gt; (!(("," + (__k.getParent()?.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "") + ",").includes("," + __k.id + ",")) &amp;&amp; (__m === "All" || (__m === "Connectable" ? (__k.specialization === "Operation" || __k.specialization === "Class Constructor") : __m === "Connected" &amp;&amp; __k.getAssociations().length &gt; 0)))).length; return Math.min(h, __n &gt; 0 ? __hd + 6 + __n * 22 + 14 : __hd); })(__dm, 44);
+const __h = ((__m, __hd) =&gt; { if (__m === "All" &amp;&amp; !(element.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "")) { return h; } const __n = ["Attribute", "Class Constructor", "Operation"].flatMap(t =&gt; element.getChildren(t)).filter(__k =&gt; (!(("," + (__k.getParent()?.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "") + ",").includes("," + __k.id + ",")) &amp;&amp; (__m === "All" || (__m === "Connectable" ? (__k.specialization === "Operation" || __k.specialization === "Class Constructor") : __m === "Connected" &amp;&amp; __k.getAssociations().length &gt; 0)))).length; return Math.min(h, __n &gt; 0 ? __hd + 4 + __n * 20 + 10 : __hd); })(__dm, 44);
 const root = !element.getAssociations("Association").some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);
-const base = theme.isDark ? (root ? "#23354d" : "#1e2a38") : (root ? "#dbe8f8" : "#edf4fb");
+const base = theme.isDark ? (root ? "#252a31" : "#24272c") : "#ffffff";
 const glyph = theme.isDark ? "#64ccef" : "#2f9ec4";
 const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
 const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
@@ -753,13 +773,13 @@ const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));
 const hdr = 44;
 const rail = 4;
 const __D = (!element.getAssociations("Association").some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable)) ? 2 : 1;
-const __r = 6 - __D, __L = x + __D, __T = y + __D, __B = y + __h - __D;
+const __r = 10 - __D, __L = x + __D, __T = y + __D, __B = y + __h - __D;
 if (rail &gt;= __r) { return `M${__L + rail},${__T} H${__L + __r} A${__r},${__r} 0 0 0 ${__L},${__T + __r} V${__B - __r} A${__r},${__r} 0 0 0 ${__L + __r},${__B} H${__L + rail} Z`; }
 const __o = __r - Math.sqrt(__r * __r - (__r - rail) * (__r - rail));
 return `M${__L + rail},${__T + __o} A${__r},${__r} 0 0 0 ${__L},${__T + __r} V${__B - __r} A${__r},${__r} 0 0 0 ${__L + rail},${__B - __o} Z`;</path>
             <lineColor>return "none";</lineColor>
             <fillColor>const root = !element.getAssociations("Association").some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);
-const base = theme.isDark ? (root ? "#23354d" : "#1e2a38") : (root ? "#dbe8f8" : "#edf4fb");
+const base = theme.isDark ? (root ? "#252a31" : "#24272c") : "#ffffff";
 const glyph = theme.isDark ? "#64ccef" : "#2f9ec4";
 const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
 const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
@@ -767,19 +787,19 @@ const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a))
 const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));
 const hdr = 44;
 const rail = root ? 10 : 6;
-return mix(base, glyph, 0.55);</fillColor>
+return root ? glyph : (theme.isDark ? "#3f7f9f" : "#8cc9e0");</fillColor>
           </drawPath>
           <drawPath>
             <condition>const root = !element.getAssociations("Association").some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);
 return root;</condition>
             <path>const __dm = element.getStereotype("Diagram Display")?.getProperty("Mode")?.value ?? "All";
 const __root = !element.getAssociations("Association").some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);
-const __h = ((__m, __hd) =&gt; { if (__m === "All" &amp;&amp; !(element.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "")) { return h; } const __n = ["Attribute", "Class Constructor", "Operation"].flatMap(t =&gt; element.getChildren(t)).filter(__k =&gt; (!(("," + (__k.getParent()?.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "") + ",").includes("," + __k.id + ",")) &amp;&amp; (__m === "All" || (__m === "Connectable" ? (__k.specialization === "Operation" || __k.specialization === "Class Constructor") : __m === "Connected" &amp;&amp; __k.getAssociations().length &gt; 0)))).length; return Math.min(h, __n &gt; 0 ? __hd + 6 + __n * 22 + 14 : __hd); })(__dm, 44);
+const __h = ((__m, __hd) =&gt; { if (__m === "All" &amp;&amp; !(element.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "")) { return h; } const __n = ["Attribute", "Class Constructor", "Operation"].flatMap(t =&gt; element.getChildren(t)).filter(__k =&gt; (!(("," + (__k.getParent()?.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "") + ",").includes("," + __k.id + ",")) &amp;&amp; (__m === "All" || (__m === "Connectable" ? (__k.specialization === "Operation" || __k.specialization === "Class Constructor") : __m === "Connected" &amp;&amp; __k.getAssociations().length &gt; 0)))).length; return Math.min(h, __n &gt; 0 ? __hd + 4 + __n * 20 + 10 : __hd); })(__dm, 44);
 const hdr = 44, rail = 4;
 const __D = (!element.getAssociations("Association").some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable)) ? 2 : 1;
 const __ch = Math.min(hdr, __h);
 // Follows the rounded top-left corner; on a card collapsed to its header it is the whole rail.
-const __r = 6 - __D, __L = x + __D, __T = y + __D, __B = y + __ch - (__ch &gt;= __h ? __D : 0), __full = __ch &gt;= __h;
+const __r = 10 - __D, __L = x + __D, __T = y + __D, __B = y + __ch - (__ch &gt;= __h ? __D : 0), __full = __ch &gt;= __h;
 const __o = rail &gt;= __r ? 0 : __r - Math.sqrt(__r * __r - (__r - rail) * (__r - rail));
 const __top = rail &gt;= __r ? `M${__L + rail},${__T} H${__L + __r} A${__r},${__r} 0 0 0 ${__L},${__T + __r}` : `M${__L + rail},${__T + __o} A${__r},${__r} 0 0 0 ${__L},${__T + __r}`;
 if (!__full) { return `${__top} V${__B} H${__L + rail} Z`; }
@@ -816,7 +836,7 @@ return m === "Connectable"
           <drawText>
             <text>return getName();</text>
             <style>const root = !element.getAssociations("Association").some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);
-const base = theme.isDark ? (root ? "#23354d" : "#1e2a38") : (root ? "#dbe8f8" : "#edf4fb");
+const base = theme.isDark ? (root ? "#252a31" : "#24272c") : "#ffffff";
 const glyph = theme.isDark ? "#64ccef" : "#2f9ec4";
 const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
 const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
@@ -825,13 +845,13 @@ const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));
 const hdr = 44;
 const rail = root ? 10 : 6;
 return `font-size: ${13.5}px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: ${700}; text-align: left; white-space: inherit; color: ${theme.isDark ? "#e6edf3" : "#0f172a"};`;</style>
-            <size width="const rw = [&quot;Attribute&quot;, &quot;Class Constructor&quot;, &quot;Operation&quot;].flatMap(t =&gt; element.getChildren(t)).filter((__m =&gt; __k =&gt; (!((&quot;,&quot; + (__k.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + __k.id + &quot;,&quot;)) &amp;&amp; (__m === &quot;All&quot; || (__m === &quot;Connectable&quot; ? (__k.specialization === &quot;Operation&quot; || __k.specialization === &quot;Class Constructor&quot;) : __m === &quot;Connected&quot; &amp;&amp; __k.getAssociations().length &gt; 0))))(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;)).reduce((m, e) =&gt; {&#xA;    const isAttr = e.specialization === &quot;Attribute&quot;;&#xA;    const tr = e.typeReference;&#xA;    const rt = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;    const label = isAttr&#xA;        ? e.getName() + &quot;: &quot; + rt&#xA;        : e.getName() + &quot;(&quot; + e.getChildren(&quot;Parameter&quot;).map(p =&gt; p.getName() + &quot;: &quot; + (p.typeReference?.display ?? &quot;&quot;)).join(&quot;, &quot;) + &quot;)&quot; + (e.specialization === &quot;Operation&quot; ? &quot;: &quot; + (rt || &quot;void&quot;) : &quot;&quot;);&#xA;    return Math.max(m, Math.ceil(label.length * 6.5) + (isAttr ? 28 : 0) + 12);&#xA;}, 0);&#xA;return `${Math.max(w - 74, Math.min(380, Math.max(((__m, __r) =&gt; { const __n = Math.ceil(element.getName().length * 7.4) + 28; if (__m === &quot;All&quot; &amp;&amp; !(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;)) { return __n; } const __bw = 16; return __r ? Math.max(__n, Math.ceil((element.specialization.length + 2) * 6.6) + 6 + __bw + 12) : __n + __bw + 10; })(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;, !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable)), rw)))}`;" height="17" />
+            <size width="return `${Math.max(w - 74, Math.min(380, ((__m, __r) =&gt; { const __n = Math.ceil(element.getName().length * 7.4) + 28; if (__m === &quot;All&quot; &amp;&amp; !(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;)) { return __n; } const __bw = 16; return __r ? Math.max(__n, Math.ceil((element.specialization.length + 2) * 6.6) + 6 + __bw + 12) : __n + __bw + 10; })(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;, !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable))))}`;" height="17" />
             <position x="${x + 46}" y="${y + 20}" />
           </drawText>
           <drawText>
             <text>return "\u00AB" + element.specialization + "\u00BB";</text>
             <style>const root = !element.getAssociations("Association").some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);
-const base = theme.isDark ? (root ? "#23354d" : "#1e2a38") : (root ? "#dbe8f8" : "#edf4fb");
+const base = theme.isDark ? (root ? "#252a31" : "#24272c") : "#ffffff";
 const glyph = theme.isDark ? "#64ccef" : "#2f9ec4";
 const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
 const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
@@ -854,12 +874,12 @@ return `font-size: 10px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; 
           <size width="${w - 4}" height="18" />
           <position x="${x}" y="${y + 11}" />
         </stereotypesVisualSettings>
-        <defaultSize width="${x}" height="${y}" />
+        <defaultSize width="// Evaluated once, when the card is added to a diagram (TypeVisual reads a root size only for a new visual).&#xA;// After that, auto-resize only grows a card from its current width, so a width the user drags sticks.&#xA;const rw = [&quot;Attribute&quot;, &quot;Class Constructor&quot;, &quot;Operation&quot;].flatMap(t =&gt; element.getChildren(t)).filter((__m =&gt; __k =&gt; (!((&quot;,&quot; + (__k.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + __k.id + &quot;,&quot;)) &amp;&amp; (__m === &quot;All&quot; || (__m === &quot;Connectable&quot; ? (__k.specialization === &quot;Operation&quot; || __k.specialization === &quot;Class Constructor&quot;) : __m === &quot;Connected&quot; &amp;&amp; __k.getAssociations().length &gt; 0))))(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;)).reduce((m, e) =&gt; {&#xA;    const isAttr = e.specialization === &quot;Attribute&quot;;&#xA;    const tr = e.typeReference;&#xA;    const rt = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;    const label = isAttr&#xA;        ? e.getName() + &quot;: &quot; + rt&#xA;        : e.getName() + &quot;(&quot; + e.getChildren(&quot;Parameter&quot;).map(p =&gt; p.getName() + &quot;: &quot; + (p.typeReference?.display ?? &quot;&quot;)).join(&quot;, &quot;) + &quot;)&quot; + (e.specialization === &quot;Operation&quot; ? &quot;: &quot; + (rt || &quot;void&quot;) : &quot;&quot;);&#xA;    return Math.max(m, Math.ceil(label.length * 6.5) + (isAttr ? 28 : 0) + 12);&#xA;}, 0);&#xA;const __t = Math.min(380, Math.max(((__m, __r) =&gt; { const __n = Math.ceil(element.getName().length * 7.4) + 28; if (__m === &quot;All&quot; &amp;&amp; !(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;)) { return __n; } const __bw = 16; return __r ? Math.max(__n, Math.ceil((element.specialization.length + 2) * 6.6) + 6 + __bw + 12) : __n + __bw + 10; })(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;, !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable)), rw));&#xA;return `${Math.max(200, Math.ceil((46 + __t + 4) / 10) * 10)}`;" height="${y}" />
         <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
         <childElementVisualSettings>
           <childElementVisualSetting type="Attribute" typeId="0090fb93-483e-41af-a11d-5ad2dc796adf">
-            <size width="${parent.w}" height="const __dm = parent.element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;;&#xA;if (!((!((&quot;,&quot; + (element.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + element.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (element.specialization === &quot;Operation&quot; || element.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; element.getAssociations().length &gt; 0))))) { return &quot;0&quot;; }&#xA;return &quot;22&quot;;" />
-            <position x="${parent.x}" y="const __dmp = parent.element;&#xA;const __dmroot = !__dmp.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const __dm = __dmp.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;;&#xA;if (!((!((&quot;,&quot; + (element.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + element.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (element.specialization === &quot;Operation&quot; || element.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; element.getAssociations().length &gt; 0))))) { return `${parent.y + (44)}`; }&#xA;const e = parent.element;&#xA;const root = !e.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const hdr = 44;&#xA;let before = 0;&#xA;for (const t of [&quot;Attribute&quot;, &quot;Class Constructor&quot;, &quot;Operation&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).filter(__k =&gt; (!((&quot;,&quot; + (__k.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + __k.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (__k.specialization === &quot;Operation&quot; || __k.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; __k.getAssociations().length &gt; 0)))).length;&#xA;}&#xA;return `${parent.y + hdr + 6 + (before + e.getChildren(element.specialization).slice(0, $index).filter(__k =&gt; (!((&quot;,&quot; + (__k.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + __k.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (__k.specialization === &quot;Operation&quot; || __k.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; __k.getAssociations().length &gt; 0)))).length) * 22}`;" />
+            <size width="${parent.w}" height="const __dm = parent.element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;;&#xA;if (!((!((&quot;,&quot; + (element.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + element.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (element.specialization === &quot;Operation&quot; || element.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; element.getAssociations().length &gt; 0))))) { return &quot;0&quot;; }&#xA;return &quot;20&quot;;" />
+            <position x="${parent.x}" y="const __dmp = parent.element;&#xA;const __dmroot = !__dmp.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const __dm = __dmp.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;;&#xA;if (!((!((&quot;,&quot; + (element.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + element.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (element.specialization === &quot;Operation&quot; || element.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; element.getAssociations().length &gt; 0))))) { return `${parent.y + (44)}`; }&#xA;const e = parent.element;&#xA;const root = !e.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const hdr = 44;&#xA;let before = 0;&#xA;for (const t of [&quot;Attribute&quot;, &quot;Class Constructor&quot;, &quot;Operation&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).filter(__k =&gt; (!((&quot;,&quot; + (__k.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + __k.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (__k.specialization === &quot;Operation&quot; || __k.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; __k.getAssociations().length &gt; 0)))).length;&#xA;}&#xA;return `${parent.y + hdr + 4 + (before + e.getChildren(element.specialization).slice(0, $index).filter(__k =&gt; (!((&quot;,&quot; + (__k.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + __k.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (__k.specialization === &quot;Operation&quot; || __k.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; __k.getAssociations().length &gt; 0)))).length) * 20}`;" />
             <anchorPointsFunction>return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];</anchorPointsFunction>
             <anchorSegmentsFunction>const points = (() =&gt; {
 return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];
@@ -875,9 +895,9 @@ for (const t of ["Attribute", "Class Constructor", "Operation"]) {
     before += e.getChildren(t).filter(__k =&gt; (!(("," + (__k.getParent()?.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "") + ",").includes("," + __k.id + ",")) &amp;&amp; (__dm === "All" || (__dm === "Connectable" ? (__k.specialization === "Operation" || __k.specialization === "Class Constructor") : __dm === "Connected" &amp;&amp; __k.getAssociations().length &gt; 0)))).length;
 }
 return (before + e.getChildren(element.specialization).slice(0, $index).filter(__k =&gt; (!(("," + (__k.getParent()?.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "") + ",").includes("," + __k.id + ",")) &amp;&amp; (__dm === "All" || (__dm === "Connectable" ? (__k.specialization === "Operation" || __k.specialization === "Class Constructor") : __dm === "Connected" &amp;&amp; __k.getAssociations().length &gt; 0)))).length) % 2 === 1;</condition>
-                <path>return `M${x + 8},${y + 1} h${w - 16} a3,3 0 0 1 3,3 v14 a3,3 0 0 1 -3,3 h-${w - 16} a3,3 0 0 1 -3,-3 v-14 a3,3 0 0 1 3,-3 z`;</path>
+                <path>return `M${x + 10},${y + 1} h${w - 20} a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-${w - 20} a4,4 0 0 1 -4,-4 v-10 a4,4 0 0 1 4,-4 z`;</path>
                 <lineColor>return "none";</lineColor>
-                <fillColor>return theme.isDark ? "rgba(255,255,255,0.035)" : "rgba(15,23,42,0.035)";</fillColor>
+                <fillColor>return theme.isDark ? "rgba(255,255,255,0.045)" : "rgba(15,23,42,0.05)";</fillColor>
               </drawPath>
               <drawPath>
                 <condition>const __dm = element.getParent()?.getStereotype("Diagram Display")?.getProperty("Mode")?.value ?? "All";
@@ -889,8 +909,8 @@ for (const t of ["Attribute", "Class Constructor", "Operation"]) {
     before += e.getChildren(t).filter(__k =&gt; (!(("," + (__k.getParent()?.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "") + ",").includes("," + __k.id + ",")) &amp;&amp; (__dm === "All" || (__dm === "Connectable" ? (__k.specialization === "Operation" || __k.specialization === "Class Constructor") : __dm === "Connected" &amp;&amp; __k.getAssociations().length &gt; 0)))).length;
 }
 return e.getChildren(element.specialization).slice(0, $index).filter(__k =&gt; (!(("," + (__k.getParent()?.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "") + ",").includes("," + __k.id + ",")) &amp;&amp; (__dm === "All" || (__dm === "Connectable" ? (__k.specialization === "Operation" || __k.specialization === "Class Constructor") : __dm === "Connected" &amp;&amp; __k.getAssociations().length &gt; 0)))).length === 0 &amp;&amp; before &gt; 0;</condition>
-                <path>return `M${x + 12},${y + 0.5} h${w - 24}`;</path>
-                <lineColor>return theme.isDark ? "rgba(201,209,217,0.14)" : "rgba(51,65,85,0.14)";</lineColor>
+                <path>return `M${x + 5},${y + 0.5} h${w - 7}`;</path>
+                <lineColor>return theme.isDark ? "rgba(201,209,217,0.26)" : "rgba(51,65,85,0.26)";</lineColor>
                 <lineWidth>1</lineWidth>
               </drawPath>
               <drawText>
@@ -899,7 +919,7 @@ if (!((!(("," + (element.getParent()?.getStereotype("Diagram Display")?.getPrope
 return true;</condition>
                 <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px;`;</style>
                 <size width="const tr = element.typeReference;&#xA;const t = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;const n = element.getName();&#xA;// Name and type are drawn as two columns, the type right-aligned in this box, so size the&#xA;// box to the content (plus room for a stereotype suffix) rather than the full row width.&#xA;const content = Math.ceil((n.length + 2 + t.length) * 6.9) + 30;&#xA;return `${Math.max(Math.min(content, w - 44), 24)}`;" height="18" />
-                <position x="${x + 32}" y="${y + 2}" />
+                <position x="${x + 32}" y="${y + 1}" />
               </drawText>
               <drawSvgResource>
                 <condition>const __dm = element.getParent()?.getStereotype("Diagram Display")?.getProperty("Mode")?.value ?? "All";
@@ -907,20 +927,20 @@ if (!((!(("," + (element.getParent()?.getStereotype("Diagram Display")?.getPrope
 return true;</condition>
                 <path>attribute.svg</path>
                 <size width="16" height="16" />
-                <position x="${x + 10}" y="${y + 3}" />
+                <position x="${x + 10}" y="${y + 2}" />
               </drawSvgResource>
             </display>
             <stereotypesVisualSettings>
               <size width="${w}" height="18" />
-              <position x="${x}" y="${y + 2}" />
+              <position x="${x}" y="${y + 1}" />
             </stereotypesVisualSettings>
-            <defaultSize width="${parent.w}" height="const __dm = parent.element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;;&#xA;if (!((!((&quot;,&quot; + (element.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + element.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (element.specialization === &quot;Operation&quot; || element.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; element.getAssociations().length &gt; 0))))) { return &quot;0&quot;; }&#xA;return &quot;22&quot;;" />
+            <defaultSize width="${parent.w}" height="const __dm = parent.element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;;&#xA;if (!((!((&quot;,&quot; + (element.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + element.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (element.specialization === &quot;Operation&quot; || element.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; element.getAssociations().length &gt; 0))))) { return &quot;0&quot;; }&#xA;return &quot;20&quot;;" />
             <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
             <childElementVisualSettings />
           </childElementVisualSetting>
           <childElementVisualSetting type="Class Constructor" typeId="dec2bd12-4699-4f45-8ec9-3b62dc692d2b">
-            <size width="${parent.w}" height="const __dm = parent.element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;;&#xA;if (!((!((&quot;,&quot; + (element.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + element.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (element.specialization === &quot;Operation&quot; || element.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; element.getAssociations().length &gt; 0))))) { return &quot;0&quot;; }&#xA;return &quot;22&quot;;" />
-            <position x="${parent.x}" y="const __dmp = parent.element;&#xA;const __dmroot = !__dmp.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const __dm = __dmp.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;;&#xA;if (!((!((&quot;,&quot; + (element.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + element.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (element.specialization === &quot;Operation&quot; || element.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; element.getAssociations().length &gt; 0))))) { return `${parent.y + (44)}`; }&#xA;const e = parent.element;&#xA;const root = !e.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const hdr = 44;&#xA;let before = 0;&#xA;for (const t of [&quot;Attribute&quot;, &quot;Class Constructor&quot;, &quot;Operation&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).filter(__k =&gt; (!((&quot;,&quot; + (__k.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + __k.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (__k.specialization === &quot;Operation&quot; || __k.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; __k.getAssociations().length &gt; 0)))).length;&#xA;}&#xA;return `${parent.y + hdr + 6 + (before + e.getChildren(element.specialization).slice(0, $index).filter(__k =&gt; (!((&quot;,&quot; + (__k.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + __k.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (__k.specialization === &quot;Operation&quot; || __k.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; __k.getAssociations().length &gt; 0)))).length) * 22}`;" />
+            <size width="${parent.w}" height="const __dm = parent.element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;;&#xA;if (!((!((&quot;,&quot; + (element.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + element.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (element.specialization === &quot;Operation&quot; || element.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; element.getAssociations().length &gt; 0))))) { return &quot;0&quot;; }&#xA;return &quot;20&quot;;" />
+            <position x="${parent.x}" y="const __dmp = parent.element;&#xA;const __dmroot = !__dmp.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const __dm = __dmp.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;;&#xA;if (!((!((&quot;,&quot; + (element.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + element.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (element.specialization === &quot;Operation&quot; || element.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; element.getAssociations().length &gt; 0))))) { return `${parent.y + (44)}`; }&#xA;const e = parent.element;&#xA;const root = !e.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const hdr = 44;&#xA;let before = 0;&#xA;for (const t of [&quot;Attribute&quot;, &quot;Class Constructor&quot;, &quot;Operation&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).filter(__k =&gt; (!((&quot;,&quot; + (__k.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + __k.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (__k.specialization === &quot;Operation&quot; || __k.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; __k.getAssociations().length &gt; 0)))).length;&#xA;}&#xA;return `${parent.y + hdr + 4 + (before + e.getChildren(element.specialization).slice(0, $index).filter(__k =&gt; (!((&quot;,&quot; + (__k.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + __k.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (__k.specialization === &quot;Operation&quot; || __k.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; __k.getAssociations().length &gt; 0)))).length) * 20}`;" />
             <anchorPointsFunction>return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];</anchorPointsFunction>
             <anchorSegmentsFunction>const points = (() =&gt; {
 return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];
@@ -936,9 +956,9 @@ for (const t of ["Attribute", "Class Constructor", "Operation"]) {
     before += e.getChildren(t).filter(__k =&gt; (!(("," + (__k.getParent()?.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "") + ",").includes("," + __k.id + ",")) &amp;&amp; (__dm === "All" || (__dm === "Connectable" ? (__k.specialization === "Operation" || __k.specialization === "Class Constructor") : __dm === "Connected" &amp;&amp; __k.getAssociations().length &gt; 0)))).length;
 }
 return (before + e.getChildren(element.specialization).slice(0, $index).filter(__k =&gt; (!(("," + (__k.getParent()?.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "") + ",").includes("," + __k.id + ",")) &amp;&amp; (__dm === "All" || (__dm === "Connectable" ? (__k.specialization === "Operation" || __k.specialization === "Class Constructor") : __dm === "Connected" &amp;&amp; __k.getAssociations().length &gt; 0)))).length) % 2 === 1;</condition>
-                <path>return `M${x + 8},${y + 1} h${w - 16} a3,3 0 0 1 3,3 v14 a3,3 0 0 1 -3,3 h-${w - 16} a3,3 0 0 1 -3,-3 v-14 a3,3 0 0 1 3,-3 z`;</path>
+                <path>return `M${x + 10},${y + 1} h${w - 20} a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-${w - 20} a4,4 0 0 1 -4,-4 v-10 a4,4 0 0 1 4,-4 z`;</path>
                 <lineColor>return "none";</lineColor>
-                <fillColor>return theme.isDark ? "rgba(255,255,255,0.035)" : "rgba(15,23,42,0.035)";</fillColor>
+                <fillColor>return theme.isDark ? "rgba(255,255,255,0.045)" : "rgba(15,23,42,0.05)";</fillColor>
               </drawPath>
               <drawPath>
                 <condition>const __dm = element.getParent()?.getStereotype("Diagram Display")?.getProperty("Mode")?.value ?? "All";
@@ -950,8 +970,8 @@ for (const t of ["Attribute", "Class Constructor", "Operation"]) {
     before += e.getChildren(t).filter(__k =&gt; (!(("," + (__k.getParent()?.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "") + ",").includes("," + __k.id + ",")) &amp;&amp; (__dm === "All" || (__dm === "Connectable" ? (__k.specialization === "Operation" || __k.specialization === "Class Constructor") : __dm === "Connected" &amp;&amp; __k.getAssociations().length &gt; 0)))).length;
 }
 return e.getChildren(element.specialization).slice(0, $index).filter(__k =&gt; (!(("," + (__k.getParent()?.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "") + ",").includes("," + __k.id + ",")) &amp;&amp; (__dm === "All" || (__dm === "Connectable" ? (__k.specialization === "Operation" || __k.specialization === "Class Constructor") : __dm === "Connected" &amp;&amp; __k.getAssociations().length &gt; 0)))).length === 0 &amp;&amp; before &gt; 0;</condition>
-                <path>return `M${x + 12},${y + 0.5} h${w - 24}`;</path>
-                <lineColor>return theme.isDark ? "rgba(201,209,217,0.14)" : "rgba(51,65,85,0.14)";</lineColor>
+                <path>return `M${x + 5},${y + 0.5} h${w - 7}`;</path>
+                <lineColor>return theme.isDark ? "rgba(201,209,217,0.26)" : "rgba(51,65,85,0.26)";</lineColor>
                 <lineWidth>1</lineWidth>
               </drawPath>
               <drawText>
@@ -960,7 +980,7 @@ if (!((!(("," + (element.getParent()?.getStereotype("Diagram Display")?.getPrope
 return true;</condition>
                 <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px;`;</style>
                 <size width="${Math.max(w - 44, 24)}" height="18" />
-                <position x="${x + 32}" y="${y + 2}" />
+                <position x="${x + 32}" y="${y + 1}" />
               </drawText>
               <drawSvgResource>
                 <condition>const __dm = element.getParent()?.getStereotype("Diagram Display")?.getProperty("Mode")?.value ?? "All";
@@ -968,20 +988,20 @@ if (!((!(("," + (element.getParent()?.getStereotype("Diagram Display")?.getPrope
 return true;</condition>
                 <path>constructor.svg</path>
                 <size width="16" height="16" />
-                <position x="${x + 10}" y="${y + 3}" />
+                <position x="${x + 10}" y="${y + 2}" />
               </drawSvgResource>
             </display>
             <stereotypesVisualSettings>
               <size width="${w}" height="18" />
-              <position x="${x}" y="${y + 2}" />
+              <position x="${x}" y="${y + 1}" />
             </stereotypesVisualSettings>
-            <defaultSize width="${parent.w}" height="const __dm = parent.element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;;&#xA;if (!((!((&quot;,&quot; + (element.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + element.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (element.specialization === &quot;Operation&quot; || element.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; element.getAssociations().length &gt; 0))))) { return &quot;0&quot;; }&#xA;return &quot;22&quot;;" />
+            <defaultSize width="${parent.w}" height="const __dm = parent.element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;;&#xA;if (!((!((&quot;,&quot; + (element.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + element.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (element.specialization === &quot;Operation&quot; || element.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; element.getAssociations().length &gt; 0))))) { return &quot;0&quot;; }&#xA;return &quot;20&quot;;" />
             <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
             <childElementVisualSettings />
           </childElementVisualSetting>
           <childElementVisualSetting type="Operation" typeId="e042bb67-a1df-480c-9935-b26210f78591">
-            <size width="${parent.w}" height="const __dm = parent.element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;;&#xA;if (!((!((&quot;,&quot; + (element.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + element.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (element.specialization === &quot;Operation&quot; || element.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; element.getAssociations().length &gt; 0))))) { return &quot;0&quot;; }&#xA;return &quot;22&quot;;" />
-            <position x="${parent.x}" y="const __dmp = parent.element;&#xA;const __dmroot = !__dmp.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const __dm = __dmp.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;;&#xA;if (!((!((&quot;,&quot; + (element.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + element.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (element.specialization === &quot;Operation&quot; || element.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; element.getAssociations().length &gt; 0))))) { return `${parent.y + (44)}`; }&#xA;const e = parent.element;&#xA;const root = !e.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const hdr = 44;&#xA;let before = 0;&#xA;for (const t of [&quot;Attribute&quot;, &quot;Class Constructor&quot;, &quot;Operation&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).filter(__k =&gt; (!((&quot;,&quot; + (__k.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + __k.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (__k.specialization === &quot;Operation&quot; || __k.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; __k.getAssociations().length &gt; 0)))).length;&#xA;}&#xA;return `${parent.y + hdr + 6 + (before + e.getChildren(element.specialization).slice(0, $index).filter(__k =&gt; (!((&quot;,&quot; + (__k.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + __k.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (__k.specialization === &quot;Operation&quot; || __k.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; __k.getAssociations().length &gt; 0)))).length) * 22}`;" />
+            <size width="${parent.w}" height="const __dm = parent.element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;;&#xA;if (!((!((&quot;,&quot; + (element.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + element.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (element.specialization === &quot;Operation&quot; || element.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; element.getAssociations().length &gt; 0))))) { return &quot;0&quot;; }&#xA;return &quot;20&quot;;" />
+            <position x="${parent.x}" y="const __dmp = parent.element;&#xA;const __dmroot = !__dmp.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const __dm = __dmp.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;;&#xA;if (!((!((&quot;,&quot; + (element.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + element.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (element.specialization === &quot;Operation&quot; || element.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; element.getAssociations().length &gt; 0))))) { return `${parent.y + (44)}`; }&#xA;const e = parent.element;&#xA;const root = !e.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);&#xA;const hdr = 44;&#xA;let before = 0;&#xA;for (const t of [&quot;Attribute&quot;, &quot;Class Constructor&quot;, &quot;Operation&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).filter(__k =&gt; (!((&quot;,&quot; + (__k.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + __k.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (__k.specialization === &quot;Operation&quot; || __k.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; __k.getAssociations().length &gt; 0)))).length;&#xA;}&#xA;return `${parent.y + hdr + 4 + (before + e.getChildren(element.specialization).slice(0, $index).filter(__k =&gt; (!((&quot;,&quot; + (__k.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + __k.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (__k.specialization === &quot;Operation&quot; || __k.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; __k.getAssociations().length &gt; 0)))).length) * 20}`;" />
             <anchorPointsFunction>return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];</anchorPointsFunction>
             <anchorSegmentsFunction>const points = (() =&gt; {
 return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];
@@ -997,9 +1017,9 @@ for (const t of ["Attribute", "Class Constructor", "Operation"]) {
     before += e.getChildren(t).filter(__k =&gt; (!(("," + (__k.getParent()?.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "") + ",").includes("," + __k.id + ",")) &amp;&amp; (__dm === "All" || (__dm === "Connectable" ? (__k.specialization === "Operation" || __k.specialization === "Class Constructor") : __dm === "Connected" &amp;&amp; __k.getAssociations().length &gt; 0)))).length;
 }
 return (before + e.getChildren(element.specialization).slice(0, $index).filter(__k =&gt; (!(("," + (__k.getParent()?.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "") + ",").includes("," + __k.id + ",")) &amp;&amp; (__dm === "All" || (__dm === "Connectable" ? (__k.specialization === "Operation" || __k.specialization === "Class Constructor") : __dm === "Connected" &amp;&amp; __k.getAssociations().length &gt; 0)))).length) % 2 === 1;</condition>
-                <path>return `M${x + 8},${y + 1} h${w - 16} a3,3 0 0 1 3,3 v14 a3,3 0 0 1 -3,3 h-${w - 16} a3,3 0 0 1 -3,-3 v-14 a3,3 0 0 1 3,-3 z`;</path>
+                <path>return `M${x + 10},${y + 1} h${w - 20} a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-${w - 20} a4,4 0 0 1 -4,-4 v-10 a4,4 0 0 1 4,-4 z`;</path>
                 <lineColor>return "none";</lineColor>
-                <fillColor>return theme.isDark ? "rgba(255,255,255,0.035)" : "rgba(15,23,42,0.035)";</fillColor>
+                <fillColor>return theme.isDark ? "rgba(255,255,255,0.045)" : "rgba(15,23,42,0.05)";</fillColor>
               </drawPath>
               <drawPath>
                 <condition>const __dm = element.getParent()?.getStereotype("Diagram Display")?.getProperty("Mode")?.value ?? "All";
@@ -1011,8 +1031,8 @@ for (const t of ["Attribute", "Class Constructor", "Operation"]) {
     before += e.getChildren(t).filter(__k =&gt; (!(("," + (__k.getParent()?.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "") + ",").includes("," + __k.id + ",")) &amp;&amp; (__dm === "All" || (__dm === "Connectable" ? (__k.specialization === "Operation" || __k.specialization === "Class Constructor") : __dm === "Connected" &amp;&amp; __k.getAssociations().length &gt; 0)))).length;
 }
 return e.getChildren(element.specialization).slice(0, $index).filter(__k =&gt; (!(("," + (__k.getParent()?.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "") + ",").includes("," + __k.id + ",")) &amp;&amp; (__dm === "All" || (__dm === "Connectable" ? (__k.specialization === "Operation" || __k.specialization === "Class Constructor") : __dm === "Connected" &amp;&amp; __k.getAssociations().length &gt; 0)))).length === 0 &amp;&amp; before &gt; 0;</condition>
-                <path>return `M${x + 12},${y + 0.5} h${w - 24}`;</path>
-                <lineColor>return theme.isDark ? "rgba(201,209,217,0.14)" : "rgba(51,65,85,0.14)";</lineColor>
+                <path>return `M${x + 5},${y + 0.5} h${w - 7}`;</path>
+                <lineColor>return theme.isDark ? "rgba(201,209,217,0.26)" : "rgba(51,65,85,0.26)";</lineColor>
                 <lineWidth>1</lineWidth>
               </drawPath>
               <drawText>
@@ -1021,7 +1041,7 @@ if (!((!(("," + (element.getParent()?.getStereotype("Diagram Display")?.getPrope
 return true;</condition>
                 <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px;`;</style>
                 <size width="${Math.max(w - 44, 24)}" height="18" />
-                <position x="${x + 32}" y="${y + 2}" />
+                <position x="${x + 32}" y="${y + 1}" />
               </drawText>
               <drawSvgResource>
                 <condition>const __dm = element.getParent()?.getStereotype("Diagram Display")?.getProperty("Mode")?.value ?? "All";
@@ -1029,7 +1049,7 @@ if (!((!(("," + (element.getParent()?.getStereotype("Diagram Display")?.getPrope
 return !element.getIsStatic();</condition>
                 <path>operation.svg</path>
                 <size width="16" height="16" />
-                <position x="${x + 10}" y="${y + 3}" />
+                <position x="${x + 10}" y="${y + 2}" />
               </drawSvgResource>
               <drawSvgResource>
                 <condition>const __dm = element.getParent()?.getStereotype("Diagram Display")?.getProperty("Mode")?.value ?? "All";
@@ -1037,14 +1057,14 @@ if (!((!(("," + (element.getParent()?.getStereotype("Diagram Display")?.getPrope
 return element.getIsStatic();</condition>
                 <path>operation-static.svg</path>
                 <size width="16" height="16" />
-                <position x="${x + 10}" y="${y + 3}" />
+                <position x="${x + 10}" y="${y + 2}" />
               </drawSvgResource>
             </display>
             <stereotypesVisualSettings>
               <size width="${w}" height="18" />
-              <position x="${x}" y="${y + 2}" />
+              <position x="${x}" y="${y + 1}" />
             </stereotypesVisualSettings>
-            <defaultSize width="${parent.w}" height="const __dm = parent.element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;;&#xA;if (!((!((&quot;,&quot; + (element.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + element.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (element.specialization === &quot;Operation&quot; || element.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; element.getAssociations().length &gt; 0))))) { return &quot;0&quot;; }&#xA;return &quot;22&quot;;" />
+            <defaultSize width="${parent.w}" height="const __dm = parent.element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;;&#xA;if (!((!((&quot;,&quot; + (element.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + element.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (element.specialization === &quot;Operation&quot; || element.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; element.getAssociations().length &gt; 0))))) { return &quot;0&quot;; }&#xA;return &quot;20&quot;;" />
             <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
             <childElementVisualSettings />
           </childElementVisualSetting>
@@ -1125,14 +1145,14 @@ const ids = (st.getProperty("Hidden Members")?.getValue() || "").split(",").filt
 if (!ids.includes(element.id)) { ids.push(element.id); }
 st.setProperty("Hidden Members", ids.join(","));
 
-// A card the user resized by hand has auto-resize off and keeps its stored size, so it would not
-// shrink or grow with the change. Scripts cannot resize a visual, but re-adding it to the diagram
-// brings it back with auto-resize on. Its connection lines are re-added the same way.
+// A card's width is measured from its members only when it is added to a diagram, so it would not
+// fit the change. Scripts cannot resize a visual, but re-adding it measures it again, with auto-resize
+// on. Its connection lines are re-added the same way.
 try {
     const diagram = getCurrentDiagram();
     if (diagram &amp;&amp; diagram.isVisual(cls.id)) {
         const visual = diagram.getVisual(cls.id);
-        if (!visual.isAutoResizeEnabled()) {
+        {
             const position = visual.getPosition();
             const lines = cls.getAssociations()
                 .map(end =&gt; [end.id, end.getOtherEnd()?.id, end.getAssociation?.()?.id].filter(Boolean).find(id =&gt; diagram.isVisual(id)))
@@ -1162,14 +1182,14 @@ const members = ["Attribute", "Class Constructor", "Operation"].flatMap(t =&gt; 
 const ids = (st.getProperty("Hidden Members")?.getValue() || "").split(",").filter(id =&gt; id &amp;&amp; id !== element.id &amp;&amp; members.includes(id));
 st.setProperty("Hidden Members", ids.join(","));
 
-// A card the user resized by hand has auto-resize off and keeps its stored size, so it would not
-// shrink or grow with the change. Scripts cannot resize a visual, but re-adding it to the diagram
-// brings it back with auto-resize on. Its connection lines are re-added the same way.
+// A card's width is measured from its members only when it is added to a diagram, so it would not
+// fit the change. Scripts cannot resize a visual, but re-adding it measures it again, with auto-resize
+// on. Its connection lines are re-added the same way.
 try {
     const diagram = getCurrentDiagram();
     if (diagram &amp;&amp; diagram.isVisual(cls.id)) {
         const visual = diagram.getVisual(cls.id);
-        if (!visual.isAutoResizeEnabled()) {
+        {
             const position = visual.getPosition();
             const lines = cls.getAssociations()
                 .map(end =&gt; [end.id, end.getOtherEnd()?.id, end.getAssociation?.()?.id].filter(Boolean).find(id =&gt; diagram.isVisual(id)))
@@ -1271,14 +1291,14 @@ const ids = (st.getProperty("Hidden Members")?.getValue() || "").split(",").filt
 if (!ids.includes(element.id)) { ids.push(element.id); }
 st.setProperty("Hidden Members", ids.join(","));
 
-// A card the user resized by hand has auto-resize off and keeps its stored size, so it would not
-// shrink or grow with the change. Scripts cannot resize a visual, but re-adding it to the diagram
-// brings it back with auto-resize on. Its connection lines are re-added the same way.
+// A card's width is measured from its members only when it is added to a diagram, so it would not
+// fit the change. Scripts cannot resize a visual, but re-adding it measures it again, with auto-resize
+// on. Its connection lines are re-added the same way.
 try {
     const diagram = getCurrentDiagram();
     if (diagram &amp;&amp; diagram.isVisual(cls.id)) {
         const visual = diagram.getVisual(cls.id);
-        if (!visual.isAutoResizeEnabled()) {
+        {
             const position = visual.getPosition();
             const lines = cls.getAssociations()
                 .map(end =&gt; [end.id, end.getOtherEnd()?.id, end.getAssociation?.()?.id].filter(Boolean).find(id =&gt; diagram.isVisual(id)))
@@ -1308,14 +1328,14 @@ const members = ["Attribute", "Class Constructor", "Operation"].flatMap(t =&gt; 
 const ids = (st.getProperty("Hidden Members")?.getValue() || "").split(",").filter(id =&gt; id &amp;&amp; id !== element.id &amp;&amp; members.includes(id));
 st.setProperty("Hidden Members", ids.join(","));
 
-// A card the user resized by hand has auto-resize off and keeps its stored size, so it would not
-// shrink or grow with the change. Scripts cannot resize a visual, but re-adding it to the diagram
-// brings it back with auto-resize on. Its connection lines are re-added the same way.
+// A card's width is measured from its members only when it is added to a diagram, so it would not
+// fit the change. Scripts cannot resize a visual, but re-adding it measures it again, with auto-resize
+// on. Its connection lines are re-added the same way.
 try {
     const diagram = getCurrentDiagram();
     if (diagram &amp;&amp; diagram.isVisual(cls.id)) {
         const visual = diagram.getVisual(cls.id);
-        if (!visual.isAutoResizeEnabled()) {
+        {
             const position = visual.getPosition();
             const lines = cls.getAssociations()
                 .map(end =&gt; [end.id, end.getOtherEnd()?.id, end.getAssociation?.()?.id].filter(Boolean).find(id =&gt; diagram.isVisual(id)))
@@ -1557,14 +1577,14 @@ const ids = (st.getProperty("Hidden Members")?.getValue() || "").split(",").filt
 if (!ids.includes(element.id)) { ids.push(element.id); }
 st.setProperty("Hidden Members", ids.join(","));
 
-// A card the user resized by hand has auto-resize off and keeps its stored size, so it would not
-// shrink or grow with the change. Scripts cannot resize a visual, but re-adding it to the diagram
-// brings it back with auto-resize on. Its connection lines are re-added the same way.
+// A card's width is measured from its members only when it is added to a diagram, so it would not
+// fit the change. Scripts cannot resize a visual, but re-adding it measures it again, with auto-resize
+// on. Its connection lines are re-added the same way.
 try {
     const diagram = getCurrentDiagram();
     if (diagram &amp;&amp; diagram.isVisual(cls.id)) {
         const visual = diagram.getVisual(cls.id);
-        if (!visual.isAutoResizeEnabled()) {
+        {
             const position = visual.getPosition();
             const lines = cls.getAssociations()
                 .map(end =&gt; [end.id, end.getOtherEnd()?.id, end.getAssociation?.()?.id].filter(Boolean).find(id =&gt; diagram.isVisual(id)))
@@ -1594,14 +1614,14 @@ const members = ["Attribute", "Class Constructor", "Operation"].flatMap(t =&gt; 
 const ids = (st.getProperty("Hidden Members")?.getValue() || "").split(",").filter(id =&gt; id &amp;&amp; id !== element.id &amp;&amp; members.includes(id));
 st.setProperty("Hidden Members", ids.join(","));
 
-// A card the user resized by hand has auto-resize off and keeps its stored size, so it would not
-// shrink or grow with the change. Scripts cannot resize a visual, but re-adding it to the diagram
-// brings it back with auto-resize on. Its connection lines are re-added the same way.
+// A card's width is measured from its members only when it is added to a diagram, so it would not
+// fit the change. Scripts cannot resize a visual, but re-adding it measures it again, with auto-resize
+// on. Its connection lines are re-added the same way.
 try {
     const diagram = getCurrentDiagram();
     if (diagram &amp;&amp; diagram.isVisual(cls.id)) {
         const visual = diagram.getVisual(cls.id);
-        if (!visual.isAutoResizeEnabled()) {
+        {
             const position = visual.getPosition();
             const lines = cls.getAssociations()
                 .map(end =&gt; [end.id, end.getOtherEnd()?.id, end.getAssociation?.()?.id].filter(Boolean).find(id =&gt; diagram.isVisual(id)))
