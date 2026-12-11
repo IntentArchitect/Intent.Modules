@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <stereotypeDefinition id="a1f925c2-b961-4e41-9cc9-d9b369fc77a6" version="3.1.0">
   <comment>Marks an interface member that has a body in the interface itself (a default implementation). The member sync does not copy it to implementers, and implementers are not required to declare it. Language modules decide how to emit the body; Intent.Types.Net emits a C# default interface member whose body the developer owns.</comment>
-  <hint>This member has a default body in the interface; implementers don't have to declare it.</hint>
+  <hint>Implemented in the interface; implementers can omit it.</hint>
   <name>Default Implementation</name>
   <targetMode>filter-function</targetMode>
   <targetTypes>
@@ -14,7 +14,7 @@
   <isTrait>true</isTrait>
   <traitStorage>package</traitStorage>
   <applyMode>manually</applyMode>
-  <icon type="UrlImagePath" source="./img/icons/common/StereotypeDef_256x.png" />
+  <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM3MDgwOTYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM0NTUzNjYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48Y2lyY2xlIGN4PSIyNSIgY3k9IjI1IiByPSIyNC40IiBmaWxsPSJ1cmwoI2cpIi8+PHBhdGggZD0iTTIxIDE0Yy00IDAtNSAyLTUgNnYxYzAgMy0xIDQtMyA0IDIgMCAzIDEgMyA0djFjMCA0IDEgNiA1IDZNMjkgMTRjNCAwIDUgMiA1IDZ2MWMwIDMgMSA0IDMgNC0yIDAtMyAxLTMgNHYxYzAgNC0xIDYtNSA2TTIzIDI1aDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPgo=" />
   <displayIcon>false</displayIcon>
   <displayIconFunction>return false;</displayIconFunction>
   <displayAsAnnotation>false</displayAsAnnotation>

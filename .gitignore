@@ -310,3 +310,11 @@ ModelManifest.xml
 /.*/*/spec-sync*.md
 
 .kiro/settings/mcp.json
+
+.codex/config.toml
+
+.github/mcp.json
+
+.cursor/mcp.json
+
+opencode.json
