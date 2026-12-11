@@ -24,7 +24,7 @@
   <moduleSettingsExtensions />
   <metadata>
     <install target="Domain;Services;User Interface" src="modelers/Interface Types.designer.settings" externalReference="cdaf69a0-6eda-4fae-a6ea-8a8175ecf23a" />
-    <install target="Module Builder" src="Intent.Metadata/Module Builder/Intent.Modelers.Types/Intent.Modelers.Types.pkg.config" externalReference="617947ae-382d-45e7-aca7-de5468846119" />
+    <install target="Domain;Services;User Interface;Module Builder" src="Intent.Metadata/Module Builder/Intent.Modelers.Types/Intent.Modelers.Types.pkg.config" externalReference="617947ae-382d-45e7-aca7-de5468846119" />
   </metadata>
   <migrations />
 </package>

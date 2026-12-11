@@ -330,7 +330,7 @@
           <properties>
             <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="${x + 46}" isActive="true" />
             <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 19}" isActive="true" />
-            <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="const rw = [&quot;Eventing DTO-Field&quot;].flatMap(t =&gt; element.getChildren(t)).reduce((m, e) =&gt; {&#xA;    const isAttr = [&quot;Eventing DTO-Field&quot;].indexOf(e.specialization) &gt;= 0;&#xA;    const tr = e.typeReference;&#xA;    const rt = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;    const label = isAttr&#xA;        ? e.getName()&#xA;        : e.getName() + &quot;(&quot; + e.getChildren(&quot;Parameter&quot;).map(p =&gt; p.getName() + &quot;: &quot; + (p.typeReference?.display ?? &quot;&quot;)).join(&quot;, &quot;) + &quot;)&quot; + (e.specialization === &quot;Operation&quot; ? &quot;: &quot; + (rt || &quot;void&quot;) : &quot;&quot;);&#xA;    const t = isAttr ? rt : &quot;&quot;;&#xA;    return Math.max(m, Math.ceil(label.length * 6.5) + (t ? Math.ceil(t.length * 6.6) + 20 : 0) + 12);&#xA;}, 0);&#xA;return `${Math.max(w - 74, Math.min(380, Math.max(Math.ceil(element.getName().length * 7.4) + 28, rw)))}`;" isActive="true" />
+            <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="const rw = [&quot;Eventing DTO-Field&quot;].flatMap(t =&gt; element.getChildren(t)).reduce((m, e) =&gt; {&#xA;    const isAttr = [&quot;Eventing DTO-Field&quot;].indexOf(e.specialization) &gt;= 0;&#xA;    const tr = e.typeReference;&#xA;    const rt = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;    const label = isAttr&#xA;        ? e.getName()&#xA;        : e.getName() + &quot;(&quot; + e.getChildren(&quot;Parameter&quot;).map(p =&gt; p.getName() + &quot;: &quot; + (p.typeReference?.display ?? &quot;&quot;)).join(&quot;, &quot;) + &quot;)&quot; + (e.specialization === &quot;Operation&quot; ? &quot;: &quot; + (rt || &quot;void&quot;) : &quot;&quot;);&#xA;    const t = isAttr ? rt : &quot;&quot;;&#xA;    return Math.max(m, Math.ceil(label.length * 6.5) + (t ? Math.ceil(t.length * 6.6) + 20 : 0) + 12 + (e.hasMetadata(&quot;interface-member-id&quot;) ? 12 : 0));&#xA;}, 0);&#xA;return `${Math.max(w - 74, Math.min(380, Math.max(Math.ceil(element.getName().length * 7.4) + 28 + (() =&gt; { const __ifs = element.getAssociations(&quot;Implements&quot;).filter(a =&gt; a.isTargetEnd()).map(a =&gt; a.typeReference?.getType()?.getName() ?? &quot;&quot;).filter(n =&gt; n); return __ifs.length ? 5 + Math.ceil((2 + __ifs[0].length + (__ifs.length &gt; 1 ? 3 : 0)) * 6.6) : 0; })(), rw)))}`;" isActive="true" />
             <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="17" isActive="true" />
           </properties>
         </stereotype>
@@ -367,6 +367,41 @@
             <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 4}" isActive="true" />
             <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="${Math.ceil((element.specialization.length + 2) * 6.6) + 4}" isActive="true" />
             <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="15" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements />
+    </childElement>
+    <childElement id="38fde861-1d05-4e13-84bb-ffb78135e128" type="Text Draw Settings" typeId="0250c934-455b-4bb6-b5d9-077c6e1ce72c">
+      <name>Implements Suffix</name>
+      <display>[draw text]: Implements Suffix</display>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>de3b55c0-8f5c-4d74-be44-b262f7bdbbff</parentFolderId>
+      <packageId>73db16ce-8cc2-4b89-8348-9a8bda3fda4c</packageId>
+      <packageName>Intent.Modelers.Eventing</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="1cb12b3c-f000-4331-b3fc-4250a5ced3fa" name="Text Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="30a84702-a35a-415d-bd8f-66a20d4c858b" display="Text" value="const __ifs = element.getAssociations(&quot;Implements&quot;).filter(a =&gt; a.isTargetEnd()).map(a =&gt; a.typeReference?.getType()?.getName() ?? &quot;&quot;).filter(n =&gt; n);&#xA;return &quot;: &quot; + __ifs[0] + (__ifs.length &gt; 1 ? &quot; +&quot; + (__ifs.length - 1) : &quot;&quot;);" isActive="true" />
+            <property name="3b7f711f-8a28-42c0-903d-c683a2eea56e" display="Condition" value="const __ifs = element.getAssociations(&quot;Implements&quot;).filter(a =&gt; a.isTargetEnd()).map(a =&gt; a.typeReference?.getType()?.getName() ?? &quot;&quot;).filter(n =&gt; n);&#xA;const __tw = s =&gt; [...s].reduce((t, c) =&gt; t + (&quot;ijlI.,:;' &quot;.includes(c) ? .29 : &quot;frtsJ&quot;.includes(c) ? .41 : &quot;cz&quot;.includes(c) ? .48 : c === &quot;m&quot; ? .92 : c === &quot;w&quot; ? .8 : &quot;EFL&quot;.includes(c) ? .52 : &quot;STPYZ&quot;.includes(c) ? .59 : &quot;ABCKRVX&quot;.includes(c) ? .66 : &quot;DGHOQUN&quot;.includes(c) ? .75 : &quot;MW&quot;.includes(c) ? .98 : .58), 0);&#xA;const __gut = (() =&gt; { try { return 28 + element.getStereotypes().length * 18; } catch (e) { return 28; } })();&#xA;return __ifs.length &gt; 0 &amp;&amp; w - __gut - (46 + Math.ceil(__tw(element.getName()) * 13) + 5) &gt;= 16;" isActive="true" />
+            <property name="9d47b9f2-f715-4762-b276-1dc702dad067" display="Style" value="return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-style: italic; font-weight: 400; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: ${theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;};`;" isActive="true" />
+          </properties>
+        </stereotype>
+        <stereotype stereotypeDefinitionId="fc50924a-9e51-40b9-88b6-c7556febdaea" name="Position Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="const __tw = s =&gt; [...s].reduce((t, c) =&gt; t + (&quot;ijlI.,:;' &quot;.includes(c) ? .29 : &quot;frtsJ&quot;.includes(c) ? .41 : &quot;cz&quot;.includes(c) ? .48 : c === &quot;m&quot; ? .92 : c === &quot;w&quot; ? .8 : &quot;EFL&quot;.includes(c) ? .52 : &quot;STPYZ&quot;.includes(c) ? .59 : &quot;ABCKRVX&quot;.includes(c) ? .66 : &quot;DGHOQUN&quot;.includes(c) ? .75 : &quot;MW&quot;.includes(c) ? .98 : .58), 0);&#xA;return `${x + (46 + Math.ceil(__tw(element.getName()) * 13) + 5)}`;" isActive="true" />
+            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 20}" isActive="true" />
+            <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="const __tw = s =&gt; [...s].reduce((t, c) =&gt; t + (&quot;ijlI.,:;' &quot;.includes(c) ? .29 : &quot;frtsJ&quot;.includes(c) ? .41 : &quot;cz&quot;.includes(c) ? .48 : c === &quot;m&quot; ? .92 : c === &quot;w&quot; ? .8 : &quot;EFL&quot;.includes(c) ? .52 : &quot;STPYZ&quot;.includes(c) ? .59 : &quot;ABCKRVX&quot;.includes(c) ? .66 : &quot;DGHOQUN&quot;.includes(c) ? .75 : &quot;MW&quot;.includes(c) ? .98 : .58), 0);&#xA;const __gut = (() =&gt; { try { return 28 + element.getStereotypes().length * 18; } catch (e) { return 28; } })();&#xA;return `${Math.max(1, w - __gut - (46 + Math.ceil(__tw(element.getName()) * 13) + 5))}`;" isActive="true" />
+            <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="17" isActive="true" />
           </properties>
         </stereotype>
       </stereotypes>

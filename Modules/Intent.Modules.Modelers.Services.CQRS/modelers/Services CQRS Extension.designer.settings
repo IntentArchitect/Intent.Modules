@@ -643,6 +643,17 @@ const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
 return `rgba(${ch(g).join(",")},${theme.isDark ? 0.18 : 0.14})`;</fillColor>
               </drawPath>
               <drawText>
+                <condition>const __ifs = element.getAssociations("Implements").filter(a =&gt; a.isTargetEnd()).map(a =&gt; a.typeReference?.getType()?.getName() ?? "").filter(n =&gt; n);
+const __tw = s =&gt; [...s].reduce((t, c) =&gt; t + ("ijlI.,:;' ".includes(c) ? .29 : "frtsJ".includes(c) ? .41 : "cz".includes(c) ? .48 : c === "m" ? .92 : c === "w" ? .8 : "EFL".includes(c) ? .52 : "STPYZ".includes(c) ? .59 : "ABCKRVX".includes(c) ? .66 : "DGHOQUN".includes(c) ? .75 : "MW".includes(c) ? .98 : .58), 0);
+const __gut = (() =&gt; { try { return 28 + element.getStereotypes().length * 18; } catch (e) { return 28; } })();
+return __ifs.length &gt; 0 &amp;&amp; w - __gut - (54 + Math.ceil(__tw((element.getName() + (element.getGenericTypesDisplay?.() ?? ""))) * 13) + 5) &gt;= 16;</condition>
+                <text>const __ifs = element.getAssociations("Implements").filter(a =&gt; a.isTargetEnd()).map(a =&gt; a.typeReference?.getType()?.getName() ?? "").filter(n =&gt; n);
+return ": " + __ifs[0] + (__ifs.length &gt; 1 ? " +" + (__ifs.length - 1) : "");</text>
+                <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-style: italic; font-weight: 400; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: ${theme.isDark ? "#b8c0cc" : "#56606e"};`;</style>
+                <size width="const __tw = s =&gt; [...s].reduce((t, c) =&gt; t + (&quot;ijlI.,:;' &quot;.includes(c) ? .29 : &quot;frtsJ&quot;.includes(c) ? .41 : &quot;cz&quot;.includes(c) ? .48 : c === &quot;m&quot; ? .92 : c === &quot;w&quot; ? .8 : &quot;EFL&quot;.includes(c) ? .52 : &quot;STPYZ&quot;.includes(c) ? .59 : &quot;ABCKRVX&quot;.includes(c) ? .66 : &quot;DGHOQUN&quot;.includes(c) ? .75 : &quot;MW&quot;.includes(c) ? .98 : .58), 0);&#xA;const __gut = (() =&gt; { try { return 28 + element.getStereotypes().length * 18; } catch (e) { return 28; } })();&#xA;return `${Math.max(1, w - __gut - (54 + Math.ceil(__tw((element.getName() + (element.getGenericTypesDisplay?.() ?? &quot;&quot;))) * 13) + 5))}`;" height="17" />
+                <position x="const __tw = s =&gt; [...s].reduce((t, c) =&gt; t + (&quot;ijlI.,:;' &quot;.includes(c) ? .29 : &quot;frtsJ&quot;.includes(c) ? .41 : &quot;cz&quot;.includes(c) ? .48 : c === &quot;m&quot; ? .92 : c === &quot;w&quot; ? .8 : &quot;EFL&quot;.includes(c) ? .52 : &quot;STPYZ&quot;.includes(c) ? .59 : &quot;ABCKRVX&quot;.includes(c) ? .66 : &quot;DGHOQUN&quot;.includes(c) ? .75 : &quot;MW&quot;.includes(c) ? .98 : .58), 0);&#xA;return `${x + (54 + Math.ceil(__tw((element.getName() + (element.getGenericTypesDisplay?.() ?? &quot;&quot;))) * 13) + 5)}`;" y="${y + 25}" />
+              </drawText>
+              <drawText>
                 <condition>const hs = element.getStereotype("Http Settings");
 const label = ((hs?.getProperty("Verb")?.value ?? "") + " " + (hs?.getProperty("Route")?.value ?? "")).trim();
 return !!label;</condition>
@@ -656,7 +667,7 @@ return [{ text: label, cssClass: "function" }];</text>
               <drawText>
                 <text>return getName() + element.getGenericTypesDisplay();</text>
                 <style>return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 700; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: ${theme.isDark ? "#e6edf3" : "#0f172a"};`;</style>
-                <size width="let n = 0;&#xA;try { n = element.getStereotypes().length; } catch (e) { }&#xA;const gutter = 28 + n * 18;&#xA;const want = Math.min(320, Math.ceil((element.getName() || &quot;&quot;).length * 7.4) + 10);&#xA;return `${Math.max(w - 54 - gutter, want + gutter, 24)}`;" height="17" />
+                <size width="let n = 0;&#xA;try { n = element.getStereotypes().length; } catch (e) { }&#xA;const gutter = 28 + n * 18;&#xA;const want = Math.min(320, Math.ceil((element.getName() || &quot;&quot;).length * 7.4) + 10 + (() =&gt; { const __ifs = element.getAssociations(&quot;Implements&quot;).filter(a =&gt; a.isTargetEnd()).map(a =&gt; a.typeReference?.getType()?.getName() ?? &quot;&quot;).filter(n =&gt; n); return __ifs.length ? 5 + Math.ceil((2 + __ifs[0].length + (__ifs.length &gt; 1 ? 3 : 0)) * 6.6) : 0; })());&#xA;return `${Math.max(w - 54 - gutter, want + gutter, 24)}`;" height="17" />
                 <position x="${x + 54}" y="${y + 24}" />
               </drawText>
               <drawText>
@@ -713,6 +724,17 @@ const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
 return `rgba(${ch(g).join(",")},${theme.isDark ? 0.18 : 0.14})`;</fillColor>
               </drawPath>
               <drawText>
+                <condition>const __ifs = element.getAssociations("Implements").filter(a =&gt; a.isTargetEnd()).map(a =&gt; a.typeReference?.getType()?.getName() ?? "").filter(n =&gt; n);
+const __tw = s =&gt; [...s].reduce((t, c) =&gt; t + ("ijlI.,:;' ".includes(c) ? .29 : "frtsJ".includes(c) ? .41 : "cz".includes(c) ? .48 : c === "m" ? .92 : c === "w" ? .8 : "EFL".includes(c) ? .52 : "STPYZ".includes(c) ? .59 : "ABCKRVX".includes(c) ? .66 : "DGHOQUN".includes(c) ? .75 : "MW".includes(c) ? .98 : .58), 0);
+const __gut = (() =&gt; { try { return 28 + element.getStereotypes().length * 18; } catch (e) { return 28; } })();
+return __ifs.length &gt; 0 &amp;&amp; w - __gut - (54 + Math.ceil(__tw((element.getName() + (element.getGenericTypesDisplay?.() ?? ""))) * 13) + 5) &gt;= 16;</condition>
+                <text>const __ifs = element.getAssociations("Implements").filter(a =&gt; a.isTargetEnd()).map(a =&gt; a.typeReference?.getType()?.getName() ?? "").filter(n =&gt; n);
+return ": " + __ifs[0] + (__ifs.length &gt; 1 ? " +" + (__ifs.length - 1) : "");</text>
+                <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-style: italic; font-weight: 400; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: ${theme.isDark ? "#b8c0cc" : "#56606e"};`;</style>
+                <size width="const __tw = s =&gt; [...s].reduce((t, c) =&gt; t + (&quot;ijlI.,:;' &quot;.includes(c) ? .29 : &quot;frtsJ&quot;.includes(c) ? .41 : &quot;cz&quot;.includes(c) ? .48 : c === &quot;m&quot; ? .92 : c === &quot;w&quot; ? .8 : &quot;EFL&quot;.includes(c) ? .52 : &quot;STPYZ&quot;.includes(c) ? .59 : &quot;ABCKRVX&quot;.includes(c) ? .66 : &quot;DGHOQUN&quot;.includes(c) ? .75 : &quot;MW&quot;.includes(c) ? .98 : .58), 0);&#xA;const __gut = (() =&gt; { try { return 28 + element.getStereotypes().length * 18; } catch (e) { return 28; } })();&#xA;return `${Math.max(1, w - __gut - (54 + Math.ceil(__tw((element.getName() + (element.getGenericTypesDisplay?.() ?? &quot;&quot;))) * 13) + 5))}`;" height="17" />
+                <position x="const __tw = s =&gt; [...s].reduce((t, c) =&gt; t + (&quot;ijlI.,:;' &quot;.includes(c) ? .29 : &quot;frtsJ&quot;.includes(c) ? .41 : &quot;cz&quot;.includes(c) ? .48 : c === &quot;m&quot; ? .92 : c === &quot;w&quot; ? .8 : &quot;EFL&quot;.includes(c) ? .52 : &quot;STPYZ&quot;.includes(c) ? .59 : &quot;ABCKRVX&quot;.includes(c) ? .66 : &quot;DGHOQUN&quot;.includes(c) ? .75 : &quot;MW&quot;.includes(c) ? .98 : .58), 0);&#xA;return `${x + (54 + Math.ceil(__tw((element.getName() + (element.getGenericTypesDisplay?.() ?? &quot;&quot;))) * 13) + 5)}`;" y="${y + 25}" />
+              </drawText>
+              <drawText>
                 <condition>const hs = element.getStereotype("Http Settings");
 const label = ((hs?.getProperty("Verb")?.value ?? "") + " " + (hs?.getProperty("Route")?.value ?? "")).trim();
 return !!label;</condition>
@@ -726,7 +748,7 @@ return [{ text: label, cssClass: "function" }];</text>
               <drawText>
                 <text>return getName() + element.getGenericTypesDisplay();</text>
                 <style>return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 700; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: ${theme.isDark ? "#e6edf3" : "#0f172a"};`;</style>
-                <size width="let n = 0;&#xA;try { n = element.getStereotypes().length; } catch (e) { }&#xA;const gutter = 28 + n * 18;&#xA;const want = Math.min(320, Math.ceil((element.getName() || &quot;&quot;).length * 7.4) + 10);&#xA;return `${Math.max(w - 54 - gutter, want + gutter, 24)}`;" height="17" />
+                <size width="let n = 0;&#xA;try { n = element.getStereotypes().length; } catch (e) { }&#xA;const gutter = 28 + n * 18;&#xA;const want = Math.min(320, Math.ceil((element.getName() || &quot;&quot;).length * 7.4) + 10 + (() =&gt; { const __ifs = element.getAssociations(&quot;Implements&quot;).filter(a =&gt; a.isTargetEnd()).map(a =&gt; a.typeReference?.getType()?.getName() ?? &quot;&quot;).filter(n =&gt; n); return __ifs.length ? 5 + Math.ceil((2 + __ifs[0].length + (__ifs.length &gt; 1 ? 3 : 0)) * 6.6) : 0; })());&#xA;return `${Math.max(w - 54 - gutter, want + gutter, 24)}`;" height="17" />
                 <position x="${x + 54}" y="${y + 24}" />
               </drawText>
               <drawText>

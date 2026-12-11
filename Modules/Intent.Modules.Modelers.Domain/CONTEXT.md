@@ -809,6 +809,25 @@ A domain designer based on UML class diagrams for expressing entity relationship
   result row), and that using one as a DTO, Command, Query or integration message type is for modelling existing code
   that already does so. New designs use DTOs or Eventing DTOs. The same rule sits on each target element type (see
   Intent.Modelers.Services' `CONTEXT.md`), so an agent sees it whether it starts from the contract or from the field.
+- **Interface-sourced members are marked by metadata, not by an association or stereotype** (3.14.0, user choice
+  "option b" 2026-12-11, interface-modeling work item). Intent.Modelers.Types' **Sync Members from Interfaces**
+  stamps each copied member with `interface-member-id` metadata. On `Class` and `Data Contract` cards:
+  - Each `Attribute` and `Operation` row with that metadata draws an `Interface Mark` path layer: a steel lollipop
+    (`#b8c0cc` dark, `#56606e` light) at `x + w - 17`, the same glyph the Interface card uses. Its Text widths lose
+    12px when the metadata is present, so the name never runs under the icon.
+  - The card draws an `Implements Suffix` text layer after the name: `: IFirst`, plus ` +N` for more interfaces.
+    `+N` was chosen over listing every name because a card can implement many interfaces and the header has one line.
+    The x position comes from a Segoe UI Bold advance-width table, because a Text layer cannot measure its sibling.
+    It is hidden when fewer than 16px are left. Its right edge stops at the header's stereotype-icon gutter
+    (`28 + 18` per stereotype on the element), so it never runs under the header icons.
+  - A marked row's `Stereotype Icons` width loses 18px, so a row stereotype icon (such as the primary-key icon) sits
+    left of the lollipop instead of on it.
+  - The `Data Contract` card's width estimate adds the suffix's width, plus 12px for each marked row. The `Class`
+    card's width is user-owned (see above), so it is not grown; the suffix hides when it does not fit.
+
+  Rejected: a tinted row (it clashes with zebra striping and the "default" tag) and one icon per interface (a member
+  several interfaces declare is synced once, so it would get several icons for one row). The same pattern is applied
+  in Services, CQRS, Eventing and User Interface, so keep the geometry the same across them.
 
 ## Invariants & Constraints
 - **The naming field titles in Domain Settings are a contract.** Renaming `Attribute`, `Entity`, `Operation`

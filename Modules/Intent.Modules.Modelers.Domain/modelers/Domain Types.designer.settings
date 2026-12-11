@@ -596,7 +596,7 @@ if (diagram &amp;&amp; diagram.isVisual(element.id)) {
       </contextMenuOptions>
       <mappingSettings />
       <visualSettings type="Class" typeId="04e12b51-ed12-42a3-9667-a6aa81bb6d10">
-        <size width="// Evaluated once, when the card is added to a diagram (TypeVisual reads a root size only for a new visual).&#xA;// After that, auto-resize only grows a card from its current width, so a width the user drags sticks.&#xA;const rw = [&quot;Attribute&quot;, &quot;Class Constructor&quot;, &quot;Operation&quot;].flatMap(t =&gt; element.getChildren(t)).filter((__m =&gt; __k =&gt; (!((&quot;,&quot; + (__k.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + __k.id + &quot;,&quot;)) &amp;&amp; (__m === &quot;All&quot; || (__m === &quot;Connectable&quot; ? (__k.specialization === &quot;Operation&quot; || __k.specialization === &quot;Class Constructor&quot;) : __m === &quot;Connected&quot; &amp;&amp; __k.getAssociations().length &gt; 0))))(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;)).reduce((m, e) =&gt; {&#xA;    const isAttr = e.specialization === &quot;Attribute&quot;;&#xA;    const tr = e.typeReference;&#xA;    const rt = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;    const label = isAttr&#xA;        ? e.getName() + &quot;: &quot; + rt&#xA;        : e.getName() + &quot;(&quot; + e.getChildren(&quot;Parameter&quot;).map(p =&gt; p.getName() + &quot;: &quot; + (p.typeReference?.display ?? &quot;&quot;)).join(&quot;, &quot;) + &quot;)&quot; + (e.specialization === &quot;Operation&quot; ? &quot;: &quot; + (rt || &quot;void&quot;) : &quot;&quot;);&#xA;    return Math.max(m, Math.ceil(label.length * 6.5) + (isAttr ? 28 : 0) + 12);&#xA;}, 0);&#xA;const __t = Math.min(380, Math.max(((__m, __r) =&gt; { const __n = Math.ceil(element.getName().length * 7.4) + 28; if (__m === &quot;All&quot; &amp;&amp; !(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;)) { return __n; } const __bw = 16; return __r ? Math.max(__n, Math.ceil((element.specialization.length + 2) * 6.6) + 6 + __bw + 12) : __n + __bw + 10; })(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;, !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable)), rw));&#xA;return `${Math.max(200, Math.ceil((46 + __t + 4) / 10) * 10)}`;" height="${h}" />
+        <size width="// Evaluated once, when the card is added to a diagram (TypeVisual reads a root size only for a new visual).&#xA;// After that, auto-resize only grows a card from its current width, so a width the user drags sticks.&#xA;const rw = [&quot;Attribute&quot;, &quot;Class Constructor&quot;, &quot;Operation&quot;].flatMap(t =&gt; element.getChildren(t)).filter((__m =&gt; __k =&gt; (!((&quot;,&quot; + (__k.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + __k.id + &quot;,&quot;)) &amp;&amp; (__m === &quot;All&quot; || (__m === &quot;Connectable&quot; ? (__k.specialization === &quot;Operation&quot; || __k.specialization === &quot;Class Constructor&quot;) : __m === &quot;Connected&quot; &amp;&amp; __k.getAssociations().length &gt; 0))))(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;)).reduce((m, e) =&gt; {&#xA;    const isAttr = e.specialization === &quot;Attribute&quot;;&#xA;    const tr = e.typeReference;&#xA;    const rt = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;    const label = isAttr&#xA;        ? e.getName() + &quot;: &quot; + rt&#xA;        : e.getName() + &quot;(&quot; + e.getChildren(&quot;Parameter&quot;).map(p =&gt; p.getName() + &quot;: &quot; + (p.typeReference?.display ?? &quot;&quot;)).join(&quot;, &quot;) + &quot;)&quot; + (e.specialization === &quot;Operation&quot; ? &quot;: &quot; + (rt || &quot;void&quot;) : &quot;&quot;);&#xA;    return Math.max(m, Math.ceil(label.length * 6.5) + (isAttr ? 28 : 0) + 12 + (e.hasMetadata(&quot;interface-member-id&quot;) ? 12 : 0));&#xA;}, 0);&#xA;const __t = Math.min(380, Math.max(((__m, __r) =&gt; { const __n = Math.ceil(element.getName().length * 7.4) + 28; if (__m === &quot;All&quot; &amp;&amp; !(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;)) { return __n; } const __bw = 16; return __r ? Math.max(__n, Math.ceil((element.specialization.length + 2) * 6.6) + 6 + __bw + 12) : __n + __bw + 10; })(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;, !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable)), rw, Math.ceil(element.getName().length * 7.4) + 28 + (() =&gt; { const __ifs = element.getAssociations(&quot;Implements&quot;).filter(a =&gt; a.isTargetEnd()).map(a =&gt; a.typeReference?.getType()?.getName() ?? &quot;&quot;).filter(n =&gt; n); return __ifs.length ? 5 + Math.ceil((2 + __ifs[0].length + (__ifs.length &gt; 1 ? 3 : 0)) * 6.6) : 0; })()));&#xA;return `${Math.max(200, Math.ceil((46 + __t + 4) / 10) * 10)}`;" height="${h}" />
         <position x="${x}" y="${y}" />
         <anchorSegmentsFunction>const d = getDimensions(), r = 12;
 return [
@@ -834,6 +834,17 @@ return m === "Connectable"
             <fillColor>return theme.isDark ? "#64ccef" : "#2f9ec4";</fillColor>
           </drawPath>
           <drawText>
+            <condition>const __ifs = element.getAssociations("Implements").filter(a =&gt; a.isTargetEnd()).map(a =&gt; a.typeReference?.getType()?.getName() ?? "").filter(n =&gt; n);
+const __tw = s =&gt; [...s].reduce((t, c) =&gt; t + ("ijlI.,:;' ".includes(c) ? .29 : "frtsJ".includes(c) ? .41 : "cz".includes(c) ? .48 : c === "m" ? .92 : c === "w" ? .8 : "EFL".includes(c) ? .52 : "STPYZ".includes(c) ? .59 : "ABCKRVX".includes(c) ? .66 : "DGHOQUN".includes(c) ? .75 : "MW".includes(c) ? .98 : .58), 0);
+const __gut = (() =&gt; { try { return 28 + element.getStereotypes().length * 18; } catch (e) { return 28; } })();
+return __ifs.length &gt; 0 &amp;&amp; w - __gut - (46 + Math.ceil(__tw(element.getName()) * 13.5) + 5) &gt;= 16;</condition>
+            <text>const __ifs = element.getAssociations("Implements").filter(a =&gt; a.isTargetEnd()).map(a =&gt; a.typeReference?.getType()?.getName() ?? "").filter(n =&gt; n);
+return ": " + __ifs[0] + (__ifs.length &gt; 1 ? " +" + (__ifs.length - 1) : "");</text>
+            <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-style: italic; font-weight: 400; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: ${theme.isDark ? "#b8c0cc" : "#56606e"};`;</style>
+            <size width="const __tw = s =&gt; [...s].reduce((t, c) =&gt; t + (&quot;ijlI.,:;' &quot;.includes(c) ? .29 : &quot;frtsJ&quot;.includes(c) ? .41 : &quot;cz&quot;.includes(c) ? .48 : c === &quot;m&quot; ? .92 : c === &quot;w&quot; ? .8 : &quot;EFL&quot;.includes(c) ? .52 : &quot;STPYZ&quot;.includes(c) ? .59 : &quot;ABCKRVX&quot;.includes(c) ? .66 : &quot;DGHOQUN&quot;.includes(c) ? .75 : &quot;MW&quot;.includes(c) ? .98 : .58), 0);&#xA;const __gut = (() =&gt; { try { return 28 + element.getStereotypes().length * 18; } catch (e) { return 28; } })();&#xA;return `${Math.max(1, w - __gut - (46 + Math.ceil(__tw(element.getName()) * 13.5) + 5))}`;" height="17" />
+            <position x="const __tw = s =&gt; [...s].reduce((t, c) =&gt; t + (&quot;ijlI.,:;' &quot;.includes(c) ? .29 : &quot;frtsJ&quot;.includes(c) ? .41 : &quot;cz&quot;.includes(c) ? .48 : c === &quot;m&quot; ? .92 : c === &quot;w&quot; ? .8 : &quot;EFL&quot;.includes(c) ? .52 : &quot;STPYZ&quot;.includes(c) ? .59 : &quot;ABCKRVX&quot;.includes(c) ? .66 : &quot;DGHOQUN&quot;.includes(c) ? .75 : &quot;MW&quot;.includes(c) ? .98 : .58), 0);&#xA;return `${x + (46 + Math.ceil(__tw(element.getName()) * 13.5) + 5)}`;" y="${y + 21.5}" />
+          </drawText>
+          <drawText>
             <text>return getName();</text>
             <style>const root = !element.getAssociations("Association").some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);
 const base = theme.isDark ? (root ? "#252a31" : "#24272c") : "#ffffff";
@@ -874,7 +885,7 @@ return `font-size: 10px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; 
           <size width="${w - 4}" height="18" />
           <position x="${x}" y="${y + 11}" />
         </stereotypesVisualSettings>
-        <defaultSize width="// Evaluated once, when the card is added to a diagram (TypeVisual reads a root size only for a new visual).&#xA;// After that, auto-resize only grows a card from its current width, so a width the user drags sticks.&#xA;const rw = [&quot;Attribute&quot;, &quot;Class Constructor&quot;, &quot;Operation&quot;].flatMap(t =&gt; element.getChildren(t)).filter((__m =&gt; __k =&gt; (!((&quot;,&quot; + (__k.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + __k.id + &quot;,&quot;)) &amp;&amp; (__m === &quot;All&quot; || (__m === &quot;Connectable&quot; ? (__k.specialization === &quot;Operation&quot; || __k.specialization === &quot;Class Constructor&quot;) : __m === &quot;Connected&quot; &amp;&amp; __k.getAssociations().length &gt; 0))))(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;)).reduce((m, e) =&gt; {&#xA;    const isAttr = e.specialization === &quot;Attribute&quot;;&#xA;    const tr = e.typeReference;&#xA;    const rt = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;    const label = isAttr&#xA;        ? e.getName() + &quot;: &quot; + rt&#xA;        : e.getName() + &quot;(&quot; + e.getChildren(&quot;Parameter&quot;).map(p =&gt; p.getName() + &quot;: &quot; + (p.typeReference?.display ?? &quot;&quot;)).join(&quot;, &quot;) + &quot;)&quot; + (e.specialization === &quot;Operation&quot; ? &quot;: &quot; + (rt || &quot;void&quot;) : &quot;&quot;);&#xA;    return Math.max(m, Math.ceil(label.length * 6.5) + (isAttr ? 28 : 0) + 12);&#xA;}, 0);&#xA;const __t = Math.min(380, Math.max(((__m, __r) =&gt; { const __n = Math.ceil(element.getName().length * 7.4) + 28; if (__m === &quot;All&quot; &amp;&amp; !(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;)) { return __n; } const __bw = 16; return __r ? Math.max(__n, Math.ceil((element.specialization.length + 2) * 6.6) + 6 + __bw + 12) : __n + __bw + 10; })(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;, !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable)), rw));&#xA;return `${Math.max(200, Math.ceil((46 + __t + 4) / 10) * 10)}`;" height="${y}" />
+        <defaultSize width="// Evaluated once, when the card is added to a diagram (TypeVisual reads a root size only for a new visual).&#xA;// After that, auto-resize only grows a card from its current width, so a width the user drags sticks.&#xA;const rw = [&quot;Attribute&quot;, &quot;Class Constructor&quot;, &quot;Operation&quot;].flatMap(t =&gt; element.getChildren(t)).filter((__m =&gt; __k =&gt; (!((&quot;,&quot; + (__k.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + __k.id + &quot;,&quot;)) &amp;&amp; (__m === &quot;All&quot; || (__m === &quot;Connectable&quot; ? (__k.specialization === &quot;Operation&quot; || __k.specialization === &quot;Class Constructor&quot;) : __m === &quot;Connected&quot; &amp;&amp; __k.getAssociations().length &gt; 0))))(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;)).reduce((m, e) =&gt; {&#xA;    const isAttr = e.specialization === &quot;Attribute&quot;;&#xA;    const tr = e.typeReference;&#xA;    const rt = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;    const label = isAttr&#xA;        ? e.getName() + &quot;: &quot; + rt&#xA;        : e.getName() + &quot;(&quot; + e.getChildren(&quot;Parameter&quot;).map(p =&gt; p.getName() + &quot;: &quot; + (p.typeReference?.display ?? &quot;&quot;)).join(&quot;, &quot;) + &quot;)&quot; + (e.specialization === &quot;Operation&quot; ? &quot;: &quot; + (rt || &quot;void&quot;) : &quot;&quot;);&#xA;    return Math.max(m, Math.ceil(label.length * 6.5) + (isAttr ? 28 : 0) + 12 + (e.hasMetadata(&quot;interface-member-id&quot;) ? 12 : 0));&#xA;}, 0);&#xA;const __t = Math.min(380, Math.max(((__m, __r) =&gt; { const __n = Math.ceil(element.getName().length * 7.4) + 28; if (__m === &quot;All&quot; &amp;&amp; !(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;)) { return __n; } const __bw = 16; return __r ? Math.max(__n, Math.ceil((element.specialization.length + 2) * 6.6) + 6 + __bw + 12) : __n + __bw + 10; })(element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;, !element.getAssociations(&quot;Association&quot;).some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable)), rw, Math.ceil(element.getName().length * 7.4) + 28 + (() =&gt; { const __ifs = element.getAssociations(&quot;Implements&quot;).filter(a =&gt; a.isTargetEnd()).map(a =&gt; a.typeReference?.getType()?.getName() ?? &quot;&quot;).filter(n =&gt; n); return __ifs.length ? 5 + Math.ceil((2 + __ifs[0].length + (__ifs.length &gt; 1 ? 3 : 0)) * 6.6) : 0; })()));&#xA;return `${Math.max(200, Math.ceil((46 + __t + 4) / 10) * 10)}`;" height="${y}" />
         <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
         <childElementVisualSettings>
           <childElementVisualSetting type="Attribute" typeId="0090fb93-483e-41af-a11d-5ad2dc796adf">
@@ -913,12 +924,20 @@ return e.getChildren(element.specialization).slice(0, $index).filter(__k =&gt; (
                 <lineColor>return theme.isDark ? "rgba(201,209,217,0.26)" : "rgba(51,65,85,0.26)";</lineColor>
                 <lineWidth>1</lineWidth>
               </drawPath>
+              <drawPath>
+                <condition>return h &gt; 0 &amp;&amp; element.hasMetadata("interface-member-id");</condition>
+                <path>const cx = x + w - 17, m = y + h / 2;
+return `M${cx - 3},${m - 3} a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0 M${cx},${m} V${m + 5} M${cx - 3},${m + 5} H${cx + 3}`;</path>
+                <lineColor>return theme.isDark ? "#b8c0cc" : "#56606e";</lineColor>
+                <lineWidth>1.4</lineWidth>
+                <fillColor>return "none";</fillColor>
+              </drawPath>
               <drawText>
                 <condition>const __dm = element.getParent()?.getStereotype("Diagram Display")?.getProperty("Mode")?.value ?? "All";
 if (!((!(("," + (element.getParent()?.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "") + ",").includes("," + element.id + ",")) &amp;&amp; (__dm === "All" || (__dm === "Connectable" ? (element.specialization === "Operation" || element.specialization === "Class Constructor") : __dm === "Connected" &amp;&amp; element.getAssociations().length &gt; 0))))) { return false; }
 return true;</condition>
                 <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px;`;</style>
-                <size width="const tr = element.typeReference;&#xA;const t = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;const n = element.getName();&#xA;// Name and type are drawn as two columns, the type right-aligned in this box, so size the&#xA;// box to the content (plus room for a stereotype suffix) rather than the full row width.&#xA;const content = Math.ceil((n.length + 2 + t.length) * 6.9) + 30;&#xA;return `${Math.max(Math.min(content, w - 44), 24)}`;" height="18" />
+                <size width="const tr = element.typeReference;&#xA;const t = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;const n = element.getName();&#xA;// Name and type are drawn as two columns, the type right-aligned in this box, so size the&#xA;// box to the content (plus room for a stereotype suffix) rather than the full row width.&#xA;const content = Math.ceil((n.length + 2 + t.length) * 6.9) + 30;&#xA;return `${Math.max(Math.min(content, w - (44 + (element.hasMetadata(&quot;interface-member-id&quot;) ? 12 : 0))), 24)}`;" height="18" />
                 <position x="${x + 32}" y="${y + 1}" />
               </drawText>
               <drawSvgResource>
@@ -931,7 +950,7 @@ return true;</condition>
               </drawSvgResource>
             </display>
             <stereotypesVisualSettings>
-              <size width="${w}" height="18" />
+              <size width="${w - (element.hasMetadata(&quot;interface-member-id&quot;) ? 18 : 0)}" height="18" />
               <position x="${x}" y="${y + 1}" />
             </stereotypesVisualSettings>
             <defaultSize width="${parent.w}" height="const __dm = parent.element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;;&#xA;if (!((!((&quot;,&quot; + (element.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + element.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (element.specialization === &quot;Operation&quot; || element.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; element.getAssociations().length &gt; 0))))) { return &quot;0&quot;; }&#xA;return &quot;20&quot;;" />
@@ -1035,12 +1054,20 @@ return e.getChildren(element.specialization).slice(0, $index).filter(__k =&gt; (
                 <lineColor>return theme.isDark ? "rgba(201,209,217,0.26)" : "rgba(51,65,85,0.26)";</lineColor>
                 <lineWidth>1</lineWidth>
               </drawPath>
+              <drawPath>
+                <condition>return h &gt; 0 &amp;&amp; element.hasMetadata("interface-member-id");</condition>
+                <path>const cx = x + w - 17, m = y + h / 2;
+return `M${cx - 3},${m - 3} a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0 M${cx},${m} V${m + 5} M${cx - 3},${m + 5} H${cx + 3}`;</path>
+                <lineColor>return theme.isDark ? "#b8c0cc" : "#56606e";</lineColor>
+                <lineWidth>1.4</lineWidth>
+                <fillColor>return "none";</fillColor>
+              </drawPath>
               <drawText>
                 <condition>const __dm = element.getParent()?.getStereotype("Diagram Display")?.getProperty("Mode")?.value ?? "All";
 if (!((!(("," + (element.getParent()?.getStereotype("Diagram Display")?.getProperty("Hidden Members")?.value ?? "") + ",").includes("," + element.id + ",")) &amp;&amp; (__dm === "All" || (__dm === "Connectable" ? (element.specialization === "Operation" || element.specialization === "Class Constructor") : __dm === "Connected" &amp;&amp; element.getAssociations().length &gt; 0))))) { return false; }
 return true;</condition>
                 <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px;`;</style>
-                <size width="${Math.max(w - 44, 24)}" height="18" />
+                <size width="${Math.max(w - (44 + (element.hasMetadata(&quot;interface-member-id&quot;) ? 12 : 0)), 24)}" height="18" />
                 <position x="${x + 32}" y="${y + 1}" />
               </drawText>
               <drawSvgResource>
@@ -1061,7 +1088,7 @@ return element.getIsStatic();</condition>
               </drawSvgResource>
             </display>
             <stereotypesVisualSettings>
-              <size width="${w}" height="18" />
+              <size width="${w - (element.hasMetadata(&quot;interface-member-id&quot;) ? 18 : 0)}" height="18" />
               <position x="${x}" y="${y + 1}" />
             </stereotypesVisualSettings>
             <defaultSize width="${parent.w}" height="const __dm = parent.element.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Mode&quot;)?.value ?? &quot;All&quot;;&#xA;if (!((!((&quot;,&quot; + (element.getParent()?.getStereotype(&quot;Diagram Display&quot;)?.getProperty(&quot;Hidden Members&quot;)?.value ?? &quot;&quot;) + &quot;,&quot;).includes(&quot;,&quot; + element.id + &quot;,&quot;)) &amp;&amp; (__dm === &quot;All&quot; || (__dm === &quot;Connectable&quot; ? (element.specialization === &quot;Operation&quot; || element.specialization === &quot;Class Constructor&quot;) : __dm === &quot;Connected&quot; &amp;&amp; element.getAssociations().length &gt; 0))))) { return &quot;0&quot;; }&#xA;return &quot;20&quot;;" />
@@ -2088,9 +2115,20 @@ const rail = 7;
 return mix(base, g, 0.55);</fillColor>
           </drawPath>
           <drawText>
+            <condition>const __ifs = element.getAssociations("Implements").filter(a =&gt; a.isTargetEnd()).map(a =&gt; a.typeReference?.getType()?.getName() ?? "").filter(n =&gt; n);
+const __tw = s =&gt; [...s].reduce((t, c) =&gt; t + ("ijlI.,:;' ".includes(c) ? .29 : "frtsJ".includes(c) ? .41 : "cz".includes(c) ? .48 : c === "m" ? .92 : c === "w" ? .8 : "EFL".includes(c) ? .52 : "STPYZ".includes(c) ? .59 : "ABCKRVX".includes(c) ? .66 : "DGHOQUN".includes(c) ? .75 : "MW".includes(c) ? .98 : .58), 0);
+const __gut = (() =&gt; { try { return 28 + element.getStereotypes().length * 18; } catch (e) { return 28; } })();
+return __ifs.length &gt; 0 &amp;&amp; w - __gut - (46 + Math.ceil(__tw(element.getName()) * 13) + 5) &gt;= 16;</condition>
+            <text>const __ifs = element.getAssociations("Implements").filter(a =&gt; a.isTargetEnd()).map(a =&gt; a.typeReference?.getType()?.getName() ?? "").filter(n =&gt; n);
+return ": " + __ifs[0] + (__ifs.length &gt; 1 ? " +" + (__ifs.length - 1) : "");</text>
+            <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-style: italic; font-weight: 400; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: ${theme.isDark ? "#b8c0cc" : "#56606e"};`;</style>
+            <size width="const __tw = s =&gt; [...s].reduce((t, c) =&gt; t + (&quot;ijlI.,:;' &quot;.includes(c) ? .29 : &quot;frtsJ&quot;.includes(c) ? .41 : &quot;cz&quot;.includes(c) ? .48 : c === &quot;m&quot; ? .92 : c === &quot;w&quot; ? .8 : &quot;EFL&quot;.includes(c) ? .52 : &quot;STPYZ&quot;.includes(c) ? .59 : &quot;ABCKRVX&quot;.includes(c) ? .66 : &quot;DGHOQUN&quot;.includes(c) ? .75 : &quot;MW&quot;.includes(c) ? .98 : .58), 0);&#xA;const __gut = (() =&gt; { try { return 28 + element.getStereotypes().length * 18; } catch (e) { return 28; } })();&#xA;return `${Math.max(1, w - __gut - (46 + Math.ceil(__tw(element.getName()) * 13) + 5))}`;" height="17" />
+            <position x="const __tw = s =&gt; [...s].reduce((t, c) =&gt; t + (&quot;ijlI.,:;' &quot;.includes(c) ? .29 : &quot;frtsJ&quot;.includes(c) ? .41 : &quot;cz&quot;.includes(c) ? .48 : c === &quot;m&quot; ? .92 : c === &quot;w&quot; ? .8 : &quot;EFL&quot;.includes(c) ? .52 : &quot;STPYZ&quot;.includes(c) ? .59 : &quot;ABCKRVX&quot;.includes(c) ? .66 : &quot;DGHOQUN&quot;.includes(c) ? .75 : &quot;MW&quot;.includes(c) ? .98 : .58), 0);&#xA;return `${x + (46 + Math.ceil(__tw(element.getName()) * 13) + 5)}`;" y="${y + 20}" />
+          </drawText>
+          <drawText>
             <text>return getName();</text>
             <style>return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 600; text-align: left; white-space: inherit; color: ${theme.isDark ? "#e6edf3" : "#0f172a"};`;</style>
-            <size width="const rw = [&quot;Attribute&quot;].flatMap(t =&gt; element.getChildren(t)).reduce((m, e) =&gt; {&#xA;    const tr = e.typeReference;&#xA;    const rt = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;    const label = e.getName() + &quot;: &quot; + rt;&#xA;    return Math.max(m, Math.ceil(label.length * 6.5) + 28 + 12);&#xA;}, 0);&#xA;return `${Math.max(w - 74, Math.min(380, Math.max(Math.ceil(element.getName().length * 7.4) + 28, rw)))}`;" height="17" />
+            <size width="const rw = [&quot;Attribute&quot;].flatMap(t =&gt; element.getChildren(t)).reduce((m, e) =&gt; {&#xA;    const tr = e.typeReference;&#xA;    const rt = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;    const label = e.getName() + &quot;: &quot; + rt;&#xA;    return Math.max(m, Math.ceil(label.length * 6.5) + 28 + 12 + (e.hasMetadata(&quot;interface-member-id&quot;) ? 12 : 0));&#xA;}, 0);&#xA;return `${Math.max(w - 74, Math.min(380, Math.max(Math.ceil(element.getName().length * 7.4) + 28 + (() =&gt; { const __ifs = element.getAssociations(&quot;Implements&quot;).filter(a =&gt; a.isTargetEnd()).map(a =&gt; a.typeReference?.getType()?.getName() ?? &quot;&quot;).filter(n =&gt; n); return __ifs.length ? 5 + Math.ceil((2 + __ifs[0].length + (__ifs.length &gt; 1 ? 3 : 0)) * 6.6) : 0; })(), rw)))}`;" height="17" />
             <position x="${x + 46}" y="${y + 19}" />
           </drawText>
           <drawText>
@@ -2153,9 +2191,17 @@ return $index === 0 &amp;&amp; before &gt; 0;</condition>
                 <lineColor>return theme.isDark ? "rgba(201,209,217,0.14)" : "rgba(51,65,85,0.14)";</lineColor>
                 <lineWidth>1</lineWidth>
               </drawPath>
+              <drawPath>
+                <condition>return h &gt; 0 &amp;&amp; element.hasMetadata("interface-member-id");</condition>
+                <path>const cx = x + w - 17, m = y + h / 2;
+return `M${cx - 3},${m - 3} a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0 M${cx},${m} V${m + 5} M${cx - 3},${m + 5} H${cx + 3}`;</path>
+                <lineColor>return theme.isDark ? "#b8c0cc" : "#56606e";</lineColor>
+                <lineWidth>1.4</lineWidth>
+                <fillColor>return "none";</fillColor>
+              </drawPath>
               <drawText>
                 <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px;`;</style>
-                <size width="const tr = element.typeReference;&#xA;const t = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;const n = element.getName();&#xA;// Name and type are drawn as two columns, the type right-aligned in this box, so size the&#xA;// box to the content (plus room for a stereotype suffix) rather than the full row width.&#xA;const content = Math.ceil((n.length + 2 + t.length) * 6.9) + 30;&#xA;return `${Math.max(Math.min(content, w - 44), 24)}`;" height="18" />
+                <size width="const tr = element.typeReference;&#xA;const t = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;const n = element.getName();&#xA;// Name and type are drawn as two columns, the type right-aligned in this box, so size the&#xA;// box to the content (plus room for a stereotype suffix) rather than the full row width.&#xA;const content = Math.ceil((n.length + 2 + t.length) * 6.9) + 30;&#xA;return `${Math.max(Math.min(content, w - (44 + (element.hasMetadata(&quot;interface-member-id&quot;) ? 12 : 0))), 24)}`;" height="18" />
                 <position x="${x + 32}" y="${y + 2}" />
               </drawText>
               <drawSvgResource>
@@ -2165,7 +2211,7 @@ return $index === 0 &amp;&amp; before &gt; 0;</condition>
               </drawSvgResource>
             </display>
             <stereotypesVisualSettings>
-              <size width="${w}" height="18" />
+              <size width="${w - (element.hasMetadata(&quot;interface-member-id&quot;) ? 18 : 0)}" height="18" />
               <position x="${x}" y="${y + 2}" />
             </stereotypesVisualSettings>
             <defaultSize width="${parent.w}" height="22" />

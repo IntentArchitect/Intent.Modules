@@ -33,9 +33,16 @@ Draw an **Implements** association from the implementing element to the Interfac
 - A member's stereotypes are copied only onto a member of the same kind. For example, a DTO Field's validation stereotype is copied onto a DTO's Field, but not onto a Message's Property, which can't hold it.
 - On a User Interface Contract or a Message, Attributes, Fields and Properties all become Properties, and on an Eventing DTO they become Fields. Operations are not copied onto these, because they hold properties only.
 - A member the implementer already had, with the same name and type, is kept and linked to the interface member rather than duplicated.
+- A member that several implemented interfaces declare, such as a `Name` on both `INamed` and `IHasTenant`, is copied once. If the interfaces declare it with different types, the copy follows the first interface and the clash is left for you to resolve.
 
 > [!TIP]
 > With Intent.Types.Net installed, an implementer that is out of step with its interfaces shows a designer warning telling you to run **Sync Members from Interfaces**.
+
+### Members with a default implementation
+
+Apply the **Default Implementation** stereotype to an interface member whose body belongs to the interface itself, such as a C# default interface member. **Sync Members from Interfaces** never copies it onto implementers, and removes a copy made before the member was marked. On the diagram the member shows a "default" tag at the right of its row.
+
+The stereotype is language-neutral. What it generates depends on the code-generation module: Intent.Types.Net, for example, gives the member a body in the C# interface.
 
 The copied members carry metadata that links them back to the interface member they came from. Code-generation modules use it to tell interface members from the implementer's own.
 
@@ -50,7 +57,16 @@ An Interface draws as a hollow steel card with an italic name, an «interface» 
 - a header stripe in Services;
 - a glow outline in User Interface.
 
-An interface shown on another designer's diagram keeps the look of the designer it belongs to.
+An interface shown on another designer's diagram keeps the look of the designer it belongs to, with a dashed outline.
+
+An interface with the `C#` stereotype stands for a C# interface that already exists in your code, so code generation produces no file for it. Its header shows a "not generated" pill, and the card widens to fit it.
+
+The elements that implement an interface show it too:
+
+- The card's name is followed by the first interface it implements, such as `Customer : IAuditable`. When it implements more than one, `+N` gives the count of the others, such as `: IAuditable +3`. The suffix is hidden when the card is too narrow for it.
+- Each member copied from an interface has a small steel lollipop at the right of its row. A member that several interfaces declare is copied once, so its row has one icon.
+
+This appears on Domain `Class` and `Data Contract`, Services `DTO` and `Service`, `Command` and `Query` (suffix only, as their cards list no members), Eventing `Message` and `Eventing DTO`, and User Interface `Component` and `Contract` cards. It needs the versions of those designer modules that ship alongside this one.
 
 ## Related Modules
 

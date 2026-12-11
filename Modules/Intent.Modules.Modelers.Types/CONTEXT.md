@@ -45,6 +45,19 @@ scripts. The code an interface generates, and the designer validation, live in `
     factories (`ClientDto.Create(id, name, …)` became `Create(name, id, …)`), and every caller still
     compiled. Rejected: keeping interface order for adopted members, because member order is part of
     an implementer's generated signatures.
+  - **One copy per generated member, however many interfaces declare it** (user, 2026-12-11: "make
+    sure that it only shows one icon even if multiple interfaces have overlapping members"). The sync
+    groups required members into rows by copy kind and name (for operations, name plus parameter
+    type ids, so overloads stay separate: `ifsRowKey`). A row has one copy, tagged with the first
+    member in declaration order, and a copy already tagged with any member of its row keeps its tag,
+    so re-syncing never moves the tag between interfaces. A second copy of a row is dropped, which
+    heals models the earlier sync left with two `Name` rows. A copy whose member is gone takes over
+    an unclaimed row with its kind and name instead of being dropped and recreated (an adopted
+    member only when its signature matches, so the user's own member is never retyped). Members of
+    one row with different signatures can't share a C# member: the copy follows its tagged member and
+    the others are reported in `stats.skipped`. Reason: the old add pass only looked at untagged
+    members, so the second interface got its own copy and the C# type had two `Name` members.
+    `Intent.Types.Net`'s out-of-date warning mirrors `ifsRowKey`; keep them identical.
   - **Stereotypes are copied onto a new copy only when it is the same element type as the interface
     member.** A copy of another type keeps the stereotypes it already has; the rest are skipped and
     listed in `interface-skipped-stereotypes`. Reason: in a designer macro, `addStereotype` adds a
@@ -80,10 +93,51 @@ scripts. The code an interface generates, and the designer validation, live in `
     inner half.
 
   An interface referenced onto another designer's diagram keeps its home look, and that look is the
-  only marker (user, 2026-12-09). We rejected an extra "referenced" marker: a dashed outline does not
-  render (Line Dash Array on an element outline is ignored), and the home look already shows where
-  the interface comes from.
+  main marker (user, 2026-12-09). The "Outline (Referenced)" Path layers add a dashed outline
+  (`Line Dash Array` `5,4`) to an interface drawn outside its home package. A dashed Path layer does
+  render; an earlier note here said it did not, which was wrong. Because dashed already means
+  "referenced", no other interface marker may use a dashed outline.
 
+- **An interface with the `C#` stereotype shows a "not generated" pill** (user, 2026-12-11). That
+  stereotype (from Intent.Common.CSharp, matched by name) marks an existing C# interface, which
+  Intent.Types.Net does not generate. The user picked the header pill from a mockup of three variants
+  (pill, kicker plus namespace under the card, hatched header) but asked for the label "not generated"
+  rather than "C#", because the point is that Intent writes no file for it. The pill is a fixed-size SVG
+  resource, `not-generated-tag-dark.svg` / `-light.svg`, 82x16, violet, like the "default" row tag. It
+  sits at the header's right, 18px further left for each other stereotype so it clears their icons.
+  The Title's width reserves 90px for it and adds 90px to the card's grow estimate, so the card widens
+  rather than the name being cut off. Rejected: namespace text under the card (outside the card's
+  bounds, so lines overlap it) and a hatched header (too busy against the UI glow and Services stripe).
+
+- **A Domain interface uses the Domain Class card's frame; Services and UI interfaces keep their
+  neighbours' frame** (user, 2026-12-11, picked from a side-by-side mockup of three options).
+  Domain 3.14.0-pre.3 restyled Class to radius 10, 20px rows, pill zebra rows, a full-width
+  separator, 4px top and 10px bottom row padding, 13.5px bold title. The Domain interface follows that frame and keeps
+  its steel colour, hollow body and 4px rail. Services and UI cards (DTO, Command, Contract and so on)
+  were not restyled, so their interfaces keep radius 6 and 22px rows. Rejected: the Class frame
+  in all three homes (the interface would then stop matching the DTO or Contract beside it), and
+  leaving Domain unchanged (it no longer matched Class).
+- **Default interface implementations are a language-neutral «Default Implementation» stereotype
+  on an interface member, owned here** (user, 2026-12-11, from a mockup of three options). The
+  sync skips a member that carries it, and the missing-member validation in `Intent.Types.Net`
+  ignores it; Types.Net emits the member with a body the developer owns. Rejected: a C#-only
+  stereotype in Types.Net, because this module's sync would then depend on a C# module; and copying
+  the member to implementers while allowing deletion, because a kept copy hides the default body and
+  the next sync puts a deleted copy back.
+  - The sync's `ifsRequired` skips a member with the stereotype, so it is never copied. A copy made
+    before the member was marked is no longer required, so the next sync removes it (or gives back an
+    adopted one), like any member the interface dropped.
+  - The card shows a right-aligned italic "default" tag in the member row, and the row's Text layer
+    narrows by 52px to make room. The tag is two **SVG Resource** layers (`default-tag-dark.svg`,
+    `default-tag-light.svg`, chosen by a `theme.isDark` condition), not a Text Draw layer. The
+    designer appends a member's stereotype annotations (Text Limits' `[MAX]`) to **every** text
+    layer in its visual, so a text tag rendered as `default [MAX]` and overlapped the type
+    (InterfaceModeling.Tests check, 2026-12-11). Rejected: showing the stereotype as an annotation,
+    which is truncated off a narrow card first.
+- **The module package ships into Domain, Services and User Interface as well as the Module Builder**
+  (Module Settings › Reference in Designer, 2026-12-11). Stereotype definitions on this package only
+  reach the designers it is referenced in, and «Default Implementation» was missing from all three
+  until this was set.
 - **One visual script that branches on the home designer.** Each layer reads
   `element.getPackage().specialization`, which works at render time: a Domain interface on a
   Services diagram keeps its Domain look. We rejected per-diagram visual overrides
@@ -101,6 +155,10 @@ scripts. The code an interface generates, and the designer validation, live in `
 - **The sync metadata keys are a cross-module contract.** `interface-member-id`, `interface-id`,
   `interface-adopted` and `interface-skipped-stereotypes` are written by this module's sync script and
   read by `Intent.Types.Net` validation and templates. Renaming one breaks the other module silently.
+- **The «Default Implementation» stereotype's name and id are a cross-module contract.** The sync
+  and the Types.Net validate functions match it by name (`"Default Implementation"`), and the
+  Types.Net templates by definition id (`a1f925c2-b961-4e41-9cc9-d9b369fc77a6`, in
+  `InterfaceMetadata`). Renaming it, or recreating it with a new id, breaks both silently.
 - **The UI "Component Operation" shares its type id with the Services "Operation".** The Interface's
   Add Operation creates that one type, so the same Operation works in every designer.
 - **Hand-added usings in `Api/`.** The generated `InterfaceModel.cs` and

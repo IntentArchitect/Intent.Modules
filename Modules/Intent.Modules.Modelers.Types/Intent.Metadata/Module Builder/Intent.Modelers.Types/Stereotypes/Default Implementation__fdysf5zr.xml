@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<stereotypeDefinition id="a1f925c2-b961-4e41-9cc9-d9b369fc77a6" version="3.1.0">
+  <comment>Marks an interface member that has a body in the interface itself (a default implementation). The member sync does not copy it to implementers, and implementers are not required to declare it. Language modules decide how to emit the body; Intent.Types.Net emits a C# default interface member whose body the developer owns.</comment>
+  <hint>This member has a default body in the interface; implementers don't have to declare it.</hint>
+  <name>Default Implementation</name>
+  <targetMode>filter-function</targetMode>
+  <targetTypes>
+    <type id="0090fb93-483e-41af-a11d-5ad2dc796adf">Attribute</type>
+    <type id="7baed1fd-469b-4980-8fd9-4cefb8331eb2">DTO-Field</type>
+    <type id="e042bb67-a1df-480c-9935-b26210f78591">Operation</type>
+    <type id="356fbe17-bc63-4e16-b915-feefbc063cbe">Property</type>
+  </targetTypes>
+  <targetFilterFunction>return element.getParent()?.specialization === "Interface";</targetFilterFunction>
+  <isTrait>true</isTrait>
+  <traitStorage>package</traitStorage>
+  <applyMode>manually</applyMode>
+  <icon type="UrlImagePath" source="./img/icons/common/StereotypeDef_256x.png" />
+  <displayIcon>false</displayIcon>
+  <displayIconFunction>return false;</displayIconFunction>
+  <displayAsAnnotation>false</displayAsAnnotation>
+  <displayAsText>false</displayAsText>
+  <autoAdd>false</autoAdd>
+  <allowMultipleApplies>false</allowMultipleApplies>
+  <parentFolderId>617947ae-382d-45e7-aca7-de5468846119</parentFolderId>
+  <order>0</order>
+  <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+  <packageName>Intent.Modelers.Types</packageName>
+</stereotypeDefinition>

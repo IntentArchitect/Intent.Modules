@@ -457,6 +457,15 @@ Service Settings group whose naming conventions rename those elements as users c
     the card header draws them at, but they will go muddy if ever reused in a 16px member row. That
     constrains future reuse rather than being a problem today.
 
+- **Interface-sourced members are marked on `DTO` and `Service` cards** (4.1.0, user choice "option b"
+  2026-12-11, interface-modeling work item). This uses the same pattern and geometry as Intent.Modelers.Domain;
+  its `CONTEXT.md` has the reasoning and the rejected alternatives. Each `DTO-Field` and `Operation` row with
+  `interface-member-id` metadata draws a steel `Interface Mark` lollipop at `x + w - 17`, and its Text, `Http Route`
+  and `Stereotype Icons` move left to clear it. On an `Operation` with an Http Settings verb, the icon is centred on
+  the signature line (`y + 25`), not the row. The card shows `: IFirst +N` after the name. The suffix's right edge
+  stops at the header's stereotype-icon gutter (`28 + 18` per stereotype), which the Title already reserves. The
+  Title's width estimate grows by the suffix's width, plus 12px for each marked row.
+
 ## Invariants & Constraints
 - **A card icon must centre in its disc optically, inside its own SVG — not by moving the draw position
   (2026-11-30).** The disc and the icon box share one centre in every card, so an off-centre look always

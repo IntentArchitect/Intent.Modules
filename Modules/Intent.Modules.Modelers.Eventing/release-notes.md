@@ -1,6 +1,7 @@
 ### Version 6.2.0
 
 - Improvement: Updated the element visuals for `Message`, `Integration Command` and `Eventing DTO` to a new card style, each with its own colour and a tree icon that matches its card.
+- Improvement: `Message` and `Eventing DTO` cards show which members come from an interface (with `Intent.Modelers.Types` installed). Each property copied from an interface has a small lollipop icon at the right of its row, shown once even when several interfaces declare it. The card's name is followed by the first interface it implements, such as `: INamed`, with `+N` when it implements more. Where `Intent.Modelers.Services.EventInteractions` draws `Message` as an icon in the Services designer, that drawing is unchanged.
 - Improvement: Requires Intent Architect 5.1 or later, and now declares its dependency on `Intent.Modelers.Services`.
 - New Feature: Integration event and command properties, and Eventing DTO fields, can now be typed with any element with the `Data Transfer Type` trait (e.g. a Domain `Data Contract`). With `Intent.Eventing.Contracts`, a subscribing application generates its own copy of the Data Contract, as it already does for the enums a message uses. This is meant for modelling existing systems whose messages already carry a Domain type; for new designs, use an Eventing DTO so the message owns its contract. The AI modelling rules on these elements say the same.
 

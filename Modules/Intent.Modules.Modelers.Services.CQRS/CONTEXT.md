@@ -92,6 +92,10 @@ code.
   "Failed to find type-reference element". So the implementing modules resolve it through `TypeReference.ElementId`.
   The details are in `Intent.Application.MediatR`'s `CONTEXT.md`. This was reported to the user for the Intent support
   team.
+- **`Command` and `Query` cards show `: IFirst +N` after the name** (6.1.0, user choice "option b" 2026-12-11,
+  interface-modeling work item). This follows the same pattern as Intent.Modelers.Domain, and its `CONTEXT.md` has
+  the reasoning. The cards draw no member rows, so there is no row lollipop. The suffix is positioned after the Title
+  text, which includes `getGenericTypesDisplay()`, so a generic Command's `<T>` is measured too.
 
 ## Module Interactions
 - **Intent.Application.MediatR** and **Intent.Application.Wolverine**: this module's `<interoperability>` updates them

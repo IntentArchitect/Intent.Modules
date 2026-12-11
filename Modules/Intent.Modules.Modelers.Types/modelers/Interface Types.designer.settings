@@ -159,7 +159,7 @@
       <visualSettings type="Interface" typeId="41df2fbc-9dc3-46c4-a514-f9f3235385f4">
         <size width="${w}" height="${h}" />
         <position x="${x}" y="${y}" />
-        <anchorSegmentsFunction>const d = getDimensions(), r = 8;
+        <anchorSegmentsFunction>const d = getDimensions(), r = 12;
 return [
     [{x: d.left + r, y: d.top}, {x: d.right - r, y: d.top}],
     [{x: d.left + r, y: d.bottom}, {x: d.right - r, y: d.bottom}],
@@ -206,7 +206,9 @@ return `rgba(${srgb},${theme.isDark ? 0.40 : 0.36})`;</lineColor>
             <fillColor>return "none";</fillColor>
           </drawPath>
           <drawPath>
-            <path>return `M${x + 6},${y} h${w - 2 * 6} a${6},${6} 0 0 1 ${6},${6} v${h - 2 * 6} a${6},${6} 0 0 1 -${6},${6} h-${w - 2 * 6} a${6},${6} 0 0 1 -${6},-${6} v-${h - 2 * 6} a${6},${6} 0 0 1 ${6},-${6} z`;</path>
+            <path>const __pk = element.getPackage()?.specialization ?? "";
+const __r = __pk === "Services Package" || __pk === "User Interface Package" ? 6 : 10;
+return `M${x + __r},${y} h${w - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${h - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${h - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`;</path>
             <lineColor>return "none";</lineColor>
             <fillColor>return theme.isDark ? "#0d1117" : "#ffffff";</fillColor>
           </drawPath>
@@ -226,9 +228,9 @@ const hdr = home === "svc" ? 62 : home === "ui" ? 40 : 44;
 const kids = ["Attribute","DTO-Field","Property","Operation"].some(t =&gt; element.getChildren(t).length &gt; 0);
 const __D = home === "dom" ? 1.5 : 1;
 const __bh = Math.min(hdr, h);
-if (__bh &gt;= h - __D) { const __r = 6 - __D;
+if (__bh &gt;= h - __D) { const __r = (home === "dom" ? 10 : 6) - __D;
 return `M${x + __D + __r},${y + __D} h${w - 2 * __D - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${h - 2 * __D - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __D - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${h - 2 * __D - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`; }
-const __r = 6 - __D;
+const __r = (home === "dom" ? 10 : 6) - __D;
 return `M${x + __D},${y + __D + __r} a${__r},${__r} 0 0 1 ${__r},-${__r} h${w - 2 * __D - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${__bh - __D - __r} h-${w - 2 * __D} z`;</path>
             <lineColor>return "none";</lineColor>
             <fillColor>const __pk = element.getPackage()?.specialization ?? "";
@@ -255,7 +257,7 @@ const hdr = home === "svc" ? 62 : home === "ui" ? 40 : 44;
 const kids = ["Attribute","DTO-Field","Property","Operation"].some(t =&gt; element.getChildren(t).length &gt; 0);
 if (home === "svc") { return `M${x + 6},${y} a6,6 0 0 0 -6,6 v${h - 12} a6,6 0 0 0 6,6 v-${h} z`; }
 const rail = 4, __D = 1.5;
-const __r = 6 - __D, __L = x + __D, __T = y + __D, __B = y + h - __D;
+const __r = 10 - __D, __L = x + __D, __T = y + __D, __B = y + h - __D;
 const __o = __r - Math.sqrt(__r * __r - (__r - rail) * (__r - rail));
 return `M${__L + rail},${__T + __o} A${__r},${__r} 0 0 0 ${__L},${__T + __r} V${__B - __r} A${__r},${__r} 0 0 0 ${__L + rail},${__B - __o} Z`;</path>
             <lineColor>return "none";</lineColor>
@@ -284,6 +286,7 @@ const steel = theme.isDark ? "#b8c0cc" : "#56606e";
 const srgb = theme.isDark ? "184,192,204" : "86,96,110";
 const hdr = home === "svc" ? 62 : home === "ui" ? 40 : 44;
 const kids = ["Attribute","DTO-Field","Property","Operation"].some(t =&gt; element.getChildren(t).length &gt; 0);
+if (home === "dom") { return theme.isDark ? "rgba(201,209,217,0.22)" : "rgba(51,65,85,0.20)"; }
 return `rgba(${srgb},${home === "ui" ? 0.3 : 0.35})`;</lineColor>
             <lineWidth>1</lineWidth>
           </drawPath>
@@ -295,7 +298,7 @@ const steel = theme.isDark ? "#b8c0cc" : "#56606e";
 const srgb = theme.isDark ? "184,192,204" : "86,96,110";
 const hdr = home === "svc" ? 62 : home === "ui" ? 40 : 44;
 const kids = ["Attribute","DTO-Field","Property","Operation"].some(t =&gt; element.getChildren(t).length &gt; 0);
-const __i = home === "dom" ? 0.75 : home === "svc" ? 0.5 : 0, __r = 6 - __i;
+const __i = home === "dom" ? 0.75 : home === "svc" ? 0.5 : 0, __r = (home === "dom" ? 10 : 6) - __i;
 return `M${x + __i + __r},${y + __i} h${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`;</path>
             <lineColor>const __pk = element.getPackage()?.specialization ?? "";
 const home = __pk === "Services Package" ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
@@ -315,7 +318,7 @@ const steel = theme.isDark ? "#b8c0cc" : "#56606e";
 const srgb = theme.isDark ? "184,192,204" : "86,96,110";
 const hdr = home === "svc" ? 62 : home === "ui" ? 40 : 44;
 const kids = ["Attribute","DTO-Field","Property","Operation"].some(t =&gt; element.getChildren(t).length &gt; 0);
-const __i = home === "dom" ? 0.75 : home === "svc" ? 0.5 : 0, __r = 6 - __i;
+const __i = home === "dom" ? 0.75 : home === "svc" ? 0.5 : 0, __r = (home === "dom" ? 10 : 6) - __i;
 return `M${x + __i + __r},${y + __i} h${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`;</path>
             <lineColor>const __pk = element.getPackage()?.specialization ?? "";
 const home = __pk === "Services Package" ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
@@ -336,7 +339,7 @@ const steel = theme.isDark ? "#b8c0cc" : "#56606e";
 const srgb = theme.isDark ? "184,192,204" : "86,96,110";
 const hdr = home === "svc" ? 62 : home === "ui" ? 40 : 44;
 const kids = ["Attribute","DTO-Field","Property","Operation"].some(t =&gt; element.getChildren(t).length &gt; 0);
-const __i = home === "dom" ? 0.75 : home === "svc" ? 0.5 : 0, __r = 6 - __i;
+const __i = home === "dom" ? 0.75 : home === "svc" ? 0.5 : 0, __r = (home === "dom" ? 10 : 6) - __i;
 return `M${x + __i + __r},${y + __i} h${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`;</path>
             <lineColor>const __pk = element.getPackage()?.specialization ?? "";
 const home = __pk === "Services Package" ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
@@ -356,7 +359,7 @@ const steel = theme.isDark ? "#b8c0cc" : "#56606e";
 const srgb = theme.isDark ? "184,192,204" : "86,96,110";
 const hdr = home === "svc" ? 62 : home === "ui" ? 40 : 44;
 const kids = ["Attribute","DTO-Field","Property","Operation"].some(t =&gt; element.getChildren(t).length &gt; 0);
-const __i = home === "dom" ? 0.75 : home === "svc" ? 0.5 : 0, __r = 6 - __i;
+const __i = home === "dom" ? 0.75 : home === "svc" ? 0.5 : 0, __r = (home === "dom" ? 10 : 6) - __i;
 return `M${x + __i + __r},${y + __i} h${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`;</path>
             <lineColor>const __pk = element.getPackage()?.specialization ?? "";
 const home = __pk === "Services Package" ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
@@ -378,7 +381,7 @@ const srgb = theme.isDark ? "184,192,204" : "86,96,110";
 const hdr = home === "svc" ? 62 : home === "ui" ? 40 : 44;
 const kids = ["Attribute","DTO-Field","Property","Operation"].some(t =&gt; element.getChildren(t).length &gt; 0);
 return `font-size: ${home === "dom" ? 13.5 : 13}px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: ${home === "ui" ? 600 : 700}; font-style: italic; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: ${theme.isDark ? "#e6edf3" : "#0f172a"};`;</style>
-            <size width="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;const left = home === &quot;svc&quot; ? 54 : 46;&#xA;const rw = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].flatMap(t =&gt; element.getChildren(t)).reduce((m, e) =&gt; Math.max(m, Math.ceil(e.getName().length * 6.5) + 40), 0);&#xA;return `${Math.max(w - left - 28, Math.min(380, Math.max(Math.ceil(element.getName().length * 7.6) + 28, rw)))}`;" height="18" />
+            <size width="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;const __ng = element.hasStereotype(&quot;C#&quot;) ? 90 : 0;&#xA;const left = home === &quot;svc&quot; ? 54 : 46;&#xA;const rw = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].flatMap(t =&gt; element.getChildren(t)).reduce((m, e) =&gt; Math.max(m, Math.ceil(e.getName().length * 6.5) + 40), 0);&#xA;return `${Math.max(w - left - 28 - __ng, Math.min(380 + __ng, Math.max(Math.ceil(element.getName().length * 7.6) + 28 + __ng, rw)))}`;" height="18" />
             <position x="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${x + (home === &quot;svc&quot; ? 54 : 46)}`;" y="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${y + (home === &quot;svc&quot; ? 27 : home === &quot;ui&quot; ? 19 : 20)}`;" />
           </drawText>
           <drawText>
@@ -394,6 +397,18 @@ return `font-size: ${home === "svc" ? 9.5 : 10}px; font-family: 'Segoe UI', Inte
             <size width="${Math.ceil(11 * 6.6) + 8}" height="15" />
             <position x="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${x + (home === &quot;svc&quot; ? 54 : 46)}`;" y="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${y + (home === &quot;svc&quot; ? 12 : home === &quot;ui&quot; ? 4 : 5)}`;" />
           </drawText>
+          <drawSvgResource>
+            <condition>return theme.isDark &amp;&amp; element.hasStereotype("C#");</condition>
+            <path>not-generated-tag-dark.svg</path>
+            <size width="82" height="16" />
+            <position x="const __st = Math.max(0, element.getStereotypes().length - 1);&#xA;return `${x + w - 10 - 82 - __st * 18}`;" y="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;return `${y + (home === &quot;svc&quot; ? 23 : home === &quot;ui&quot; ? 12 : 14)}`;" />
+          </drawSvgResource>
+          <drawSvgResource>
+            <condition>return !theme.isDark &amp;&amp; element.hasStereotype("C#");</condition>
+            <path>not-generated-tag-light.svg</path>
+            <size width="82" height="16" />
+            <position x="const __st = Math.max(0, element.getStereotypes().length - 1);&#xA;return `${x + w - 10 - 82 - __st * 18}`;" y="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;return `${y + (home === &quot;svc&quot; ? 23 : home === &quot;ui&quot; ? 12 : 14)}`;" />
+          </drawSvgResource>
           <drawSvgResource>
             <condition>return theme.isDark &amp;&amp; (element.getPackage()?.specialization === "Services Package");</condition>
             <path>interface-dark.svg</path>
@@ -427,8 +442,8 @@ return `font-size: ${home === "svc" ? 9.5 : 10}px; font-family: 'Segoe UI', Inte
         <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
         <childElementVisualSettings>
           <childElementVisualSetting type="Attribute" typeId="0090fb93-483e-41af-a11d-5ad2dc796adf">
-            <size width="${parent.w}" height="22" />
-            <position x="${parent.x}" y="const e = parent.element;&#xA;const __pk = e.getPackage()?.specialization ?? &quot;&quot;;&#xA;const hdr = __pk === &quot;Services Package&quot; ? 62 : __pk === &quot;User Interface Package&quot; ? 40 : 44;&#xA;let before = 0;&#xA;for (const t of [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;return `${parent.y + hdr + 6 + (before + $index) * 22}`;" />
+            <size width="${parent.w}" height="const __pk = parent.element.getPackage()?.specialization ?? &quot;&quot;;&#xA;return __pk === &quot;Services Package&quot; || __pk === &quot;User Interface Package&quot; ? &quot;22&quot; : &quot;20&quot;;" />
+            <position x="${parent.x}" y="const e = parent.element;&#xA;const __pk = e.getPackage()?.specialization ?? &quot;&quot;;&#xA;const hdr = __pk === &quot;Services Package&quot; ? 62 : __pk === &quot;User Interface Package&quot; ? 40 : 44;&#xA;let before = 0;&#xA;for (const t of [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;const __dom = hdr === 44;&#xA;return `${parent.y + hdr + (__dom ? 4 : 6) + (before + $index) * (__dom ? 20 : 22)}`;" />
             <anchorPointsFunction>return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];</anchorPointsFunction>
             <anchorSegmentsFunction>const points = (() =&gt; {
 return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];
@@ -442,9 +457,11 @@ for (const t of ["Attribute","DTO-Field","Property","Operation"]) {
     before += e.getChildren(t).length;
 }
 return (before + $index) % 2 === 1;</condition>
-                <path>return `M${x + 8},${y + 1} h${w - 16} a3,3 0 0 1 3,3 v14 a3,3 0 0 1 -3,3 h-${w - 16} a3,3 0 0 1 -3,-3 v-14 a3,3 0 0 1 3,-3 z`;</path>
+                <path>return `M${x + 8},${y + 1} h${w - 16} a3,3 0 0 1 3,3 v${h - 8} a3,3 0 0 1 -3,3 h-${w - 16} a3,3 0 0 1 -3,-3 v-${h - 8} a3,3 0 0 1 3,-3 z`;</path>
                 <lineColor>return "none";</lineColor>
-                <fillColor>return theme.isDark ? "rgba(255,255,255,0.035)" : "rgba(15,23,42,0.035)";</fillColor>
+                <fillColor>const __pk = parent.element.getPackage()?.specialization ?? "";
+const __dom = !(__pk === "Services Package" || __pk === "User Interface Package");
+return theme.isDark ? (__dom ? "rgba(255,255,255,0.045)" : "rgba(255,255,255,0.035)") : (__dom ? "rgba(15,23,42,0.05)" : "rgba(15,23,42,0.035)");</fillColor>
               </drawPath>
               <drawPath>
                 <condition>const e = parent.element;
@@ -460,26 +477,38 @@ return $index === 0 &amp;&amp; before &gt; 0;</condition>
               </drawPath>
               <drawText>
                 <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px;`;</style>
-                <size width="${Math.max(w - 44, 24)}" height="18" />
-                <position x="${x + 32}" y="${y + 2}" />
+                <size width="return `${Math.max(w - (element.hasStereotype(&quot;Default Implementation&quot;) ? 96 : 44), 24)}`;" height="18" />
+                <position x="${x + 32}" y="${y + (h &lt; 21 ? 1 : 2)}" />
               </drawText>
+              <drawSvgResource>
+                <condition>return theme.isDark &amp;&amp; element.hasStereotype("Default Implementation");</condition>
+                <path>default-tag-dark.svg</path>
+                <size width="52" height="18" />
+                <position x="${x + w - 64}" y="${y + (h &lt; 21 ? 1 : 2)}" />
+              </drawSvgResource>
+              <drawSvgResource>
+                <condition>return !theme.isDark &amp;&amp; element.hasStereotype("Default Implementation");</condition>
+                <path>default-tag-light.svg</path>
+                <size width="52" height="18" />
+                <position x="${x + w - 64}" y="${y + (h &lt; 21 ? 1 : 2)}" />
+              </drawSvgResource>
               <drawSvgResource>
                 <path>attribute.svg</path>
                 <size width="16" height="16" />
-                <position x="${x + 10}" y="${y + 3}" />
+                <position x="${x + 10}" y="${y + (h &lt; 21 ? 2 : 3)}" />
               </drawSvgResource>
             </display>
             <stereotypesVisualSettings>
               <size width="${w}" height="18" />
-              <position x="${x}" y="${y + 2}" />
+              <position x="${x}" y="${y + (h &lt; 21 ? 1 : 2)}" />
             </stereotypesVisualSettings>
-            <defaultSize width="${parent.w}" height="22" />
+            <defaultSize width="${parent.w}" height="const __pk = parent.element.getPackage()?.specialization ?? &quot;&quot;;&#xA;return __pk === &quot;Services Package&quot; || __pk === &quot;User Interface Package&quot; ? &quot;22&quot; : &quot;20&quot;;" />
             <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
             <childElementVisualSettings />
           </childElementVisualSetting>
           <childElementVisualSetting type="DTO-Field" typeId="7baed1fd-469b-4980-8fd9-4cefb8331eb2">
-            <size width="${parent.w}" height="22" />
-            <position x="${parent.x}" y="const e = parent.element;&#xA;const __pk = e.getPackage()?.specialization ?? &quot;&quot;;&#xA;const hdr = __pk === &quot;Services Package&quot; ? 62 : __pk === &quot;User Interface Package&quot; ? 40 : 44;&#xA;let before = 0;&#xA;for (const t of [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;return `${parent.y + hdr + 6 + (before + $index) * 22}`;" />
+            <size width="${parent.w}" height="const __pk = parent.element.getPackage()?.specialization ?? &quot;&quot;;&#xA;return __pk === &quot;Services Package&quot; || __pk === &quot;User Interface Package&quot; ? &quot;22&quot; : &quot;20&quot;;" />
+            <position x="${parent.x}" y="const e = parent.element;&#xA;const __pk = e.getPackage()?.specialization ?? &quot;&quot;;&#xA;const hdr = __pk === &quot;Services Package&quot; ? 62 : __pk === &quot;User Interface Package&quot; ? 40 : 44;&#xA;let before = 0;&#xA;for (const t of [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;const __dom = hdr === 44;&#xA;return `${parent.y + hdr + (__dom ? 4 : 6) + (before + $index) * (__dom ? 20 : 22)}`;" />
             <anchorPointsFunction>return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];</anchorPointsFunction>
             <anchorSegmentsFunction>const points = (() =&gt; {
 return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];
@@ -493,9 +522,11 @@ for (const t of ["Attribute","DTO-Field","Property","Operation"]) {
     before += e.getChildren(t).length;
 }
 return (before + $index) % 2 === 1;</condition>
-                <path>return `M${x + 8},${y + 1} h${w - 16} a3,3 0 0 1 3,3 v14 a3,3 0 0 1 -3,3 h-${w - 16} a3,3 0 0 1 -3,-3 v-14 a3,3 0 0 1 3,-3 z`;</path>
+                <path>return `M${x + 8},${y + 1} h${w - 16} a3,3 0 0 1 3,3 v${h - 8} a3,3 0 0 1 -3,3 h-${w - 16} a3,3 0 0 1 -3,-3 v-${h - 8} a3,3 0 0 1 3,-3 z`;</path>
                 <lineColor>return "none";</lineColor>
-                <fillColor>return theme.isDark ? "rgba(255,255,255,0.035)" : "rgba(15,23,42,0.035)";</fillColor>
+                <fillColor>const __pk = parent.element.getPackage()?.specialization ?? "";
+const __dom = !(__pk === "Services Package" || __pk === "User Interface Package");
+return theme.isDark ? (__dom ? "rgba(255,255,255,0.045)" : "rgba(255,255,255,0.035)") : (__dom ? "rgba(15,23,42,0.05)" : "rgba(15,23,42,0.035)");</fillColor>
               </drawPath>
               <drawPath>
                 <condition>const e = parent.element;
@@ -511,26 +542,38 @@ return $index === 0 &amp;&amp; before &gt; 0;</condition>
               </drawPath>
               <drawText>
                 <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px;`;</style>
-                <size width="${Math.max(w - 44, 24)}" height="18" />
-                <position x="${x + 32}" y="${y + 2}" />
+                <size width="return `${Math.max(w - (element.hasStereotype(&quot;Default Implementation&quot;) ? 96 : 44), 24)}`;" height="18" />
+                <position x="${x + 32}" y="${y + (h &lt; 21 ? 1 : 2)}" />
               </drawText>
+              <drawSvgResource>
+                <condition>return theme.isDark &amp;&amp; element.hasStereotype("Default Implementation");</condition>
+                <path>default-tag-dark.svg</path>
+                <size width="52" height="18" />
+                <position x="${x + w - 64}" y="${y + (h &lt; 21 ? 1 : 2)}" />
+              </drawSvgResource>
+              <drawSvgResource>
+                <condition>return !theme.isDark &amp;&amp; element.hasStereotype("Default Implementation");</condition>
+                <path>default-tag-light.svg</path>
+                <size width="52" height="18" />
+                <position x="${x + w - 64}" y="${y + (h &lt; 21 ? 1 : 2)}" />
+              </drawSvgResource>
               <drawSvgResource>
                 <path>field.svg</path>
                 <size width="16" height="16" />
-                <position x="${x + 10}" y="${y + 3}" />
+                <position x="${x + 10}" y="${y + (h &lt; 21 ? 2 : 3)}" />
               </drawSvgResource>
             </display>
             <stereotypesVisualSettings>
               <size width="${w}" height="18" />
-              <position x="${x}" y="${y + 2}" />
+              <position x="${x}" y="${y + (h &lt; 21 ? 1 : 2)}" />
             </stereotypesVisualSettings>
-            <defaultSize width="${parent.w}" height="22" />
+            <defaultSize width="${parent.w}" height="const __pk = parent.element.getPackage()?.specialization ?? &quot;&quot;;&#xA;return __pk === &quot;Services Package&quot; || __pk === &quot;User Interface Package&quot; ? &quot;22&quot; : &quot;20&quot;;" />
             <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
             <childElementVisualSettings />
           </childElementVisualSetting>
           <childElementVisualSetting type="Operation" typeId="e042bb67-a1df-480c-9935-b26210f78591">
-            <size width="${parent.w}" height="22" />
-            <position x="${parent.x}" y="const e = parent.element;&#xA;const __pk = e.getPackage()?.specialization ?? &quot;&quot;;&#xA;const hdr = __pk === &quot;Services Package&quot; ? 62 : __pk === &quot;User Interface Package&quot; ? 40 : 44;&#xA;let before = 0;&#xA;for (const t of [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;return `${parent.y + hdr + 6 + (before + $index) * 22}`;" />
+            <size width="${parent.w}" height="const __pk = parent.element.getPackage()?.specialization ?? &quot;&quot;;&#xA;return __pk === &quot;Services Package&quot; || __pk === &quot;User Interface Package&quot; ? &quot;22&quot; : &quot;20&quot;;" />
+            <position x="${parent.x}" y="const e = parent.element;&#xA;const __pk = e.getPackage()?.specialization ?? &quot;&quot;;&#xA;const hdr = __pk === &quot;Services Package&quot; ? 62 : __pk === &quot;User Interface Package&quot; ? 40 : 44;&#xA;let before = 0;&#xA;for (const t of [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;const __dom = hdr === 44;&#xA;return `${parent.y + hdr + (__dom ? 4 : 6) + (before + $index) * (__dom ? 20 : 22)}`;" />
             <anchorPointsFunction>return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];</anchorPointsFunction>
             <anchorSegmentsFunction>const points = (() =&gt; {
 return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];
@@ -544,9 +587,11 @@ for (const t of ["Attribute","DTO-Field","Property","Operation"]) {
     before += e.getChildren(t).length;
 }
 return (before + $index) % 2 === 1;</condition>
-                <path>return `M${x + 8},${y + 1} h${w - 16} a3,3 0 0 1 3,3 v14 a3,3 0 0 1 -3,3 h-${w - 16} a3,3 0 0 1 -3,-3 v-14 a3,3 0 0 1 3,-3 z`;</path>
+                <path>return `M${x + 8},${y + 1} h${w - 16} a3,3 0 0 1 3,3 v${h - 8} a3,3 0 0 1 -3,3 h-${w - 16} a3,3 0 0 1 -3,-3 v-${h - 8} a3,3 0 0 1 3,-3 z`;</path>
                 <lineColor>return "none";</lineColor>
-                <fillColor>return theme.isDark ? "rgba(255,255,255,0.035)" : "rgba(15,23,42,0.035)";</fillColor>
+                <fillColor>const __pk = parent.element.getPackage()?.specialization ?? "";
+const __dom = !(__pk === "Services Package" || __pk === "User Interface Package");
+return theme.isDark ? (__dom ? "rgba(255,255,255,0.045)" : "rgba(255,255,255,0.035)") : (__dom ? "rgba(15,23,42,0.05)" : "rgba(15,23,42,0.035)");</fillColor>
               </drawPath>
               <drawPath>
                 <condition>const e = parent.element;
@@ -562,26 +607,38 @@ return $index === 0 &amp;&amp; before &gt; 0;</condition>
               </drawPath>
               <drawText>
                 <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px;`;</style>
-                <size width="${Math.max(w - 44, 24)}" height="18" />
-                <position x="${x + 32}" y="${y + 2}" />
+                <size width="return `${Math.max(w - (element.hasStereotype(&quot;Default Implementation&quot;) ? 96 : 44), 24)}`;" height="18" />
+                <position x="${x + 32}" y="${y + (h &lt; 21 ? 1 : 2)}" />
               </drawText>
+              <drawSvgResource>
+                <condition>return theme.isDark &amp;&amp; element.hasStereotype("Default Implementation");</condition>
+                <path>default-tag-dark.svg</path>
+                <size width="52" height="18" />
+                <position x="${x + w - 64}" y="${y + (h &lt; 21 ? 1 : 2)}" />
+              </drawSvgResource>
+              <drawSvgResource>
+                <condition>return !theme.isDark &amp;&amp; element.hasStereotype("Default Implementation");</condition>
+                <path>default-tag-light.svg</path>
+                <size width="52" height="18" />
+                <position x="${x + w - 64}" y="${y + (h &lt; 21 ? 1 : 2)}" />
+              </drawSvgResource>
               <drawSvgResource>
                 <path>operation.svg</path>
                 <size width="16" height="16" />
-                <position x="${x + 10}" y="${y + 3}" />
+                <position x="${x + 10}" y="${y + (h &lt; 21 ? 2 : 3)}" />
               </drawSvgResource>
             </display>
             <stereotypesVisualSettings>
               <size width="${w}" height="18" />
-              <position x="${x}" y="${y + 2}" />
+              <position x="${x}" y="${y + (h &lt; 21 ? 1 : 2)}" />
             </stereotypesVisualSettings>
-            <defaultSize width="${parent.w}" height="22" />
+            <defaultSize width="${parent.w}" height="const __pk = parent.element.getPackage()?.specialization ?? &quot;&quot;;&#xA;return __pk === &quot;Services Package&quot; || __pk === &quot;User Interface Package&quot; ? &quot;22&quot; : &quot;20&quot;;" />
             <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
             <childElementVisualSettings />
           </childElementVisualSetting>
           <childElementVisualSetting type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
-            <size width="${parent.w}" height="22" />
-            <position x="${parent.x}" y="const e = parent.element;&#xA;const __pk = e.getPackage()?.specialization ?? &quot;&quot;;&#xA;const hdr = __pk === &quot;Services Package&quot; ? 62 : __pk === &quot;User Interface Package&quot; ? 40 : 44;&#xA;let before = 0;&#xA;for (const t of [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;return `${parent.y + hdr + 6 + (before + $index) * 22}`;" />
+            <size width="${parent.w}" height="const __pk = parent.element.getPackage()?.specialization ?? &quot;&quot;;&#xA;return __pk === &quot;Services Package&quot; || __pk === &quot;User Interface Package&quot; ? &quot;22&quot; : &quot;20&quot;;" />
+            <position x="${parent.x}" y="const e = parent.element;&#xA;const __pk = e.getPackage()?.specialization ?? &quot;&quot;;&#xA;const hdr = __pk === &quot;Services Package&quot; ? 62 : __pk === &quot;User Interface Package&quot; ? 40 : 44;&#xA;let before = 0;&#xA;for (const t of [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;const __dom = hdr === 44;&#xA;return `${parent.y + hdr + (__dom ? 4 : 6) + (before + $index) * (__dom ? 20 : 22)}`;" />
             <anchorPointsFunction>return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];</anchorPointsFunction>
             <anchorSegmentsFunction>const points = (() =&gt; {
 return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];
@@ -595,9 +652,11 @@ for (const t of ["Attribute","DTO-Field","Property","Operation"]) {
     before += e.getChildren(t).length;
 }
 return (before + $index) % 2 === 1;</condition>
-                <path>return `M${x + 8},${y + 1} h${w - 16} a3,3 0 0 1 3,3 v14 a3,3 0 0 1 -3,3 h-${w - 16} a3,3 0 0 1 -3,-3 v-14 a3,3 0 0 1 3,-3 z`;</path>
+                <path>return `M${x + 8},${y + 1} h${w - 16} a3,3 0 0 1 3,3 v${h - 8} a3,3 0 0 1 -3,3 h-${w - 16} a3,3 0 0 1 -3,-3 v-${h - 8} a3,3 0 0 1 3,-3 z`;</path>
                 <lineColor>return "none";</lineColor>
-                <fillColor>return theme.isDark ? "rgba(255,255,255,0.035)" : "rgba(15,23,42,0.035)";</fillColor>
+                <fillColor>const __pk = parent.element.getPackage()?.specialization ?? "";
+const __dom = !(__pk === "Services Package" || __pk === "User Interface Package");
+return theme.isDark ? (__dom ? "rgba(255,255,255,0.045)" : "rgba(255,255,255,0.035)") : (__dom ? "rgba(15,23,42,0.05)" : "rgba(15,23,42,0.035)");</fillColor>
               </drawPath>
               <drawPath>
                 <condition>const e = parent.element;
@@ -613,20 +672,32 @@ return $index === 0 &amp;&amp; before &gt; 0;</condition>
               </drawPath>
               <drawText>
                 <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px;`;</style>
-                <size width="${Math.max(w - 44, 24)}" height="18" />
-                <position x="${x + 32}" y="${y + 2}" />
+                <size width="return `${Math.max(w - (element.hasStereotype(&quot;Default Implementation&quot;) ? 96 : 44), 24)}`;" height="18" />
+                <position x="${x + 32}" y="${y + (h &lt; 21 ? 1 : 2)}" />
               </drawText>
+              <drawSvgResource>
+                <condition>return theme.isDark &amp;&amp; element.hasStereotype("Default Implementation");</condition>
+                <path>default-tag-dark.svg</path>
+                <size width="52" height="18" />
+                <position x="${x + w - 64}" y="${y + (h &lt; 21 ? 1 : 2)}" />
+              </drawSvgResource>
+              <drawSvgResource>
+                <condition>return !theme.isDark &amp;&amp; element.hasStereotype("Default Implementation");</condition>
+                <path>default-tag-light.svg</path>
+                <size width="52" height="18" />
+                <position x="${x + w - 64}" y="${y + (h &lt; 21 ? 1 : 2)}" />
+              </drawSvgResource>
               <drawSvgResource>
                 <path>attribute.svg</path>
                 <size width="16" height="16" />
-                <position x="${x + 10}" y="${y + 3}" />
+                <position x="${x + 10}" y="${y + (h &lt; 21 ? 2 : 3)}" />
               </drawSvgResource>
             </display>
             <stereotypesVisualSettings>
               <size width="${w}" height="18" />
-              <position x="${x}" y="${y + 2}" />
+              <position x="${x}" y="${y + (h &lt; 21 ? 1 : 2)}" />
             </stereotypesVisualSettings>
-            <defaultSize width="${parent.w}" height="22" />
+            <defaultSize width="${parent.w}" height="const __pk = parent.element.getPackage()?.specialization ?? &quot;&quot;;&#xA;return __pk === &quot;Services Package&quot; || __pk === &quot;User Interface Package&quot; ? &quot;22&quot; : &quot;20&quot;;" />
             <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
             <childElementVisualSettings />
           </childElementVisualSetting>
@@ -995,15 +1066,19 @@ var IFS_COPY_AS = { "Class": { "Attribute": "Attribute", "Operation": "Operation
   "Contract": { "Property": "Property", "Attribute": "Property", "DTO-Field": "Property" },
   "Message": { "Property": "Property", "Attribute": "Property", "DTO-Field": "Property" },
   "Eventing DTO": { "Property": "Eventing DTO-Field", "Attribute": "Eventing DTO-Field", "DTO-Field": "Eventing DTO-Field" } };
+// A member marked «Default Implementation» has its body in the interface: it is never copied, and an existing copy of it
+// is dropped like any member the interface no longer requires (an adopted one is given back).
+var IFS_DEFAULT = "Default Implementation";
+function ifsIsDefault(m) { return !!(m.hasStereotype &amp;&amp; m.hasStereotype(IFS_DEFAULT)); }
 function ifsKids(el) { return el.getChildren().filter(function (c) { return IFS_MEMBER_KINDS.indexOf(c.specialization) &gt;= 0; }).sort(function (a, b) { return (typeof a.getOrder === "function" &amp;&amp; typeof b.getOrder === "function") ? a.getOrder() - b.getOrder() : 0; }); }
 function ifsKindFor(impl, m) { var h = IFS_COPY_AS[impl.specialization]; return h ? (h[m.specialization] || null) : m.specialization; }
 function ifsOut(el) { return el.getAssociations("Implements").filter(function (a) { return a.isTargetEnd(); }).map(function (a) { return lookup(a.typeReference.typeId); }).filter(function (x) { return !!x; }); }
 // Every member the implementer must carry, in interface declaration order, walking interfaces that extend interfaces.
 function ifsRequired(impl) { var req = {}; var seen = {};
   function walk(i) { if (!i || seen[i.id] || i.specialization !== "Interface") return; seen[i.id] = true;
-    ifsKids(i).forEach(function (m) { if (!req[m.id]) req[m.id] = { m: m, i: i }; }); ifsOut(i).forEach(walk); }
+    ifsKids(i).forEach(function (m) { if (ifsIsDefault(m)) return; if (!req[m.id]) req[m.id] = { m: m, i: i }; }); ifsOut(i).forEach(walk); }
   ifsOut(impl).forEach(walk); return { req: req, implemented: seen }; }
-function ifsTypeKey(x) { var t = x.typeReference; return t ? (t.typeId || "") + "|" + !!t.isCollection + "|" + !!t.isNullable : ""; }
+function ifsTypeKey(x) { function key(t) { if (!t) return null; var m = t.toModel ? t.toModel() : t; return [m.typeId || "", m.genericTypeId || "", !!m.isCollection, !!m.isNullable, (m.genericTypeParameters || []).map(key)]; } return JSON.stringify(key(x.typeReference)); }
 function ifsParams(x) { return x.getChildren("Parameter"); }
 // Adoption signature: the type, and for an operation its parameters' names and types too (adopting must never rewrite the user's parameters).
 function ifsSig(x) { var k = ifsTypeKey(x); if (!ifsIsOp(x)) return k; return k + "(" + ifsParams(x).map(function (p) { return p.getName() + ":" + ifsTypeKey(p); }).join(",") + ")"; }
@@ -1037,25 +1112,44 @@ function ifsGiveBack(c, stats) { ifsUntag(c); stats.givenBack.push(c.getName());
 // A copy whose interface member was deleted while the interface is still implemented is stale: delete it,
 // unless it was adopted (the implementer's own member before the sync), which is given back instead.
 function ifsDropStale(c, stats) { if (c.hasMetadata(IFS_ADOPTED)) { ifsGiveBack(c, stats); } else { stats.removed.push(c.getName()); c.delete(); } }
+function ifsTk(x) { return ifsTypeKey(x); }
+// One row per generated member: members of several interfaces with the same copy kind and name (for operations, the same
+// name and parameter types) share one copy, tagged with the first of them in declaration order. A copy already tagged with
+// any one of them keeps its tag, so syncing again never moves the tag between interfaces.
+function ifsRowKey(kind, x) { return kind + "|" + x.getName() + (ifsIsOp(x) ? "(" + ifsParams(x).map(ifsTk).join(",") + ")" : ""); }
 function interfaceSyncImplementer(impl) {
   var stats = { copied: [], updated: [], adopted: [], givenBack: [], removed: [], skipped: [], stereotypesNotApplied: [] };
   if (!impl || impl.specialization === "Interface" || (impl.isReference &amp;&amp; impl.isReference())) return stats;
-  var r0 = ifsRequired(impl); var req = r0.req; var implemented = r0.implemented; var done = {}; var fresh = [];
-  ifsKids(impl).forEach(function (c) { if (!c.hasMetadata(IFS_KEY)) return; var key = c.getMetadata(IFS_KEY); var r = req[key];
-    if (r &amp;&amp; !done[key] &amp;&amp; ifsKindFor(impl, r.m) === c.specialization) { done[key] = true; ifsCopy(r.m, c, stats); stats.updated.push(c.getName()); return; }
-    if (r) { ifsDropStale(c, stats); return; }                           // a second copy of the same member
+  var r0 = ifsRequired(impl); var req = r0.req; var implemented = r0.implemented; var fresh = []; var rows = {}; var rowOrder = [];
+  Object.keys(req).forEach(function (key) { var r = req[key]; var kind = ifsKindFor(impl, r.m);
+    if (!kind) { stats.skipped.push(r.i.getName() + "." + r.m.getName()); return; }
+    var rk = ifsRowKey(kind, r.m); if (!rows[rk]) { rows[rk] = { kind: kind, keys: [], copy: null }; rowOrder.push(rk); } rows[rk].keys.push(key); });
+  function rowOf(key) { var r = req[key]; var kind = r ? ifsKindFor(impl, r.m) : null; return kind ? rows[ifsRowKey(kind, r.m)] : null; }
+  function claim(row, c, key) { var r = req[key]; row.copy = c;
+    if (c.getMetadata(IFS_KEY) !== key) c.setMetadata(IFS_KEY, key);
+    if (!c.hasMetadata(IFS_FROM) || c.getMetadata(IFS_FROM) !== r.i.id) c.setMetadata(IFS_FROM, r.i.id);
+    ifsCopy(r.m, c, stats); }
+  var tagged = ifsKids(impl).filter(function (c) { return c.hasMetadata(IFS_KEY); });
+  // Copies whose member is still required claim their row first; a second copy of a row is dropped (old duplicates heal).
+  tagged.forEach(function (c) { var key = c.getMetadata(IFS_KEY); if (!req[key]) return; var row = rowOf(key);
+    if (row &amp;&amp; !row.copy &amp;&amp; row.kind === c.specialization) { claim(row, c, key); stats.updated.push(c.getName()); return; }
+    ifsDropStale(c, stats); });                                         // a second copy of the same row, or the wrong kind
+  tagged.forEach(function (c) { if (req[c.getMetadata(IFS_KEY)]) return;
+    // Its member is gone, but another interface still declares one like it: the copy becomes that one's, not a new row.
+    var alt = rows[ifsRowKey(c.specialization, c)];
+    if (alt &amp;&amp; !alt.copy &amp;&amp; (!c.hasMetadata(IFS_ADOPTED) || ifsSig(c) === ifsSig(req[alt.keys[0]].m))) { claim(alt, c, alt.keys[0]); stats.updated.push(c.getName()); return; }
     var from = c.hasMetadata(IFS_FROM) ? c.getMetadata(IFS_FROM) : null;
     if (from &amp;&amp; implemented[from]) { ifsDropStale(c, stats); return; }  // member removed from an interface still implemented
     ifsGiveBack(c, stats); });                                          // the Implements (or the interface) is gone
-  Object.keys(req).forEach(function (key) { if (done[key]) return; var r = req[key];
-    var kind = ifsKindFor(impl, r.m);
-    if (!kind) { stats.skipped.push(r.i.getName() + "." + r.m.getName()); return; }
-    var same = ifsKids(impl).filter(function (x) { return !x.hasMetadata(IFS_KEY) &amp;&amp; x.specialization === kind &amp;&amp; x.getName() === r.m.getName(); })[0];
-    if (same &amp;&amp; ifsSig(same) !== ifsSig(r.m)) { stats.skipped.push(r.i.getName() + "." + r.m.getName()); return; }   // clash: leave the user's member alone
-    var c = same || impl.addChild(kind, r.m.getName());
-    c.setMetadata(IFS_KEY, key); c.setMetadata(IFS_FROM, r.i.id);
+  rowOrder.forEach(function (rk) { var row = rows[rk]; if (row.copy) return; var key = row.keys[0]; var r = req[key];
+    var same = ifsKids(impl).filter(function (x) { return !x.hasMetadata(IFS_KEY) &amp;&amp; x.specialization === row.kind &amp;&amp; ifsRowKey(row.kind, x) === rk; })[0];
+    if (same &amp;&amp; ifsSig(same) !== ifsSig(r.m)) { row.keys.forEach(function (k) { stats.skipped.push(req[k].i.getName() + "." + req[k].m.getName()); }); return; }   // clash: leave the user's member alone
+    var c = same || impl.addChild(row.kind, r.m.getName());
     if (same) { c.setMetadata(IFS_ADOPTED, "true"); stats.adopted.push(c.getName()); } else { stats.copied.push(c.getName()); fresh.push(c); }
-    ifsCopy(r.m, c, stats); });
+    claim(row, c, key); });
+  // Interfaces that declare a shared member differently (another type or parameter names): the row follows the member it is tagged with.
+  rowOrder.forEach(function (rk) { var row = rows[rk]; if (!row.copy) return; var own = row.copy.getMetadata(IFS_KEY);
+    row.keys.forEach(function (k) { if (k !== own &amp;&amp; ifsSig(req[k].m) !== ifsSig(row.copy)) stats.skipped.push(req[k].i.getName() + "." + req[k].m.getName()); }); });
   try { ifsOrder(impl, req, fresh); } catch (e) { if (typeof console !== "undefined") console.warn("Sync Members from Interfaces: could not order members on " + impl.getName() + ": " + e); }
   return stats; }
 // Headless: sync every implementer in this designer's own packages (those with an Implements, or with copies left to give back).

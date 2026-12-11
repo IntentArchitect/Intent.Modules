@@ -572,6 +572,14 @@ longer models how a UI is built.
   Intent.Modelers.UI.Core 2.0 and Intent.Blazor.HttpClients 5.0, which depend on this module, carry the
   same floor. Rejected: keeping 4.6.0, which is safe only if verified on a 4.6 client.
 
+- **Interface-sourced members are marked on `Component` and `Contract` cards** (2.0.0, user choice "option b"
+  2026-12-11, interface-modeling work item). This uses the same pattern and geometry as Intent.Modelers.Domain,
+  whose `CONTEXT.md` has the reasoning. Only the `Property` and `Component Operation` rows under `Component`, and
+  the `Property` row under `Contract`, draw the steel lollipop. The same row types appear under other cards, which
+  cannot implement an interface, and those are left alone. On a Component `Property`, the right-aligned `Type`
+  column moves left with the Text. `Event Emitter` is not synced from interfaces, so it has no mark. Each card shows
+  `: IFirst +N` after the name.
+
 ## Invariants & Constraints
 - **A Component Operation's children are sorted manually, never by type (2026-11-30).** Their tree order is
   persisted as each child's and association end's `<order>`, and framework modules turn it into statement

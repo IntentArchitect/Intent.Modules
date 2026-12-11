@@ -160,7 +160,7 @@
           <properties>
             <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="${x + 54}" isActive="true" />
             <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 24}" isActive="true" />
-            <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="let n = 0;&#xA;try { n = element.getStereotypes().length; } catch (e) { }&#xA;const gutter = 28 + n * 18;&#xA;const want = Math.min(320, Math.ceil((element.getName() || &quot;&quot;).length * 7.4) + 10);&#xA;return `${Math.max(w - 54 - gutter, want + gutter, 24)}`;" isActive="true" />
+            <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="let n = 0;&#xA;try { n = element.getStereotypes().length; } catch (e) { }&#xA;const gutter = 28 + n * 18;&#xA;const want = Math.min(320, Math.ceil((element.getName() || &quot;&quot;).length * 7.4) + 10 + (() =&gt; { const __ifs = element.getAssociations(&quot;Implements&quot;).filter(a =&gt; a.isTargetEnd()).map(a =&gt; a.typeReference?.getType()?.getName() ?? &quot;&quot;).filter(n =&gt; n); return __ifs.length ? 5 + Math.ceil((2 + __ifs[0].length + (__ifs.length &gt; 1 ? 3 : 0)) * 6.6) : 0; })());&#xA;return `${Math.max(w - 54 - gutter, want + gutter, 24)}`;" isActive="true" />
             <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="17" isActive="true" />
           </properties>
         </stereotype>
@@ -224,6 +224,41 @@
             <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" isActive="true" />
             <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" isActive="true" />
             <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="const g = theme.isDark ? &quot;#d3b997&quot; : &quot;#886c4a&quot;;&#xA;const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));&#xA;return `rgba(${ch(g).join(&quot;,&quot;)},${theme.isDark ? 0.18 : 0.14})`;" isActive="true" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+      <metadata />
+      <childElements />
+    </childElement>
+    <childElement id="7e28b58d-b633-4911-a083-8b80d62cc331" type="Text Draw Settings" typeId="0250c934-455b-4bb6-b5d9-077c6e1ce72c">
+      <name>Implements Suffix</name>
+      <display>[draw text]: Implements Suffix</display>
+      <isAbstract>false</isAbstract>
+      <genericTypes />
+      <isMapped>false</isMapped>
+      <parentFolderId>ed033625-8b16-4af2-8926-2c04bf0b1a4f</parentFolderId>
+      <packageId>4ba53041-59f9-4446-a207-6da4fbdf86fe</packageId>
+      <packageName>Intent.Modelers.Services</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="1cb12b3c-f000-4331-b3fc-4250a5ced3fa" name="Text Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="30a84702-a35a-415d-bd8f-66a20d4c858b" display="Text" value="const __ifs = element.getAssociations(&quot;Implements&quot;).filter(a =&gt; a.isTargetEnd()).map(a =&gt; a.typeReference?.getType()?.getName() ?? &quot;&quot;).filter(n =&gt; n);&#xA;return &quot;: &quot; + __ifs[0] + (__ifs.length &gt; 1 ? &quot; +&quot; + (__ifs.length - 1) : &quot;&quot;);" isActive="true" />
+            <property name="3b7f711f-8a28-42c0-903d-c683a2eea56e" display="Condition" value="const __ifs = element.getAssociations(&quot;Implements&quot;).filter(a =&gt; a.isTargetEnd()).map(a =&gt; a.typeReference?.getType()?.getName() ?? &quot;&quot;).filter(n =&gt; n);&#xA;const __tw = s =&gt; [...s].reduce((t, c) =&gt; t + (&quot;ijlI.,:;' &quot;.includes(c) ? .29 : &quot;frtsJ&quot;.includes(c) ? .41 : &quot;cz&quot;.includes(c) ? .48 : c === &quot;m&quot; ? .92 : c === &quot;w&quot; ? .8 : &quot;EFL&quot;.includes(c) ? .52 : &quot;STPYZ&quot;.includes(c) ? .59 : &quot;ABCKRVX&quot;.includes(c) ? .66 : &quot;DGHOQUN&quot;.includes(c) ? .75 : &quot;MW&quot;.includes(c) ? .98 : .58), 0);&#xA;const __gut = (() =&gt; { try { return 28 + element.getStereotypes().length * 18; } catch (e) { return 28; } })();&#xA;return __ifs.length &gt; 0 &amp;&amp; w - __gut - (54 + Math.ceil(__tw(element.getName()) * 13) + 5) &gt;= 16;" isActive="true" />
+            <property name="9d47b9f2-f715-4762-b276-1dc702dad067" display="Style" value="return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-style: italic; font-weight: 400; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: ${theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;};`;" isActive="true" />
+          </properties>
+        </stereotype>
+        <stereotype stereotypeDefinitionId="fc50924a-9e51-40b9-88b6-c7556febdaea" name="Position Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="39117662-2823-4915-865e-4a0a178f1507" display="X" value="const __tw = s =&gt; [...s].reduce((t, c) =&gt; t + (&quot;ijlI.,:;' &quot;.includes(c) ? .29 : &quot;frtsJ&quot;.includes(c) ? .41 : &quot;cz&quot;.includes(c) ? .48 : c === &quot;m&quot; ? .92 : c === &quot;w&quot; ? .8 : &quot;EFL&quot;.includes(c) ? .52 : &quot;STPYZ&quot;.includes(c) ? .59 : &quot;ABCKRVX&quot;.includes(c) ? .66 : &quot;DGHOQUN&quot;.includes(c) ? .75 : &quot;MW&quot;.includes(c) ? .98 : .58), 0);&#xA;return `${x + (54 + Math.ceil(__tw(element.getName()) * 13) + 5)}`;" isActive="true" />
+            <property name="7cb647b7-bf50-4f9e-9f7b-8e01206d95c0" display="Y" value="${y + 25}" isActive="true" />
+            <property name="b26180c1-e60a-4640-8284-51e760290a17" display="Width" value="const __tw = s =&gt; [...s].reduce((t, c) =&gt; t + (&quot;ijlI.,:;' &quot;.includes(c) ? .29 : &quot;frtsJ&quot;.includes(c) ? .41 : &quot;cz&quot;.includes(c) ? .48 : c === &quot;m&quot; ? .92 : c === &quot;w&quot; ? .8 : &quot;EFL&quot;.includes(c) ? .52 : &quot;STPYZ&quot;.includes(c) ? .59 : &quot;ABCKRVX&quot;.includes(c) ? .66 : &quot;DGHOQUN&quot;.includes(c) ? .75 : &quot;MW&quot;.includes(c) ? .98 : .58), 0);&#xA;const __gut = (() =&gt; { try { return 28 + element.getStereotypes().length * 18; } catch (e) { return 28; } })();&#xA;return `${Math.max(1, w - __gut - (54 + Math.ceil(__tw(element.getName()) * 13) + 5))}`;" isActive="true" />
+            <property name="51148847-9d8b-4294-9aba-f84211ba82d0" display="Height" value="17" isActive="true" />
           </properties>
         </stereotype>
       </stereotypes>
