@@ -2,7 +2,7 @@
 name: application-service-implementation
 description: Implements business logic in traditional (non-CQRS) application services. MUST load before creating or editing a traditional application service class in the Application layer e.g. *Service.cs under Implementation.
 template-id: Intent.Application.ServiceImplementations.ServiceImplementationSkillTemplate
-contentHash: EF3FE63C83313E5C713E71DC6432F0506112D23E78728B1DAD2203B6927EB48A
+contentHash: 2F7AEE4D9F68EA266C626DF6C3DB1E26070A8A5A11575E3C2A1328EAD11B6F31
 ---
 # Traditional Service Implementation
 
@@ -33,17 +33,12 @@ Fill in the operation bodies of an existing application service. Their signature
 
 ## Mapping (AutoMapper)
 
-- Return entity-shaped `*Dto` types through AutoMapper, not `new XxxDto { … }`: use the generated `MapToXxxDto(_mapper)` and `MapToXxxDtoList(_mapper)` extensions where they exist, otherwise `Map` or `ProjectTo`. Before you use a mapping, find its `CreateMap<TEntity, TDto>()`: a generated DTO declares it in its own `Mapping(Profile)` (`IMapFrom<TEntity>`), anything else in a `Profile` class. A `ProjectTo` call that compiles, or a mapping for another type, does not prove it exists. If there is none, add a profile, nested mappings included, as `Mappings/<Aggregate>/<Entity>DtoProfile.cs` in the Application project, and never map a DTO a second time. Profiles are found by assembly scanning, so leave the AutoMapper registration alone.
+- Return entity-shaped `*Dto` types through AutoMapper, not `new XxxDto { … }`: use the generated `MapToXxxDto(_mapper)` and `MapToXxxDtoList(_mapper)` extensions where they exist, otherwise `Map` or `ProjectTo`. Before you use a mapping, find its `CreateMap<TEntity, TDto>()`: a generated DTO has it in its `<Dto>Profile` class under `Mappings/<Aggregate>/`, anything else in another `Profile` class. A `ProjectTo` call that compiles, or a mapping for another type, does not prove it exists. If there is none, add a profile, nested mappings included, as `Mappings/<Aggregate>/<Entity>DtoProfile.cs` in the Application project, and never map a DTO a second time. Profiles are found by assembly scanning, so leave the AutoMapper registration alone.
 - Build a DTO by hand only when it is not entity-shaped, an aggregation for example, and say why in a comment. A missing mapping is not a reason: add it.
 
 **Example**
 ```csharp
-// Generated DTO: the mapping is on the DTO, and MapToCustomerDto is generated with it
-public class CustomerDto : IMapFrom<Customer>
-{
-    public void Mapping(Profile profile) => profile.CreateMap<Customer, CustomerDto>();
-}
-
+// Generated DTO: Mappings/Customers/CustomerDtoProfile.cs holds the profile and MapToCustomerDto
 return customer.MapToCustomerDto(_mapper);
 
 // No mapping yet: Mappings/Customers/CustomerSummaryDtoProfile.cs
