@@ -1,3 +1,8 @@
+### Version 1.4.0
+
+- Improvement: Updated the element visual for `Domain Service` to the new card style on Domain diagrams, with its operations listed as rows and a tree icon that matches its card.
+- Improvement: Requires Intent Architect 5.1 or later.
+
 ### Version 1.3.1
 
 - Improvement: Updated to use latest module builder and ensured that minimum client version matches that required for SDK.

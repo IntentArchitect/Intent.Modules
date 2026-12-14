@@ -1103,6 +1103,14 @@
       <IsIgnored>false</IsIgnored>
     </FileLog>
     <FileLog>
+      <ProjectId>14491a80-3bb0-4547-865e-7dfd9f81c545</ProjectId>
+      <CorrelationId>Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration#f9e8c279-5b09-45bd-bfdb-31ca36c06d26</CorrelationId>
+      <OverwriteBehaviour>always</OverwriteBehaviour>
+      <ApplicationRelativeFilePath>Migrations/Migration_03_21_01_Pre_00.cs</ApplicationRelativeFilePath>
+      <ProjectRelativeFilePath>Migration_03_21_01_Pre_00.cs</ProjectRelativeFilePath>
+      <IsIgnored>false</IsIgnored>
+    </FileLog>
+    <FileLog>
       <ProjectId>2b827469-c59a-4981-b034-3591f1380859</ProjectId>
       <CorrelationId>Intent.ModuleBuilder.DesignerSettings#3f6d8b33-3985-4e5e-94a4-ed41a1d19e0b</CorrelationId>
       <OverwriteBehaviour>always</OverwriteBehaviour>

@@ -1,0 +1,524 @@
+# Reduce Intent.Modelers.UI to intent-only modelling (breaking)
+
+## Context
+
+This is a change in paradigm. The aim is to model **intention and structure** and have AI write the code from skills and the context the model provides. Modelers.UI will hold **only generic UI concepts** that exist in every frontend stack:
+- **pages, dialogs, components and app shells**, as distinct element types, with named **Regions** where content is placed;
+- **navigation and URLs**;
+- **service invocation**: against backend services modelled in Intent (directly, or through a modelled client), or an API contract modelled explicitly when the backend isn't in Intent;
+- **the client-side modules pages depend on**: shared state, shared logic and utilities;
+- **data shapes**: backend DTOs, client Contracts and Enums;
+- **where each element is implemented** (file path and owned files).
+
+Anything framework-specific (AngularJS directives, Electron IPC, Pinia conventions, activity bars) is defined in a **framework module that plugs into the same User Interface designer**. Core associations target **traits**, so a framework module's own element types join core relationships just by implementing them. Core stops modelling **how** UI is built or wired: library layout regions, view trees of specific controls, field-level mappings, component operation signatures and logic, and backend request types. That's deleted, not moved. The one exception is Show Dialog, which moves **into** this module from UI.Core. The release is a breaking change and the release notes say so.
+
+**Two reference applications shape it:**
+- **eShop** (`eShop.FrontEnd` + `eShop.Modules.FrontEnd.VueJS`): a Vue storefront modelled as Pages, a Layout, Components, Stores, Composables, Utilities, an API client calling the Intent backend, and Contracts.
+- **ArchitectElectron** (Front End designer + `Intent.Modules.ArchitectElectron.FrontEnd`): an AngularJS/Electron client modelled as Shells, Pages, Views, Regions and Panels (placing Views *and* Pages), Services (including generated proxies), UI Models, Helpers, Directives and Enums, plus IPC events, processes, preferences and rules with test evidence. About 1,800 elements.
+
+Both use element-level AI rules and a drift report that fails the Software Factory run when model and code disagree, and neither models views, controls or mappings. This plan makes Modelers.UI the generic intersection of the two. Their differences become framework modules (see "How framework modules extend the core"). Once implemented, both should convert to Modelers.UI, with naming and visual differences only.
+
+The alternative, moving everything into extension modules with no model loss, stays on record in [[2026-11-06-neutral-modelers-ui-split]].
+
+**Worked example** (the eShop storefront, modelled with Modelers.UI alone):
+- an `App` **Layout** has a `Main` **Region** where routed pages render. It uses the `Cart` **Store** and the `Theme` **Shared Logic**, and has Navigations to `CatalogPage`, `CartPage` and `OrderConfirmationPage`;
+- an `Api` **Proxy** (`api/client.ts`) has Proxy Operations such as `getProductById(id)` returning `ProductDto`, each with a Call Service association to its backend operation (`GetProductById`);
+- `ProductDetailsPage` is a **Page** with Route `/products/{id}`. It composes `ProductImage` and `StockPill` **Components**, uses `Cart` and the `Format` **Utility**, navigates back to `CatalogPage`, and calls `getProductById`;
+- `CheckoutPage` uses `SubmitCheckout` (a Utility that calls `registerCustomer`, `addAddress` and `placeOrder`) and has a Show Dialog association to a `Confirm Order` **Dialog**.
+
+**And from ArchitectElectron:**
+- The `Main Shell` is a Layout with Regions `Side Panel`, `Toolbar`, `Centre Groups` and `Status Bar`.
+- Its `Side Panel` Region composes the `GitView` Component; the AngularJS module puts an **Activity Entry** stereotype (id `git`, icon, shortcut) on that Composition.
+- A `Centre Groups` Region composes a Page shown as a tab.
+- The `Home` Page has no Route. It uses the `SoftwareFactoryServiceProxy` **Proxy** and calls `GetHomeScreenSolutionDetails` on the Intent backend.
+
+What's gone: controls and views, every mapping dialog, Invocation and Return, component operation signatures, the library's fixed Layout regions, the Composable stereotype, and properties typed as a Command or Query.
+
+<Callout id="d-scope" tone="decision" title="Scope: Intent.Modelers.UI only, at 2.0.0-pre.0">
+
+- **Only Intent.Modelers.UI changes.** That covers its model, code, resources, `.imodspec`, release notes and `CONTEXT.md`. No other module, application or solution file is edited, including `Modules/Intent.Modules.isln`. Modules this breaks (UI.Core, UI.ServiceProxies, ModuleBuilder.AI.Modelers, Blazor) and every documentation change outside this module are follow-ups.
+- **Version:** 1.1.6 to **2.0.0-pre.0**. The version gate found 1.1.6 published on the online feed, so the version must move. The change is major because it changes how every user already models UI. No other module changes, so no other module is bumped, and no dependent pins Modelers.UI in a way this plan changes.
+- **Verification artifacts are throwaway.** The test module (step 2) and the scratch apps (step 3 and Verification) are created outside this repository, in their own scratch solution. They are never added to `Intent.Modules.isln` or committed, and they are deleted once verification is done.
+
+</Callout>
+
+## The element types after the change
+
+```mermaid
+flowchart LR
+  classDef keep fill:#1f7a4d,stroke:#34d399,color:#ffffff
+  classDef added fill:#5b21b6,stroke:#a78bfa,color:#ffffff
+  classDef be fill:#3f4b5b,stroke:#94a3b8,color:#ffffff
+  classDef fw fill:#8a6d1f,stroke:#fbbf24,color:#ffffff
+  LY[Layout]:::keep
+  RG[Region]:::added
+  PG[Page]:::added
+  DG[Dialog]:::added
+  CP[Component]:::keep
+  ST[Store / Shared Logic / Utility]:::added
+  PO[Proxy Operation]:::added
+  BE[Backend operation]:::be
+  FW[Framework module type]:::fw
+  LY --> RG
+  RG -- Composition --> CP
+  RG -- Composition --> PG
+  PG -- Composition --> CP
+  LY -- Navigation --> PG
+  PG -- Show Dialog --> DG
+  PG -- Uses --> ST
+  PG -- Call Service --> PO
+  PO -- Call Service --> BE
+  ST -- Call Service --> BE
+  FW -- "Uses / Call Service via traits" --> ST
+```
+
+_Green: existing types kept. Purple: new core types. Amber: an element type a framework module adds (for example an AngularJS Directive). Grey: another designer's element. Representative edges only._
+
+| Element type | Is | Children | Target of |
+| --- | --- | --- | --- |
+| **Layout** | An app shell or window | Region, Component Operation | — |
+| **Page** (new) | A screen. The existing **Page** stereotype (Route, Title) is applied automatically; Route is optional | Region, Property (route and query parameters), Component Operation, Contract | Navigation; Composition from a Region |
+| **Dialog** (new) | A modal or overlay screen | Region, Property (`[Bindable]` inputs), Event Emitter (results), Component Operation, Contract | Show Dialog; Composition from a Region |
+| **Component** (existing id) | A reusable piece of UI rendered inside others | Region, Property (`[Bindable]` inputs), Event Emitter (outputs), Component Operation, Contract | Composition |
+| **Region** (new) | A named placement point in a Layout, Page, Dialog or Component ("Side Panel", "Toolbar", "Main") | none | — (a Composition **source**) |
+| **Store**, **Shared Logic**, **Utility** (new) | Client modules | none | Uses |
+| **Proxy** (new) | An API client: either for an Intent backend (its operations call backend operations) or for an API Intent doesn't model | Proxy Operation | Uses |
+| **Proxy Operation** (new) | One client method | Parameter | Call Service (and a source of Call Service) |
+| **Contract** (renamed from Model Definition) | A client-side data shape | Property (fields) | type references |
+| **Enum** (Common Types, now creatable here) | A set of named values | Enum-Literal | type references |
+
+## Traits: the extension points
+
+Every core association end targets a **trait**, not a concrete type. A framework module adds its own element type to the User Interface designer and implements the traits it needs; the type then joins core relationships with no change to core. UI.Core already works this way (its controls implement `[Component]`).
+
+| Trait (new) | Grants | Core types implementing it | Example framework type that would implement it |
+| --- | --- | --- | --- |
+| `[UI Element]` | Source of Navigation, Composition and Show Dialog | Layout, Page, Dialog, Component | — |
+| `[Region Host]` | Can contain Regions | Layout, Page, Dialog, Component | — |
+| `[Placeable]` | Target of Composition | Component, Page, Dialog | A framework-specific view type |
+| `[Service Caller]` | Source of Call Service | Layout, Page, Dialog, Component, Component Operation, Store, Shared Logic, Utility, **Proxy Operation** | AngularJS Directive, UI Model, Process |
+| `[Dependent]` | Source of Uses | Layout, Page, Dialog, Component, Store, Shared Logic, Utility | AngularJS Directive, UI Model |
+| `[Usable]` | Target of Uses | Store, Shared Logic, Utility, **Proxy** | AngularJS Directive, UI Model |
+| `[Implementable]` | Can carry the Implementation stereotype | Layout, Page, Dialog, Component, Store, Shared Logic, Utility, Proxy | AngularJS Directive, UI Model |
+
+Each trait generates an interface (`IUIElementModel`, `IRegionHostModel`, `IPlaceableModel`, `IServiceCallerModel`, `IDependentModel`, `IUsableModel`, `IImplementableModel`), so templates and drift reports can treat core and framework types alike. The existing `[Component]` trait is kept for UI.Core's controls and isn't used by core associations; reusing it would make every control a valid association source.
+
+<Callout id="d-traits" tone="decision" title="Core associations target traits, so framework types plug in">
+
+Modelers.UI contains only generic concepts. Framework modules add specifics three ways:
+1. **Add element types to the User Interface designer** (Directive, UI Model, IPC Event and the like) that implement core traits.
+2. **Extend core types** with stereotypes, AI rules, validation and extra child types. Validation added by an extension is additive: it runs alongside core's checks rather than replacing them.
+3. **Add their own traits to core types** through element extensions, so core types can take part in the framework module's own associations. Modelers.UI and UI.ServiceProxies already add traits to Operation this way. ArchitectElectron needs it so Layouts, Pages, Components, Stores and Utilities can be sources of its Publishes, Subscribes, Reads and Writes.
+
+Rejected: concrete-type association ends, which would force every framework module to redefine Uses and Call Service for its own types; and a separate designer per framework, which shares nothing.
+
+</Callout>
+
+<Callout id="d-region" tone="decision" title="Region: a generic, user-named placement point">
+
+Every stack has named placement points:
+- Vue: named slots and named `router-view`s;
+- Angular: content projection and named outlets; AngularJS / ui-router: named views;
+- React: children, render props and `Outlet`;
+- Blazor: `RenderFragment` and `SectionOutlet`;
+- WPF Prism and VS Code: "regions".
+
+Core adds a **Region** element under any `[Region Host]`. It's a **Composition source**: "the Side Panel of Main Shell contains GitView". Unlike the deleted Header, Sider, Body, Footer and Profile Menu, which were one library's fixed shell, Regions are named by the user.
+
+A Region can compose Components, and also **Pages and Dialogs**: a tab host or outlet showing screens. Only a Region may compose a Page or Dialog; a Component or Page composing a Page directly is invalid. ArchitectElectron's **Panel** maps to a Composition from a Region, whether it places a View (98 Panels) or a Page (27 Panels). Its activity-bar metadata (Activity Entry) is an AngularJS-module stereotype on that Composition's end.
+
+Named Region, not Slot (the web frameworks' term), because the name reaches the generated API and the trait names.
+
+</Callout>
+
+<Callout id="d-api-contract" tone="decision" title="Three ways to reach an API, one association">
+
+| | Intent backend, no client modelled | Intent backend, client modelled | API not in Intent |
+| --- | --- | --- | --- |
+| **Model** | Call Service straight to the backend operation | A **Proxy** whose **Proxy Operations** each have a Call Service to a backend operation; callers call the Proxy Operation | A **Proxy** whose Proxy Operations carry an **HTTP Request** (Verb, Route) |
+| **Client code** | Derived: one client method per distinct target | Described by the Proxy (name, file); signature checked against the backend operation | Generated from the Proxy Operation |
+| **Data shapes** | The backend's **DTOs**, referenced | DTOs, or Contracts where the client defines its own | **Contracts** |
+| **Used by** | Lean intent models | eShop (`api/client.ts`), ArchitectElectron (generated `*ServiceProxy`) | Third-party APIs |
+
+- Proxy Operation implements `[Invokable Service Operation]`, so callers reach it with Call Service.
+- It implements `[Service Caller]`, so it can call one backend operation itself.
+- Proxy implements `[Usable]`, so a Page or Shared Logic can declare it uses the client, as ArchitectElectron does with its generated proxies.
+- HTTP Request is required only when a Proxy Operation **doesn't** call a backend operation; when it does, verb and route come from the backend. The Proxy has an optional Base URL.
+- **Signature compatibility** with the called backend operation is a rule, not an exact match, because eShop's client is shaped differently from its backend:
+- parameters match by position, not name (`getProductById(id)` calls `GetProductById(productId)`);
+- a Contract matches a DTO when every Contract field exists on the DTO, compared by name without regard to case, so a client may leave out fields the route supplies (`AddAddressRequest` has no CustomerId or AddressId, unlike `AddressInput`);
+- one Contract parameter may stand for the backend's scalar query parameters when its fields match them by name (`GetProductsParams` for `GetProducts(includeDeactivated)`);
+- the return type matches when it is the same DTO or a Contract whose fields all exist on it.
+
+Core doesn't validate this in the designer. Framework drift reports apply it, and core's `CONTEXT.md` and AI rules state it so every framework applies the same rule.
+
+Rejected: forbidding Proxy Operations to call a backend, which would leave eShop's `api/client.ts` and ArchitectElectron's generated proxies undescribable. Also rejected: a core validation of signatures. A strict check would reject most of eShop's client methods, because its parameter names, request Contracts and return Contracts differ from the backend's (eShop's `OrderDto` has no PaymentReference or PaidAt). A loose check adds little to what the drift report already compares against code.
+
+</Callout>
+
+<Callout id="d-implementation" tone="decision" title="Implementation (Path, Owned Files) is a core stereotype">
+
+Both reference apps define a stereotype mapping an element to its file, ArchitectElectron with extra owned files. A file path is language-neutral; only the naming convention is framework-specific. Core defines **Implementation**:
+- **Path:** optional, used only when the file breaks the framework's convention;
+- **Owned Files:** an item list of extra files the element owns.
+
+It applies to any element whose type implements `[Implementable]`: core's Layout, Page, Dialog, Component, Store, Shared Logic, Utility and Proxy, plus any framework type that opts in (ArchitectElectron's Directive and UI Model). Framework modules define the conventions and check them in their drift reports.
+
+</Callout>
+
+<Callout id="d-route" tone="decision" title="Route is optional, and the source of truth when present">
+
+A Page's Route, with plain `{param}` placeholders (`/products/{id}`), is what the page is mounted at. It's **optional**: ArchitectElectron has Pages that are application states with no URL. When present it must start with `/`, and framework modules can require it (the Vue module does). Route-parameter properties are optional and never rewrite the Route. Today's script that rewrites Routes, adding ASP.NET/Blazor constraints (`{id:guid}`) and deleting placeholders without a property, is removed.
+
+</Callout>
+
+<Callout id="d-page-types" tone="decision" title="Page, Dialog and Component are separate element types">
+
+Each concept is configured on its own, associations state exactly what they connect, framework modules attach rules and drift checks per concept, the generated API reads naturally, and impossible combinations can't be modelled.
+
+**How the split is done:**
+- **Component** keeps its type id and becomes the reusable component.
+- **Page** and **Dialog** are new types; the existing **Page** stereotype is retargeted to Page and applied automatically.
+- The **Dialog** and **Composable** stereotypes, the scripts maintaining Composable, and the stereotype-conditional icons are deleted.
+- **Convert to type** is enabled between Component, Page and Dialog.
+
+</Callout>
+
+<Callout id="d-contract" tone="decision" title="Model Definition becomes Contract; Enums are creatable">
+
+Model Definition is renamed **Contract**, keeping its type id, with properties only. It covers client-only shapes, client copies of backend DTOs where a team wants them, and an external API's data. `ModelDefinitionModel` becomes `ContractModel`. The Common Types **Enum** (already an allowed type for Properties and Contracts) gets "New Enum" options on packages and folders, since ArchitectElectron models client enums.
+
+</Callout>
+
+<Callout id="d-client-modules" tone="decision" title="Store, Shared Logic, Utility and Uses are core concepts">
+
+All exist in every frontend stack. eShop distinguishes Store (Pinia) from Shared Logic (composable). ArchitectElectron's injectable Service covers both, plus its generated proxies (Proxy). "Composable" reads as a component, so the logic element is **Shared Logic**.
+
+| Element | Vue | React | Angular / AngularJS | Blazor |
+| --- | --- | --- | --- | --- |
+| **Store** | Pinia `defineStore` | Redux / Zustand store, Context | NgRx, root service with signals, stateful service | State container, Fluxor |
+| **Shared Logic** | `useX()` composable | `useX()` hook | Injectable service | Injected service |
+| **Utility** | `utils/*.ts` | `utils/*.ts` | Helper namespace, pure functions | Static helper class |
+| **Uses** | Value import | Import / hook call | DI injection | `@inject` |
+
+</Callout>
+
+<Callout id="d-internals" tone="decision" title="Only the internals pages need to work together">
+
+- **Properties** are route and query parameters on a Page, `[Bindable]` inputs on a Component or Dialog, and fields on a Contract.
+- **Event Emitters** are outputs.
+- **Component Operation** keeps only its name.
+- **Proxy Operations** keep full signatures because they *are* the API contract.
+
+Element **comments** carry behavioural intent: ArchitectElectron's View and Page comments are the AI's main context. The AI rules ask for them.
+
+</Callout>
+
+<Callout id="d-show-dialog" tone="decision" title="Show Dialog moves into Modelers.UI, without its mapping">
+
+The association, its curved green visuals and its menu option move in from UI.Core. Its target is the **Dialog** type and its sources are `[UI Element]` and Component Operation. The association, its ends and its visual settings keep their **existing ids**. **Open Dialog Mapping** stays behind.
+
+</Callout>
+
+<Callout id="d-removed" tone="decision" title="No view tree, no mappings, no library layout, no request types">
+
+Component View, Display Component, every mapping setting and mappable package, Invocation and Return, the fixed Layout regions and Layout stereotype, and Command and Query as property types are deleted. The kept associations carry the intent. When the backend is in Intent, the UI refers to its operations and DTOs, but not to how requests are built.
+
+</Callout>
+
+## How framework modules extend the core
+
+Framework modules use the three routes above. Both reference apps map onto the core, and their remaining differences fall to their own modules:
+
+| eShop (Vue) | ArchitectElectron (AngularJS / Electron) | Core Modelers.UI | Framework module adds |
+| --- | --- | --- | --- |
+| Layout | Shell | **Layout** | AI rules (App.vue; `ShellViewModel` with HTML) |
+| Page | Page (routed state) | **Page** | Route form (`:id`), routing-file checks; Vue requires Route |
+| — | Page (dialog state) | **Dialog** | Dialog-opening conventions |
+| Component | View | **Component** | `.vue` / directive-with-template conventions; AngularJS **stub templates** for Views without an implementation |
+| Rendered Component | Region + Panel (View or Page) | **Region** + **Composition** (to Component, Page or Dialog) | **Activity Entry** stereotype on the Composition end (AngularJS) |
+| Navigates To | (ui-router and IPC) | **Navigation** | — |
+| Store, Composable | Service | **Store**, **Shared Logic** | Pinia / AngularJS service rules |
+| Utility | Helper | **Utility** | — |
+| Uses | Uses | **Uses** (`[Dependent]` → `[Usable]`) | — |
+| Proxy, Proxy Operation, Calls | Generated `*ServiceProxy` Services; Calls | **Proxy** / **Proxy Operation** with Call Service to backend operations, or Call Service direct | Client conventions and checks |
+| Contract, Field | (Services DTOs) | **DTO** reference or **Contract** | — |
+| — | Enum | **Enum** (Common Types) | — |
+| Implementation (Path) | Implementation (Path, Owned Files), Owned File | **Implementation** (Path, Owned Files) | Default file conventions |
+| — | Directive, UI Model | — | **Element types** implementing `[Service Caller]`, `[Dependent]`, `[Usable]` and `[Implementable]` |
+| — | IPC Event, Publishes, Subscribes, Process | — | **Element types and associations**; Process implements `[Service Caller]` |
+| — | Preference Section, Preference, Reads, Writes | — | **Element types and associations** |
+| — | Rule, Evidence | — | Not UI-specific: a module that can extend any designer, or SDD specs |
+| Drift report, validation, AI rules | Drift report, validation, AI rules | Generic AI rules only | Framework-specific drift report, validation and AI rules |
+
+Core must provide:
+- the stable types and traits above;
+- generated API models a template can read: `LayoutModel`, `PageModel`, `DialogModel`, `ComponentModel`, `RegionModel`, `StoreModel`, `SharedLogicModel`, `UtilityModel`, `ProxyModel`, `ProxyOperationModel`, `ContractModel`;
+- the trait interfaces, the association models (`NavigationModel`, `CompositionModel`, `UsesModel`, `CallServiceOperationActionModel`, `ShowDialogModel`), and Implementation and Secured accessors that work on any element, core or framework;
+- AI rules that stay generic, so a framework module's rules add to them.
+
+## Consequences accepted
+
+<Callout id="r-ids" tone="risk" title="Keeping Show Dialog's ids needs a supported route">
+
+Designer scripts create elements with new ids; there's no option to supply one. Step 2 proves a supported route (for example copy and paste between Module Builder applications, if it keeps ids) before anything else moves. If none exists, stop and bring it back.
+
+</Callout>
+
+<Callout id="d-stereotype-traits" tone="decision" title="Core stereotypes reach framework types through a trait filter">
+
+A stereotype definition's **Elements of Type** targets are concrete element types only, so core can't list ArchitectElectron's Directive. Instead, Implementation and Secured use the **Filter by Function** target mode (available since Intent Architect 4.0), with a filter that checks a trait through the designer API's `hasTrait`:
+- Implementation: `return element.hasTrait("[Implementable] id");`
+- Secured: `return element.hasTrait("[UI Element] id");`
+
+Any type that implements the trait, core or framework, can take the stereotype. ArchitectElectron's drift report keeps reading one Implementation definition for every kind, as it does today. No module in the repository uses this mode yet; step 2 confirms it at runtime.
+
+</Callout>
+
+<Callout id="w-stereotype-accessors" tone="warning" title="No generated typed accessors for trait-filtered stereotypes">
+
+Module Builder generates `GetImplementation()`-style accessors per target type, from `TargetTypes` (`ApiElementModelExtensionsTemplateRegistration.cs`). A filter-mode stereotype has none, so nothing is generated. Core hand-writes one small accessor file for Implementation and Secured on `IHasStereotypes`, which also serves framework types. Accepted: two stereotypes, a few lines each, and a single definition shared by core and framework modules.
+
+</Callout>
+
+<Callout id="w-existing-pages" tone="warning" title="Existing pages and dialogs become plain Components until converted">
+
+Component keeps its type id, so no existing UI element disappears. But every existing page and dialog is a Component today, so it becomes a reusable Component carrying a stereotype the type no longer has. Navigations and Show Dialogs pointing at it fail validation until it's converted with **Convert to type**. The Page stereotype keeps its id, so a converted page should keep its Route and Title; step 3 verifies this.
+
+</Callout>
+
+<Callout id="w-utility-scope" tone="warning" title="Core models some code organisation">
+
+Utility, Uses, Region, Implementation and Proxy describe how client code is organised, not only what the UI is for. That's accepted so the model can describe a client completely in any framework, as both reference apps do. The AI rules say Utilities, Regions and Proxies over an Intent backend are optional.
+
+</Callout>
+
+<Callout id="w-orphans" tone="warning" title="Existing data of deleted types is left in place">
+
+There's no migration. These all stay in users' files with no definition:
+- Component Views with their controls, and view bindings;
+- the fixed Layout regions, Invocations and Returns;
+- every kind of mapping;
+- Component Operation parameters and return types;
+- Contract constructors and operations;
+- Dialog and Composable stereotype instances.
+
+Constraint-style routes stay until edited, and Command- or Query-typed properties are no longer an allowed type. Step 3 observes what the designer and Software Factory do with orphans; if it's unusable, this comes back to you.
+
+</Callout>
+
+<Callout id="w-uicore" tone="warning" title="Intent.Modelers.UI.Core is left as-is and will break">
+
+UI.Core is out of scope. What breaks:
+- its mappable-package extensions, which point at deleted packages;
+- its Open Dialog Mapping;
+- its Show Dialog, which is defined with the same ids core now uses;
+- its Secured, which has the same id as core's but lists element types, while core's now uses a trait filter;
+- its Component extensions, which now apply only to reusable Components.
+
+How Intent Architect resolves the duplicates is untested.
+
+</Callout>
+
+<Callout id="w-consumers" tone="warning" title="Generators lose model detail they read today">
+
+Blazor (in Intent.Modules.NET) reads the Component View and controls, the bindings, Layout regions, mappings, Invocation and Return, operation signatures, and about 57 `GetPage()` / `HasPage()` / `HasDialog()` calls on `ComponentModel`. Against this version it breaks or produces very different output. UI.ServiceProxies (Call Service Targets extension) and the ModuleBuilder.AI.Modelers UI skills are also follow-ups.
+
+</Callout>
+
+## Model changes
+
+All changes are made in the Module Builder designer of Intent.Modelers.UI.
+
+- **Add the traits** `[UI Element]`, `[Region Host]`, `[Placeable]`, `[Service Caller]`, `[Dependent]`, `[Usable]` and `[Implementable]`, and implement them on the core types as in the traits table.
+- **Split the UI element types:**
+  - Add **Page**:
+    - the Page stereotype (Route, Title) retargeted from Component and applied automatically;
+    - validation that a Route, when present, starts with `/`;
+    - New Page Default Route as its on-create script; the default can be cleared;
+    - children Region, Property, Component Operation and Contract.
+  - Add **Dialog**: children Region, Property, Event Emitter, Component Operation and Contract.
+  - **Component** (existing):
+    - children Region, Property, Event Emitter, Component Operation and Contract;
+    - remove "Add View", "Manage View Bindings" and its on-change and on-create scripts (Composable maintenance, route rewrite, the View Binding call);
+    - replace the conditional icons with Component's own.
+  - Each type gets its own icon, diagram visual and creation options ("New Page", "New Dialog", "New Component"). Enable **Convert to type** between Component, Page and Dialog.
+  - Delete the **Dialog** and **Composable** stereotypes.
+- **Add Region:** a child of any `[Region Host]` with "Add Region" options, no children, and a diagram visual nested inside its host. It's a source of Composition.
+- **Retarget the associations** to traits:
+  - Navigation: sources `[UI Element]` and Component Operation; target Page; remove Map Navigation and the old Layout regions.
+  - Composition:
+    - sources `[UI Element]` and Region; target `[Placeable]`;
+    - validation: a Page or Dialog target is allowed only from a Region.
+  - Show Dialog (moved in with its ids): sources `[UI Element]` and Component Operation; target Dialog; no mapping options.
+  - Call Service Operation Action: source `[Service Caller]`; targets unchanged (traits, which now include Proxy Operation); remove Map Invocation, Map Response, Re-map and the on-create mapping script.
+  - **Uses** (new): source `[Dependent]`, target `[Usable]`, with a curved line visual.
+- **Add the client modules:** Store, Shared Logic and Utility, with no children, their own shapes and icons, and "Uses" and "Call Service Operation" creation options.
+- **Add the API client:**
+  - **Proxy:** an optional Base URL stereotype, "Add Operation", a diagram shape listing its operations, and `[Usable]`.
+  - **Proxy Operation:**
+    - an optional return type (Type-Definition, Enum, Contract, DTO) and "Add Parameter" (Common Types Parameter);
+    - the `[Invokable Service Operation]` and `[Service Caller]` traits, with a "Call Service Operation" creation option;
+    - an **HTTP Request** stereotype (Verb, Route);
+    - validation: at most one Call Service to a backend operation, and Verb and Route required when there is none.
+- **Add "New Enum"** (the Common Types Enum) to the package and Folder menus.
+- **Add the Implementation stereotype** (Path; Owned Files as an item list of Owned File with a Path), with Target Mode **Filter by Function** checking `[Implementable]`.
+- **Secured:** switch to Target Mode **Filter by Function** checking `[UI Element]`. Remove core's package reference to UI.Core.
+- **Rename Model Definition to Contract**, keeping its id; properties only.
+- **Layout:**
+  - keep Add Operation, Add Navigation and Add to MainLayout;
+  - add Region, Composition, Call Service Operation, Show Dialog and Uses options;
+  - delete the five fixed region types, the Layout stereotype, and the region, Add Property and Layout Bindings options.
+- **Delete element types:** Component View, Display Component, Invocation, Return.
+- **Delete all mapping settings and mappable packages.**
+- **Trim:** Component Operation to name only (name uniqueness replaces the duplicate-signature validation); Event Emitter's Add Parameter to the Common Types Parameter; Command and Query out of Property's allowed types.
+- **Suggestions:** delete Re-map Service Call; retarget Add to MainLayout to Page and Make Route Parameter to Properties under a Page.
+- **Scripts:** delete Add Component Script, Add Component Function and Common UI Script; update Page Management and New Page Default Route for the Page type.
+- **Package references:** keep the design-time reference to Intent.Modelers.Services; the imodspec gains no Services dependency.
+- **AI rules:** rewrite them generically:
+  - the element types and associations above;
+  - the three ways to reach an API;
+  - Regions as named placement points that may host Pages;
+  - Routes optional, using `{param}`;
+  - Component Operations as named actions;
+  - Utilities and Regions optional;
+  - **write a behavioural comment on every Layout, Page, Dialog and Component**;
+  - no views, controls, bindings or mappings;
+  - the folder and diagram rules.
+- **imodspec:** remove the `detect` entries for UI.Core and UI.ServiceProxies.
+
+## Code changes
+
+- **API types change by regeneration only.**
+  - Added: `PageModel`, `DialogModel`, `RegionModel`, the trait interfaces, `StoreModel`, `SharedLogicModel`, `UtilityModel`, `ProxyModel`, `ProxyOperationModel`, `UsesModel`, `ShowDialogModel`, and stereotype accessors for HTTP Request and Base URL.
+  - **Hand-written accessors** for the trait-filtered Implementation and Secured stereotypes: one small file in the Api folder with extension methods on `IHasStereotypes` (get, has, try-get), replacing the generated ones those stereotypes lose.
+  - Renamed: `ModelDefinitionModel` to `ContractModel`.
+  - Removed:
+    - `ComponentViewModel`, `DisplayComponentModel`, the fixed Layout region models, `InvocationModel`, `ReturnModel`;
+    - `IPageModel`, `IDialogModel` and `IComposableModel`;
+    - the Page, Dialog and Composable accessors on `ComponentModel`;
+    - `ComponentOperationModel.Parameters` and its type reference;
+    - Contract constructors and operations;
+    - the mapping-related association extensions.
+- **Resources:** delete `ui-common-api.js` and `addComponentScript.js`; update `pageManagementApi.js` for the Page type; add icons for the new types if built-in font icons aren't used.
+- **Existing migration** `Migration_01_01_03_Pre_01` is removed: the stereotypes it applies no longer exist on Component.
+
+## Steps
+
+1. **Bump the version and read context.**
+    - Move Modelers.UI from 1.1.6 to **2.0.0-pre.0** in its Module Builder designer settings, then regenerate so the `.imodspec` and the project file agree.
+    - Read Modelers.UI's `CONTEXT.md`. Also read UI.Core's and Modelers.Services' (the latter lists the duplicate-signature copies), but don't edit them.
+2. **Prove three mechanisms** in the throwaway scratch solution (see "Scope"):
+    - a supported route that keeps Show Dialog's ids;
+    - that a type added to the User Interface designer **by another module**, implementing a core trait, becomes a valid end of a core association (use a throwaway test module with one element type);
+   - in the same test module, that its type implementing `[Implementable]` is offered the trait-filtered Implementation stereotype, and a core type without the trait isn't.
+
+   If any fails, stop and bring it back. The fallback for the third is a framework-owned Implementation stereotype for framework types, read alongside core's by the drift reports.
+3. **Probe existing-data behaviour.** In a scratch app in the same throwaway solution, set up:
+   - pages and dialogs as stereotyped Components, with Navigation and Show Dialog to them;
+   - a Component View with controls and bindings, a Layout with the fixed regions, an Invocation, and Call Service and Navigation mappings;
+   - a Component Operation with parameters, a Model Definition with an operation, a Command-typed Property, and a `{id:guid}` Route.
+
+   Install a locally built version with the type split and a representative subset deleted. Record what the designer and Software Factory do, and confirm that **Convert to type** turns a former page into a Page that keeps its Route and Title. If it's unusable, stop and bring it back.
+4. **Add the traits and split the UI element types**: Page, Dialog, the retargeted Page stereotype, conversion, per-type visuals and creation options.
+5. **Add Region**, then retarget the associations to traits (including Composition's Region-only rule for Pages and Dialogs) and move Show Dialog in.
+6. **Add the client modules, the API client (Proxy and Proxy Operation calling backends), Enum creation and the Implementation stereotype.**
+7. **Rename Model Definition to Contract** and trim it to properties.
+8. **Delete** the view, the fixed Layout regions and stereotype, the Dialog and Composable stereotypes, the behaviour elements, every mapping setting and every mappable package.
+9. **Trim** Component Operation, Event Emitter and Property, and remove the route rewrite.
+10. **Update suggestions, scripts and AI rules.**
+11. **Regenerate and build Modelers.UI.** Confirm the API changes and that nothing references UI.Core.
+12. **Close out**:
+    - dependency audit of the imodspec;
+    - release notes opening with a **Breaking change** section:
+      - the paradigm, and that only generic concepts live here;
+      - how framework modules extend the designer through traits and stereotypes;
+      - Page, Dialog and Component as separate types, and how to convert existing ones;
+      - Region (including hosting Pages), Contract and Enums;
+      - the three ways to reach an API;
+      - the client-module and Implementation additions;
+      - Show Dialog now in Modelers.UI, and Layout as the app shell only;
+      - optional Routes;
+      - every removed type, member, mapping and package;
+      - Command- or Query-typed properties must be retyped;
+      - orphaned data;
+      - the follow-ups;
+    - `CONTEXT.md` entries:
+      - the generic-only rule as an invariant;
+      - the trait extension points and why `[Component]` isn't one of them;
+      - separate UI element types;
+      - Region, its Page-hosting rule and its mapping from ArchitectElectron's Panels;
+      - the three-way API rule, and the signature-compatibility rule drift reports apply to Proxy Operations that call a backend;
+      - the client-module concepts and their per-framework meanings;
+      - the Implementation stereotype, and why Implementation and Secured are trait-filtered with hand-written accessors;
+      - Show Dialog moved here with its ids;
+      - optional Routes as the source of truth;
+      - the duplicate-signature invariant is retired.
+      - confirm the version gate once more (nothing at or beyond 2.0.0-pre.0 published);
+      - delete the throwaway scratch solution, its test module and scratch apps, and confirm `git status` shows changes only under `Modules/Intent.Modules.Modelers.UI` (plus this plan). `Intent.Modules.isln` was already modified before this work and must show no further change.
+
+## Verification
+
+<Checklist
+  id="verify"
+  items={[
+    { id: "v0", label: "Modelers.UI is at 2.0.0-pre.0 in its designer settings, .imodspec and project file; git status shows changes only under Modules/Intent.Modules.Modelers.UI and this plan", note: "Intent.Modules.isln was already modified before this work; it must show no further change" },
+    { id: "v1", label: "Modelers.UI builds with exit code 0", note: "dotnet build --no-incremental" },
+    { id: "v2", label: "No validation errors in its Module Builder designer" },
+    { id: "v3", label: "Fresh app with Modelers.UI and Modelers.Services: the eShop worked example can be modelled in full, including an Api Proxy whose operations call backend operations and Pages calling those operations" },
+    { id: "v4", label: "Fresh app: a representative slice of ArchitectElectron can be modelled (Main Shell with four Regions; GitView and a Page composed into Regions; a URL-less Home Page using a Proxy and calling a backend operation; a Service as Shared Logic; a Helper as Utility; an Enum)" },
+    { id: "v5", label: "Fresh app with Modelers.UI only: the external-API path works (Proxy Operations with verbs, routes, parameters and Contract return types; Call Service to them)" },
+    { id: "v6", label: "A Proxy Operation without a backend call requires Verb and Route; one with a backend call does not; a second backend call is rejected" },
+    { id: "v7", label: "A test module's element type implementing [Service Caller], [Dependent] or [Usable] can take part in Call Service and Uses without changes to Modelers.UI" },
+    { id: "v8", label: "Navigation targets only Pages and Show Dialog only Dialogs; Composition targets Components from any UI element, and Pages or Dialogs only from a Region" },
+    { id: "v9", label: "A Page saves with no Route; a Route must start with / when present; /products/{id} with no route-parameter property is never rewritten" },
+    { id: "v10", label: "Enums can be created from the package and Folder menus and used as Property and Contract types" },
+    { id: "v11", label: "Implementation (Path, Owned Files) can be applied to every [Implementable] type, including the test module's, and Secured to every [UI Element] type; neither is offered on other types", note: "The hand-written accessors read both from core and framework elements" },
+    { id: "v12", label: "Creating a Page, Dialog or Component opens no mapping dialog and raises no error; Convert to type turns a former page into a Page that keeps its Route and Title" },
+    { id: "v13", label: "No Add View, Manage View Bindings, Invocation, Return, fixed Layout region or mapping options appear anywhere" },
+    { id: "v14", label: "Existing-data behaviour from step 3 is described accurately in the release notes" },
+  ]}
+/>
+
+## Follow-ups (not in this plan)
+
+- **Vue module:** port eShop's Front End module onto the User Interface designer through element extensions (AI rules, Route required in `:param` form, validation, the drift report). Its drift report needs `api/types.ts` to be owned. Either eShop keeps its client **Contracts** (the default for conversion), or the module treats the backend DTOs a Proxy Operation references as owning that file. Inline object types in client code are modelled as Contracts, and its AI rules say so.
+- **AngularJS / Electron module:** port ArchitectElectron's Front End module the same way. It adds:
+- Directive, UI Model, IPC Event (Publishes, Subscribes), Process and Preferences types implementing core traits;
+- its own trait on core types for its associations (the third route);
+- the Activity Entry stereotype on Composition ends;
+- its stub templates and drift report.
+
+Directive and UI Model implement `[Implementable]`, so they take core's Implementation stereotype and the drift report keeps reading one definition.
+- **Converting the reference apps** (after each framework module exists):
+- **A conversion script per app**, from its own Front End designer to the User Interface designer. Read the old model with a query, then create the new elements with a script. The two designers can't see each other's elements, so this is a two-step export and import, run by an agent.
+- **Element ids change**, so anything that references them must be re-linked. eShop's spec traceability (7 specs) needs re-linking through `sdd-trace-reconcile`, and diagrams are recreated and laid out again.
+- **Mapping decisions for ArchitectElectron:**
+    - each Service becomes a Store (holds shared state), a Shared Logic, or a Proxy (generated `*ServiceProxy` and similar);
+    - a proxy Service's own Calls (for example `UserAccountProxy` → `SubmitFeedback`) become one Proxy Operation per call;
+    - each Page becomes a Page or, for dialog states, a Dialog;
+    - each Panel becomes a Composition from its Region, carrying Activity Entry;
+    - Shell becomes Layout, View becomes Component, and Helper becomes Utility.
+- **Mapping decisions for eShop:**
+    - Composable becomes Shared Logic;
+    - Rendered Component becomes a Composition;
+    - a Uses link to a Proxy Operation becomes a Call Service;
+    - Calls stay on the Proxy Operations;
+    - Contracts stay, and Fields become Properties;
+    - Routes change from `:param` to `{param}`;
+    - the untyped `params` of `getProducts` becomes a new Contract, `GetProductsParams` with `includeDeactivated: boolean`, because Proxy Operation parameters are always typed. `client.ts` switches from the inline object type to that named type from `api/types.ts`, which is a naming difference the conversion allows. It stands for the backend's scalar `includeDeactivated` parameter under the signature-compatibility rule;
+    - the existing request and response Contracts stay as they are: each is a subset of its backend DTO, which that rule accepts.
+- **Done when** both drift reports pass against the converted models with no Wrong or Backlog findings.
+- **Rule + Evidence:** a module that can extend any designer (or SDD specs), rather than Modelers.UI.
+- **AI code-generation skill:** turning the core model into code for a given framework module.
+- **Intent.Modelers.UI.Core:** retire it, or remove its duplicate Show Dialog and Secured.
+- **UI.ServiceProxies:** remove its Call Service Targets extension.
+- **Modelers.Services `CONTEXT.md`:** remove Modelers.UI from its list of modules that copy the duplicate-signature validation (documentation only).
+- **ModuleBuilder.AI.Modelers:** rewrite the UI integration skill text.
+- **Blazor, MudBlazor, Blazorise (Intent.Modules.NET):** decide between templates and a Blazor framework module plus the AI skill, and move to `PageModel`, `DialogModel` and `ContractModel`.
+
+## Open questions resolved
+
+- **Q:** Keep the Connect to Service(s) package menu option? **A:** Keep it. It adds the reference to a backend Services package that Call Service to an Intent backend operation needs.
+- **Q:** Keep the Command and Query visuals on the UI diagram? **A:** Keep them. They draw the backend targets of Call Service lines.
+- **Q:** Keep the name Region, or switch to Slot? **A:** Region, final. It names `RegionModel`, `[Region Host]`, the menu options and the AI rules, so changing it later would be another breaking change.

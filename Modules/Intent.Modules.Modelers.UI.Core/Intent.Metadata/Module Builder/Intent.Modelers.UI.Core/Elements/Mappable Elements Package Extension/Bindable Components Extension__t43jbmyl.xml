@@ -11,8 +11,8 @@
     <isNullable>false</isNullable>
     <isCollection>false</isCollection>
     <isRequired>true</isRequired>
-    <typePackageName>Intent.Modelers.UI</typePackageName>
-    <typePackageId>5c4628ec-679e-4f3d-afda-137c978deae0</typePackageId>
+    <typePackageName>Intent.Modelers.UI.Core</typePackageName>
+    <typePackageId>a2a95421-3e55-43c7-96ad-355610b43c4d</typePackageId>
     <stereotypes />
     <genericTypeParameters />
   </typeReference>
@@ -976,7 +976,7 @@
     </childElement>
     <childElement id="2bf131b3-1d4f-4c69-ade9-d379b29afb97" type="Mappable Element Settings" typeId="62e5b1a9-0d36-4969-9d22-ce748155afbf">
       <name>Dialog</name>
-      <display>Dialog: Dialog</display>
+      <display>Dialog: Dialog Container</display>
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-manually</sort-children>
       <genericTypes />

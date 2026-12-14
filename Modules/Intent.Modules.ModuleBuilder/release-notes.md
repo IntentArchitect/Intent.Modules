@@ -1,3 +1,7 @@
+### Version 3.21.1
+
+- Fixed: Updating to 3.21.0 failed with a `MissingMethodException`, because the `Anchor Points` migration was built against an older Intent Architect persistence model. The migration now uses the persistence SDK that Intent Architect provides to module migrations, and runs again for applications that took 3.21.0.
+
 ### Version 3.21.0
 
 - Feature: Added `Hide Label` to an association's `Visual Settings`, so an association type can leave out the label that Intent Architect otherwise lets users set and draws halfway along the line.

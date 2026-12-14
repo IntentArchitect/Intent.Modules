@@ -37,7 +37,16 @@
   logs it, without copying it into segments.
 - **`Anchor Spread` persists only as `<anchorSpread>even</anchorSpread>`; `Off` emits nothing.** The client accepts
   only `even`.
-- **The migration uses `Intent.Architect.Persistence` 3.6.0 types, which the module gets transitively.** There a
-  stereotype property's definition id is `StereotypePropertyPersistable.Id`; 3.7.x and later use `DefinitionId`.
+- **Migrations use only the `Intent.Persistence.V2` interfaces (`Intent.Persistence.SDK` 1.0.3), through an
+  injected `IPersistenceLoader`.** 3.21.0 loaded `ApplicationPersistable` itself and used the concrete
+  `Intent.Architect.Persistence` types it gets transitively (3.6.0), where a stereotype property's definition id is
+  `StereotypePropertyPersistable.Id`. The client runs migrations against its own copy of those types, which has
+  `DefinitionId` instead, so the update failed with a `MissingMethodException` on every 5.x client. The SDK
+  interfaces are implemented by the client itself, so they can't drift from it. A test fails if a migration's
+  constructor or signatures reference the concrete persistence assembly again. Rejected: referencing
+  `Intent.Architect.Persistence` 3.7.x directly, which only moves the mismatch to the next client change.
+- **`3.21.1-pre.0` re-runs the `3.21.0-pre.0` conversion**, for an application whose recorded version is already
+  3.21.0 and so won't run that migration again. It is idempotent: it only acts on a value still under the original
+  id, which the conversion removes.
 - **The designer scripting API's `setControlType` takes `"function"`, not `"javascript-function"`**, although
   the typings and the getter use the latter.

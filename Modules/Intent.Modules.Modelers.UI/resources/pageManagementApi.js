@@ -1,5 +1,6 @@
 /// <reference path="../../typings/elementmacro.context.api.d.ts" />
 
+const PAGE_ELEMENT_TYPE = "Page";
 const PAGE_STEREOTYPE_NAME = "Page";
 const PAGE_ROUTE_PROPERTY = "Route";
 const PAGE_TITLE_PROPERTY = "Title";
@@ -15,9 +16,9 @@ let PageManagementApi = {
 };
 
 /**
- * Creates a Page (a Component with the "Page" stereotype) under `parent`, or updates
- * it in place if a page with the same name already exists there.
- * @param {string} pageName - the Component's name.
+ * Creates a Page under `parent`, or updates it in place if a page with the same name
+ * already exists there.
+ * @param {string} pageName - the Page's name.
  * @param {string} pageTitle - value for the Page stereotype's "Title" property.
  * @param {string} route - value for the Page stereotype's "Route" property.
  * @param {Object.<string,string>} [metadata] - free-form key/value pairs stored via
@@ -33,7 +34,7 @@ function createPage(pageName, pageTitle, route, metadata, parent) {
         return updatePage(pageName, pageTitle, route, metadata, parent);
     }
     const container = resolveParent(parent);
-    const page = container.addChild("Component", pageName);
+    const page = container.addChild(PAGE_ELEMENT_TYPE, pageName);
     const stereotype = page.ensureStereotype(PAGE_STEREOTYPE_NAME);
     applyPageProperties(stereotype, pageTitle, route);
     applyMetadata(page, metadata);
@@ -78,7 +79,7 @@ function deletePage(pageName, parent) {
 }
 
 /**
- * Finds an existing Page Component by name.
+ * Finds an existing Page by name.
  *
  * Lookup is by CURRENT name only (scoped to `parent` when provided, otherwise
  * searched across the whole designer) - a page renamed by hand in the designer will
@@ -89,9 +90,9 @@ function deletePage(pageName, parent) {
  */
 function findPage(pageName, parent) {
     const candidates = parent
-        ? resolveParent(parent).getChildren("Component")
-        : findElements({ name: pageName, specialization: "Component" });
-    return candidates.find(c => c.getName() === pageName && c.hasStereotype(PAGE_STEREOTYPE_NAME)) ?? null;
+        ? resolveParent(parent).getChildren(PAGE_ELEMENT_TYPE)
+        : findElements({ name: pageName, specialization: PAGE_ELEMENT_TYPE });
+    return candidates.find(c => c.getName() === pageName) ?? null;
 }
 
 function applyPageProperties(stereotype, pageTitle, route) {

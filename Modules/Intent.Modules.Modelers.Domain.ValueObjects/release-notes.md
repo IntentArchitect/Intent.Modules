@@ -1,3 +1,8 @@
+### Version 3.7.0
+
+- Improvement: Updated the element visual for `Value Object` to the new card style on Domain diagrams, with its attributes listed as rows and an icon that matches its card.
+- Improvement: Requires Intent Architect 5.1 or later.
+
 ### Version 3.6.5
 
 - Improvement: `Value Object` elements now have a `New Association` context menu option (`ctrl + shift + c`) for composite associations to other Value Objects; associating a Value Object to an entity is now a validation error.

@@ -591,185 +591,477 @@ convertToAdvancedMapping.execute();
       <diagramSettings>
         <addNewElementsTo>Package</addNewElementsTo>
         <elementVisualSettings>
-          <visualSettings type="Stored Procedure" typeId="575edd35-9438-406d-b0a7-b99d6f29b560">
-            <size width="${w}" height="60" />
-            <position x="${x}" y="${y}" />
-            <display>
-              <drawText>
-                <style>`font-size: 12px; 
-font-family: Helvetica; 
-font-weight: bold; 
-text-align: center; 
-white-space: inherit;
-vertical-align: center`</style>
-                <size width="${w}" height="16" />
-                <position x="${x}" y="${y + 40}" />
-              </drawText>
-              <drawSvgResource>
-                <path>stored-procedure.svg</path>
-                <size width="${w}" height="36" />
-                <position x="${x}" y="${y + 2}" />
-              </drawSvgResource>
-            </display>
-            <defaultSize width="${x}" height="60" />
-            <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
-            <childElementVisualSettings />
-          </visualSettings>
           <visualSettings type="Class" typeId="04e12b51-ed12-42a3-9667-a6aa81bb6d10">
-            <size width="${w}" height="60" />
+            <size width="${w}" height="120" />
             <position x="${x}" y="${y}" />
+            <anchorSegmentsFunction>const d = getDimensions(), r = 8;
+// Left and right edges only (left first, which wins a tie), so a Services diagram reads left to right:
+// a Command or Service on the left flows into the Domain type, which flows on to the right.
+return [
+    [{x: d.left, y: d.top + r}, {x: d.left, y: d.bottom - r}],
+    [{x: d.right, y: d.top + r}, {x: d.right, y: d.bottom - r}]];</anchorSegmentsFunction>
+            <anchorSpread>even</anchorSpread>
             <display>
+              <drawPath>
+                <path>return `M${x + 6},${y} h${w - 12} a6,6 0 0 1 6,6 v${h - 12} a6,6 0 0 1 -6,6 h-${w - 12} a6,6 0 0 1 -6,-6 v-${h - 12} a6,6 0 0 1 6,-6 z`;</path>
+                <lineColor>return "none";</lineColor>
+                <fillColor>return "none";</fillColor>
+              </drawPath>
+              <drawPath>
+                <path>const gy = 7.5;
+const cx = x + 36, cy = y + gy + 18, s = 21, r = 9;
+return `M${cx - s + r},${cy - s} h${2 * (s - r)} a${r},${r} 0 0 1 ${r},${r} v${2 * (s - r)} a${r},${r} 0 0 1 -${r},${r} h-${2 * (s - r)} a${r},${r} 0 0 1 -${r},-${r} v-${2 * (s - r)} a${r},${r} 0 0 1 ${r},-${r} z`;</path>
+                <lineColor>return "none";</lineColor>
+                <fillColor>const g = theme.isDark ? "#09c4ff" : "#0070c0";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+return `rgba(${ch(g).join(",")},${theme.isDark ? 0.18 : 0.14})`;</fillColor>
+              </drawPath>
+              <drawPath>
+                <path>const gy = 7.5;
+// Square-ended like the Domain rail, but inset and header-height so arrowheads on the edge keep a gap.
+const bx = x + 5, bw = 4, top = y + gy + 18 - 21, bh = 42;
+return `M${bx},${top} h${bw} v${bh} h-${bw} z`;</path>
+                <lineColor>return "none";</lineColor>
+                <fillColor>// The Domain rail colour for a Class, so the band matches its card on a Domain diagram.
+const root = !element.getAssociations("Association").some(x =&gt; x.isSourceEnd() &amp;&amp; !x.typeReference.isCollection &amp;&amp; !x.typeReference.isNullable);
+const base = theme.isDark ? (root ? "#23354d" : "#1e2a38") : (root ? "#dbe8f8" : "#edf4fb");
+const glyph = theme.isDark ? "#64ccef" : "#2f9ec4";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
+const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));
+return mix(base, glyph, 0.55);</fillColor>
+              </drawPath>
               <drawText>
-                <style>`font-size: 12px; 
-font-family: Helvetica; 
-font-weight: bold; 
-text-align: center; 
-white-space: inherit;
-vertical-align: center`</style>
-                <size width="${w}" height="16" />
-                <position x="${x}" y="${y + 40}" />
+                <text>return getName();</text>
+                <style>return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 700; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: ${theme.isDark ? "#e6edf3" : "#0f172a"};`;</style>
+                <size width="let n = 0;&#xA;try { n = element.getStereotypes().length; } catch (e) { }&#xA;const gutter = 28 + n * 18;&#xA;const want = Math.min(320, Math.ceil((element.getName() || &quot;&quot;).length * 7.4) + 10);&#xA;return `${Math.max(w - 62 - gutter, want + gutter, 24)}`;" height="17" />
+                <position x="${x + 62}" y="${y + 24}" />
+              </drawText>
+              <drawText>
+                <text>return "\u00AB" + element.specialization + "\u00BB";</text>
+                <style>const g = theme.isDark ? "#09c4ff" : "#0070c0";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
+const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));
+return `font-size: 9.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 600; letter-spacing: 0.06em; text-align: left; white-space: nowrap; color: ${sh(g, theme.isDark ? 0.05 : -0.05)};`;</style>
+                <size width="${w - 70}" height="14" />
+                <position x="${x + 62}" y="${y + 10}" />
               </drawText>
               <drawSvgResource>
-                <path>domain-class.svg</path>
-                <size width="${w}" height="36" />
-                <position x="${x}" y="${y + 2}" />
+                <path>class.svg</path>
+                <size width="36" height="36" />
+                <position x="${x + 18}" y="${y + 7.5}" />
               </drawSvgResource>
             </display>
-            <defaultSize width="${x}" height="60" />
+            <stereotypesVisualSettings>
+              <size width="${w - 4}" height="18" />
+              <position x="${x}" y="${y + 11}" />
+            </stereotypesVisualSettings>
+            <defaultSize width="${x}" height="120" />
             <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
             <childElementVisualSettings>
               <childElementVisualSetting type="Class Constructor" typeId="dec2bd12-4699-4f45-8ec9-3b62dc692d2b">
-                <size width="`${parent.w}`" height="18" />
-                <position x="`${parent.x}`" y="`${parent.y + ($index * 20) + 66}`" />
+                <size width="${parent.w}" height="22" />
+                <position x="${parent.x}" y="const e = parent.element;&#xA;let before = 0;&#xA;for (const t of [&quot;Class Constructor&quot;, &quot;Operation&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;return `${parent.y + 54 + (before + $index) * 22}`;" />
                 <anchorPointsFunction>return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];</anchorPointsFunction>
+                <anchorSegmentsFunction>const points = (() =&gt; {
+return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];
+})(); return points?.map(p =&gt; [p, p]);</anchorSegmentsFunction>
                 <display>
+                  <drawPath>
+                    <condition>const e = parent.element;
+let before = 0;
+for (const t of ["Class Constructor", "Operation"]) {
+    if (t === element.specialization) break;
+    before += e.getChildren(t).length;
+}
+return $index === 0 &amp;&amp; before &gt; 0;</condition>
+                    <path>return `M${x + 20},${y + 0.5} h${w - 32}`;</path>
+                    <lineColor>return theme.isDark ? "rgba(201,209,217,0.14)" : "rgba(51,65,85,0.14)";</lineColor>
+                    <lineWidth>1</lineWidth>
+                  </drawPath>
                   <drawText>
-                    <size width="${w - 26}" height="${h}" />
-                    <position x="${x + 24}" y="${y}" />
+                    <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px;`;</style>
+                    <size width="${Math.max(w - 40, 24)}" height="18" />
+                    <position x="${x + 28}" y="${y + 2}" />
                   </drawText>
                   <drawSvgResource>
                     <path>constructor.svg</path>
-                    <size width="20" height="20" />
-                    <position x="${x}" y="${y}" />
+                    <size width="16" height="16" />
+                    <position x="${x + 6}" y="${y + 3}" />
                   </drawSvgResource>
                 </display>
-                <defaultSize width="`${parent.w}`" height="18" />
+                <stereotypesVisualSettings>
+                  <size width="${w}" height="18" />
+                  <position x="${x}" y="${y + 2}" />
+                </stereotypesVisualSettings>
+                <defaultSize width="${parent.w}" height="22" />
                 <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
                 <childElementVisualSettings />
               </childElementVisualSetting>
               <childElementVisualSetting type="Operation" typeId="e042bb67-a1df-480c-9935-b26210f78591">
-                <size width="`${parent.w}`" height="18" />
-                <position x="`${parent.x}`" y="`${parent.y + (parent.elements['Class Constructor'].any() ? 2 : 0) + (parent.elements['Class Constructor'].size.height) + ($index * 20) + 66}`" />
+                <size width="${parent.w}" height="22" />
+                <position x="${parent.x}" y="const e = parent.element;&#xA;let before = 0;&#xA;for (const t of [&quot;Class Constructor&quot;, &quot;Operation&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;return `${parent.y + 54 + (before + $index) * 22}`;" />
                 <anchorPointsFunction>return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];</anchorPointsFunction>
+                <anchorSegmentsFunction>const points = (() =&gt; {
+return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];
+})(); return points?.map(p =&gt; [p, p]);</anchorSegmentsFunction>
                 <display>
+                  <drawPath>
+                    <condition>const e = parent.element;
+let before = 0;
+for (const t of ["Class Constructor", "Operation"]) {
+    if (t === element.specialization) break;
+    before += e.getChildren(t).length;
+}
+return $index === 0 &amp;&amp; before &gt; 0;</condition>
+                    <path>return `M${x + 20},${y + 0.5} h${w - 32}`;</path>
+                    <lineColor>return theme.isDark ? "rgba(201,209,217,0.14)" : "rgba(51,65,85,0.14)";</lineColor>
+                    <lineWidth>1</lineWidth>
+                  </drawPath>
                   <drawText>
-                    <size width="${w - 26}" height="${h}" />
-                    <position x="${x + 24}" y="${y}" />
-                  </drawText>
-                  <drawSvgResource>
-                    <condition>return !element.getIsStatic();</condition>
-                    <path>method.svg</path>
-                    <size width="20" height="20" />
-                    <position x="${x}" y="${y}" />
-                  </drawSvgResource>
-                  <drawSvgResource>
-                    <condition>return element.getIsStatic();</condition>
-                    <path>method-static.svg</path>
-                    <size width="20" height="20" />
-                    <position x="${x}" y="${y}" />
-                  </drawSvgResource>
-                </display>
-                <defaultSize width="`${parent.w}`" height="18" />
-                <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
-                <childElementVisualSettings />
-              </childElementVisualSetting>
-            </childElementVisualSettings>
-          </visualSettings>
-          <visualSettings type="Repository" typeId="96ffceb2-a70a-4b69-869b-0df436c470c3">
-            <size width="${w}" height="60" />
-            <position x="${x}" y="${y}" />
-            <display>
-              <drawText>
-                <style>`font-size: 12px; 
-font-family: Helvetica; 
-font-weight: bold; 
-text-align: center; 
-white-space: inherit;
-vertical-align: center`</style>
-                <size width="${w}" height="16" />
-                <position x="${x}" y="${y + 40}" />
-              </drawText>
-              <drawSvgResource>
-                <path>respository.svg</path>
-                <size width="${w}" height="36" />
-                <position x="${x}" y="${y + 2}" />
-              </drawSvgResource>
-            </display>
-            <defaultSize width="${x}" height="60" />
-            <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
-            <childElementVisualSettings>
-              <childElementVisualSetting type="Operation" typeId="e042bb67-a1df-480c-9935-b26210f78591">
-                <size width="`${parent.w}`" height="18" />
-                <position x="`${parent.x}`" y="`${parent.y + ($index * 20) + 66}`" />
-                <anchorPointsFunction>return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];</anchorPointsFunction>
-                <display>
-                  <drawText>
-                    <text>return label;</text>
-                    <size width="${w - 26}" height="${h}" />
-                    <position x="${x + 24}" y="${y}" />
+                    <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px;`;</style>
+                    <size width="${Math.max(w - 40, 24)}" height="18" />
+                    <position x="${x + 28}" y="${y + 2}" />
                   </drawText>
                   <drawSvgResource>
                     <path>method.svg</path>
-                    <size width="20" height="20" />
-                    <position x="${x}" y="${y}" />
+                    <size width="16" height="16" />
+                    <position x="${x + 6}" y="${y + 3}" />
                   </drawSvgResource>
                 </display>
-                <defaultSize width="`${parent.w}`" height="18" />
+                <stereotypesVisualSettings>
+                  <size width="${w}" height="18" />
+                  <position x="${x}" y="${y + 2}" />
+                </stereotypesVisualSettings>
+                <defaultSize width="${parent.w}" height="22" />
                 <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
                 <childElementVisualSettings />
               </childElementVisualSetting>
             </childElementVisualSettings>
           </visualSettings>
           <visualSettings type="Domain Service" typeId="07f936ea-3756-48c8-babd-24ac7271daac">
-            <size width="${w}" height="60" />
+            <size width="${w}" height="120" />
             <position x="${x}" y="${y}" />
+            <anchorSegmentsFunction>const d = getDimensions(), r = 8;
+// Left and right edges only (left first, which wins a tie), so a Services diagram reads left to right:
+// a Command or Service on the left flows into the Domain type, which flows on to the right.
+return [
+    [{x: d.left, y: d.top + r}, {x: d.left, y: d.bottom - r}],
+    [{x: d.right, y: d.top + r}, {x: d.right, y: d.bottom - r}]];</anchorSegmentsFunction>
+            <anchorSpread>even</anchorSpread>
             <display>
+              <drawPath>
+                <path>return `M${x + 6},${y} h${w - 12} a6,6 0 0 1 6,6 v${h - 12} a6,6 0 0 1 -6,6 h-${w - 12} a6,6 0 0 1 -6,-6 v-${h - 12} a6,6 0 0 1 6,-6 z`;</path>
+                <lineColor>return "none";</lineColor>
+                <fillColor>return "none";</fillColor>
+              </drawPath>
+              <drawPath>
+                <path>const gy = 7.5;
+const cx = x + 36, cy = y + gy + 18, s = 21, r = 9;
+return `M${cx - s + r},${cy - s} h${2 * (s - r)} a${r},${r} 0 0 1 ${r},${r} v${2 * (s - r)} a${r},${r} 0 0 1 -${r},${r} h-${2 * (s - r)} a${r},${r} 0 0 1 -${r},-${r} v-${2 * (s - r)} a${r},${r} 0 0 1 ${r},-${r} z`;</path>
+                <lineColor>return "none";</lineColor>
+                <fillColor>const g = theme.isDark ? "#56bb71" : "#05873d";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+return `rgba(${ch(g).join(",")},${theme.isDark ? 0.18 : 0.14})`;</fillColor>
+              </drawPath>
+              <drawPath>
+                <path>const gy = 7.5;
+// Square-ended like the Domain rail, but inset and header-height so arrowheads on the edge keep a gap.
+const bx = x + 5, bw = 4, top = y + gy + 18 - 21, bh = 42;
+return `M${bx},${top} h${bw} v${bh} h-${bw} z`;</path>
+                <lineColor>return "none";</lineColor>
+                <fillColor>// The Domain rail colour for this type, so the band matches its card on a Domain diagram.
+const g = theme.isDark ? "#56bb71" : "#05873d";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
+const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));
+const base = theme.isDark ? mix("#0d1117", g, 0.14) : mix("#ffffff", g, 0.10);
+return mix(base, g, 0.55);</fillColor>
+              </drawPath>
               <drawText>
-                <style>`font-size: 12px; 
-font-family: Helvetica; 
-font-weight: bold; 
-text-align: center; 
-white-space: inherit;
-vertical-align: center`</style>
-                <size width="${w}" height="16" />
-                <position x="${x}" y="${y + 40}" />
+                <text>return getName();</text>
+                <style>return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 700; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: ${theme.isDark ? "#e6edf3" : "#0f172a"};`;</style>
+                <size width="let n = 0;&#xA;try { n = element.getStereotypes().length; } catch (e) { }&#xA;const gutter = 28 + n * 18;&#xA;const want = Math.min(320, Math.ceil((element.getName() || &quot;&quot;).length * 7.4) + 10);&#xA;return `${Math.max(w - 62 - gutter, want + gutter, 24)}`;" height="17" />
+                <position x="${x + 62}" y="${y + 24}" />
+              </drawText>
+              <drawText>
+                <text>return "\u00AB" + element.specialization + "\u00BB";</text>
+                <style>const g = theme.isDark ? "#56bb71" : "#05873d";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
+const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));
+return `font-size: 9.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 600; letter-spacing: 0.06em; text-align: left; white-space: nowrap; color: ${sh(g, theme.isDark ? 0.05 : -0.05)};`;</style>
+                <size width="${w - 70}" height="14" />
+                <position x="${x + 62}" y="${y + 10}" />
               </drawText>
               <drawSvgResource>
                 <path>domain-service.svg</path>
-                <size width="${w}" height="36" />
-                <position x="${x}" y="${y + 2}" />
+                <size width="36" height="36" />
+                <position x="${x + 18}" y="${y + 7.5}" />
               </drawSvgResource>
             </display>
-            <defaultSize width="${x}" height="60" />
+            <stereotypesVisualSettings>
+              <size width="${w - 4}" height="18" />
+              <position x="${x}" y="${y + 11}" />
+            </stereotypesVisualSettings>
+            <defaultSize width="${x}" height="120" />
             <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
             <childElementVisualSettings>
               <childElementVisualSetting type="Operation" typeId="e042bb67-a1df-480c-9935-b26210f78591">
-                <size width="`${parent.w}`" height="18" />
-                <position x="`${parent.x}`" y="`${parent.y + ($index * 20) + 66}`" />
+                <size width="${parent.w}" height="22" />
+                <position x="${parent.x}" y="const e = parent.element;&#xA;let before = 0;&#xA;for (const t of [&quot;Operation&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;return `${parent.y + 54 + (before + $index) * 22}`;" />
                 <anchorPointsFunction>return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];</anchorPointsFunction>
+                <anchorSegmentsFunction>const points = (() =&gt; {
+return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];
+})(); return points?.map(p =&gt; [p, p]);</anchorSegmentsFunction>
                 <display>
+                  <drawPath>
+                    <condition>const e = parent.element;
+let before = 0;
+for (const t of ["Operation"]) {
+    if (t === element.specialization) break;
+    before += e.getChildren(t).length;
+}
+return $index === 0 &amp;&amp; before &gt; 0;</condition>
+                    <path>return `M${x + 20},${y + 0.5} h${w - 32}`;</path>
+                    <lineColor>return theme.isDark ? "rgba(201,209,217,0.14)" : "rgba(51,65,85,0.14)";</lineColor>
+                    <lineWidth>1</lineWidth>
+                  </drawPath>
                   <drawText>
-                    <text>return label;</text>
-                    <size width="${w - 26}" height="${h}" />
-                    <position x="${x + 24}" y="${y}" />
+                    <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px;`;</style>
+                    <size width="${Math.max(w - 40, 24)}" height="18" />
+                    <position x="${x + 28}" y="${y + 2}" />
                   </drawText>
                   <drawSvgResource>
                     <path>method.svg</path>
-                    <size width="20" height="20" />
-                    <position x="${x}" y="${y}" />
+                    <size width="16" height="16" />
+                    <position x="${x + 6}" y="${y + 3}" />
                   </drawSvgResource>
                 </display>
-                <defaultSize width="`${parent.w}`" height="18" />
+                <stereotypesVisualSettings>
+                  <size width="${w}" height="18" />
+                  <position x="${x}" y="${y + 2}" />
+                </stereotypesVisualSettings>
+                <defaultSize width="${parent.w}" height="22" />
+                <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
+                <childElementVisualSettings />
+              </childElementVisualSetting>
+            </childElementVisualSettings>
+          </visualSettings>
+          <visualSettings type="Stored Procedure" typeId="575edd35-9438-406d-b0a7-b99d6f29b560">
+            <size width="${w}" height="120" />
+            <position x="${x}" y="${y}" />
+            <anchorSegmentsFunction>const d = getDimensions(), r = 8;
+// Left and right edges only (left first, which wins a tie), so a Services diagram reads left to right:
+// a Command or Service on the left flows into the Domain type, which flows on to the right.
+return [
+    [{x: d.left, y: d.top + r}, {x: d.left, y: d.bottom - r}],
+    [{x: d.right, y: d.top + r}, {x: d.right, y: d.bottom - r}]];</anchorSegmentsFunction>
+            <anchorSpread>even</anchorSpread>
+            <display>
+              <drawPath>
+                <path>return `M${x + 6},${y} h${w - 12} a6,6 0 0 1 6,6 v${h - 12} a6,6 0 0 1 -6,6 h-${w - 12} a6,6 0 0 1 -6,-6 v-${h - 12} a6,6 0 0 1 6,-6 z`;</path>
+                <lineColor>return "none";</lineColor>
+                <fillColor>return "none";</fillColor>
+              </drawPath>
+              <drawPath>
+                <path>const gy = 7.5;
+const cx = x + 36, cy = y + gy + 18, s = 21, r = 9;
+return `M${cx - s + r},${cy - s} h${2 * (s - r)} a${r},${r} 0 0 1 ${r},${r} v${2 * (s - r)} a${r},${r} 0 0 1 -${r},${r} h-${2 * (s - r)} a${r},${r} 0 0 1 -${r},-${r} v-${2 * (s - r)} a${r},${r} 0 0 1 ${r},-${r} z`;</path>
+                <lineColor>return "none";</lineColor>
+                <fillColor>const g = theme.isDark ? "#8cc86e" : "#4a862e";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+return `rgba(${ch(g).join(",")},${theme.isDark ? 0.18 : 0.14})`;</fillColor>
+              </drawPath>
+              <drawPath>
+                <path>const gy = 7.5;
+// Square-ended like the Domain rail, but inset and header-height so arrowheads on the edge keep a gap.
+const bx = x + 5, bw = 4, top = y + gy + 18 - 21, bh = 42;
+return `M${bx},${top} h${bw} v${bh} h-${bw} z`;</path>
+                <lineColor>return "none";</lineColor>
+                <fillColor>// The Domain rail colour for this type, so the band matches its card on a Domain diagram.
+const g = theme.isDark ? "#8cc86e" : "#4a862e";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
+const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));
+const base = theme.isDark ? mix("#0d1117", g, 0.14) : mix("#ffffff", g, 0.10);
+return mix(base, g, 0.55);</fillColor>
+              </drawPath>
+              <drawText>
+                <text>return getName();</text>
+                <style>return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 700; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: ${theme.isDark ? "#e6edf3" : "#0f172a"};`;</style>
+                <size width="let n = 0;&#xA;try { n = element.getStereotypes().length; } catch (e) { }&#xA;const gutter = 28 + n * 18;&#xA;const want = Math.min(320, Math.ceil((element.getName() || &quot;&quot;).length * 7.4) + 10);&#xA;return `${Math.max(w - 62 - gutter, want + gutter, 24)}`;" height="17" />
+                <position x="${x + 62}" y="${y + 24}" />
+              </drawText>
+              <drawText>
+                <text>return "\u00AB" + element.specialization + "\u00BB";</text>
+                <style>const g = theme.isDark ? "#8cc86e" : "#4a862e";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
+const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));
+return `font-size: 9.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 600; letter-spacing: 0.06em; text-align: left; white-space: nowrap; color: ${sh(g, theme.isDark ? 0.05 : -0.05)};`;</style>
+                <size width="${w - 70}" height="14" />
+                <position x="${x + 62}" y="${y + 10}" />
+              </drawText>
+              <drawSvgResource>
+                <path>stored-procedure.svg</path>
+                <size width="36" height="36" />
+                <position x="${x + 18}" y="${y + 7.5}" />
+              </drawSvgResource>
+            </display>
+            <stereotypesVisualSettings>
+              <size width="${w - 4}" height="18" />
+              <position x="${x}" y="${y + 11}" />
+            </stereotypesVisualSettings>
+            <defaultSize width="${x}" height="120" />
+            <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
+            <childElementVisualSettings>
+              <childElementVisualSetting type="Stored Procedure Parameter" typeId="5823b192-eb03-47c8-90d8-5501c922e9a5">
+                <size width="${parent.w}" height="22" />
+                <position x="${parent.x}" y="const e = parent.element;&#xA;let before = 0;&#xA;for (const t of [&quot;Stored Procedure Parameter&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;return `${parent.y + 54 + (before + $index) * 22}`;" />
+                <anchorPointsFunction>return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];</anchorPointsFunction>
+                <anchorSegmentsFunction>const points = (() =&gt; {
+return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];
+})(); return points?.map(p =&gt; [p, p]);</anchorSegmentsFunction>
+                <display>
+                  <drawPath>
+                    <condition>const e = parent.element;
+let before = 0;
+for (const t of ["Stored Procedure Parameter"]) {
+    if (t === element.specialization) break;
+    before += e.getChildren(t).length;
+}
+return $index === 0 &amp;&amp; before &gt; 0;</condition>
+                    <path>return `M${x + 20},${y + 0.5} h${w - 32}`;</path>
+                    <lineColor>return theme.isDark ? "rgba(201,209,217,0.14)" : "rgba(51,65,85,0.14)";</lineColor>
+                    <lineWidth>1</lineWidth>
+                  </drawPath>
+                  <drawText>
+                    <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px;`;</style>
+                    <size width="${Math.max(w - 40, 24)}" height="18" />
+                    <position x="${x + 28}" y="${y + 2}" />
+                  </drawText>
+                  <drawSvgResource>
+                    <path>sp-parameter.svg</path>
+                    <size width="16" height="16" />
+                    <position x="${x + 6}" y="${y + 3}" />
+                  </drawSvgResource>
+                </display>
+                <stereotypesVisualSettings>
+                  <size width="${w}" height="18" />
+                  <position x="${x}" y="${y + 2}" />
+                </stereotypesVisualSettings>
+                <defaultSize width="${parent.w}" height="22" />
+                <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
+                <childElementVisualSettings />
+              </childElementVisualSetting>
+            </childElementVisualSettings>
+          </visualSettings>
+          <visualSettings type="Repository" typeId="96ffceb2-a70a-4b69-869b-0df436c470c3">
+            <size width="${w}" height="120" />
+            <position x="${x}" y="${y}" />
+            <anchorSegmentsFunction>const d = getDimensions(), r = 8;
+// Left and right edges only (left first, which wins a tie), so a Services diagram reads left to right:
+// a Command or Service on the left flows into the Domain type, which flows on to the right.
+return [
+    [{x: d.left, y: d.top + r}, {x: d.left, y: d.bottom - r}],
+    [{x: d.right, y: d.top + r}, {x: d.right, y: d.bottom - r}]];</anchorSegmentsFunction>
+            <anchorSpread>even</anchorSpread>
+            <display>
+              <drawPath>
+                <path>return `M${x + 6},${y} h${w - 12} a6,6 0 0 1 6,6 v${h - 12} a6,6 0 0 1 -6,6 h-${w - 12} a6,6 0 0 1 -6,-6 v-${h - 12} a6,6 0 0 1 6,-6 z`;</path>
+                <lineColor>return "none";</lineColor>
+                <fillColor>return "none";</fillColor>
+              </drawPath>
+              <drawPath>
+                <path>const gy = 7.5;
+const cx = x + 36, cy = y + gy + 18, s = 21, r = 9;
+return `M${cx - s + r},${cy - s} h${2 * (s - r)} a${r},${r} 0 0 1 ${r},${r} v${2 * (s - r)} a${r},${r} 0 0 1 -${r},${r} h-${2 * (s - r)} a${r},${r} 0 0 1 -${r},-${r} v-${2 * (s - r)} a${r},${r} 0 0 1 ${r},-${r} z`;</path>
+                <lineColor>return "none";</lineColor>
+                <fillColor>const g = theme.isDark ? "#a790d6" : "#5c459a";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+return `rgba(${ch(g).join(",")},${theme.isDark ? 0.18 : 0.14})`;</fillColor>
+              </drawPath>
+              <drawPath>
+                <path>const gy = 7.5;
+// Square-ended like the Domain rail, but inset and header-height so arrowheads on the edge keep a gap.
+const bx = x + 5, bw = 4, top = y + gy + 18 - 21, bh = 42;
+return `M${bx},${top} h${bw} v${bh} h-${bw} z`;</path>
+                <lineColor>return "none";</lineColor>
+                <fillColor>// The Domain rail colour for this type, so the band matches its card on a Domain diagram.
+const g = theme.isDark ? "#a790d6" : "#5c459a";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
+const mix = (a, b, t) =&gt; hx(ch(a).map((z, i) =&gt; z + (ch(b)[i] - z) * t));
+const base = theme.isDark ? mix("#0d1117", g, 0.14) : mix("#ffffff", g, 0.10);
+return mix(base, g, 0.55);</fillColor>
+              </drawPath>
+              <drawText>
+                <text>return getName();</text>
+                <style>return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 700; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: ${theme.isDark ? "#e6edf3" : "#0f172a"};`;</style>
+                <size width="let n = 0;&#xA;try { n = element.getStereotypes().length; } catch (e) { }&#xA;const gutter = 28 + n * 18;&#xA;const want = Math.min(320, Math.ceil((element.getName() || &quot;&quot;).length * 7.4) + 10);&#xA;return `${Math.max(w - 62 - gutter, want + gutter, 24)}`;" height="17" />
+                <position x="${x + 62}" y="${y + 24}" />
+              </drawText>
+              <drawText>
+                <text>return "\u00AB" + element.specialization + "\u00BB";</text>
+                <style>const g = theme.isDark ? "#a790d6" : "#5c459a";
+const ch = c =&gt; [1,3,5].map(i =&gt; parseInt(c.substr(i,2),16));
+const hx = n =&gt; "#" + n.map(z =&gt; Math.max(0, Math.min(255, Math.round(z))).toString(16).padStart(2,"0")).join("");
+const sh = (c, a) =&gt; hx(ch(c).map(z =&gt; a &gt; 0 ? z + (255-z)*a : z*(1+a)));
+return `font-size: 9.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 600; letter-spacing: 0.06em; text-align: left; white-space: nowrap; color: ${sh(g, theme.isDark ? 0.05 : -0.05)};`;</style>
+                <size width="${w - 70}" height="14" />
+                <position x="${x + 62}" y="${y + 10}" />
+              </drawText>
+              <drawSvgResource>
+                <path>respository.svg</path>
+                <size width="36" height="36" />
+                <position x="${x + 18}" y="${y + 7.5}" />
+              </drawSvgResource>
+            </display>
+            <stereotypesVisualSettings>
+              <size width="${w - 4}" height="18" />
+              <position x="${x}" y="${y + 11}" />
+            </stereotypesVisualSettings>
+            <defaultSize width="${x}" height="120" />
+            <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
+            <childElementVisualSettings>
+              <childElementVisualSetting type="Operation" typeId="e042bb67-a1df-480c-9935-b26210f78591">
+                <size width="${parent.w}" height="22" />
+                <position x="${parent.x}" y="const e = parent.element;&#xA;let before = 0;&#xA;for (const t of [&quot;Operation&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;return `${parent.y + 54 + (before + $index) * 22}`;" />
+                <anchorPointsFunction>return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];</anchorPointsFunction>
+                <anchorSegmentsFunction>const points = (() =&gt; {
+return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];
+})(); return points?.map(p =&gt; [p, p]);</anchorSegmentsFunction>
+                <display>
+                  <drawPath>
+                    <condition>const e = parent.element;
+let before = 0;
+for (const t of ["Operation"]) {
+    if (t === element.specialization) break;
+    before += e.getChildren(t).length;
+}
+return $index === 0 &amp;&amp; before &gt; 0;</condition>
+                    <path>return `M${x + 20},${y + 0.5} h${w - 32}`;</path>
+                    <lineColor>return theme.isDark ? "rgba(201,209,217,0.14)" : "rgba(51,65,85,0.14)";</lineColor>
+                    <lineWidth>1</lineWidth>
+                  </drawPath>
+                  <drawText>
+                    <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px;`;</style>
+                    <size width="${Math.max(w - 40, 24)}" height="18" />
+                    <position x="${x + 28}" y="${y + 2}" />
+                  </drawText>
+                  <drawSvgResource>
+                    <path>method.svg</path>
+                    <size width="16" height="16" />
+                    <position x="${x + 6}" y="${y + 3}" />
+                  </drawSvgResource>
+                </display>
+                <stereotypesVisualSettings>
+                  <size width="${w}" height="18" />
+                  <position x="${x}" y="${y + 2}" />
+                </stereotypesVisualSettings>
+                <defaultSize width="${parent.w}" height="22" />
                 <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
                 <childElementVisualSettings />
               </childElementVisualSetting>
@@ -779,16 +1071,17 @@ vertical-align: center`</style>
         <associationVisualSettings>
           <visualSettings type="Domain Event Origin Association" typeId="4c0cc50b-8a9d-43cd-b731-9f354f69f3c9">
             <lineType>Curved</lineType>
-            <lineDashArray>return "3,7";</lineDashArray>
+            <lineDashArray>return "2,4";</lineDashArray>
             <sourceEnd>
               <pointIndicator>
-                <path>return `a 4,4 0 1,0 4,4 
-        a 4,4 0 1,0 -4,4`;</path>
+                <fillColor>return 'gray';</fillColor>
+                <path>return `a 4,4 0 1,0 0,8 a 4,4 0 1,0 0,-8 Z`;</path>
               </pointIndicator>
             </sourceEnd>
             <targetEnd>
               <pointIndicator>
-                <path>return `l 4 8 l -8 0 l 4 -8 Z`</path>
+                <fillColor>return 'gray';</fillColor>
+                <path>return `l 5 10 l -5 -2.5 l -5 2.5 Z`;</path>
               </pointIndicator>
             </targetEnd>
           </visualSettings>
@@ -2307,19 +2600,18 @@ return typeReference.getIsCollection()
       </targetEnd>
       <visualSettings>
         <lineType>Curved</lineType>
-        <lineColor>return getMappings()[0] || !association.typeReference.isTypeFound() ? null : "gray";</lineColor>
-        <lineDashArray>return getMappings()[0] ? "4,5" : "3,7";</lineDashArray>
+        <lineDashArray>return getMappings()[0] ? "6,4" : "3,7";</lineDashArray>
         <sourceEnd>
           <pointIndicator>
-            <fillColor>return 'limegreen'</fillColor>
+            <fillColor>return 'gray';</fillColor>
             <lineWidth>return 3;</lineWidth>
-            <path>return `a 4,4 0 1,0 4,4 
-        a 4,4 0 1,0 -4,4`;</path>
+            <path>return `a 4,4 0 1,0 0,8 a 4,4 0 1,0 0,-8 Z`;</path>
           </pointIndicator>
         </sourceEnd>
         <targetEnd>
           <pointIndicator>
-            <path>return `l 4 8 l -8 0 l 4 -8 Z`</path>
+            <fillColor>return "gray";</fillColor>
+            <path>return `l 5 10 l -5 -2.5 l -5 2.5 Z`;</path>
           </pointIndicator>
         </targetEnd>
       </visualSettings>
@@ -2407,19 +2699,18 @@ return typeReference.getIsCollection()
       </targetEnd>
       <visualSettings>
         <lineType>Curved</lineType>
-        <lineColor>return getMappings()[0] || !association.typeReference.isTypeFound() ? null : "gray";</lineColor>
-        <lineDashArray>return getMappings()[0] ? "4,5" : "3,7";</lineDashArray>
+        <lineDashArray>return getMappings()[0] ? "6,4" : "3,7";</lineDashArray>
         <sourceEnd>
           <pointIndicator>
-            <fillColor>return 'indianred'</fillColor>
+            <fillColor>return 'gray';</fillColor>
             <lineWidth>return 3;</lineWidth>
-            <path>return `a 4,4 0 1,0 4,4 
-        a 4,4 0 1,0 -4,4`;</path>
+            <path>return `a 4,4 0 1,0 0,8 a 4,4 0 1,0 0,-8 Z`;</path>
           </pointIndicator>
         </sourceEnd>
         <targetEnd>
           <pointIndicator>
-            <path>return `l 4 8 l -8 0 l 4 -8 Z`</path>
+            <fillColor>return "gray";</fillColor>
+            <path>return `l 5 10 l -5 -2.5 l -5 2.5 Z`;</path>
           </pointIndicator>
         </targetEnd>
       </visualSettings>
@@ -2551,19 +2842,18 @@ return null;</validateFunction>
       </targetEnd>
       <visualSettings>
         <lineType>Curved</lineType>
-        <lineColor>return getMappings()[0] || !association.typeReference.isTypeFound() ? null : "gray";</lineColor>
-        <lineDashArray>return getMappings()[0] ? "4,5" : "3,7";</lineDashArray>
+        <lineDashArray>return getMappings()[0] ? "6,4" : "3,7";</lineDashArray>
         <sourceEnd>
           <pointIndicator>
-            <fillColor>return 'dodgerblue'</fillColor>
+            <fillColor>return 'gray';</fillColor>
             <lineWidth>return 3;</lineWidth>
-            <path>return `a 4,4 0 1,0 4,4 
-        a 4,4 0 1,0 -4,4`;</path>
+            <path>return `a 4,4 0 1,0 0,8 a 4,4 0 1,0 0,-8 Z`;</path>
           </pointIndicator>
         </sourceEnd>
         <targetEnd>
           <pointIndicator>
-            <path>return `l 4 8 l -8 0 l 4 -8 Z`</path>
+            <fillColor>return "gray";</fillColor>
+            <path>return `l 5 10 l -5 -2.5 l -5 2.5 Z`;</path>
           </pointIndicator>
         </targetEnd>
       </visualSettings>
@@ -2664,19 +2954,18 @@ return typeReference.getIsCollection()
       </targetEnd>
       <visualSettings>
         <lineType>Curved</lineType>
-        <lineColor>return getMappings()[0] || !association.typeReference.isTypeFound() ? null : "gray";</lineColor>
-        <lineDashArray>return getMappings()[0] ? "4,5" : "3,7";</lineDashArray>
+        <lineDashArray>return getMappings()[0] ? "6,4" : "3,7";</lineDashArray>
         <sourceEnd>
           <pointIndicator>
-            <fillColor>return 'orange'</fillColor>
+            <fillColor>return 'gray';</fillColor>
             <lineWidth>return 3;</lineWidth>
-            <path>return `a 4,4 0 1,0 4,4 
-        a 4,4 0 1,0 -4,4`;</path>
+            <path>return `a 4,4 0 1,0 0,8 a 4,4 0 1,0 0,-8 Z`;</path>
           </pointIndicator>
         </sourceEnd>
         <targetEnd>
           <pointIndicator>
-            <path>return `l 4 8 l -8 0 l 4 -8 Z`</path>
+            <fillColor>return "gray";</fillColor>
+            <path>return `l 5 10 l -5 -2.5 l -5 2.5 Z`;</path>
           </pointIndicator>
         </targetEnd>
       </visualSettings>

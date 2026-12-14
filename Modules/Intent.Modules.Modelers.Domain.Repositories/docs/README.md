@@ -71,3 +71,7 @@ If complex objects need to be passed to or returned from a repository operation,
 Once defined, a Domain Contract can be used as a parameter or return type in a repository operation:
 
 ![Data contract](./images/data-contract.png)
+
+## Repositories on diagrams
+
+A `Repository` placed on a Domain diagram is drawn as a teal card listing its operations, matching the rest of the designer. Repositories previously had no shape on diagrams at all.

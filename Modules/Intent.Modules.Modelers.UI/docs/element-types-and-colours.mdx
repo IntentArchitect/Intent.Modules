@@ -1,0 +1,85 @@
+# User Interface Designer — Element Types, Associations & Colour Families
+
+Intent.Modelers.UI 2.0 models what a front end is made of and how its parts connect, using concepts every frontend stack shares. On a diagram, every element type is drawn as the same card: a neutral body with a coloured outline, glow and header wash in its type's accent. Each line takes the colour of the kind of card it leads to, and its dash pattern says what kind of relationship it is.
+
+Colours are given as dark theme / light theme. The light accent is darker so it reads on white. Both are tuned to the same perceived brightness, so no type shouts louder than another.
+
+## Element types
+
+Every row below draws as a card except Region, and rows are grouped by colour family. Member types (Property, Operation, Event Emitter) appear as rows inside a card, and Regions as shaded containers inside one.
+
+| Element | Family | Accent (dark / light) | What it is | Example |
+| --- | --- | --- | --- | --- |
+| Page | Views | Electric blue `#09c4ff` / `#0070c0` | A screen, with an optional Route using `{param}` placeholders | `ProductDetailsPage` at `/products/{id}` |
+| Dialog | Views | Indigo `#809cfc` / `#445deb` | A modal or overlay screen, opened with Show Dialog; properties are inputs, event emitters are results | `ConfirmDeleteDialog` |
+| Component | Views | Violet `#a88ff3` / `#7a49df` | A reusable piece of UI placed inside others; properties are inputs, event emitters outputs | `ProductImage`, `StockPill` |
+| Layout | Views | Orchid `#c784dc` / `#a135bf` | The app shell or a window; holds Regions, and its Navigations are the menu | `App`, `Agents Shell` |
+| Store | State | Amber `#e8aa4e` / `#ab7302` | Shared app state, optionally Persisted across restarts | `Cart`, `StatusBarState` |
+| View Model | State | Gold `#dabc43` / `#977e05` | Stateful class one element creates for its own use; not shared | `TerminalPaneController` |
+| UI Service | Logic | Green `#56bb71` / `#05873d` | Reusable client logic: a composable, hook or injectable service | `Theme`, `EventAggregator` |
+| Utility | Logic | Olive `#8eb063` / `#5a7e1b` | Pure helper functions | `Format`, `Validation` |
+| Behaviour | Logic | Sea green `#27bc99` / `#098469` | Behaviour attached to an existing element, with no UI of its own (directive, Svelte action) | `v-click-outside` |
+| Proxy | Integration | Teal `#0fb9ba` / `#068181` | An API client; its Proxy Operations call backend operations or an external HTTP API | `Api` with `getProducts()` |
+| Service / Command / Query | Integration | Cyan `#07b6cf` / `#077d99` | Backend operations from the Services designer, shown on a UI diagram | `SolutionService.GetDetails` |
+| App Event | Events | Rose `#ee7988` / `#d00a3f` | App-wide message with an optional payload, published and subscribed | `ConversationIndexChangedEvent` |
+| Background Process | Events | Raspberry `#e47aaf` / `#c31982` | Code in its own execution context (worker, Electron main process) talking to the UI through App Events | `Main Process` |
+| Contract | Neutral | Sand `#d3b997` / `#886c4a` | A client-side data shape, properties only | `ProductDto` |
+| Diagram | Neutral | Grey `#a2a2ab` / `#6f6f78` | A link to another diagram placed on this one | `Checkout flow` |
+| Region | Neutral | Light shading, fine outline, uppercase label | A named placement point inside a Layout, Page, Dialog or Component | `MAIN`, `STATUS BAR` |
+
+## Associations
+
+A line takes the accent of the card it lands on. The dash says the kind of relationship: solid for structure and flow, dashed for dependencies, dotted for App Events. Every arrowhead has the same shape and every source end is a filled dot, except Composition's black diamond.
+
+| Association | Line colour | Style | What it means | Example |
+| --- | --- | --- | --- | --- |
+| Navigation | Sky blue `#0ea5e9` (Page) | Solid, arrow | The user can move to a Page; bidirectional between Pages by default | `CatalogPage` ↔ `ProductDetailsPage` |
+| Show Dialog | Indigo `#6366f1` (Dialog) | Solid, arrow | Opens a Dialog as a modal or overlay | `CartPage` → `SampleDialog` |
+| Composition | Slate `#94a3b8` | Solid, black diamond at source | Places a Component inside a host or Region (a Page or Dialog only into a Region); shown as a tile inside the host | `CatalogPage` ◆→ `ProductImage` |
+| Uses | Slate `#94a3b8`, thin | Dashed | Depends on a Store, View Model, UI Service, Utility or Proxy, or applies a Behaviour | `CheckoutPage` ⇢ `Cart` |
+| Call Service Operation | Cyan `#06b6d4` (Service) | Dashed | Calls a backend operation or a Proxy Operation | `CatalogPage` ⇢ `Api.getProducts` |
+| Publishes | Rose `#e5486b` (App Event) | Dotted | Raises an App Event; the event is placed to the right | `ShellStatusBar` → `OpenProcessExplorerRequest` |
+| Subscribes | Rose `#e5486b` (App Event) | Dotted | Reacts to an App Event; the event is placed to the left, so flow reads left to right | `StatusBarState` → `ConversationIndexChangedEvent` |
+
+Each line is one colour in both themes, a mid-tone between the dark and light accents, because line visuals can't vary by theme. An end's name is shown only when it says more than the target's name, so derived names like `UsesCart` stay hidden.
+
+## Colour families
+
+Related element types share a hue family, so the kind of element can be read off a diagram before the «type» label. Each member takes its own shade inside the family, clear of its neighbours.
+
+```mermaid
+flowchart LR
+  Views["Views<br/>Page, Dialog, Component, Layout"]
+  State["State<br/>Store, View Model"]
+  Logic["Logic<br/>UI Service, Utility, Behaviour"]
+  Integration["Integration<br/>Proxy, Service, Command, Query"]
+  Events["Events<br/>App Event, Background Process"]
+  Neutral["Neutral<br/>Contract, Diagram, Region"]
+  classDef views fill:#445deb,stroke:#809cfc,color:#ffffff
+  classDef state fill:#ab7302,stroke:#e8aa4e,color:#ffffff
+  classDef logic fill:#05873d,stroke:#56bb71,color:#ffffff
+  classDef integration fill:#068181,stroke:#0fb9ba,color:#ffffff
+  classDef events fill:#d00a3f,stroke:#ee7988,color:#ffffff
+  classDef neutral fill:#886c4a,stroke:#d3b997,color:#ffffff
+  class Views views
+  class State state
+  class Logic logic
+  class Integration integration
+  class Events events
+  class Neutral neutral
+```
+
+| Family | Hue | Members | Why they're grouped |
+| --- | --- | --- | --- |
+| Views | Blues and purples | Page, Dialog, Component, Layout | Everything the user sees: screens, overlays, reusable pieces and the shell around them |
+| State | Warm amber and gold | Store, View Model | Things that hold state: shared (Store) or owned by one element (View Model) |
+| Logic | Greens | UI Service, Utility, Behaviour | Client code with no screen of its own: services, pure helpers and attached behaviours |
+| Integration | Cyans | Proxy, Service, Command, Query | The boundary to the backend: API clients and the operations they call |
+| Events | Reds and pinks | App Event, Background Process | Messaging: app-wide events and the out-of-process code that exchanges them with the UI |
+| Neutral | Sand, grey, shading | Contract, Diagram, Region | Supporting shapes: data contracts, diagram links and placement areas |
+
+<Callout id="family-tradeoffs" tone="warning" title="Known trade-offs">
+
+The family palette was chosen from mockups over individually picked colours, where hue said nothing about the kind of element (Dialog was teal, Store green, Proxy blue). Store and View Model are close in the dark theme, and in the light theme Dialog indigo sits near Page and Component. A Dialog tile adds an inner frame so it can still be told apart from a Page.
+
+</Callout>

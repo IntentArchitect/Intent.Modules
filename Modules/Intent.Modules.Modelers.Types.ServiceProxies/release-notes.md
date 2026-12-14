@@ -1,3 +1,8 @@
+### Version 5.6.0
+
+- Improvement: `Service Proxy` is now drawn as a card on Services diagrams, with its operations listed as rows and an icon that matches the tree and the `New Service Proxy` menu option.
+- Improvement: Requires Intent Architect 5.1 or later.
+
 ### Version 5.5.9
 
 - Improvement: A Service Proxy `Operation` that isn't mapped to an endpoint no longer logs a `not mapped to an endpoint` warning during parameter synchronisation.

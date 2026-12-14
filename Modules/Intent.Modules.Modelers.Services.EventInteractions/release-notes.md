@@ -1,3 +1,8 @@
+### Version 2.1.0
+
+- Improvement: Updated the element visuals for `Integration Event Handler`, `Message`, `Integration Command` and `Eventing DTO` on Services diagrams to the new card style, and restyled the publish and subscribe lines, which keep their existing colours.
+- Improvement: Requires Intent Architect 5.1 or later.
+
 ### Version 2.0.8
 
 - Improvement: Added AI guidance to `Subscribe Integration Event`/`Subscribe Integration Command` (chain domain interactions from the association's Target End, not the handler) and to `Publish Integration Event`/`Send Integration Command` (skip mapping unless explicitly requested; `// IntentIgnore` + hand-write otherwise; avoid `mapExpression` for strings).

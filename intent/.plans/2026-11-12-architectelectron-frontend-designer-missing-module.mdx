@@ -1,0 +1,74 @@
+# Fix: ArchitectElectron "Front End" designer not loading in the Intent.Modules solution
+
+## Context
+
+You added `ArchitectElectron` (and `Intent.Modules.ArchitectElectron.FrontEnd`) to `Modules/Intent.Modules.isln` with **Add Existing Application**. A foreign application loads its module packages from the **host** solution's cache (`Modules/.intent/modules`) and from the asset repositories the host knows about. It does not use the repositories its own solution knows about.
+
+ArchitectElectron's `modules.config` needs six packages. None of them are in the host cache, and none of the host's repositories can supply them:
+
+| Missing package | Where the `.imod` actually lives |
+|---|---|
+| `Intent.Modules.ArchitectElectron.FrontEnd` 1.0.48 (provides the Front End designer) | `D:\Dev\Intent\Modules\.assets` |
+| `Intent.Modules.ArchitectElectron.Persistence` 1.0.4 | `D:\Dev\Intent\Modules\.assets` |
+| `Intent.Electron.IpcProxy` 3.3.9 | `D:\Dev\Intent\Intent.IntentArchitect\InternalModules` |
+| `Intent.ModuleServer.Metadata` 1.0.10 | `D:\Dev\Intent\Intent.IntentArchitect\InternalModules` |
+| `Intent.Typescript.ServiceAgent.AngularJs` 4.1.3 | `D:\Dev\Intent\Intent.IntentArchitect\InternalModules` |
+| `Intent.Typescript.ServiceAgent.Contracts` 4.0.5 | `D:\Dev\Intent\Intent.IntentArchitect\InternalModules` |
+
+```mermaid
+flowchart LR
+  AE["ArchitectElectron app"] -->|"resolves via"| HC["Host module cache"]
+  HC -->|"restores from"| HR["Host repos: Worktrees only"]
+  HR -.->|"no entry"| IM["InternalModules folder"]
+  HR -.->|"no entry"| AS["Modules .assets folder"]
+  style IM fill:#fde2e2,color:#111
+  style AS fill:#fde2e2,color:#111
+```
+
+The `Intent.isln` solution finds these through its own `intent.repositories.config`. That file has two entries: "Intent Internal Modules" pointing at `InternalModules`, and "Local Intent (experimental)" pointing at `../Modules/.assets`. The host's `Modules/intent.repositories.config` has only a "Worktrees" entry. Your global Asset Repositories have neither folder. The `Intent.Modules.ArchitectElectron.FrontEnd` Module Builder app itself is not affected, because every module it uses is already cached.
+
+## Approach
+
+Make both folders visible to every solution on this machine by adding them as **global** Asset Repositories in your user settings. No model, code or repo file changes.
+
+<Callout id="why-global" tone="decision" title="Global settings rather than the host's repositories config">
+
+I'm recommending global settings instead of editing `Modules/intent.repositories.config` because that file is tracked in the Intent.Modules repo. The entries would be absolute, machine-specific paths into a different repo, and they'd end up in this branch's diff. Per the repo's build-gotchas rule, adding these entries is your decision, so this plan doesn't change any file.
+
+</Callout>
+
+## Model changes
+
+None.
+
+## Steps
+
+1. **Add the repositories.** In Intent Architect, open **Settings → Asset Repositories** and add:
+   - Name `Intent Internal Modules`, address `D:\Dev\Intent\Intent.IntentArchitect\InternalModules`
+   - Name `Intent Local Modules`, address `D:\Dev\Intent\Modules\.assets`
+2. **Reload.** Restart Intent Architect, or close and reopen `Intent.Modules.isln`, so the new repositories are picked up.
+3. **Restore.** Open the ArchitectElectron application. Intent should restore the six missing packages into `Modules/.intent/modules` and the Front End designer should load. If it doesn't restore automatically, open ArchitectElectron's **Manage Modules** screen to trigger the restore. Don't install anything new or change versions there.
+
+<Callout id="isln-entries" tone="warning" title="Keep the new isln entries out of commits">
+
+The five new `application` entries in `Modules/Intent.Modules.isln` (the eShop apps and the two ArchitectElectron apps) should stay out of commits. Running the Software Factory for ArchitectElectron from this host solution can drop deviation-log entries in the other repo. If that happens, restore them with git in `D:\Dev\Intent\Intent.IntentArchitect`.
+
+</Callout>
+
+<Callout id="hook-noise" tone="info" title="Close-out hook warnings">
+
+The hook's "Modules changed without version" and "No docs/README.md" warnings come from the `.isln` edit. It isn't a module change, so no version bump or docs are needed.
+
+</Callout>
+
+## Critical files / elements
+
+- `D:\Dev\Intent\Intent.IntentArchitect\IntentArchitect.ElectronClient\modules.config`: the six packages ArchitectElectron needs (read only).
+- `D:\Dev\Intent\Intent.IntentArchitect\intent.repositories.config`: how the home solution finds those packages (reference only).
+- `Modules/intent.repositories.config`: the host's repositories. Deliberately left unchanged.
+
+## Verification
+
+- `ls Modules/.intent/modules` lists `Intent.Modules.ArchitectElectron.FrontEnd.1.0.48` and the other five packages.
+- `get_applications` with ArchitectElectron's id lists its **Front End** designer, and a `run_designer_query` `getDesignerSchema()` against that designer succeeds.
+- `git status` in the Intent.Modules worktree shows no new tracked changes apart from the existing `.isln` edit.

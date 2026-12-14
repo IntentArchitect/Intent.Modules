@@ -1,11 +1,7 @@
-using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
-using Intent.Engine;
-using Intent.IArchitect.Agent.Persistence.Model;
-using Intent.IArchitect.Agent.Persistence.Model.Common;
 using Intent.ModuleBuilder.Api;
+using Intent.Persistence.V2;
 using Intent.Plugins;
 using Intent.RoslynWeaver.Attributes;
 using Intent.Utils;
@@ -24,11 +20,11 @@ namespace Intent.Modules.ModuleBuilder.Migrations
     {
         private static readonly Regex ValidBodyStart = new(@"^\s*(return|const|let|var|if|function)\b", RegexOptions.Compiled);
 
-        private readonly IApplicationConfigurationProvider _configurationProvider;
+        private readonly IPersistenceLoader _persistenceLoader;
 
-        public Migration_03_21_00_Pre_00(IApplicationConfigurationProvider configurationProvider)
+        public Migration_03_21_00_Pre_00(IPersistenceLoader persistenceLoader)
         {
-            _configurationProvider = configurationProvider;
+            _persistenceLoader = persistenceLoader;
         }
 
         [IntentFully]
@@ -38,23 +34,7 @@ namespace Intent.Modules.ModuleBuilder.Migrations
 
         public void Up()
         {
-            var app = ApplicationPersistable.Load(_configurationProvider.GetApplicationConfig().FilePath);
-            foreach (var package in app.GetDesigners().SelectMany(x => x.GetPackages()))
-            {
-                var changed = false;
-                foreach (var element in GetAllElements(package.Classes))
-                {
-                    if (element.SpecializationTypeId == ElementVisualSettingsModel.SpecializationTypeId)
-                    {
-                        changed |= TryConvertAnchorPoints(element);
-                    }
-                }
-
-                if (changed)
-                {
-                    package.Save(true);
-                }
-            }
+            ConvertAnchorPoints(_persistenceLoader.LoadCurrentApplication());
         }
 
         // A segment can't be turned back into the points it came from, so there is nothing to undo.
@@ -63,16 +43,39 @@ namespace Intent.Modules.ModuleBuilder.Migrations
         }
 
         /// <summary>
+        /// Converts every Element Visual Settings in the application that still has the original <c>Anchor Points</c>
+        /// property, and saves the packages that changed. Elements already converted are left alone, so running it again
+        /// does nothing.
+        /// </summary>
+        internal static void ConvertAnchorPoints(IApplicationPersistable application)
+        {
+            foreach (var package in application.GetDesigners().SelectMany(x => x.GetPackages()))
+            {
+                var changed = false;
+                foreach (var element in package.GetElementsOfType(ElementVisualSettingsModel.SpecializationTypeId))
+                {
+                    changed |= TryConvertAnchorPoints(element);
+                }
+
+                if (changed)
+                {
+                    package.Save();
+                }
+            }
+        }
+
+        /// <summary>
         /// Moves the value of the original <c>Anchor Points</c> property onto the current one, which is now the
         /// deprecated property still written for older clients, and copies it into <c>Anchor Segments</c>. Anchor
         /// Segments that already has a value is kept, since a user put it there, and a body that never returned an
         /// array is not copied, and is logged.
         /// </summary>
-        internal static bool TryConvertAnchorPoints(ElementPersistable visualSettings)
+        internal static bool TryConvertAnchorPoints(IElementPersistable visualSettings)
         {
-            var settings = visualSettings.Stereotypes.FirstOrDefault(x => x.DefinitionId == Ids.SettingsDefinitionId);
-            var original = settings?.Properties?.FirstOrDefault(x => x.Id == Ids.OriginalAnchorPointsId);
-            if (original == null)
+            if (visualSettings.Stereotypes == null ||
+                !visualSettings.Stereotypes.TryGet(Ids.SettingsDefinitionId, out var settings) ||
+                settings.Properties == null ||
+                !settings.Properties.TryGet(Ids.OriginalAnchorPointsId, out var original))
             {
                 return false;
             }
@@ -86,8 +89,7 @@ namespace Intent.Modules.ModuleBuilder.Migrations
 
             SetProperty(settings, Ids.AnchorPointsId, Ids.AnchorPointsName, points);
 
-            var segments = settings.Properties.FirstOrDefault(x => x.Id == Ids.AnchorSegmentsId);
-            if (!string.IsNullOrWhiteSpace(segments?.Value))
+            if (settings.Properties.TryGet(Ids.AnchorSegmentsId, out var segments) && !string.IsNullOrWhiteSpace(segments.Value))
             {
                 return true;
             }
@@ -104,29 +106,15 @@ namespace Intent.Modules.ModuleBuilder.Migrations
             return true;
         }
 
-        private static void SetProperty(StereotypePersistable stereotype, string id, string name, string value)
+        private static void SetProperty(IStereotypePersistable stereotype, string id, string name, string value)
         {
-            var property = stereotype.Properties.FirstOrDefault(x => x.Id == id);
-            if (property == null)
+            if (stereotype.Properties.TryGet(id, out var property))
             {
-                property = new StereotypePropertyPersistable { Id = id, Name = name };
-                stereotype.Properties.Add(property);
+                property.Value = value;
+                return;
             }
 
-            property.Value = value;
-        }
-
-        private static IEnumerable<ElementPersistable> GetAllElements(IEnumerable<ElementPersistable> elements)
-        {
-            foreach (var element in elements)
-            {
-                yield return element;
-
-                foreach (var child in GetAllElements(element.ChildElements))
-                {
-                    yield return child;
-                }
-            }
+            stereotype.Properties.Add(id, name, value);
         }
 
         /// <summary>

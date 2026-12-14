@@ -3,8 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Intent.Metadata.Models;
 using Intent.Modules.Common;
-using Intent.Modules.Common.Types.Api;
-using Intent.Modules.Modelers.UI.Api;
 using Intent.RoslynWeaver.Attributes;
 
 [assembly: DefaultIntentManaged(Mode.Fully)]
@@ -92,9 +90,6 @@ namespace Intent.Modelers.UI.Api
             .GetElementsOfType(ParameterModel.SpecializationTypeId)
             .Select(x => new ParameterModel(x))
             .ToList();
-
-
-        public IEnumerable<IElementToElementMapping> Mappings => _associationEnd.Mappings;
     }
 
     [IntentManaged(Mode.Fully)]

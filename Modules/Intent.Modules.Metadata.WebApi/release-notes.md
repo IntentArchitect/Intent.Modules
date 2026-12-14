@@ -1,3 +1,8 @@
+### Version 4.8.2
+
+- Fixed: A `From Route` parameter already in its `Service`'s Route is no longer appended to the `Operation`'s Route.
+- Fixed: A Route with a query string now joins with its `Service`'s Route path first, then query string.
+
 ### Version 4.8.1
 
 - Improvement: An `Operation` with the `GET` or `QUERY` verb no longer needs a return type; without one the endpoint answers `204 No Content`.

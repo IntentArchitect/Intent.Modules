@@ -251,7 +251,34 @@ public static class HttpEndpointModelFactory
         var serviceName = (element.ParentElement?.Name ?? "Default").RemoveSuffix("Controller", "Service");
         var actionName = element.Name;
 
-        // "~/" at the start of the route means to ignore the controller route:
+        // null means "no Api Version Settings"; settings with no version give "", which removes {version} as it always has.
+        string? version = null;
+        if (element.TryGetApiVersion(out var apiVersion))
+        {
+            version = apiVersion.ApplicableVersions.Max(x => x.Version) ?? string.Empty;
+        }
+        else if (element.ParentElement?.TryGetApiVersion(out var parentApiVersion) == true)
+        {
+            version = parentApiVersion.ApplicableVersions.Max(x => x.Version) ?? string.Empty;
+        }
+
+        return CombineRoute(baseRoute, subRoute, serviceName, actionName, version);
+    }
+
+    /// <summary>
+    /// Joins a service's route and an endpoint's route into the endpoint's full route.
+    /// </summary>
+    /// <remarks>
+    /// Either route can carry a query string. A route template in ASP.NET Core cannot, but this model is
+    /// technology agnostic and describes brownfield APIs too, such as a WCF <c>UriTemplate</c> of
+    /// <c>items?api-version={version}</c>. The paths are joined path to path and the queries follow both,
+    /// joined with <c>&amp;</c>, so <c>api/catalog?api-version={version}</c> and <c>items</c> give
+    /// <c>api/catalog/items?api-version={version}</c>. Only the path is lowercased, as query values can be
+    /// case-sensitive.
+    /// </remarks>
+    private static string CombineRoute(string? baseRoute, string? subRoute, string serviceName, string actionName, string? version)
+    {
+        // "~/" at the start of the route means to ignore the controller route, query string included:
         // https://learn.microsoft.com/aspnet/core/mvc/controllers/routing#attribute-routing-for-rest-apis
         if (subRoute?.StartsWith("~/") == true)
         {
@@ -259,25 +286,90 @@ public static class HttpEndpointModelFactory
             subRoute = subRoute[2..];
         }
 
-        var routeConstruction = $"{baseRoute?.Trim('/')}/{subRoute?.Trim('/')}"
+        var (basePath, baseQuery) = SplitQueryString(baseRoute);
+        var (subPath, subQuery) = SplitQueryString(subRoute);
+
+        var path = $"{basePath.Trim('/')}/{subPath.Trim('/')}"
             .Trim('/')
             .Replace("[controller]", serviceName)
             .Replace("[action]", actionName);
+        var query = string.Join("&", new[] { baseQuery, subQuery }.Where(x => x.Length > 0))
+            .Replace("[controller]", serviceName)
+            .Replace("[action]", actionName);
 
-        if (element.TryGetApiVersion(out var apiVersion))
+        if (version != null)
         {
-            var version = apiVersion.ApplicableVersions.Max(x => x.Version)!;
-            version = FormatVersion(version);
-            routeConstruction = routeConstruction.Replace("{version}", version);
-        }
-        else if (element.ParentElement?.TryGetApiVersion(out var parentApiVersion) == true)
-        {
-            var version = parentApiVersion.ApplicableVersions.Max(x => x.Version)!;
-            version = FormatVersion(version);
-            routeConstruction = routeConstruction.Replace("{version}", version);
+            // A version in the path is a URL segment ("v2"); one in the query is the version as modelled ("2.0").
+            path = path.Replace("{version}", FormatVersion(version));
+            query = query.Replace("{version}", version);
         }
 
-        return routeConstruction.ToLowerInvariant();
+        path = path.ToLowerInvariant();
+
+        return query.Length == 0 ? path : $"{path}?{query}";
+
+        static (string Path, string Query) SplitQueryString(string? route)
+        {
+            if (string.IsNullOrEmpty(route))
+            {
+                return (string.Empty, string.Empty);
+            }
+
+            // Only a "?" that can be nothing but the start of a query string splits the route. Other
+            // route syntaxes use "?" too, and those routes must come out exactly as they always have:
+            // - inside braces, an optional route parameter: {id?}, {id:int?}
+            // - inside parentheses, a regular expression: (?P<id>\d+), (\d+?)
+            // - after ")", an optional regex group: (\d+)?
+            // - after ":name", an Express/NestJS optional parameter: :id?
+            var braceDepth = 0;
+            var parenthesisDepth = 0;
+            for (var i = 0; i < route.Length; i++)
+            {
+                switch (route[i])
+                {
+                    case '{':
+                        braceDepth++;
+                        break;
+                    case '}':
+                        braceDepth--;
+                        break;
+                    case '(':
+                        parenthesisDepth++;
+                        break;
+                    case ')':
+                        parenthesisDepth--;
+                        break;
+                    case '?' when braceDepth == 0 && parenthesisDepth == 0 && !IsOptionalMarker(route, i):
+                        return (route[..i], route[(i + 1)..].Trim('&'));
+                }
+            }
+
+            return (route, string.Empty);
+        }
+
+        static bool IsOptionalMarker(string route, int questionMarkIndex)
+        {
+            var i = questionMarkIndex - 1;
+            if (i < 0)
+            {
+                return false;
+            }
+
+            if (route[i] == ')')
+            {
+                return true;
+            }
+
+            while (i >= 0 && (char.IsLetterOrDigit(route[i]) || route[i] == '_'))
+            {
+                i--;
+            }
+
+            // An Express parameter starts a segment (/:id, /:from-:to, /:name.:ext); a Google-style custom
+            // method (items/{id}:cancel, items:batchGet) follows a segment, and its "?" is a query string.
+            return i >= 0 && i < questionMarkIndex - 1 && route[i] == ':' &&
+                   (i == 0 || route[i - 1] is '/' or '-' or '.');
+        }
     }
 
     private static string FormatVersion(string version)

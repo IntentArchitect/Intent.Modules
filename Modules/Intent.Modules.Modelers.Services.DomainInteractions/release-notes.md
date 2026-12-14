@@ -1,3 +1,8 @@
+### Version 2.6.0
+
+- Improvement: Updated the element visuals for `Class`, `Repository`, `Domain Service` and `Stored Procedure` on Services diagrams to the new card style, keeping their Domain colours, with lines attaching to their left or right edge so the diagram reads left to right.
+- Improvement: Requires Intent Architect 5.1 or later.
+
 ### Version 2.5.0
 
 - Improvement: The CRUD accelerators (`Create CRUD CQRS Operations`, `Create CRUD Traditional Service`, the Domain-designer CRUD suggestions and the repository-operation suggestions) moved to `Intent.Application.DomainInteractions` 1.3.0, which this module now installs alongside it when present.

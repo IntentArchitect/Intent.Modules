@@ -1,3 +1,8 @@
+### Version 4.5.0
+
+- Improvement: Updated the element visuals for `Domain Event` and `Domain Event Handler` to the new card style on Domain and Services diagrams, with redrawn icons that match the tree.
+- Improvement: Requires Intent Architect 5.1 or later.
+
 ### Version 4.4.8
 
 - Fixed: Added the missing `Intent.Modelers.Services` module dependency, which this module's code requires but did not declare.

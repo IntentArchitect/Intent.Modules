@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 50 50">
+  <defs>
+    <linearGradient id="app-event-fill" x1="25" y1="4" x2="25" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fb7185"/>
+      <stop offset="1" stop-color="#be123c"/>
+    </linearGradient>
+  </defs>
+  <path d="M29,4L11,28h11l-3,18l20-26H27l2-16Z" fill="url(#app-event-fill)"/>
+  <path d="M7,18a20,20 0 0 1 6-10" fill="none" stroke="#fda4af" stroke-width="3" stroke-linecap="round"/>
+  <path d="M43,32a20,20 0 0 1 -6,10" fill="none" stroke="#fda4af" stroke-width="3" stroke-linecap="round"/>
+</svg>

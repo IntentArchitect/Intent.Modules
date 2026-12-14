@@ -1,3 +1,7 @@
+### Version 3.11.11
+
+- New: Added the `Data Transfer Type` trait (`IDataTransferTypeModel`) for elements that can be the type of a DTO field, a Command or Query property or return, or an integration message property. It is narrower than `Service Argument`, so a designer that targets it does not also offer Domain entities.
+
 ### Version 3.11.10
 
 - Fixed: `MarkdownFile.FromMarkdown` dropped front-matter values that span several lines. A block list such as `paths:` followed by `- "**/*.razor"` was written back as an empty `paths:`, an indented `key: value` under a nested map such as `metadata:` was lifted out to a top-level key, and the lines of a multi-line `description` were lost or turned into stray keys. Those lines now stay with their key, verbatim. One-line values render exactly as before.

@@ -1,0 +1,221 @@
+# Modelers.UI 2.0: migrate 1.x models, translating mappings into comments
+
+## Context
+
+Intent.Modelers.UI 2.0.0-pre.0 drops the 1.x view, mapping and layout-library concepts. The current docs say "there is no migration": the data stays in the package files as orphans, and editing an element that still carries an orphaned mapping can raise designer errors. An existing app that updates to 2.0 therefore loses the wiring its mappings described.
+
+The user decided:
+
+- 2.0 is intent-only. Mappings are not kept as mappings; their knowledge is kept as **comments** that AI and the user refine.
+- A **Version Migration in Modelers.UI 2.0** does the translation. It also converts stereotyped Components to Page or Dialog, and Layout Header, Sider, Body and Footer to Regions.
+- **Component Views are summarised in a comment.** The user will review the wording.
+- **Display Components become Composition associations**, and are also listed in the view summary.
+- **Properties typed as a Command or Query keep their type**, with a note in the comment. Validation flags them until someone retypes them.
+- **Framework modules (Blazor, Angular and so on) are a separate exercise** and out of scope.
+
+## Worked example
+
+An illustrative 1.x page, of the kind found in Intent.Modules.NET's `MudBlazor.ExampleApp` test app, before and after migration.
+
+Colours: **red** is removed by the migration, **grey** is kept unchanged, **green** is retyped or added, and **amber** is a comment the migration writes.
+
+### Before (1.x)
+
+```mermaid
+flowchart LR
+  classDef removed fill:#7f1d1d,stroke:#f87171,color:#ffffff
+  classDef kept fill:#3f4b5b,stroke:#94a3b8,color:#ffffff
+  subgraph P1["Component: Invoice Edit · Page stereotype · Route /invoices/{id}/edit"]
+    direction TB
+    IId["Property InvoiceId · Route Parameter"]:::kept
+    M["Property Model : InvoiceModel"]:::kept
+    OI["Operation OnInitialized"]:::kept
+    SV["Operation Save"]:::kept
+    subgraph CV["Component View"]
+      direction TB
+      F["Form · bound to Model"]:::removed
+      TI["Text Input Number · value Model.Number"]:::removed
+      B["Button Save · Submit · On Click Save()"]:::removed
+      DC["Display Component Lines · Lines = Model.Lines"]:::removed
+      F --> TI
+      F --> B
+      F --> DC
+    end
+  end
+  Q["GetInvoiceByIdQuery"]:::kept
+  C["UpdateInvoiceCommand"]:::kept
+  L["Page: Invoice List"]:::kept
+  IL["Component: Invoice Lines"]:::kept
+  OI -- "Call Service · Map Invocation: Id = InvoiceId · Map Response: into Model" --> Q
+  SV -- "Call Service · Map Invocation: Id, Number, DueDate" --> C
+  SV -- "Navigation" --> L
+  DC -. "typed as" .-> IL
+  style CV fill:#2a1414,stroke:#f87171,color:#ffffff
+```
+
+### After (2.0)
+
+```mermaid
+flowchart LR
+  classDef kept fill:#3f4b5b,stroke:#94a3b8,color:#ffffff
+  classDef changed fill:#1f7a4d,stroke:#34d399,color:#ffffff
+  classDef comment fill:#fef3c7,stroke:#d97706,color:#1f2937
+  subgraph P2["Page: Invoice Edit · Route /invoices/{id}/edit"]
+    direction TB
+    IId2["Property InvoiceId · Route Parameter"]:::kept
+    M2["Property Model : InvoiceModel"]:::kept
+    OI2["Component Operation OnInitialized"]:::kept
+    SV2["Component Operation Save"]:::kept
+  end
+  PC["Page comment<br/>View:<br/>- Form, bound to Model<br/>  - Text Input Number: value Model.Number<br/>  - Button Save (Submit): on click Save()<br/>  - Invoice Lines Lines: Lines = Model.Lines"]:::comment
+  OC["OnInitialized comment<br/>1. Calls GetInvoiceByIdQuery: Id = InvoiceId.<br/>   Result into Model."]:::comment
+  SC["Save comment<br/>Signature: Save()<br/>1. Calls UpdateInvoiceCommand: Id = InvoiceId,<br/>   Number = Model.Number, DueDate = Model.DueDate.<br/>2. Navigates to Invoice List."]:::comment
+  Q2["GetInvoiceByIdQuery"]:::kept
+  C2["UpdateInvoiceCommand"]:::kept
+  L2["Page: Invoice List"]:::kept
+  IL2["Component: Invoice Lines"]:::kept
+  P2 -.- PC
+  OI2 -.- OC
+  SV2 -.- SC
+  OI2 -- "Call Service · no mapping" --> Q2
+  SV2 -- "Call Service · no mapping" --> C2
+  SV2 -- "Navigation · no mapping" --> L2
+  P2 == "Composition · added" ==> IL2
+  style P2 fill:#123d2a,stroke:#34d399,color:#ffffff
+```
+
+Every comment starts with the header line `From the 1.x model (review, then rewrite as intent):`, left out of the diagram for space. Each element's associations stay as 2.0 relationships, and the details only a mapping held go into that element's comment. This wording is the first draft the user will review (see Verification).
+
+## Approach
+
+**Hard-to-reverse decisions:**
+
+- **Migration version: `2.0.0-pre.0`.** The module is unpublished and in flight, so there is no version bump; the Version Migration element is named exactly the current version. Apps updating from 1.x cross it. Apps already on 2.0.0-pre.0, such as the ArchitectElectron dev app, never run it.
+- **Persistence API: the concrete classes** (`Intent.IArchitect.Agent.Persistence.Model`, package `Intent.Architect.Persistence` 3.7.4, already referenced by Modelers.UI). The V2 interfaces expose mappings read-only, and deleting mapped ends needs `List` collections. This follows <FileRef path="Modules/Intent.Modules.Modelers.CodebaseStructure/Migrations/Migration_01_02_00_Pre_00.cs" />, which injects `IApplicationConfigurationProvider`, loads with `ApplicationPersistable.Load`, and keeps its logic in `internal static` methods with an `Ids` class.
+- **Element ids are kept.** Every conversion changes the type in place, so diagrams, associations and other packages' references still resolve.
+- **Legacy data is removed after it is described.** Orphans are what break the designer, and git holds the original. `Down()` cannot rebuild mappings from prose, so it is a deliberate no-op.
+- **Comments are appended, never replaced.** They go under the header line `From the 1.x model (review, then rewrite as intent):`. If that line is already present, the element is skipped, so a re-run does nothing.
+
+Names in the comments come from the names stored in each mapped end's path, so the migration does not need to read the Services designer. A path whose names are missing is written as `(unresolved)`, never dropped.
+
+```mermaid
+flowchart TD
+  classDef pass fill:#3f4b5b,stroke:#94a3b8,color:#ffffff
+  classDef out fill:#1f7a4d,stroke:#34d399,color:#ffffff
+  L[Load UI packages, index elements]:::pass --> S[1. Screens: Page and Dialog]:::pass
+  S --> R[2. Layout regions to Regions]:::pass
+  R --> V[3. Component Views to summary]:::pass
+  V --> O[4. Operations to steps]:::pass
+  O --> D[5. Show Dialog retype]:::pass
+  D --> C[6. Contracts and Properties]:::pass
+  C --> W[Save changed packages]:::out
+```
+
+Screens are converted first because the Show Dialog retype (pass 5) needs to know which targets are now Dialogs.
+
+### Translation table
+
+| 1.x data | 2.0 result | Into the comment of |
+| --- | --- | --- |
+| Component with the Page stereotype | Retyped to **Page**. The Page stereotype keeps its id, Route and Title. | none |
+| Component with the Dialog stereotype | Retyped to **Dialog**, and the Dialog stereotype is removed | none |
+| Composable stereotype | Removed. 2.0 uses the Placeable trait instead. | none |
+| Layout Header, Sider, Body, Footer, Profile Menu | Retyped to **Region**, keeping id and name. An empty name gets the region's role, such as `Header`. | The Region: a summary of its child controls and their View Binding ends; then the children are removed |
+| Navigation whose source is a layout region | Source moved to the owning Layout | none |
+| Component View, with the host's View Binding mapping | Removed | The host (Page, Dialog, Component or Layout): a `View:` tree of each control's type, name, value, set stereotype properties, bindings and events |
+| Display Component in a view | A **Composition** from the host to the displayed Component, unless one already exists | The host's `View:` tree, with its input and event bindings |
+| Component Operation parameters and return type | Removed | The operation: `Signature: Name(param: Type, ...): Return` |
+| Invocation children (Invocation Mapping) and Return | Removed | The operation, as ordered steps: `Calls Validate(...)`, `Raises SaveClicked(...)`, `Returns ...` |
+| Call Service Operation: Map Invocation and Map Response | Association kept, mappings removed | The source operation, or the source Component if no operation: `Calls X: field = source, ...` and `Result into ...` |
+| Navigation Mapping | Association kept, mapping removed | The source operation: `Navigates to Page: param = source` |
+| Show Dialog (UI.Core) and Open Dialog Mapping | Retyped to the 2.0 **Show Dialog** when its target is now a Dialog; mapping removed | The source operation: `Opens Dialog: input = source` |
+| Model Definition (now Contract): Constructors, Operations, Map from DTO | Removed | The Contract: `Shaped from DTO X`, plus each operation's signature |
+| Property typed as a Command or Query | **Type kept**. Validation flags it. | The Property: `Was typed as Command X in 1.x; retype to a Contract or DTO.` |
+
+Steps are ordered by the `Order` of the operation's children and association ends, as in 1.x.
+
+<Callout id="routes-as-is" tone="warning" title="Routes are not rewritten">
+
+A 1.x Route is kept exactly as it was. Framework modules translate route syntax, and 2.0's designer never rewrites a Route, so normalising here would contradict that design.
+
+</Callout>
+
+<Callout id="composition-to-page" tone="warning" title="Compositions that 2.0 no longer allows">
+
+A 1.x Composition from a Component to a Page-stereotyped Component becomes a Composition to a Page from outside a Region. 2.0 does not allow that. The migration leaves it in place and validation flags it, because moving it to a Region would mean guessing which Region.
+
+</Callout>
+
+<Callout id="stale-names" tone="warning" title="Names come from the stored paths">
+
+A mapped end's stored path names are written when the mapping is saved, so a backend element renamed since then appears under its old name. That is acceptable: the comment is a draft for review, and the association still points at the right element by id.
+
+</Callout>
+
+<Callout id="diagram-visuals" tone="warning" title="Diagram shapes of removed elements">
+
+Diagrams may still hold shapes for removed children such as Component Views or region menus. The migration removes visuals whose element no longer exists, if the concrete diagram persistables expose them; otherwise the designer drops them on load, and the real-app check confirms which.
+
+</Callout>
+
+## Model changes
+
+- **Module Builder designer, Intent.Modules.Modelers.UI app:** add a `Module Migrations` container with one `Version Migration` named `2.0.0-pre.0`. Regenerating creates the migration class stub, writes `<migration version="2.0.0-pre.0" />` into the `.imodspec`, and adds the `Intent.Persistence.SDK` package. That package stays at the template's `1.0.1-alpha.2`, because Modelers.UI is on `Intent.Modules.Common` 3.7.2, so there is no `NU1605` risk.
+
+The consumer app's model changes are made by the migration at install time, not in a designer.
+
+## Code changes
+
+- `Modules/Intent.Modules.Modelers.UI/Migrations/Migration_02_00_00_Pre_00.cs`: the generated stub. Inject `IApplicationConfigurationProvider`. `Up()` loads the app, takes the User Interface designer's packages, runs the six passes and saves the changed packages. `Down()` is a no-op with a comment explaining why. This logic can't be generated.
+- `Modules/Intent.Modules.Modelers.UI/Migrations/Legacy/`: hand-written `internal static` helpers:
+  - `LegacyIds`: every 1.x and 2.0 type, stereotype, association-end and mapping id the passes use.
+  - `LegacyModelConverter`: the passes.
+  - `LegacyBehaviourDescriber`: turns view trees and mapped ends into comment text.
+- `Modules/Intent.Modules.Modelers.UI.Tests/` (new): a test project mirroring <FileRef path="Modules/Intent.Modules.Modelers.CodebaseStructure.Tests/Migrations/Migration_01_02_00_Pre_00Tests.cs" />, using xUnit, Shouldly, a `ProjectReference` and `InternalsVisibleTo`. Like that project, it is built and run by its project path rather than from a solution.
+- <FileRef path="Modules/Intent.Modules.Modelers.UI/docs/README.md" />: rewrite "Upgrading from 1.x" to describe the migration and the comment header. <FileRef path="Modules/Intent.Modules.Modelers.UI/release-notes.md" />: replace the two "there is no migration" statements.
+- <FileRef path="Modules/Intent.Modules.Modelers.UI/CONTEXT.md" />: add the decision "1.x mappings become comments", with the rejected alternative (UI.Core as a permanent compatibility layer) and the reason (2.0 is intent-only; AI infers wiring from code and comments).
+
+## Steps
+
+1. **Model the migration.** Read the Module Builder designer rules. Add `Module Migrations` and a `Version Migration` named `2.0.0-pre.0` to the Intent.Modules.Modelers.UI model. Run the Software Factory and check the stub, the `.imodspec` `<migrations>` entry and the package reference.
+2. **Pin the ids.** Write `LegacyIds` from the research tables: the 1.x ids from Modelers.UI at commit `89bf5161f` and UI.Core's Show Dialog and Open Dialog Mapping; the 2.0 ids from the current `User Interface Core Types.designer.settings`. Add a test that checks the 2.0 ids against that file. The 1.x ids are pinned by the fixture tests in step 4.
+3. **Implement the passes and the describer** in the order of the diagram. Each pass returns whether it changed anything, and the comment-header check makes it idempotent.
+4. **Unit tests.** Use hand-written persisted XML fixtures, deserialised to `PackageModelPersistable` / `ElementPersistable` as in the ModuleBuilder migration test. Cover:
+   - a Page-stereotyped Component with a view, Form, Button and Display Component;
+   - operations with Call Service (request and response), Navigation and Invocation;
+   - a Layout with Header and Sider and a Navigation from the Sider;
+   - a UI.Core Show Dialog;
+   - a Model Definition with an Operation;
+   - a Command-typed Property;
+   - a second run that changes nothing.
+
+   Assert the resulting types, associations, removed data, and the exact comment text.
+5. **Build and repackage**: `dotnet build --no-incremental` for Modelers.UI and the new test project, then run the tests.
+6. **Real-app check** (see Verification), then hand the generated comments to the user for review and adjust the describer's wording.
+7. **Close out**: no version bump (in flight); dependency audit (no new module dependencies); README, release notes and CONTEXT.md as above.
+
+## Verification
+
+- **Unit tests** pass, including the idempotence and exact-text cases.
+- **Real 1.x app:** a scratch copy of Intent.Modules.NET's `Tests/MudBlazor.ExampleApp` (Modelers.UI 1.1.6 and UI.Core 1.0.4). It has Header and Sider layouts, forms, tables, dialogs, Call Service request and response mappings, Navigation with route parameters, and Event Emitter invocations.
+  - The user adds the copy to the solution, since an app outside the open solution can't be reached.
+  - Update its Modelers.UI to 2.0.0-pre.0, then read the UI model with a designer query and check:
+    - no orphaned-type validation errors remain;
+    - its pages, dialogs, components and layouts show the expected types, Regions, Compositions and comments.
+  - Do **not** run the Software Factory there: its Blazor modules are still built against 1.x.
+  - Remove the copy afterwards.
+- **Gap:** no test app uses Show Dialog, so that pass is covered only by unit tests.
+- **The user reviews** the generated view and step comments from the real app before the wording is final.
+
+## Out of scope
+
+- Blazor, MudBlazor, Blazor.FluentValidation, AspNetCore.Mvc and other framework modules, including handing their generated Razor files over to the user.
+- UI.Core and Modelers.UI.ServiceProxies, which stay at 1.x.
+
+## Open questions resolved
+
+- **Q:** Where do 1.x mappings live? **A:** Nowhere as mappings. A Modelers.UI 2.0 Version Migration translates them into comments (user decision).
+- **Q:** Component Views? **A:** Summarised in the host's comment, for the user to review.
+- **Q:** Display Components? **A:** Composition associations plus a line in the view summary.
+- **Q:** Command- or Query-typed Properties? **A:** Keep the type and add a note; validation flags it.
+- **Q:** Framework modules? **A:** A separate exercise.

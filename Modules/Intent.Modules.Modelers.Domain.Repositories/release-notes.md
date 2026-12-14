@@ -1,3 +1,8 @@
+### Version 3.7.0
+
+- Improvement: `Repository` is now drawn as a card on Domain diagrams, with its operations listed as rows, and has a redrawn icon that matches the tree and the `Model Repository` menu option.
+- Improvement: Requires Intent Architect 5.1 or later.
+
 ### Version 3.6.3
 
 - Improvement: Updated to use latest module builder and ensured that minimum client version matches that required for SDK.

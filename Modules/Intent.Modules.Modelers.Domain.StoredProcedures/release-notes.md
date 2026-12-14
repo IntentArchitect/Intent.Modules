@@ -1,3 +1,8 @@
+### Version 1.3.0
+
+- Improvement: `Stored Procedure` is now drawn as a card on Domain diagrams, with its parameters listed as rows and a tree icon that matches its card, and `Stored Procedure Invocation` lines are now drawn too.
+- Improvement: Requires Intent Architect 5.1 or later.
+
 ### Version 1.2.4
 
 - Improvement: Updated to use latest module builder and ensured that minimum client version matches that required for SDK.

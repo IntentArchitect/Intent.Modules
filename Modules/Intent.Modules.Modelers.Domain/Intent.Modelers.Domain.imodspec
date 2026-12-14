@@ -1,8 +1,8 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <package>
   <id>Intent.Modelers.Domain</id>
-  <version>3.13.4</version>
-  <supportedClientVersions>[5.0.0-a, 6.0.0-a)</supportedClientVersions>
+  <version>3.14.0-pre.3</version>
+  <supportedClientVersions>[5.1.0-a, 6.0.0-a)</supportedClientVersions>
   <summary>A domain designer based on UML class diagrams for expressing entity relationships.</summary>
   <description>A domain designer based on UML class diagrams for expressing entity relationships.</description>
   <authors>Intent Architect</authors>
@@ -14,8 +14,8 @@
   <tags>domain designer uml modeler entity ddd</tags>
   <releaseNotes>release-notes.md</releaseNotes>
   <dependencies>
-    <dependency id="Intent.Common" version="3.11.8" />
-    <dependency id="Intent.Common.Types" version="4.1.0" />
+    <dependency id="Intent.Common" version="3.11.11-pre.0" />
+    <dependency id="Intent.Common.Types" version="4.2.0-pre.0" />
   </dependencies>
   <files>
     <file src="$outDir$/$id$.dll" />
@@ -50,6 +50,15 @@
         <setting id="128d9880-cbf7-469f-a5af-915bc3d71874" title="Operation Naming Convention" type="select">
           <hint>Convention applied when creating and renaming operations.</hint>
           <defaultValue>manual</defaultValue>
+          <options>
+            <option value="manual" description="Manual" />
+            <option value="pascal-case" description="Pascal Case" />
+            <option value="camel-case" description="Camel Case" />
+          </options>
+        </setting>
+        <setting id="cc4b19f3-25fd-4568-97b4-72cccf502982" title="Parameter Naming Convention" type="select">
+          <hint>Convention applied when creating and renaming operation parameters.</hint>
+          <defaultValue>camel-case</defaultValue>
           <options>
             <option value="manual" description="Manual" />
             <option value="pascal-case" description="Pascal Case" />

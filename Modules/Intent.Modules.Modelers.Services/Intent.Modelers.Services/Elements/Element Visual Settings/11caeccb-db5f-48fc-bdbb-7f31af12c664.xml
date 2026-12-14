@@ -38,14 +38,16 @@
       <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
       <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
       <properties>
-        <property name="838dcc53-b73e-4381-a3d2-db0afaf230b2" display="Anchor Points" isActive="true" />
         <property name="43c4e468-1139-42b3-a064-fb49f679b72b" display="Auto-Resize Default" value="true" isActive="true" />
+        <property name="c5c75dd7-f419-4a03-8b78-e395ede92ddd" display="Anchor Segments" value="const d = getDimensions(), r = 8;&#xA;return [&#xA;    [{x: d.left + r, y: d.top}, {x: d.right - r, y: d.top}],&#xA;    [{x: d.left + r, y: d.bottom}, {x: d.right - r, y: d.bottom}],&#xA;    [{x: d.left, y: d.top + r}, {x: d.left, y: d.bottom - r}],&#xA;    [{x: d.right, y: d.top + r}, {x: d.right, y: d.bottom - r}]];" isActive="true" />
+        <property name="9281a029-6f7c-4ba0-a347-4609a3911993" display="Anchor Spread" value="Even" isActive="true" />
+        <property name="a2f67b96-fbe6-48ce-ac40-0283412d5798" display="Anchor Points" isActive="false" />
       </properties>
     </stereotype>
   </stereotypes>
   <metadata />
   <childElements>
-    <childElement id="135dcdb1-7991-47d4-9635-e3f422acb888" type="Path Draw Settings" typeId="ac56c1f1-b259-4de8-acc9-ce0030ad4f99">
+    <childElement id="4ec6c45f-8fd6-43bc-a3d0-e618effe205b" type="Path Draw Settings" typeId="ac56c1f1-b259-4de8-acc9-ce0030ad4f99">
       <name>Rectangle</name>
       <display>[draw path]: Rectangle</display>
       <isAbstract>false</isAbstract>
@@ -62,19 +64,19 @@
           <properties>
             <property name="27138300-900e-4a82-ad06-8abcedf0864a" display="Path" value="`M${x + 10},${y} h${w - 10} v${h} h-${w} v-${h - 10} l10,-10 v10 h-10 z`" isActive="true" />
             <property name="8996260d-790c-4e7b-8607-65fa2dd4ac24" display="Condition" isActive="true" />
-            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" isActive="true" />
-            <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" isActive="true" />
+            <property name="5cd8b8b8-ccb4-4951-819c-4f49d0ad4a24" display="Line Color" value="return `rgba(148,163,184,${theme.isDark ? 0.5 : 0.55})`;" isActive="true" />
+            <property name="d644b3e2-bb71-4d18-8a2a-e222a02da4ae" display="Line Width" value="1" isActive="true" />
             <property name="30ba379d-6d61-4e6e-b038-81cd322241e6" display="Line Dash Array" isActive="true" />
-            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="return theme.isDark ? '#30475E' : '#ffffdd';" isActive="true" />
+            <property name="4fb316a4-ebee-45c1-96e0-636698f52976" display="Fill Color" value="return theme.isDark ? &quot;#0d1117&quot; : &quot;#ffffff&quot;;" isActive="true" />
           </properties>
         </stereotype>
       </stereotypes>
       <metadata />
       <childElements />
     </childElement>
-    <childElement id="e8dfee4c-c3da-4881-8660-c1d19acb2223" type="Text Draw Settings" typeId="0250c934-455b-4bb6-b5d9-077c6e1ce72c">
-      <name>Title</name>
-      <display>[draw text]: Title</display>
+    <childElement id="e2eca5dd-0bca-45cb-9f62-2ddfa89247a0" type="Text Draw Settings" typeId="0250c934-455b-4bb6-b5d9-077c6e1ce72c">
+      <name>[draw text]</name>
+      <display>[draw text]: [draw text]</display>
       <isAbstract>false</isAbstract>
       <genericTypes />
       <isMapped>false</isMapped>
@@ -89,7 +91,7 @@
           <properties>
             <property name="30a84702-a35a-415d-bd8f-66a20d4c858b" display="Text" isActive="true" />
             <property name="3b7f711f-8a28-42c0-903d-c683a2eea56e" display="Condition" isActive="true" />
-            <property name="9d47b9f2-f715-4762-b276-1dc702dad067" display="Style" value="`font-size: 12px; font-family: Helvetica; font-style: italics; font-weight: bold; text-align: center; white-space: normal;`" isActive="true" />
+            <property name="9d47b9f2-f715-4762-b276-1dc702dad067" display="Style" value="return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 600; text-align: center; white-space: normal; color: ${theme.isDark ? &quot;#e6edf3&quot; : &quot;#0f172a&quot;};`;" isActive="true" />
           </properties>
         </stereotype>
         <stereotype stereotypeDefinitionId="fc50924a-9e51-40b9-88b6-c7556febdaea" name="Position Settings">
@@ -107,9 +109,9 @@
       <metadata />
       <childElements />
     </childElement>
-    <childElement id="d2aeb5d7-f72c-4c08-9fce-3687ccb2b4eb" type="Text Draw Settings" typeId="0250c934-455b-4bb6-b5d9-077c6e1ce72c">
-      <name>Content</name>
-      <display>[draw text]: Content</display>
+    <childElement id="8762639a-8a4e-4a98-9792-15004ce2a14a" type="Text Draw Settings" typeId="0250c934-455b-4bb6-b5d9-077c6e1ce72c">
+      <name>[draw text]</name>
+      <display>[draw text]: [draw text]</display>
       <isAbstract>false</isAbstract>
       <genericTypes />
       <isMapped>false</isMapped>
@@ -124,7 +126,7 @@
           <properties>
             <property name="30a84702-a35a-415d-bd8f-66a20d4c858b" display="Text" value="return comment;" isActive="true" />
             <property name="3b7f711f-8a28-42c0-903d-c683a2eea56e" display="Condition" isActive="true" />
-            <property name="9d47b9f2-f715-4762-b276-1dc702dad067" display="Style" value="`font-size: 12px; font-family: Helvetica; font-style: italics; text-align: center; white-space: pre-line;`" isActive="true" />
+            <property name="9d47b9f2-f715-4762-b276-1dc702dad067" display="Style" value="return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: center; white-space: pre-line; color: ${theme.isDark ? &quot;#c9d1d9&quot; : &quot;#334155&quot;};`;" isActive="true" />
           </properties>
         </stereotype>
         <stereotype stereotypeDefinitionId="fc50924a-9e51-40b9-88b6-c7556febdaea" name="Position Settings">
@@ -142,7 +144,7 @@
       <metadata />
       <childElements />
     </childElement>
-    <childElement id="51ede368-fa65-4fe0-a833-a9198b7af146" type="Stereotypes Visual Settings" typeId="08620c8b-f6d3-472e-86b6-926fe110d526">
+    <childElement id="5e1d3b2c-1a6d-49b4-bce8-cb15f9e6d156" type="Stereotypes Visual Settings" typeId="08620c8b-f6d3-472e-86b6-926fe110d526">
       <name>Stereotype Icons</name>
       <display>[stereotypes]: Stereotype Icons</display>
       <isAbstract>false</isAbstract>

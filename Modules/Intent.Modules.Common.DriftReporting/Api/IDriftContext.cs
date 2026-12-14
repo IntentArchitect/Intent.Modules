@@ -24,7 +24,10 @@ namespace Intent.Modules.Common.DriftReporting.Api
     /// <summary>One section of the drift report, e.g. Architecture or Domain.</summary>
     public interface IDriftArea
     {
-        /// <summary>Adds a finding. An Error fails the run; a Warning never does.</summary>
+        /// <summary>
+        /// Adds a finding. An Error fails the run and is reported; a Warning never fails it, and is reported only as context
+        /// for an error: a run with warnings alone reports nothing.
+        /// </summary>
         void Log(DriftFinding finding);
     }
 }

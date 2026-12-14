@@ -3,8 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Intent.Metadata.Models;
 using Intent.Modules.Common;
-using Intent.Modules.Common.Types.Api;
-using Intent.Modules.Modelers.UI.Api;
 using Intent.RoslynWeaver.Attributes;
 
 [assembly: DefaultIntentManaged(Mode.Fully)]
@@ -13,7 +11,7 @@ using Intent.RoslynWeaver.Attributes;
 namespace Intent.Modelers.UI.Api
 {
     [IntentManaged(Mode.Fully, Signature = Mode.Fully)]
-    public class ComponentModel : IMetadataModel, IHasStereotypes, IHasName, IElementWrapper, IComponentModel, IHasFolder
+    public class ComponentModel : IMetadataModel, IHasStereotypes, IHasName, IElementWrapper, IComponentModel, IUIElementModel, IRegionHostModel, IPlaceableModel, IServiceCallerModel, IDependentModel, IImplementableModel, IEventParticipantModel, IHasFolder
     {
         public const string SpecializationType = "Component";
         public const string SpecializationTypeId = "b1c481e1-e91e-4c29-9817-00ab9cad4b6b";
@@ -42,6 +40,11 @@ namespace Intent.Modelers.UI.Api
 
         public IElement InternalElement => _element;
 
+        public IList<RegionModel> Regions => _element.ChildElements
+            .GetElementsOfType(RegionModel.SpecializationTypeId)
+            .Select(x => new RegionModel(x))
+            .ToList();
+
         public IList<PropertyModel> Properties => _element.ChildElements
             .GetElementsOfType(PropertyModel.SpecializationTypeId)
             .Select(x => new PropertyModel(x))
@@ -57,14 +60,9 @@ namespace Intent.Modelers.UI.Api
             .Select(x => new ComponentOperationModel(x))
             .ToList();
 
-        public ComponentViewModel View => _element.ChildElements
-            .GetElementsOfType(ComponentViewModel.SpecializationTypeId)
-            .Select(x => new ComponentViewModel(x))
-            .SingleOrDefault();
-
-        public IList<ModelDefinitionModel> ModelDefinitions => _element.ChildElements
-            .GetElementsOfType(ModelDefinitionModel.SpecializationTypeId)
-            .Select(x => new ModelDefinitionModel(x))
+        public IList<ContractModel> Contracts => _element.ChildElements
+            .GetElementsOfType(ContractModel.SpecializationTypeId)
+            .Select(x => new ContractModel(x))
             .ToList();
 
         public override string ToString()

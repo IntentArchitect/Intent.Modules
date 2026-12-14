@@ -82,6 +82,8 @@ namespace Intent.Modelers.Services.CQRS.Api
         public string Comment => _element.Comment;
 
         public FolderModel Folder { get; }
+
+        public IEnumerable<string> GenericTypes => _element.GenericTypes.Select(x => x.Name);
     }
 
     [IntentManaged(Mode.Fully)]

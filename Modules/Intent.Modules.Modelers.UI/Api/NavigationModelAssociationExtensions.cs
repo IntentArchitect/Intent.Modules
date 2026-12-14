@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using Intent.Modules.Modelers.UI.Api;
 using Intent.RoslynWeaver.Attributes;
 
 [assembly: DefaultIntentManaged(Mode.Fully)]
@@ -11,7 +10,7 @@ namespace Intent.Modelers.UI.Api
     public static class NavigationModelAssociationExtensions
     {
         [IntentManaged(Mode.Fully)]
-        public static IList<NavigationTargetEndModel> NavigateToComponents(this ComponentModel model)
+        public static IList<NavigationTargetEndModel> NavigateToComponents(this IUIElementModel model)
         {
             return model.InternalElement.AssociatedElements
                 .Where(x => x.Association.SpecializationType == NavigationModel.SpecializationType && x.IsTargetEnd())
@@ -29,52 +28,7 @@ namespace Intent.Modelers.UI.Api
         }
 
         [IntentManaged(Mode.Fully)]
-        public static IList<NavigationTargetEndModel> NavigateToComponents(this LayoutModel model)
-        {
-            return model.InternalElement.AssociatedElements
-                .Where(x => x.Association.SpecializationType == NavigationModel.SpecializationType && x.IsTargetEnd())
-                .Select(x => NavigationModel.CreateFromEnd(x).TargetEnd)
-                .ToList();
-        }
-
-        [IntentManaged(Mode.Fully)]
-        public static IList<NavigationTargetEndModel> NavigateToComponents(this LayoutHeaderModel model)
-        {
-            return model.InternalElement.AssociatedElements
-                .Where(x => x.Association.SpecializationType == NavigationModel.SpecializationType && x.IsTargetEnd())
-                .Select(x => NavigationModel.CreateFromEnd(x).TargetEnd)
-                .ToList();
-        }
-
-        [IntentManaged(Mode.Fully)]
-        public static IList<NavigationTargetEndModel> NavigateToComponents(this LayoutBodyModel model)
-        {
-            return model.InternalElement.AssociatedElements
-                .Where(x => x.Association.SpecializationType == NavigationModel.SpecializationType && x.IsTargetEnd())
-                .Select(x => NavigationModel.CreateFromEnd(x).TargetEnd)
-                .ToList();
-        }
-
-        [IntentManaged(Mode.Fully)]
-        public static IList<NavigationTargetEndModel> NavigateToComponents(this LayoutSiderModel model)
-        {
-            return model.InternalElement.AssociatedElements
-                .Where(x => x.Association.SpecializationType == NavigationModel.SpecializationType && x.IsTargetEnd())
-                .Select(x => NavigationModel.CreateFromEnd(x).TargetEnd)
-                .ToList();
-        }
-
-        [IntentManaged(Mode.Fully)]
-        public static IList<NavigationTargetEndModel> NavigateToComponents(this LayoutFooterModel model)
-        {
-            return model.InternalElement.AssociatedElements
-                .Where(x => x.Association.SpecializationType == NavigationModel.SpecializationType && x.IsTargetEnd())
-                .Select(x => NavigationModel.CreateFromEnd(x).TargetEnd)
-                .ToList();
-        }
-
-        [IntentManaged(Mode.Fully)]
-        public static IList<NavigationSourceEndModel> NavigateBackComponents(this IPageModel model)
+        public static IList<NavigationSourceEndModel> NavigateBackComponents(this PageModel model)
         {
             return model.InternalElement.AssociatedElements
                 .Where(x => x.Association.SpecializationType == NavigationModel.SpecializationType && x.IsSourceEnd())

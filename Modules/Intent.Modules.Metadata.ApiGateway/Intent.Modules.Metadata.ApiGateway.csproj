@@ -1,9 +1,9 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
-    <Version>1.0.0</Version>
+    <Version>1.1.0-pre.0</Version>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
     <Authors>Intent Architect</Authors>
     <Description>Package for accessing the Api Gateway elements.</Description>
@@ -20,7 +20,7 @@
     <PackageReference Include="Intent.Modules.Metadata.WebApi" Version="4.8.1" />
     <PackageReference Include="Intent.Modules.Modelers.Services" Version="4.0.0" />
     <PackageReference Include="Intent.Modules.Modelers.Services.CQRS" Version="6.0.9" />
-    <PackageReference Include="Intent.Packager" Version="3.6.1">
+    <PackageReference Include="Intent.Packager" Version="3.6.2-pre.0">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>

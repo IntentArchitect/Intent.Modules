@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<stereotypeDefinition id="58b1c8dc-df2f-4bea-b640-9f84f09f6179" version="3.1.0">
+  <comment>Where an element is implemented. Path is set only when the file breaks the framework's naming convention; Owned Files lists any extra files the element owns.</comment>
+  <name>Implementation</name>
+  <targetMode>filter-function</targetMode>
+  <targetTypes />
+  <targetReferenceTypes />
+  <targetFilterFunction>return element.hasTrait("00ac2054-4103-4899-a741-09cbf76fa2d9"); // [Implementable]</targetFilterFunction>
+  <traitStorage>package</traitStorage>
+  <applyMode>manually</applyMode>
+  <icon type="UrlImagePath" source="./img/icons/common/StereotypeDef_256x.png" />
+  <displayIcon>false</displayIcon>
+  <displayIconFunction>return false;</displayIconFunction>
+  <displayAsAnnotation>false</displayAsAnnotation>
+  <displayAsText>true</displayAsText>
+  <autoAdd>false</autoAdd>
+  <allowMultipleApplies>false</allowMultipleApplies>
+  <parentFolderId>5c4628ec-679e-4f3d-afda-137c978deae0</parentFolderId>
+  <order>0</order>
+  <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
+  <packageName>Intent.Modelers.UI</packageName>
+  <properties>
+    <property id="de6bbd31-acc6-495b-a0bf-9fe20555933a">
+      <hint>The implementation file, relative to the front-end root. Leave empty when the file follows the framework's convention.</hint>
+      <name>Path</name>
+      <type>string</type>
+      <controlType>text</controlType>
+      <optionsSource>n/a</optionsSource>
+    </property>
+    <property id="c602f9f9-c91d-4388-b910-ba21004b9b5d">
+      <hint>Extra files this element owns, such as a template or style sheet.</hint>
+      <name>Owned Files</name>
+      <type>string</type>
+      <controlType>item-list</controlType>
+      <optionsSource>n/a</optionsSource>
+      <itemTypeId>d09f1b16-11fa-46eb-ae49-03c868f76336</itemTypeId>
+    </property>
+  </properties>
+</stereotypeDefinition>

@@ -18,7 +18,7 @@
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-manually</sort-children>
       <genericTypes />
-      <typeReference id="f6a3324a-a445-47dd-b509-3fe42160260f">
+      <typeReference id="01d8008e-8d0c-41e2-a8c9-4a4e5bca3f32">
         <typeId>ccf14eb6-3a55-4d81-b5b9-d27311c70cb9</typeId>
         <isNavigable>true</isNavigable>
         <isNullable>false</isNullable>
@@ -47,7 +47,7 @@
             <property name="fe1fd512-566d-427a-a9a8-ed16c6ae8f98" display="Is Mappable Function" value="return true;" isActive="true" />
             <property name="8729cf25-6468-4ad0-aed2-2f7c854c2438" display="Allow Multiple Mappings" value="true" isActive="true" />
             <property name="6da92064-59ef-4361-8ad6-c73b54c18cc2" display="Traversable Mode" value="Not Traversable" isActive="true" />
-            <property name="3f279b0b-8772-4dd5-bf54-1fde024420e7" display="Traversable Types" value="null" isActive="false" />
+            <property name="3f279b0b-8772-4dd5-bf54-1fde024420e7" display="Traversable Types" isActive="false" />
             <property name="577e0308-9736-4097-a370-f8e0ef40aa41" display="Is Traversable Function" isActive="false" />
             <property name="208475f3-1bb6-40c4-87e1-20f048e5caa8" display="Override Type Reference Function" value="return null;" isActive="true" />
             <property name="a6ec44d7-f928-4221-bed6-8589176a94c7" display="Get Traversable Type Function" isActive="false" />
@@ -70,7 +70,7 @@
           <display>DTO-Field: DTO-Field</display>
           <isAbstract>false</isAbstract>
           <genericTypes />
-          <typeReference id="d75075fa-5aff-4a99-8a30-b938cb918d4d">
+          <typeReference id="5ca62490-3823-45fd-a567-b7da1549209c">
             <typeId>7baed1fd-469b-4980-8fd9-4cefb8331eb2</typeId>
             <isNavigable>true</isNavigable>
             <isNullable>false</isNullable>
@@ -99,7 +99,7 @@
                 <property name="fe1fd512-566d-427a-a9a8-ed16c6ae8f98" display="Is Mappable Function" value="return true;" isActive="true" />
                 <property name="8729cf25-6468-4ad0-aed2-2f7c854c2438" display="Allow Multiple Mappings" value="true" isActive="true" />
                 <property name="6da92064-59ef-4361-8ad6-c73b54c18cc2" display="Traversable Mode" value="Traverse All Types" isActive="true" />
-                <property name="3f279b0b-8772-4dd5-bf54-1fde024420e7" display="Traversable Types" value="null" isActive="false" />
+                <property name="3f279b0b-8772-4dd5-bf54-1fde024420e7" display="Traversable Types" isActive="false" />
                 <property name="577e0308-9736-4097-a370-f8e0ef40aa41" display="Is Traversable Function" isActive="false" />
                 <property name="208475f3-1bb6-40c4-87e1-20f048e5caa8" display="Override Type Reference Function" isActive="true" />
                 <property name="a6ec44d7-f928-4221-bed6-8589176a94c7" display="Get Traversable Type Function" isActive="false" />
@@ -126,7 +126,7 @@
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-manually</sort-children>
       <genericTypes />
-      <typeReference id="1d1a0294-e252-470f-9254-746828920feb">
+      <typeReference id="7c7895c2-0ac9-4e22-b887-ad08d7f13a21">
         <typeId>fee0edca-4aa0-4f77-a524-6bbd84e78734</typeId>
         <isNavigable>true</isNavigable>
         <isNullable>false</isNullable>
@@ -155,7 +155,7 @@
             <property name="fe1fd512-566d-427a-a9a8-ed16c6ae8f98" display="Is Mappable Function" value="return true;" isActive="true" />
             <property name="8729cf25-6468-4ad0-aed2-2f7c854c2438" display="Allow Multiple Mappings" value="true" isActive="true" />
             <property name="6da92064-59ef-4361-8ad6-c73b54c18cc2" display="Traversable Mode" value="Not Traversable" isActive="true" />
-            <property name="3f279b0b-8772-4dd5-bf54-1fde024420e7" display="Traversable Types" value="null" isActive="false" />
+            <property name="3f279b0b-8772-4dd5-bf54-1fde024420e7" display="Traversable Types" isActive="false" />
             <property name="577e0308-9736-4097-a370-f8e0ef40aa41" display="Is Traversable Function" isActive="false" />
             <property name="208475f3-1bb6-40c4-87e1-20f048e5caa8" display="Override Type Reference Function" isActive="true" />
             <property name="a6ec44d7-f928-4221-bed6-8589176a94c7" display="Get Traversable Type Function" isActive="false" />
@@ -178,7 +178,7 @@
           <display>DTO-Field: DTO-Field</display>
           <isAbstract>false</isAbstract>
           <genericTypes />
-          <typeReference id="3066dad3-8674-45ec-b991-1f785e5d3ffa">
+          <typeReference id="9db4d8fa-7f2b-4eca-8ec9-62781557acab">
             <typeId>7baed1fd-469b-4980-8fd9-4cefb8331eb2</typeId>
             <isNavigable>true</isNavigable>
             <isNullable>false</isNullable>
@@ -231,7 +231,7 @@
           <display>DTO-Field Collection: DTO-Field</display>
           <isAbstract>false</isAbstract>
           <genericTypes />
-          <typeReference id="8ae2f58d-0f14-4938-b4ae-9eed63ddc016">
+          <typeReference id="2a89da1b-db2b-4b25-9d7f-2ab5d91442b5">
             <typeId>7baed1fd-469b-4980-8fd9-4cefb8331eb2</typeId>
             <isNavigable>true</isNavigable>
             <isNullable>false</isNullable>
@@ -260,7 +260,7 @@
                 <property name="fe1fd512-566d-427a-a9a8-ed16c6ae8f98" display="Is Mappable Function" value="return true;" isActive="true" />
                 <property name="8729cf25-6468-4ad0-aed2-2f7c854c2438" display="Allow Multiple Mappings" value="true" isActive="true" />
                 <property name="6da92064-59ef-4361-8ad6-c73b54c18cc2" display="Traversable Mode" value="Traverse All Types" isActive="true" />
-                <property name="3f279b0b-8772-4dd5-bf54-1fde024420e7" display="Traversable Types" value="null" isActive="false" />
+                <property name="3f279b0b-8772-4dd5-bf54-1fde024420e7" display="Traversable Types" isActive="false" />
                 <property name="577e0308-9736-4097-a370-f8e0ef40aa41" display="Is Traversable Function" isActive="false" />
                 <property name="208475f3-1bb6-40c4-87e1-20f048e5caa8" display="Override Type Reference Function" isActive="true" />
                 <property name="a6ec44d7-f928-4221-bed6-8589176a94c7" display="Get Traversable Type Function" isActive="false" />
@@ -287,7 +287,7 @@
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-manually</sort-children>
       <genericTypes />
-      <typeReference id="1ee1f594-0850-4ae9-9739-e525f6d5a336">
+      <typeReference id="1ea295de-958a-4d4e-a004-b896215465a1">
         <typeId>e71b0662-e29d-4db2-868b-8a12464b25d0</typeId>
         <isNavigable>true</isNavigable>
         <isNullable>false</isNullable>
@@ -316,7 +316,7 @@
             <property name="fe1fd512-566d-427a-a9a8-ed16c6ae8f98" display="Is Mappable Function" value="return true;" isActive="true" />
             <property name="8729cf25-6468-4ad0-aed2-2f7c854c2438" display="Allow Multiple Mappings" value="true" isActive="true" />
             <property name="6da92064-59ef-4361-8ad6-c73b54c18cc2" display="Traversable Mode" value="Not Traversable" isActive="true" />
-            <property name="3f279b0b-8772-4dd5-bf54-1fde024420e7" display="Traversable Types" value="null" isActive="false" />
+            <property name="3f279b0b-8772-4dd5-bf54-1fde024420e7" display="Traversable Types" isActive="false" />
             <property name="577e0308-9736-4097-a370-f8e0ef40aa41" display="Is Traversable Function" isActive="false" />
             <property name="208475f3-1bb6-40c4-87e1-20f048e5caa8" display="Override Type Reference Function" value="return null;" isActive="true" />
             <property name="a6ec44d7-f928-4221-bed6-8589176a94c7" display="Get Traversable Type Function" isActive="false" />
@@ -339,7 +339,7 @@
           <display>DTO-Field: DTO-Field</display>
           <isAbstract>false</isAbstract>
           <genericTypes />
-          <typeReference id="a8d90fa3-4064-46ad-bc2b-ed7ba31ed150">
+          <typeReference id="4fccda6f-efa4-444f-a4f6-f9d6350721bc">
             <typeId>7baed1fd-469b-4980-8fd9-4cefb8331eb2</typeId>
             <isNavigable>true</isNavigable>
             <isNullable>false</isNullable>
@@ -368,7 +368,7 @@
                 <property name="fe1fd512-566d-427a-a9a8-ed16c6ae8f98" display="Is Mappable Function" value="return true;" isActive="true" />
                 <property name="8729cf25-6468-4ad0-aed2-2f7c854c2438" display="Allow Multiple Mappings" value="true" isActive="true" />
                 <property name="6da92064-59ef-4361-8ad6-c73b54c18cc2" display="Traversable Mode" value="Traverse All Types" isActive="true" />
-                <property name="3f279b0b-8772-4dd5-bf54-1fde024420e7" display="Traversable Types" value="null" isActive="false" />
+                <property name="3f279b0b-8772-4dd5-bf54-1fde024420e7" display="Traversable Types" isActive="false" />
                 <property name="577e0308-9736-4097-a370-f8e0ef40aa41" display="Is Traversable Function" isActive="false" />
                 <property name="208475f3-1bb6-40c4-87e1-20f048e5caa8" display="Override Type Reference Function" isActive="true" />
                 <property name="a6ec44d7-f928-4221-bed6-8589176a94c7" display="Get Traversable Type Function" isActive="false" />
@@ -395,7 +395,7 @@
       <isAbstract>false</isAbstract>
       <sort-children>by-type-then-manually</sort-children>
       <genericTypes />
-      <typeReference id="30d88005-c072-4799-84d5-9957c5bebe58">
+      <typeReference id="8fb70e51-fd9b-4083-b435-2688a63675ca">
         <typeId>e042bb67-a1df-480c-9935-b26210f78591</typeId>
         <isNavigable>true</isNavigable>
         <isNullable>false</isNullable>
@@ -447,7 +447,7 @@
           <display>Parameter: Parameter</display>
           <isAbstract>false</isAbstract>
           <genericTypes />
-          <typeReference id="46677449-cce3-423a-b3cd-30d318369421">
+          <typeReference id="9b543731-ace4-431f-ab95-c0b6cb10f414">
             <typeId>00208d20-469d-41cb-8501-768fd5eb796b</typeId>
             <isNavigable>true</isNavigable>
             <isNullable>false</isNullable>
@@ -476,7 +476,7 @@
                 <property name="fe1fd512-566d-427a-a9a8-ed16c6ae8f98" display="Is Mappable Function" value="return true;" isActive="true" />
                 <property name="8729cf25-6468-4ad0-aed2-2f7c854c2438" display="Allow Multiple Mappings" value="true" isActive="true" />
                 <property name="6da92064-59ef-4361-8ad6-c73b54c18cc2" display="Traversable Mode" value="Traverse All Types" isActive="true" />
-                <property name="3f279b0b-8772-4dd5-bf54-1fde024420e7" display="Traversable Types" value="[]" isActive="false" />
+                <property name="3f279b0b-8772-4dd5-bf54-1fde024420e7" display="Traversable Types" isActive="false" />
                 <property name="577e0308-9736-4097-a370-f8e0ef40aa41" display="Is Traversable Function" isActive="false" />
                 <property name="208475f3-1bb6-40c4-87e1-20f048e5caa8" display="Override Type Reference Function" isActive="true" />
                 <property name="a6ec44d7-f928-4221-bed6-8589176a94c7" display="Get Traversable Type Function" isActive="false" />
@@ -486,7 +486,7 @@
                 <property name="5bd73806-e43e-402e-a8ab-ed63cbc1ef98" display="On Mapping Changed Script" isActive="true" />
                 <property name="55e6149c-91a6-4381-b324-7eab4395fa59" display="Validate Function" isActive="true" />
                 <property name="c2f9befb-4ce0-4f0b-afb1-22bbfd58f0a3" display="Can Be Modified" value="true" isActive="true" />
-                <property name="2782bc72-02b8-4e25-9fd7-b625bf8a11d2" display="Create Name Function" value="" isActive="true" />
+                <property name="2782bc72-02b8-4e25-9fd7-b625bf8a11d2" display="Create Name Function" isActive="true" />
                 <property name="51aec36f-cc2d-489e-ba6b-816aca340502" display="Use Child Mappings From" isActive="true" />
                 <property name="72082228-cb81-4bce-a85e-8b44e8c23808" display="Override Map To Parent Function" isActive="true" />
               </properties>
@@ -500,7 +500,7 @@
           <display>Collection Parameter: Parameter</display>
           <isAbstract>false</isAbstract>
           <genericTypes />
-          <typeReference id="0d5e39df-20c6-481e-9083-c4471bc93cba">
+          <typeReference id="fd9df9af-8ea2-4c6c-baeb-451aae169a46">
             <typeId>00208d20-469d-41cb-8501-768fd5eb796b</typeId>
             <isNavigable>true</isNavigable>
             <isNullable>false</isNullable>
@@ -529,7 +529,7 @@
                 <property name="fe1fd512-566d-427a-a9a8-ed16c6ae8f98" display="Is Mappable Function" value="return true;" isActive="true" />
                 <property name="8729cf25-6468-4ad0-aed2-2f7c854c2438" display="Allow Multiple Mappings" value="true" isActive="true" />
                 <property name="6da92064-59ef-4361-8ad6-c73b54c18cc2" display="Traversable Mode" value="Traverse All Types" isActive="true" />
-                <property name="3f279b0b-8772-4dd5-bf54-1fde024420e7" display="Traversable Types" value="[&quot;8240afcc-061f-4c10-96bc-0eac9f48c9c9&quot;]" isActive="false" />
+                <property name="3f279b0b-8772-4dd5-bf54-1fde024420e7" display="Traversable Types" isActive="false" />
                 <property name="577e0308-9736-4097-a370-f8e0ef40aa41" display="Is Traversable Function" isActive="false" />
                 <property name="208475f3-1bb6-40c4-87e1-20f048e5caa8" display="Override Type Reference Function" isActive="true" />
                 <property name="a6ec44d7-f928-4221-bed6-8589176a94c7" display="Get Traversable Type Function" isActive="false" />
@@ -539,7 +539,7 @@
                 <property name="5bd73806-e43e-402e-a8ab-ed63cbc1ef98" display="On Mapping Changed Script" isActive="true" />
                 <property name="55e6149c-91a6-4381-b324-7eab4395fa59" display="Validate Function" isActive="true" />
                 <property name="c2f9befb-4ce0-4f0b-afb1-22bbfd58f0a3" display="Can Be Modified" value="true" isActive="true" />
-                <property name="2782bc72-02b8-4e25-9fd7-b625bf8a11d2" display="Create Name Function" value="" isActive="true" />
+                <property name="2782bc72-02b8-4e25-9fd7-b625bf8a11d2" display="Create Name Function" isActive="true" />
                 <property name="51aec36f-cc2d-489e-ba6b-816aca340502" display="Use Child Mappings From" isActive="true" />
                 <property name="72082228-cb81-4bce-a85e-8b44e8c23808" display="Override Map To Parent Function" isActive="true" />
               </properties>

@@ -892,15 +892,23 @@ function updateRouteParameters(element) {
     });
 
     // ADD MISSING ROUTE PARAMETERS:
+    // An Operation's route is appended to its Service's route, so a parameter already in the Service's route is not missing:
+    const serviceRoute = getHttpServiceRoute(element);
     const missingFromRoute = children
         .filter(x =&gt; x.getStereotype(parameterSettingsStereotypeId)?.getProperty("Source")?.getValue() == "From Route")
-        .filter(x =&gt; !routeHasParameter(route, x.getName()));
+        .filter(x =&gt; !routeHasParameter(route, x.getName()) &amp;&amp; !routeHasParameter(serviceRoute, x.getName()));
 
     missingFromRoute.forEach(x =&gt; {
         route = removeSuffix(route, "/") + `/{${toCamelCase(x.getName())}}`
     });
 
     element.getStereotype(httpSettingsStereotypeId).getProperty("Route").setValue(route);
+}
+
+// The route of the Service an Operation belongs to, or "" when there is none (a Command or Query has no Service).
+function getHttpServiceRoute(element) {
+    const httpServiceSettingsStereotypeId = "c29224ec-d473-4b95-ad4a-ec55c676c4fd";
+    return element.getParent()?.getStereotype(httpServiceSettingsStereotypeId)?.getProperty("Route")?.getValue()?.toString() ?? "";
 }
 
 // The parameter names in a route, in any form ASP.NET Core accepts: {id}, {id:int}, {id?}, {id=5}, {*path}, {**path}.

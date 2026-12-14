@@ -1,3 +1,8 @@
+### Version 2.0.0
+
+- Breaking: Requires Intent Architect 5.1.0 or later, and Intent.Modelers.UI 2.0.
+- Improvement: The `Secured` stereotype is no longer declared here. Intent.Modelers.UI declares it with the same id and makes it available on every UI element (Page, Dialog, Component and Layout), so existing models are unaffected. It is no longer offered on individual controls (Button, Link, Menu Item and the rest), which no current generator renders it on.
+
 ### Version 1.0.4
 
 - Improvement: Updated Dialog relationship creation

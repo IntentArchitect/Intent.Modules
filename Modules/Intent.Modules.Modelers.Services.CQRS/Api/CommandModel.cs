@@ -79,6 +79,8 @@ namespace Intent.Modelers.Services.CQRS.Api
 
         public FolderModel Folder { get; }
 
+        public IEnumerable<string> GenericTypes => _element.GenericTypes.Select(x => x.Name);
+
         public bool IsMapped => _element.IsMapped;
 
         public IElementMapping Mapping => _element.MappedElement;

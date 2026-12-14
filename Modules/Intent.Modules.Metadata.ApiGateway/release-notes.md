@@ -1,3 +1,9 @@
+### Version 1.1.0
+
+- Improvement: Updated the visuals of the element in the Services Designer
+- Fixed: The module now declares its `Intent.Modelers.Services.CQRS` dependency. Its generated `RouteAssociation` extensions compile against `CommandModel` and `QueryModel`, but the dependency was never listed, so a standalone install could leave it without that module.
+- Fixed: Editing an `Api Gateway Route` that points at a `Command`, `Query` or operation with no `Http Settings` no longer raises a script error.
+
 ### Version 1.0.0
 
 Initial release of the API Gateway module, providing tools for managing and configuring API gateways within the Intent platform.

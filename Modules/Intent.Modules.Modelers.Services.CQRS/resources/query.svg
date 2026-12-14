@@ -19,8 +19,8 @@
       }
     </style>
     <linearGradient id="query-linear-gradient" x1="32.57" y1="2.51" x2="32.57" y2="47.53" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#8dd1c4"/>
-      <stop offset="1" stop-color="#4ebea7"/>
+      <stop offset="0" stop-color="#64d0a8"/>
+      <stop offset="1" stop-color="#1e8a6e"/>
     </linearGradient>
     <linearGradient id="query-linear-gradient-2" x1="21.75" y1="2.5" x2="21.75" y2="47.52" xlink:href="#query-linear-gradient"/>
     <linearGradient id="query-linear-gradient-3" x1="33.11" y1="2.51" x2="33.11" y2="47.53" xlink:href="#query-linear-gradient"/>

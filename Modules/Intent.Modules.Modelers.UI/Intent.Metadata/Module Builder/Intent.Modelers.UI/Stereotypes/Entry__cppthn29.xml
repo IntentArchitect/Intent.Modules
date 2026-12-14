@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<stereotypeDefinition id="b6744aa9-3f33-4083-9ee5-6d145b5b4237" version="3.1.0">
+  <comment>How a placed element is presented where it is placed: the label, icon and keyboard shortcut of its tab, activity bar item, side-panel switcher or menu entry, and the key the code opens or selects it by.</comment>
+  <name>Entry</name>
+  <targetMode>of-type</targetMode>
+  <targetTypes>
+    <type id="15131ce2-31a6-461a-9889-42ec0f8f980b">Composition Target End</type>
+  </targetTypes>
+  <targetReferenceTypes />
+  <traitStorage>package</traitStorage>
+  <applyMode>manually</applyMode>
+  <icon type="UrlImagePath" source="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgdmlld0JveD0iMCAwIDUwIDUwIj4KICA8cGF0aCBkPSJNNiwxNEgyMkwyNiw4SDQ0VjQySDZaIiBmaWxsPSIjMGQ5NDg4IiBzdHJva2U9IiMxMTVlNTkiIHN0cm9rZS13aWR0aD0iMS4yIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTEwLDIwSDQwVjM4SDEwWiIgZmlsbD0iI2YwZmRmYSIvPgogIDxwYXRoIGQ9Ik0xNSwyNkgzM00xNSwzMkgyNyIgc3Ryb2tlPSIjMTRiOGE2IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K" />
+  <displayIcon>false</displayIcon>
+  <displayIconFunction>return false;</displayIconFunction>
+  <displayAsAnnotation>false</displayAsAnnotation>
+  <displayAsText>true</displayAsText>
+  <autoAdd>false</autoAdd>
+  <allowMultipleApplies>false</allowMultipleApplies>
+  <parentFolderId>5c4628ec-679e-4f3d-afda-137c978deae0</parentFolderId>
+  <order>0</order>
+  <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
+  <packageName>Intent.Modelers.UI</packageName>
+  <properties>
+    <property id="46c8e596-3b38-4a67-b1a4-2727f2c3d5d3">
+      <hint>The text the user sees, e.g. Source Control. Leave empty when it is the placed element's name.</hint>
+      <name>Label</name>
+      <type>string</type>
+      <controlType>text</controlType>
+      <optionsSource>n/a</optionsSource>
+    </property>
+    <property id="66834323-342f-4a4e-9271-9ee5490ea82c">
+      <hint>The icon identifier the code uses, e.g. fa-code-fork.</hint>
+      <name>Icon</name>
+      <type>string</type>
+      <controlType>text</controlType>
+      <optionsSource>n/a</optionsSource>
+    </property>
+    <property id="340cc99f-23f5-4491-8ee7-16597611baf6">
+      <hint>The keyboard shortcut that opens it, e.g. Ctrl+Shift+G.</hint>
+      <name>Shortcut</name>
+      <type>string</type>
+      <controlType>text</controlType>
+      <optionsSource>n/a</optionsSource>
+    </property>
+    <property id="4046d477-ebf1-4fbc-b26f-1922727ea096">
+      <hint>The id the code opens or selects it by, e.g. source-control.</hint>
+      <name>Key</name>
+      <type>string</type>
+      <controlType>text</controlType>
+      <optionsSource>n/a</optionsSource>
+    </property>
+  </properties>
+</stereotypeDefinition>

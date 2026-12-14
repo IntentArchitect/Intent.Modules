@@ -173,5 +173,49 @@ namespace Intent.Modules.Modelers.Domain.Settings
             PascalCase,
             CamelCase,
         }
+        public ParameterNamingConventionOptions ParameterNamingConvention() => new ParameterNamingConventionOptions(_groupSettings.GetSetting("cc4b19f3-25fd-4568-97b4-72cccf502982")?.Value);
+
+        public class ParameterNamingConventionOptions
+        {
+            public readonly string Value;
+
+            public ParameterNamingConventionOptions(string value)
+            {
+                Value = value;
+            }
+
+            public ParameterNamingConventionOptionsEnum AsEnum()
+            {
+                return Value switch
+                {
+                    "manual" => ParameterNamingConventionOptionsEnum.Manual,
+                    "pascal-case" => ParameterNamingConventionOptionsEnum.PascalCase,
+                    "camel-case" => ParameterNamingConventionOptionsEnum.CamelCase,
+                    _ => throw new ArgumentOutOfRangeException(nameof(Value), $"{Value} is out of range")
+                };
+            }
+
+            public bool IsManual()
+            {
+                return Value == "manual";
+            }
+
+            public bool IsPascalCase()
+            {
+                return Value == "pascal-case";
+            }
+
+            public bool IsCamelCase()
+            {
+                return Value == "camel-case";
+            }
+        }
+
+        public enum ParameterNamingConventionOptionsEnum
+        {
+            Manual,
+            PascalCase,
+            CamelCase,
+        }
     }
 }

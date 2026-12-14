@@ -12,34 +12,43 @@
   <file path="Api/CheckboxModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
   <file path="Api/CheckboxModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
   <file path="Api/ColumnModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/ComponentModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
+  <file path="Api/ComponentExtensionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" />
+  <file path="Api/ComponentViewModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
   <file path="Api/ContainerModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
+  <file path="Api/ContractExtensionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" />
   <file path="Api/DatePickerModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
   <file path="Api/DatePickerModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
   <file path="Api/DialogActionsModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
+  <file path="Api/DialogContainerModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
   <file path="Api/DialogContentModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/DialogModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
+  <file path="Api/DialogExtensionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" />
   <file path="Api/DialogTitleModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
+  <file path="Api/DisplayComponentModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
   <file path="Api/FormModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
   <file path="Api/FormModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
   <file path="Api/IconModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
   <file path="Api/ImageModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
+  <file path="Api/LayoutBodyModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
+  <file path="Api/LayoutExtensionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" />
+  <file path="Api/LayoutFooterModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
+  <file path="Api/LayoutHeaderModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
+  <file path="Api/LayoutProfileMenuModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
+  <file path="Api/LayoutSiderModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
   <file path="Api/LinkModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
   <file path="Api/LinkModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
   <file path="Api/MenuItemModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/MenuItemModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
   <file path="Api/NavigationMenuModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
+  <file path="Api/PageExtensionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" />
   <file path="Api/RadioGroupModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
   <file path="Api/RadioGroupModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
   <file path="Api/SelectModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
   <file path="Api/SelectModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/ShowDialogModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModel" />
-  <file path="Api/ShowDialogModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" />
   <file path="Api/TableModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
   <file path="Api/TableModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
   <file path="Api/TextInputModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
   <file path="Api/TextInputModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
   <file path="Api/TextModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
+  <file path="ApiMetadataProviderExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiMetadataProviderExtensions" />
   <file path="Intent.Modelers.UI.Core.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
   <file path="Intent.Modules.Modelers.UI.Core.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
   <file path="modelers/Common UI Components.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" />

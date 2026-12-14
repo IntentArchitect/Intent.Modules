@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 50 50">
+  <defs>
+    <linearGradient id="event-emitter-bolt" x1="28.52" y1="2.04" x2="28.52" y2="47.39" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fcb645"/>
+      <stop offset="1" stop-color="#f57f20"/>
+    </linearGradient>
+    <linearGradient id="event-emitter-out" x1="39.66" y1="46.67" x2="39.66" y2="2.24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f57f20"/>
+      <stop offset="1" stop-color="#fbb041"/>
+    </linearGradient>
+    <linearGradient id="event-emitter-in" x1="8.52" y1="47.42" x2="8.52" y2="1.96" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f57f20"/>
+      <stop offset="1" stop-color="#fbb041"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#event-emitter-bolt)" d="M32.3,16.8L39.6,2.2H21L8.5,27h14.8L13,47.3h3.5l32-30.5H32.3z M28.9,23.6H14.1l9-17.9H34l-7.3,14.5h13.2l-18,17.1L28.9,23.6z"/>
+  <path fill="url(#event-emitter-out)" d="M32.1,35.1v11.5h15.2V35.1H32.1z M43.5,43.8h-7.6V38h7.6V43.8z"/>
+  <path fill="url(#event-emitter-in)" d="M2.4,2.2v9.3h12.3V2.2H2.4z M11.6,9.2H5.4V4.5h6.2V9.2z"/>
+</svg>

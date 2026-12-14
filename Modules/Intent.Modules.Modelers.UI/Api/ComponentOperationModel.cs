@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Intent.Metadata.Models;
 using Intent.Modules.Common;
-using Intent.Modules.Common.Types.Api;
 using Intent.RoslynWeaver.Attributes;
 
 [assembly: DefaultIntentManaged(Mode.Fully)]
@@ -12,7 +11,8 @@ using Intent.RoslynWeaver.Attributes;
 namespace Intent.Modelers.UI.Api
 {
     [IntentManaged(Mode.Fully, Signature = Mode.Merge)]
-    public class ComponentOperationModel : IMetadataModel, IHasStereotypes, IHasName, IElementWrapper, IHasTypeReference, IProcessingHandlerModel
+    public class ComponentOperationModel : IMetadataModel, IHasStereotypes, IHasName, IElementWrapper, IServiceCallerModel, IHasTypeReference
+, IProcessingHandlerModel
     {
         public const string SpecializationType = "Component Operation";
         public const string SpecializationTypeId = "e030c97a-e066-40a7-8188-808c275df3cb";
