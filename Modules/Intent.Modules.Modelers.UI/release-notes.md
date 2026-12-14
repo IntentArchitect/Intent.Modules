@@ -1,3 +1,7 @@
+### Version 2.0.1
+
+- Improvement: With `Intent.Modelers.Types` installed, `Component` and `Contract` cards show a lollipop on each property or operation copied from an interface.
+
 ### Version 2.0.0
 
 > ⚠️ **NOTE**

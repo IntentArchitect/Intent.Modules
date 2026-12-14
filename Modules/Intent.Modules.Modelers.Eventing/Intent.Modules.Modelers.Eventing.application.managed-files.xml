@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="f7f12dd9-7193-4407-be08-2f7b7d232af3">
   <file path="../Intent.Modules.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="Api/EventingDTOFieldModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/EventingDTOModel.cs" deviationsHash="03D597001A9EF5DFC06CF05F0C4B8F708F5CA5FBBDEA93FC5DE2CCEA11573079" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/EventingPackageModel.cs" deviationsHash="68859AB30CCAC701E5C1AE03278081647851E3670F63C98EA76E8BB52BB877CC" templateId="Intent.ModuleBuilder.Templates.Api.ApiPackageModel" />
-  <file path="Api/FolderExtensionModel.cs" deviationsHash="62AA69250561AD1466B2DD5DA9CF536960214680E998A5B780D627FE16404378" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" />
-  <file path="Api/GeneralizationModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModel" />
-  <file path="Api/GeneralizationModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" />
-  <file path="Api/IntegrationCommandModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/IntegrationCommandSubscriptionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModel" />
-  <file path="Api/IntegrationCommandSubscriptionModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" />
-  <file path="Api/IntegrationEventSubscriptionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModel" />
-  <file path="Api/IntegrationEventSubscriptionModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" />
-  <file path="Api/MessageModel.cs" deviationsHash="563B25438E6AFABA48F0BB217E69719B00044CF689B1A8C83671216E14F93AA4" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/PropertyModel.cs" deviationsHash="A78F83D5D06839DFFC116C83AAEBB0E8772DCBDF6B8EFB44A36980C93785A13F" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
+  <file path="Api/EventingDTOFieldModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="93eea5d7-a6a6-4fb8-9c87-d2e4c913fbe7" />
+  <file path="Api/EventingDTOModel.cs" deviationsHash="03D597001A9EF5DFC06CF05F0C4B8F708F5CA5FBBDEA93FC5DE2CCEA11573079" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="544f1d57-27ce-4985-a4ec-cc01568d72b0" />
+  <file path="Api/EventingPackageModel.cs" deviationsHash="68859AB30CCAC701E5C1AE03278081647851E3670F63C98EA76E8BB52BB877CC" templateId="Intent.ModuleBuilder.Templates.Api.ApiPackageModel" elementId="df96d537-7bb5-4c49-811f-973fa6e95beb" />
+  <file path="Api/FolderExtensionModel.cs" deviationsHash="62AA69250561AD1466B2DD5DA9CF536960214680E998A5B780D627FE16404378" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" elementId="1a3ec0dd-bbfc-4922-ae61-607b00610ffd" />
+  <file path="Api/GeneralizationModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModel" elementId="ccf59371-009d-44dd-9417-a907b463b223" />
+  <file path="Api/GeneralizationModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" elementId="ccf59371-009d-44dd-9417-a907b463b223" />
+  <file path="Api/IntegrationCommandModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="7f01ca8e-0e3c-4735-ae23-a45169f71625" />
+  <file path="Api/IntegrationCommandSubscriptionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModel" elementId="9073c828-0127-448e-be24-f2ebfc4d3238" />
+  <file path="Api/IntegrationCommandSubscriptionModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" elementId="9073c828-0127-448e-be24-f2ebfc4d3238" />
+  <file path="Api/IntegrationEventSubscriptionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModel" elementId="75e953ed-9a87-47d5-9d45-cdca4232be54" />
+  <file path="Api/IntegrationEventSubscriptionModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" elementId="75e953ed-9a87-47d5-9d45-cdca4232be54" />
+  <file path="Api/MessageModel.cs" deviationsHash="563B25438E6AFABA48F0BB217E69719B00044CF689B1A8C83671216E14F93AA4" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="cbe970af-5bad-4d92-a3ed-a24b9fdaa23e" />
+  <file path="Api/PropertyModel.cs" deviationsHash="A78F83D5D06839DFFC116C83AAEBB0E8772DCBDF6B8EFB44A36980C93785A13F" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="bde29850-5fb9-4f47-9941-b9e182fd9bdc" />
   <file path="ApiMetadataPackageExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiMetadataPackageExtensions" />
   <file path="ApiMetadataProviderExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiMetadataProviderExtensions" />
   <file path="Intent.Modelers.Eventing.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
-  <file path="Intent.Modules.Modelers.Eventing.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Migrations/Migration_06_00_00_Pre_02.cs" templateId="Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration" />
-  <file path="modelers/Core Eventing Types.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" />
-  <file path="resources/documentation.json" templateId="Intent.ModuleBuilder.Templates.DocumentationTemplate" />
+  <file path="Intent.Modules.Modelers.Eventing.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="58059609-08a2-46b9-b776-4fc4f197c3bb" />
+  <file path="Migrations/Migration_06_00_00_Pre_02.cs" templateId="Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration" elementId="229c4f76-8670-4a48-994e-af63f7e533a5" />
+  <file path="modelers/Core Eventing Types.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" elementId="f49d67ab-c0ef-4f48-a69d-db7a7a287260" />
+  <file path="resources/documentation.json" templateId="Intent.ModuleBuilder.Templates.DocumentationTemplate" elementId="0b1c0738-4cd5-4deb-8471-833740b5173e" />
 </managedFiles>

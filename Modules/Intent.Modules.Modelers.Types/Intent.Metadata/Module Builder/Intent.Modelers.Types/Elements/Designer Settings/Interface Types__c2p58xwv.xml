@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="cdaf69a0-6eda-4fae-a6ea-8a8175ecf23a" type="Designer Settings" typeId="7a6411a8-ffef-4209-91c6-8d12755a806a">
+  <name>Interface Types</name>
+  <display>Interface Types</display>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>ff972676-7676-406c-b95a-dc7bd098343d</parentFolderId>
+  <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+  <packageName>Intent.Modelers.Types</packageName>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="81e5637b-05d7-43a4-9619-6ef873be9f47" name="Designer Settings">
+      <addedByDefault>true</addedByDefault>
+      <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+      <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+      <properties>
+        <property name="9566aa04-ab84-4fbc-b039-6e676159ed82" display="Is Reference" value="false" />
+        <property name="fdbbd211-a162-4f29-bcdb-1250309d8aef" display="Extend Designers" value="[&quot;6ab29b31-27af-4f56-a67c-986d82097d63&quot;,&quot;81104ae6-2bc5-4bae-b05a-f987b0372d81&quot;,&quot;f492faed-0665-4513-9853-5a230721786f&quot;]" />
+      </properties>
+    </stereotype>
+    <stereotype stereotypeDefinitionId="14441454-bfe0-4d5d-8dba-d86d74d33a3b" name="AI Settings">
+      <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+      <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+      <properties>
+        <property name="17477a69-d9a5-4251-9329-0963e8121b5f" display="Rules" value="### Interfaces (Intent.Modelers.Types)&#xA;1. Model a contract several elements share as an **Interface**, with its members on it.&#xA;2. Draw an **Implements** association from each implementer (source) to the Interface (target). It copies nothing.&#xA;3. Copy the Interface's members onto every implementer yourself, with model operations. Do this for each member of the Interface and of the Interfaces it extends, except members marked «Default Implementation»:&#xA;   - Add a child of the implementer's member kind with the same name: Attribute on a Class or Data Contract; DTO-Field on a DTO, Command or Query; Property on a Message, Contract or Component; Eventing DTO-Field on an Eventing DTO; Operation on a Class or Service; Component Operation on a Component.&#xA;   - Give it the same type, collection, nullability and generic type arguments, and the same stereotypes with the same property values.&#xA;   - For an operation, give it the same return type and the same parameters in the same order, with the same names, types and stereotypes.&#xA;   - Tag it: `copy.setMetadata(&quot;interface-member-id&quot;, member.id)` and `copy.setMetadata(&quot;interface-id&quot;, &lt;id of the Interface that declares the member&gt;)`. Without these tags the designer reports the member as not copied.&#xA;4. Whenever the Interface's members change, update every copy to match, copy the new members, and delete the copies of removed members.&#xA;5. Before you finish, clear every designer warning on the Interface and its implementers, including &quot;out of date with its interfaces&quot; and duplicate members.&#xA;6. **Sync Members from Interfaces** is an optional tool for users. Don't rely on it, and don't ask the user to run it." />
+      </properties>
+    </stereotype>
+  </stereotypes>
+</class>

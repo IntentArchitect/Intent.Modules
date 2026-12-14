@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package>
+  <id>Intent.Modelers.Types</id>
+  <version>1.0.0-pre.0</version>
+  <supportedClientVersions>[5.1.0-a,6.0.0)</supportedClientVersions>
+  <summary>Universal modelling types shared across designers, starting with Interface and its Implements association.</summary>
+  <description>Universal modelling types shared across designers, starting with Interface and its Implements association.</description>
+  <authors>Intent Architect</authors>
+  <releaseNotes>release-notes.md</releaseNotes>
+  <iconUrl>data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJpYiIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzA5QzRGRiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwNzBDMCIvPjwvbGluZWFyR3JhZGllbnQ+PG1hc2sgaWQ9Im0iPjxyZWN0IHdpZHRoPSI1MCIgaGVpZ2h0PSI1MCIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjI2LjUiIGN5PSIyNSIgcj0iOC4zIiBmaWxsPSIjMDAwIi8+PHJlY3QgeD0iMjAiIHk9IjE5LjIiIHdpZHRoPSI4IiBoZWlnaHQ9IjExLjYiIGZpbGw9IiMwMDAiLz48L21hc2s+PC9kZWZzPjxyZWN0IHg9IjMiIHk9IjkiIHdpZHRoPSIxOS41IiBoZWlnaHQ9IjMyIiByeD0iMy41IiBmaWxsPSIjMTYzQjc0Ii8+PHJlY3QgeD0iMjEiIHk9IjIyIiB3aWR0aD0iNSIgaGVpZ2h0PSI2IiBmaWxsPSIjMTYzQjc0Ii8+PGNpcmNsZSBjeD0iMjYuNSIgY3k9IjI1IiByPSI1LjYiIGZpbGw9IiMxNjNCNzQiLz48cmVjdCB4PSIyNSIgeT0iOSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjMyIiByeD0iMy41IiBmaWxsPSJ1cmwoI2liKSIgbWFzaz0idXJsKCNtKSIvPjwvc3ZnPg==</iconUrl>
+  <templates></templates>
+  <decorators></decorators>
+  <factoryExtensions></factoryExtensions>
+  <moduleSettings></moduleSettings>
+  <dependencies>
+    <dependency id="Intent.Common" version="3.7.2" />
+    <dependency id="Intent.Common.Types" version="3.4.0" />
+  </dependencies>
+  <interoperability>
+    <detect id="Intent.Modelers.Domain">
+      <install>
+        <package id="Intent.Modelers.Domain" version="3.14.1-pre.0" />
+      </install>
+    </detect>
+    <detect id="Intent.Modelers.Eventing">
+      <install>
+        <package id="Intent.Modelers.Eventing" version="6.2.1-pre.0" />
+      </install>
+    </detect>
+    <detect id="Intent.Modelers.Services">
+      <install>
+        <package id="Intent.Modelers.Services" version="4.1.1-pre.0" />
+      </install>
+    </detect>
+    <detect id="Intent.Modelers.Services.CQRS">
+      <install>
+        <package id="Intent.Modelers.Services.CQRS" version="6.1.1-pre.0" />
+      </install>
+    </detect>
+    <detect id="Intent.Modelers.UI">
+      <install>
+        <package id="Intent.Modelers.UI" version="2.0.1-pre.0" />
+      </install>
+    </detect>
+  </interoperability>
+  <files>
+    <file src="$outDir$/$id$.dll" />
+    <file src="$outDir$/$id$.pdb" />
+  </files>
+  <tags>modeling interface domain services user-interface</tags>
+  <moduleSettingsExtensions />
+  <metadata>
+    <install target="Domain;Services;User Interface" src="modelers/Interface Types.designer.settings" externalReference="cdaf69a0-6eda-4fae-a6ea-8a8175ecf23a" />
+    <install target="Domain;Services;User Interface;Module Builder" src="Intent.Metadata/Module Builder/Intent.Modelers.Types/Intent.Modelers.Types.pkg.config" externalReference="617947ae-382d-45e7-aca7-de5468846119" />
+  </metadata>
+  <migrations />
+</package>

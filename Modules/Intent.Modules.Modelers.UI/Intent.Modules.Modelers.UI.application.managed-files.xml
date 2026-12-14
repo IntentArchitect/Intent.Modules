@@ -1,73 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="ceb815c5-d710-40ef-b963-541979dc5597">
   <file path="../Intent.Modules.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="Api/AppEventModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/AssociationDestinationEndSettingsModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/BackgroundProcessModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/BehaviourModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/CallServiceOperationActionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModel" />
-  <file path="Api/CallServiceOperationActionModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" />
-  <file path="Api/ComponentModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/ComponentOperationModel.cs" deviationsHash="30CFD6A2739F858119A98BF4221E36E4CDB6A745ACAE895B61802C6DEB981231" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/CompositionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModel" />
-  <file path="Api/CompositionModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" />
-  <file path="Api/CompositionTargetEndModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/ContractModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/DiagramModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/DialogModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/ElementExtensionModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/ElementSettingsModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/EventEmitterModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/EventEmitterModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/FolderExtensionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" />
-  <file path="Api/IComponentModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiTraitModel" />
-  <file path="Api/IDependentModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiTraitModel" />
-  <file path="Api/IEventParticipantModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiTraitModel" />
-  <file path="Api/IImplementableModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiTraitModel" />
-  <file path="Api/IInvokableModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiTraitModel" />
-  <file path="Api/IInvokableServiceOperationModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiTraitModel" />
-  <file path="Api/IPlaceableModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiTraitModel" />
-  <file path="Api/IRegionHostModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiTraitModel" />
-  <file path="Api/IServiceCallerModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiTraitModel" />
-  <file path="Api/IUIElementModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiTraitModel" />
-  <file path="Api/IUsableModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiTraitModel" />
-  <file path="Api/InvocationModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/LayoutModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/NavigationModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModel" />
-  <file path="Api/NavigationModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" />
-  <file path="Api/PageModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/PageModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/PropertyModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/PropertyModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/ProxyModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/ProxyModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/ProxyOperationModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/ProxyOperationModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/PublishesModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModel" />
-  <file path="Api/PublishesModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" />
-  <file path="Api/RegionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/ReturnModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/ShowDialogModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModel" />
-  <file path="Api/ShowDialogModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" />
-  <file path="Api/StoreModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/StoreModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" />
-  <file path="Api/SubscribesModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModel" />
-  <file path="Api/SubscribesModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" />
-  <file path="Api/UIServiceModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/UserInterfacePackageExtensionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiPackageExtensionModel" />
-  <file path="Api/UserInterfacePackageModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiPackageModel" />
-  <file path="Api/UsesModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModel" />
-  <file path="Api/UsesModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" />
-  <file path="Api/UtilityModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
-  <file path="Api/ViewModelModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" />
+  <file path="Api/AppEventModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="3c41bfca-3db8-4c27-8b44-6ef1261c2a4f" />
+  <file path="Api/AssociationDestinationEndSettingsModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="c4c61fdc-464d-41d2-8e0e-5a734d588302" />
+  <file path="Api/BackgroundProcessModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="697142ec-c49c-4f20-91a1-d4a91a2ad90b" />
+  <file path="Api/BehaviourModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="3c489f95-16ba-46d9-b572-4534960eb50e" />
+  <file path="Api/CallServiceOperationActionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModel" elementId="fe5a5cd8-aabd-472f-8d42-f5c233e658dc" />
+  <file path="Api/CallServiceOperationActionModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" elementId="fe5a5cd8-aabd-472f-8d42-f5c233e658dc" />
+  <file path="Api/ComponentModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="b1c481e1-e91e-4c29-9817-00ab9cad4b6b" />
+  <file path="Api/ComponentOperationModel.cs" deviationsHash="30CFD6A2739F858119A98BF4221E36E4CDB6A745ACAE895B61802C6DEB981231" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="e030c97a-e066-40a7-8188-808c275df3cb" />
+  <file path="Api/CompositionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModel" elementId="503b9ea9-4e8b-41d7-bbc6-92c97666c476" />
+  <file path="Api/CompositionModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" elementId="503b9ea9-4e8b-41d7-bbc6-92c97666c476" />
+  <file path="Api/CompositionTargetEndModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="15131ce2-31a6-461a-9889-42ec0f8f980b" />
+  <file path="Api/ContractModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="bd3941b5-e3b3-4a40-96e6-b9c87cea0101" />
+  <file path="Api/DiagramModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="4912c89a-77eb-497e-a3f4-7408b6a20886" />
+  <file path="Api/DialogModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="bc977ede-0660-4fa1-ae56-bac572b2808a" />
+  <file path="Api/ElementExtensionModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="e3c7b1ca-f080-45c1-b56f-8d44226c8e20" />
+  <file path="Api/ElementSettingsModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="727577aa-3e07-4b41-be7d-7359bb1e48c8" />
+  <file path="Api/EventEmitterModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="d6739ffc-30e6-4170-a105-bf28e69aa578" />
+  <file path="Api/EventEmitterModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="d6739ffc-30e6-4170-a105-bf28e69aa578" />
+  <file path="Api/FolderExtensionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementExtensionModel" elementId="249c9f23-6006-44ed-bb4a-8cd4b00605d8" />
+  <file path="Api/IComponentModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiTraitModel" elementId="b407aace-ad14-484e-ac93-4762a3d182d8" />
+  <file path="Api/IDependentModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiTraitModel" elementId="37921643-6cad-4b1d-9a62-34864d172123" />
+  <file path="Api/IEventParticipantModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiTraitModel" elementId="241fd747-0227-4a3e-9864-ec96778c89a7" />
+  <file path="Api/IImplementableModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiTraitModel" elementId="00ac2054-4103-4899-a741-09cbf76fa2d9" />
+  <file path="Api/IInvokableModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiTraitModel" elementId="dc813928-0ce1-4f66-ae31-b5e5d506b4a3" />
+  <file path="Api/IInvokableServiceOperationModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiTraitModel" elementId="12bec4f8-487a-40f8-a6d2-c519d995eb38" />
+  <file path="Api/IPlaceableModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiTraitModel" elementId="b8ae39c0-a37d-4a69-a0df-aa8ce968306f" />
+  <file path="Api/IRegionHostModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiTraitModel" elementId="bcd4d9aa-cfbc-439c-b226-caf8b1960e79" />
+  <file path="Api/IServiceCallerModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiTraitModel" elementId="db466463-0be5-4f0c-a5c6-545150f817b2" />
+  <file path="Api/IUIElementModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiTraitModel" elementId="908afcec-e151-4e66-8f0c-9cd841db59d2" />
+  <file path="Api/IUsableModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiTraitModel" elementId="1a8ec31e-4d33-40ce-a7d4-e459f2121932" />
+  <file path="Api/InvocationModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="18f87cd6-d8d8-4518-8931-58653d537467" />
+  <file path="Api/LayoutModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="776a9393-6b23-4a8c-8937-fd7e833fa0ef" />
+  <file path="Api/NavigationModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModel" elementId="6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e" />
+  <file path="Api/NavigationModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" elementId="6d2b2070-c1cb-4cd2-88b4-4e5f8414bd9e" />
+  <file path="Api/PageModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="52a93994-676d-4eee-af93-8ec3522a2684" />
+  <file path="Api/PageModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="52a93994-676d-4eee-af93-8ec3522a2684" />
+  <file path="Api/PropertyModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
+  <file path="Api/PropertyModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="356fbe17-bc63-4e16-b915-feefbc063cbe" />
+  <file path="Api/ProxyModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="5da54fe1-4fcc-4103-b44b-9ec78b5115c7" />
+  <file path="Api/ProxyModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="5da54fe1-4fcc-4103-b44b-9ec78b5115c7" />
+  <file path="Api/ProxyOperationModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="240c07ea-70a8-4479-b5ee-b2f5476212d3" />
+  <file path="Api/ProxyOperationModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="240c07ea-70a8-4479-b5ee-b2f5476212d3" />
+  <file path="Api/PublishesModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModel" elementId="c8afd24d-773e-4a0f-ab4c-0ef1cf403b21" />
+  <file path="Api/PublishesModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" elementId="c8afd24d-773e-4a0f-ab4c-0ef1cf403b21" />
+  <file path="Api/RegionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="22f52bfb-fbbe-47b4-87a5-914d51baf331" />
+  <file path="Api/ReturnModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="415ffab7-9865-4200-89a0-b592d24919dd" />
+  <file path="Api/ShowDialogModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModel" elementId="2a309fb2-c487-4c00-9462-16dac9824731" />
+  <file path="Api/ShowDialogModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" elementId="2a309fb2-c487-4c00-9462-16dac9824731" />
+  <file path="Api/StoreModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="e8505dd1-1f4c-401b-a845-f1dfe4b9d965" />
+  <file path="Api/StoreModelStereotypeExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModelExtensions" elementId="e8505dd1-1f4c-401b-a845-f1dfe4b9d965" />
+  <file path="Api/SubscribesModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModel" elementId="5934beb3-a9e5-4140-8ffb-9318551bc3a2" />
+  <file path="Api/SubscribesModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" elementId="5934beb3-a9e5-4140-8ffb-9318551bc3a2" />
+  <file path="Api/UIServiceModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="759b1202-e9e0-4a2e-ae28-36675db147ca" />
+  <file path="Api/UserInterfacePackageExtensionModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiPackageExtensionModel" elementId="b1027cb6-c33b-4579-b15f-1c535cc48b9e" />
+  <file path="Api/UserInterfacePackageModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiPackageModel" elementId="911c35b4-4ba3-404c-a0c6-e5258e53333a" />
+  <file path="Api/UsesModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModel" elementId="1011d2dc-9257-420e-a4a2-420fb828260f" />
+  <file path="Api/UsesModelAssociationExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiAssociationModelExtensions" elementId="1011d2dc-9257-420e-a4a2-420fb828260f" />
+  <file path="Api/UtilityModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="e692847b-30eb-43c0-bc66-1b6ff9ef8baf" />
+  <file path="Api/ViewModelModel.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiElementModel" elementId="edaecf4a-d3c9-4a38-9907-24b49a340961" />
   <file path="ApiMetadataDesignerExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiMetadataDesignerExtensions" />
   <file path="ApiMetadataPackageExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiMetadataPackageExtensions" />
   <file path="ApiMetadataProviderExtensions.cs" templateId="Intent.ModuleBuilder.Templates.Api.ApiMetadataProviderExtensions" />
   <file path="Intent.Modelers.UI.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
-  <file path="Intent.Modules.Modelers.UI.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Migrations/Migration_02_00_00_Pre_00.cs" templateId="Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration" />
-  <file path="modelers/User Interface Core Types.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" />
-  <file path="modelers/User Interface Packages.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" />
-  <file path="modelers/User Interface.designer.config" templateId="Intent.ModuleBuilder.DesignerConfig" />
+  <file path="Intent.Modules.Modelers.UI.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="2f8f380b-1119-494f-84d2-49b5310dc155" />
+  <file path="Migrations/Migration_02_00_00_Pre_00.cs" templateId="Intent.ModuleBuilder.Templates.Migrations.OnVersionMigration" elementId="f9f20f75-c6d1-4c4a-9591-7a93cab0b61d" />
+  <file path="modelers/User Interface Core Types.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" elementId="444f582b-b875-4c72-9671-697b47fa367c" />
+  <file path="modelers/User Interface Packages.designer.settings" templateId="Intent.ModuleBuilder.DesignerSettings" elementId="93058b8a-4d1d-4f88-ac14-332c87666418" />
+  <file path="modelers/User Interface.designer.config" templateId="Intent.ModuleBuilder.DesignerConfig" elementId="f492faed-0665-4513-9853-5a230721786f" />
   <file path="release-notes.md" templateId="Intent.ModuleBuilder.Templates.ReleaseNotes" />
 </managedFiles>

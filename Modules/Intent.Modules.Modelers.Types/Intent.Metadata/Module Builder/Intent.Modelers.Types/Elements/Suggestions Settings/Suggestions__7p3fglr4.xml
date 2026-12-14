@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="f82c236f-55fb-4d5e-a56d-fcfc1b7679c9" type="Suggestions Settings" typeId="f68b5446-19f2-402d-a940-f62b3a592906">
+  <name>Suggestions</name>
+  <display>Suggestions</display>
+  <sort-children>by-type-then-by-name</sort-children>
+  <parentFolderId>cdaf69a0-6eda-4fae-a6ea-8a8175ecf23a</parentFolderId>
+  <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+  <packageName>Intent.Modelers.Types</packageName>
+  <children>
+    <element id="e7d75690-6c4d-4ea9-be6e-86f51ed26570" type="Suggestion" typeId="0c21ab10-e87b-4e88-ab44-38ea7adf514a">
+      <name>Sync Members from Interfaces</name>
+      <display>Sync Members from Interfaces: Class</display>
+      <typeReference id="24873baa-68d5-431c-8c12-bf7114c0ccf5">
+        <typeId>04e12b51-ed12-42a3-9667-a6aa81bb6d10</typeId>
+        <typeName>Class</typeName>
+        <typePackageName>Intent.Modelers.Domain</typePackageName>
+        <typePackageId>6572b98d-5e13-4d4b-9ffc-820057da974e</typePackageId>
+      </typeReference>
+      <parentFolderId>f82c236f-55fb-4d5e-a56d-fcfc1b7679c9</parentFolderId>
+      <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+      <packageName>Intent.Modelers.Types</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="daf7d9b3-9c10-4286-b30e-7edb2e62f10e" name="Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="bd242929-b399-4d13-88c0-d046b7161d41" display="Locations" value="[&quot;Diagram&quot;,&quot;Model&quot;]" />
+            <property name="8d51eb08-f4a9-4703-ba70-de87c9417d46" display="Filter Function" value="return !element.isReference() &amp;&amp; (element.getAssociations(&quot;Implements&quot;).some(a =&gt; a.isTargetEnd()) || element.getChildren().some(c =&gt; c.hasMetadata(&quot;interface-member-id&quot;)));" />
+            <property name="ecb7abbb-0297-486e-bd99-cded3226d2a4" display="Display Function" />
+            <property name="bbf03fa4-5beb-4d27-a24f-9858af08d97f" display="Icon" value="{&quot;source&quot;:&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2I4MmY2IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTMgMTJhOSA5IDAgMCAxIDktOSA5Ljc1IDkuNzUgMCAwIDEgNi43NCAyLjc0TDIxIDgiLz48cGF0aCBkPSJNMjEgM3Y1aC01Ii8+PHBhdGggZD0iTTIxIDEyYTkgOSAwIDAgMS05IDkgOS43NSA5Ljc1IDAgMCAxLTYuNzQtMi43NEwzIDE2Ii8+PHBhdGggZD0iTTggMTZIM3Y1Ii8+PC9zdmc+&quot;,&quot;type&quot;:0,&quot;absolutePathRelativeTo&quot;:null}" />
+            <property name="bfd10a66-2f93-4ffd-bf35-633ff96e7e6c" display="Script" value="interfaceSyncImplementer(element);" />
+            <property name="1d9dd994-46c3-4fdc-a24b-c69f689ca283" display="Dependencies" value="[&quot;4e3f74b8-cc88-4a47-8a2c-ee592cf5bb50&quot;]" />
+            <property name="eb1aad5a-4eb8-46aa-84a0-9e4fec251d84" display="Order Priority" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="98cccd56-676e-42ee-b2d2-6a005038f1fc" type="Suggestion" typeId="0c21ab10-e87b-4e88-ab44-38ea7adf514a">
+      <name>Sync Members from Interfaces</name>
+      <display>Sync Members from Interfaces: Data Contract</display>
+      <typeReference id="b7f5347e-c3b3-428c-aba7-7c171d34f67b">
+        <typeId>4464fabe-c59e-4d90-81fc-c9245bdd1afd</typeId>
+        <typeName>Data Contract</typeName>
+        <typePackageName>Intent.Modelers.Domain</typePackageName>
+        <typePackageId>6572b98d-5e13-4d4b-9ffc-820057da974e</typePackageId>
+      </typeReference>
+      <parentFolderId>f82c236f-55fb-4d5e-a56d-fcfc1b7679c9</parentFolderId>
+      <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+      <packageName>Intent.Modelers.Types</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="daf7d9b3-9c10-4286-b30e-7edb2e62f10e" name="Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="bd242929-b399-4d13-88c0-d046b7161d41" display="Locations" value="[&quot;Diagram&quot;,&quot;Model&quot;]" />
+            <property name="8d51eb08-f4a9-4703-ba70-de87c9417d46" display="Filter Function" value="return !element.isReference() &amp;&amp; (element.getAssociations(&quot;Implements&quot;).some(a =&gt; a.isTargetEnd()) || element.getChildren().some(c =&gt; c.hasMetadata(&quot;interface-member-id&quot;)));" />
+            <property name="ecb7abbb-0297-486e-bd99-cded3226d2a4" display="Display Function" />
+            <property name="bbf03fa4-5beb-4d27-a24f-9858af08d97f" display="Icon" value="{&quot;source&quot;:&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2I4MmY2IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTMgMTJhOSA5IDAgMCAxIDktOSA5Ljc1IDkuNzUgMCAwIDEgNi43NCAyLjc0TDIxIDgiLz48cGF0aCBkPSJNMjEgM3Y1aC01Ii8+PHBhdGggZD0iTTIxIDEyYTkgOSAwIDAgMS05IDkgOS43NSA5Ljc1IDAgMCAxLTYuNzQtMi43NEwzIDE2Ii8+PHBhdGggZD0iTTggMTZIM3Y1Ii8+PC9zdmc+&quot;,&quot;type&quot;:0,&quot;absolutePathRelativeTo&quot;:null}" />
+            <property name="bfd10a66-2f93-4ffd-bf35-633ff96e7e6c" display="Script" value="interfaceSyncImplementer(element);" />
+            <property name="1d9dd994-46c3-4fdc-a24b-c69f689ca283" display="Dependencies" value="[&quot;4e3f74b8-cc88-4a47-8a2c-ee592cf5bb50&quot;]" />
+            <property name="eb1aad5a-4eb8-46aa-84a0-9e4fec251d84" display="Order Priority" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="f2bc6ae7-43a7-4d21-889f-9f2b9fe5dc48" type="Suggestion" typeId="0c21ab10-e87b-4e88-ab44-38ea7adf514a">
+      <name>Sync Members from Interfaces</name>
+      <display>Sync Members from Interfaces: DTO</display>
+      <typeReference id="8edd9558-0184-416e-a8b9-01e9f4415057">
+        <typeId>fee0edca-4aa0-4f77-a524-6bbd84e78734</typeId>
+        <typeName>DTO</typeName>
+        <typePackageName>Intent.Modelers.Services</typePackageName>
+        <typePackageId>4ba53041-59f9-4446-a207-6da4fbdf86fe</typePackageId>
+      </typeReference>
+      <parentFolderId>f82c236f-55fb-4d5e-a56d-fcfc1b7679c9</parentFolderId>
+      <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+      <packageName>Intent.Modelers.Types</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="daf7d9b3-9c10-4286-b30e-7edb2e62f10e" name="Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="bd242929-b399-4d13-88c0-d046b7161d41" display="Locations" value="[&quot;Diagram&quot;,&quot;Model&quot;]" />
+            <property name="8d51eb08-f4a9-4703-ba70-de87c9417d46" display="Filter Function" value="return !element.isReference() &amp;&amp; (element.getAssociations(&quot;Implements&quot;).some(a =&gt; a.isTargetEnd()) || element.getChildren().some(c =&gt; c.hasMetadata(&quot;interface-member-id&quot;)));" />
+            <property name="ecb7abbb-0297-486e-bd99-cded3226d2a4" display="Display Function" />
+            <property name="bbf03fa4-5beb-4d27-a24f-9858af08d97f" display="Icon" value="{&quot;source&quot;:&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2I4MmY2IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTMgMTJhOSA5IDAgMCAxIDktOSA5Ljc1IDkuNzUgMCAwIDEgNi43NCAyLjc0TDIxIDgiLz48cGF0aCBkPSJNMjEgM3Y1aC01Ii8+PHBhdGggZD0iTTIxIDEyYTkgOSAwIDAgMS05IDkgOS43NSA5Ljc1IDAgMCAxLTYuNzQtMi43NEwzIDE2Ii8+PHBhdGggZD0iTTggMTZIM3Y1Ii8+PC9zdmc+&quot;,&quot;type&quot;:0,&quot;absolutePathRelativeTo&quot;:null}" />
+            <property name="bfd10a66-2f93-4ffd-bf35-633ff96e7e6c" display="Script" value="interfaceSyncImplementer(element);" />
+            <property name="1d9dd994-46c3-4fdc-a24b-c69f689ca283" display="Dependencies" value="[&quot;4e3f74b8-cc88-4a47-8a2c-ee592cf5bb50&quot;]" />
+            <property name="eb1aad5a-4eb8-46aa-84a0-9e4fec251d84" display="Order Priority" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="75a6d6a4-a609-4f2f-b4ff-957b3210a7d7" type="Suggestion" typeId="0c21ab10-e87b-4e88-ab44-38ea7adf514a">
+      <name>Sync Members from Interfaces</name>
+      <display>Sync Members from Interfaces: Command</display>
+      <typeReference id="1a5a6798-cf66-445a-bc2e-ec83e8b41449">
+        <typeId>ccf14eb6-3a55-4d81-b5b9-d27311c70cb9</typeId>
+        <typeName>Command</typeName>
+        <typePackageName>Intent.Modelers.Services.CQRS</typePackageName>
+        <typePackageId>45fb22e9-f493-4de5-9fe0-845f783aa9d4</typePackageId>
+      </typeReference>
+      <parentFolderId>f82c236f-55fb-4d5e-a56d-fcfc1b7679c9</parentFolderId>
+      <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+      <packageName>Intent.Modelers.Types</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="daf7d9b3-9c10-4286-b30e-7edb2e62f10e" name="Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="bd242929-b399-4d13-88c0-d046b7161d41" display="Locations" value="[&quot;Diagram&quot;,&quot;Model&quot;]" />
+            <property name="8d51eb08-f4a9-4703-ba70-de87c9417d46" display="Filter Function" value="return !element.isReference() &amp;&amp; (element.getAssociations(&quot;Implements&quot;).some(a =&gt; a.isTargetEnd()) || element.getChildren().some(c =&gt; c.hasMetadata(&quot;interface-member-id&quot;)));" />
+            <property name="ecb7abbb-0297-486e-bd99-cded3226d2a4" display="Display Function" />
+            <property name="bbf03fa4-5beb-4d27-a24f-9858af08d97f" display="Icon" value="{&quot;source&quot;:&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2I4MmY2IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTMgMTJhOSA5IDAgMCAxIDktOSA5Ljc1IDkuNzUgMCAwIDEgNi43NCAyLjc0TDIxIDgiLz48cGF0aCBkPSJNMjEgM3Y1aC01Ii8+PHBhdGggZD0iTTIxIDEyYTkgOSAwIDAgMS05IDkgOS43NSA5Ljc1IDAgMCAxLTYuNzQtMi43NEwzIDE2Ii8+PHBhdGggZD0iTTggMTZIM3Y1Ii8+PC9zdmc+&quot;,&quot;type&quot;:0,&quot;absolutePathRelativeTo&quot;:null}" />
+            <property name="bfd10a66-2f93-4ffd-bf35-633ff96e7e6c" display="Script" value="interfaceSyncImplementer(element);" />
+            <property name="1d9dd994-46c3-4fdc-a24b-c69f689ca283" display="Dependencies" value="[&quot;4e3f74b8-cc88-4a47-8a2c-ee592cf5bb50&quot;]" />
+            <property name="eb1aad5a-4eb8-46aa-84a0-9e4fec251d84" display="Order Priority" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="b63594c4-915c-4733-9716-45ed5a1f96b6" type="Suggestion" typeId="0c21ab10-e87b-4e88-ab44-38ea7adf514a">
+      <name>Sync Members from Interfaces</name>
+      <display>Sync Members from Interfaces: Query</display>
+      <typeReference id="0ca16277-4f5f-42c0-8122-3d12f82c2c33">
+        <typeId>e71b0662-e29d-4db2-868b-8a12464b25d0</typeId>
+        <typeName>Query</typeName>
+        <typePackageName>Intent.Modelers.Services.CQRS</typePackageName>
+        <typePackageId>45fb22e9-f493-4de5-9fe0-845f783aa9d4</typePackageId>
+      </typeReference>
+      <parentFolderId>f82c236f-55fb-4d5e-a56d-fcfc1b7679c9</parentFolderId>
+      <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+      <packageName>Intent.Modelers.Types</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="daf7d9b3-9c10-4286-b30e-7edb2e62f10e" name="Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="bd242929-b399-4d13-88c0-d046b7161d41" display="Locations" value="[&quot;Diagram&quot;,&quot;Model&quot;]" />
+            <property name="8d51eb08-f4a9-4703-ba70-de87c9417d46" display="Filter Function" value="return !element.isReference() &amp;&amp; (element.getAssociations(&quot;Implements&quot;).some(a =&gt; a.isTargetEnd()) || element.getChildren().some(c =&gt; c.hasMetadata(&quot;interface-member-id&quot;)));" />
+            <property name="ecb7abbb-0297-486e-bd99-cded3226d2a4" display="Display Function" />
+            <property name="bbf03fa4-5beb-4d27-a24f-9858af08d97f" display="Icon" value="{&quot;source&quot;:&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2I4MmY2IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTMgMTJhOSA5IDAgMCAxIDktOSA5Ljc1IDkuNzUgMCAwIDEgNi43NCAyLjc0TDIxIDgiLz48cGF0aCBkPSJNMjEgM3Y1aC01Ii8+PHBhdGggZD0iTTIxIDEyYTkgOSAwIDAgMS05IDkgOS43NSA5Ljc1IDAgMCAxLTYuNzQtMi43NEwzIDE2Ii8+PHBhdGggZD0iTTggMTZIM3Y1Ii8+PC9zdmc+&quot;,&quot;type&quot;:0,&quot;absolutePathRelativeTo&quot;:null}" />
+            <property name="bfd10a66-2f93-4ffd-bf35-633ff96e7e6c" display="Script" value="interfaceSyncImplementer(element);" />
+            <property name="1d9dd994-46c3-4fdc-a24b-c69f689ca283" display="Dependencies" value="[&quot;4e3f74b8-cc88-4a47-8a2c-ee592cf5bb50&quot;]" />
+            <property name="eb1aad5a-4eb8-46aa-84a0-9e4fec251d84" display="Order Priority" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="905ead17-ff1f-47ee-97b3-58ca0484c8bb" type="Suggestion" typeId="0c21ab10-e87b-4e88-ab44-38ea7adf514a">
+      <name>Sync Members from Interfaces</name>
+      <display>Sync Members from Interfaces: Service</display>
+      <typeReference id="8e51c585-a091-42f7-b3e6-25b611888dfa">
+        <typeId>b16578a5-27b1-4047-a8df-f0b783d706bd</typeId>
+        <typeName>Service</typeName>
+        <typePackageName>Intent.Modelers.Services</typePackageName>
+        <typePackageId>4ba53041-59f9-4446-a207-6da4fbdf86fe</typePackageId>
+      </typeReference>
+      <parentFolderId>f82c236f-55fb-4d5e-a56d-fcfc1b7679c9</parentFolderId>
+      <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+      <packageName>Intent.Modelers.Types</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="daf7d9b3-9c10-4286-b30e-7edb2e62f10e" name="Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="bd242929-b399-4d13-88c0-d046b7161d41" display="Locations" value="[&quot;Diagram&quot;,&quot;Model&quot;]" />
+            <property name="8d51eb08-f4a9-4703-ba70-de87c9417d46" display="Filter Function" value="return !element.isReference() &amp;&amp; (element.getAssociations(&quot;Implements&quot;).some(a =&gt; a.isTargetEnd()) || element.getChildren().some(c =&gt; c.hasMetadata(&quot;interface-member-id&quot;)));" />
+            <property name="ecb7abbb-0297-486e-bd99-cded3226d2a4" display="Display Function" />
+            <property name="bbf03fa4-5beb-4d27-a24f-9858af08d97f" display="Icon" value="{&quot;source&quot;:&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2I4MmY2IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTMgMTJhOSA5IDAgMCAxIDktOSA5Ljc1IDkuNzUgMCAwIDEgNi43NCAyLjc0TDIxIDgiLz48cGF0aCBkPSJNMjEgM3Y1aC01Ii8+PHBhdGggZD0iTTIxIDEyYTkgOSAwIDAgMS05IDkgOS43NSA5Ljc1IDAgMCAxLTYuNzQtMi43NEwzIDE2Ii8+PHBhdGggZD0iTTggMTZIM3Y1Ii8+PC9zdmc+&quot;,&quot;type&quot;:0,&quot;absolutePathRelativeTo&quot;:null}" />
+            <property name="bfd10a66-2f93-4ffd-bf35-633ff96e7e6c" display="Script" value="interfaceSyncImplementer(element);" />
+            <property name="1d9dd994-46c3-4fdc-a24b-c69f689ca283" display="Dependencies" value="[&quot;4e3f74b8-cc88-4a47-8a2c-ee592cf5bb50&quot;]" />
+            <property name="eb1aad5a-4eb8-46aa-84a0-9e4fec251d84" display="Order Priority" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="b8629b06-2f24-4948-b34e-8135f1304ede" type="Suggestion" typeId="0c21ab10-e87b-4e88-ab44-38ea7adf514a">
+      <name>Sync Members from Interfaces</name>
+      <display>Sync Members from Interfaces: Message</display>
+      <typeReference id="9268a43d-055d-4889-8359-1cef8c9c59bd">
+        <typeId>cbe970af-5bad-4d92-a3ed-a24b9fdaa23e</typeId>
+        <typeName>Message</typeName>
+        <typePackageName>Intent.Modelers.Eventing</typePackageName>
+        <typePackageId>73db16ce-8cc2-4b89-8348-9a8bda3fda4c</typePackageId>
+      </typeReference>
+      <parentFolderId>f82c236f-55fb-4d5e-a56d-fcfc1b7679c9</parentFolderId>
+      <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+      <packageName>Intent.Modelers.Types</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="daf7d9b3-9c10-4286-b30e-7edb2e62f10e" name="Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="bd242929-b399-4d13-88c0-d046b7161d41" display="Locations" value="[&quot;Diagram&quot;,&quot;Model&quot;]" />
+            <property name="8d51eb08-f4a9-4703-ba70-de87c9417d46" display="Filter Function" value="return !element.isReference() &amp;&amp; (element.getAssociations(&quot;Implements&quot;).some(a =&gt; a.isTargetEnd()) || element.getChildren().some(c =&gt; c.hasMetadata(&quot;interface-member-id&quot;)));" />
+            <property name="ecb7abbb-0297-486e-bd99-cded3226d2a4" display="Display Function" />
+            <property name="bbf03fa4-5beb-4d27-a24f-9858af08d97f" display="Icon" value="{&quot;source&quot;:&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2I4MmY2IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTMgMTJhOSA5IDAgMCAxIDktOSA5Ljc1IDkuNzUgMCAwIDEgNi43NCAyLjc0TDIxIDgiLz48cGF0aCBkPSJNMjEgM3Y1aC01Ii8+PHBhdGggZD0iTTIxIDEyYTkgOSAwIDAgMS05IDkgOS43NSA5Ljc1IDAgMCAxLTYuNzQtMi43NEwzIDE2Ii8+PHBhdGggZD0iTTggMTZIM3Y1Ii8+PC9zdmc+&quot;,&quot;type&quot;:0,&quot;absolutePathRelativeTo&quot;:null}" />
+            <property name="bfd10a66-2f93-4ffd-bf35-633ff96e7e6c" display="Script" value="interfaceSyncImplementer(element);" />
+            <property name="1d9dd994-46c3-4fdc-a24b-c69f689ca283" display="Dependencies" value="[&quot;4e3f74b8-cc88-4a47-8a2c-ee592cf5bb50&quot;]" />
+            <property name="eb1aad5a-4eb8-46aa-84a0-9e4fec251d84" display="Order Priority" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="b3d2fc34-9616-4432-9f75-84400059729e" type="Suggestion" typeId="0c21ab10-e87b-4e88-ab44-38ea7adf514a">
+      <name>Sync Members from Interfaces</name>
+      <display>Sync Members from Interfaces: Eventing DTO</display>
+      <typeReference id="6eda4dc5-5601-43d8-bde1-6494727d33bb">
+        <typeId>544f1d57-27ce-4985-a4ec-cc01568d72b0</typeId>
+        <typeName>Eventing DTO</typeName>
+        <typePackageName>Intent.Modelers.Eventing</typePackageName>
+        <typePackageId>73db16ce-8cc2-4b89-8348-9a8bda3fda4c</typePackageId>
+      </typeReference>
+      <parentFolderId>f82c236f-55fb-4d5e-a56d-fcfc1b7679c9</parentFolderId>
+      <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+      <packageName>Intent.Modelers.Types</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="daf7d9b3-9c10-4286-b30e-7edb2e62f10e" name="Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="bd242929-b399-4d13-88c0-d046b7161d41" display="Locations" value="[&quot;Diagram&quot;,&quot;Model&quot;]" />
+            <property name="8d51eb08-f4a9-4703-ba70-de87c9417d46" display="Filter Function" value="return !element.isReference() &amp;&amp; (element.getAssociations(&quot;Implements&quot;).some(a =&gt; a.isTargetEnd()) || element.getChildren().some(c =&gt; c.hasMetadata(&quot;interface-member-id&quot;)));" />
+            <property name="ecb7abbb-0297-486e-bd99-cded3226d2a4" display="Display Function" />
+            <property name="bbf03fa4-5beb-4d27-a24f-9858af08d97f" display="Icon" value="{&quot;source&quot;:&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2I4MmY2IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTMgMTJhOSA5IDAgMCAxIDktOSA5Ljc1IDkuNzUgMCAwIDEgNi43NCAyLjc0TDIxIDgiLz48cGF0aCBkPSJNMjEgM3Y1aC01Ii8+PHBhdGggZD0iTTIxIDEyYTkgOSAwIDAgMS05IDkgOS43NSA5Ljc1IDAgMCAxLTYuNzQtMi43NEwzIDE2Ii8+PHBhdGggZD0iTTggMTZIM3Y1Ii8+PC9zdmc+&quot;,&quot;type&quot;:0,&quot;absolutePathRelativeTo&quot;:null}" />
+            <property name="bfd10a66-2f93-4ffd-bf35-633ff96e7e6c" display="Script" value="interfaceSyncImplementer(element);" />
+            <property name="1d9dd994-46c3-4fdc-a24b-c69f689ca283" display="Dependencies" value="[&quot;4e3f74b8-cc88-4a47-8a2c-ee592cf5bb50&quot;]" />
+            <property name="eb1aad5a-4eb8-46aa-84a0-9e4fec251d84" display="Order Priority" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="aea39bc5-0fc6-4a39-9a3d-6f2b63a81e85" type="Suggestion" typeId="0c21ab10-e87b-4e88-ab44-38ea7adf514a">
+      <name>Sync Members from Interfaces</name>
+      <display>Sync Members from Interfaces: Component</display>
+      <typeReference id="956ef14a-f718-4b1c-9366-52b8efcbacfc">
+        <typeId>b1c481e1-e91e-4c29-9817-00ab9cad4b6b</typeId>
+        <typeName>Component</typeName>
+        <typePackageName>Intent.Modelers.UI</typePackageName>
+        <typePackageId>5c4628ec-679e-4f3d-afda-137c978deae0</typePackageId>
+      </typeReference>
+      <parentFolderId>f82c236f-55fb-4d5e-a56d-fcfc1b7679c9</parentFolderId>
+      <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+      <packageName>Intent.Modelers.Types</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="daf7d9b3-9c10-4286-b30e-7edb2e62f10e" name="Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="bd242929-b399-4d13-88c0-d046b7161d41" display="Locations" value="[&quot;Diagram&quot;,&quot;Model&quot;]" />
+            <property name="8d51eb08-f4a9-4703-ba70-de87c9417d46" display="Filter Function" value="return !element.isReference() &amp;&amp; (element.getAssociations(&quot;Implements&quot;).some(a =&gt; a.isTargetEnd()) || element.getChildren().some(c =&gt; c.hasMetadata(&quot;interface-member-id&quot;)));" />
+            <property name="ecb7abbb-0297-486e-bd99-cded3226d2a4" display="Display Function" />
+            <property name="bbf03fa4-5beb-4d27-a24f-9858af08d97f" display="Icon" value="{&quot;source&quot;:&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2I4MmY2IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTMgMTJhOSA5IDAgMCAxIDktOSA5Ljc1IDkuNzUgMCAwIDEgNi43NCAyLjc0TDIxIDgiLz48cGF0aCBkPSJNMjEgM3Y1aC01Ii8+PHBhdGggZD0iTTIxIDEyYTkgOSAwIDAgMS05IDkgOS43NSA5Ljc1IDAgMCAxLTYuNzQtMi43NEwzIDE2Ii8+PHBhdGggZD0iTTggMTZIM3Y1Ii8+PC9zdmc+&quot;,&quot;type&quot;:0,&quot;absolutePathRelativeTo&quot;:null}" />
+            <property name="bfd10a66-2f93-4ffd-bf35-633ff96e7e6c" display="Script" value="interfaceSyncImplementer(element);" />
+            <property name="1d9dd994-46c3-4fdc-a24b-c69f689ca283" display="Dependencies" value="[&quot;4e3f74b8-cc88-4a47-8a2c-ee592cf5bb50&quot;]" />
+            <property name="eb1aad5a-4eb8-46aa-84a0-9e4fec251d84" display="Order Priority" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+    <element id="4ebb37ad-8e39-4a0f-89fe-9d35d6bde1f7" type="Suggestion" typeId="0c21ab10-e87b-4e88-ab44-38ea7adf514a">
+      <name>Sync Members from Interfaces</name>
+      <display>Sync Members from Interfaces: Contract</display>
+      <typeReference id="fc8c7c99-9706-4b80-9b40-e3b536480e2a">
+        <typeId>bd3941b5-e3b3-4a40-96e6-b9c87cea0101</typeId>
+        <typeName>Contract</typeName>
+        <typePackageName>Intent.Modelers.UI</typePackageName>
+        <typePackageId>5c4628ec-679e-4f3d-afda-137c978deae0</typePackageId>
+      </typeReference>
+      <parentFolderId>f82c236f-55fb-4d5e-a56d-fcfc1b7679c9</parentFolderId>
+      <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+      <packageName>Intent.Modelers.Types</packageName>
+      <stereotypes>
+        <stereotype stereotypeDefinitionId="daf7d9b3-9c10-4286-b30e-7edb2e62f10e" name="Settings">
+          <addedByDefault>true</addedByDefault>
+          <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+          <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+          <properties>
+            <property name="bd242929-b399-4d13-88c0-d046b7161d41" display="Locations" value="[&quot;Diagram&quot;,&quot;Model&quot;]" />
+            <property name="8d51eb08-f4a9-4703-ba70-de87c9417d46" display="Filter Function" value="return !element.isReference() &amp;&amp; (element.getAssociations(&quot;Implements&quot;).some(a =&gt; a.isTargetEnd()) || element.getChildren().some(c =&gt; c.hasMetadata(&quot;interface-member-id&quot;)));" />
+            <property name="ecb7abbb-0297-486e-bd99-cded3226d2a4" display="Display Function" />
+            <property name="bbf03fa4-5beb-4d27-a24f-9858af08d97f" display="Icon" value="{&quot;source&quot;:&quot;data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2I4MmY2IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTMgMTJhOSA5IDAgMCAxIDktOSA5Ljc1IDkuNzUgMCAwIDEgNi43NCAyLjc0TDIxIDgiLz48cGF0aCBkPSJNMjEgM3Y1aC01Ii8+PHBhdGggZD0iTTIxIDEyYTkgOSAwIDAgMS05IDkgOS43NSA5Ljc1IDAgMCAxLTYuNzQtMi43NEwzIDE2Ii8+PHBhdGggZD0iTTggMTZIM3Y1Ii8+PC9zdmc+&quot;,&quot;type&quot;:0,&quot;absolutePathRelativeTo&quot;:null}" />
+            <property name="bfd10a66-2f93-4ffd-bf35-633ff96e7e6c" display="Script" value="interfaceSyncImplementer(element);" />
+            <property name="1d9dd994-46c3-4fdc-a24b-c69f689ca283" display="Dependencies" value="[&quot;4e3f74b8-cc88-4a47-8a2c-ee592cf5bb50&quot;]" />
+            <property name="eb1aad5a-4eb8-46aa-84a0-9e4fec251d84" display="Order Priority" />
+          </properties>
+        </stereotype>
+      </stereotypes>
+    </element>
+  </children>
+</class>

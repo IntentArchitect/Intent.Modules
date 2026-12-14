@@ -1,3 +1,7 @@
+### Version 3.14.1
+
+- Improvement: With `Intent.Modelers.Types` installed, `Class` and `Data Contract` cards show a lollipop on each member copied from an interface.
+
 ### Version 3.14.0
 
 - Improvement: Updated the element visuals on Domain diagrams to a new card style. Each element type has its own colour, aggregate roots stand out clearly from child entities, and association lines share one consistent style.

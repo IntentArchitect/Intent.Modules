@@ -327,7 +327,7 @@ return `display: block; height: 100%; border-top-left-radius: 5px; border-top-ri
           <drawText>
             <text>return getName();</text>
             <style>return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 600; text-align: left; white-space: inherit; color: ${element.isReference() ? (theme.isDark ? "#8b949e" : "#64748b") : (theme.isDark ? "#e6edf3" : "#0f172a")};`;</style>
-            <size width="const rw = [&quot;Eventing DTO-Field&quot;].flatMap(t =&gt; element.getChildren(t)).reduce((m, e) =&gt; {&#xA;    const isAttr = [&quot;Eventing DTO-Field&quot;].indexOf(e.specialization) &gt;= 0;&#xA;    const tr = e.typeReference;&#xA;    const rt = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;    const label = isAttr&#xA;        ? e.getName()&#xA;        : e.getName() + &quot;(&quot; + e.getChildren(&quot;Parameter&quot;).map(p =&gt; p.getName() + &quot;: &quot; + (p.typeReference?.display ?? &quot;&quot;)).join(&quot;, &quot;) + &quot;)&quot; + (e.specialization === &quot;Operation&quot; ? &quot;: &quot; + (rt || &quot;void&quot;) : &quot;&quot;);&#xA;    const t = isAttr ? rt : &quot;&quot;;&#xA;    return Math.max(m, Math.ceil(label.length * 6.5) + (t ? Math.ceil(t.length * 6.6) + 20 : 0) + 12);&#xA;}, 0);&#xA;return `${Math.max(w - 74, Math.min(380, Math.max(Math.ceil(element.getName().length * 7.4) + 28, rw)))}`;" height="17" />
+            <size width="const rw = [&quot;Eventing DTO-Field&quot;].flatMap(t =&gt; element.getChildren(t)).reduce((m, e) =&gt; {&#xA;    const isAttr = [&quot;Eventing DTO-Field&quot;].indexOf(e.specialization) &gt;= 0;&#xA;    const tr = e.typeReference;&#xA;    const rt = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;    const label = isAttr&#xA;        ? e.getName()&#xA;        : e.getName() + &quot;(&quot; + e.getChildren(&quot;Parameter&quot;).map(p =&gt; p.getName() + &quot;: &quot; + (p.typeReference?.display ?? &quot;&quot;)).join(&quot;, &quot;) + &quot;)&quot; + (e.specialization === &quot;Operation&quot; ? &quot;: &quot; + (rt || &quot;void&quot;) : &quot;&quot;);&#xA;    const t = isAttr ? rt : &quot;&quot;;&#xA;    return Math.max(m, Math.ceil(label.length * 6.5) + (t ? Math.ceil(t.length * 6.6) + 20 : 0) + 12 + (e.hasMetadata(&quot;interface-member-id&quot;) ? 12 : 0));&#xA;}, 0);&#xA;return `${Math.max(w - 74, Math.min(380, Math.max(Math.ceil(element.getName().length * 7.4) + 28, rw)))}`;" height="17" />
             <position x="${x + 46}" y="${y + 19}" />
           </drawText>
           <drawText>
@@ -382,9 +382,17 @@ return $index === 0 &amp;&amp; before &gt; 0;</condition>
                 <lineColor>return theme.isDark ? "rgba(201,209,217,0.14)" : "rgba(51,65,85,0.14)";</lineColor>
                 <lineWidth>1</lineWidth>
               </drawPath>
+              <drawPath>
+                <condition>return h &gt; 0 &amp;&amp; element.hasMetadata("interface-member-id");</condition>
+                <path>const cx = x + w - 17, m = y + 11;
+return `M${cx - 3},${m - 3} a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0 M${cx},${m} V${m + 5} M${cx - 3},${m + 5} H${cx + 3}`;</path>
+                <lineColor>return theme.isDark ? "#b8c0cc" : "#56606e";</lineColor>
+                <lineWidth>1.4</lineWidth>
+                <fillColor>return "none";</fillColor>
+              </drawPath>
               <drawText>
                 <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px; color: ${theme.isDark ? "#c9d1d9" : "#334155"};`;</style>
-                <size width="${Math.max(w - 58, 24)}" height="18" />
+                <size width="${Math.max(w - (58 + (element.hasMetadata(&quot;interface-member-id&quot;) ? 12 : 0)), 24)}" height="18" />
                 <position x="${x + 46}" y="${y + 2}" />
               </drawText>
               <drawSvgResource>
@@ -394,7 +402,7 @@ return $index === 0 &amp;&amp; before &gt; 0;</condition>
               </drawSvgResource>
             </display>
             <stereotypesVisualSettings>
-              <size width="${w}" height="18" />
+              <size width="${w - (element.hasMetadata(&quot;interface-member-id&quot;) ? 18 : 0)}" height="18" />
               <position x="${x}" y="${y + 2}" />
             </stereotypesVisualSettings>
             <defaultSize width="${parent.w}" height="22" />
@@ -755,7 +763,7 @@ return `display: block; height: 100%; border-top-left-radius: 5px; border-top-ri
           <drawText>
             <text>return getName();</text>
             <style>return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 600; text-align: left; white-space: inherit; color: ${element.isReference() ? (theme.isDark ? "#8b949e" : "#64748b") : (theme.isDark ? "#e6edf3" : "#0f172a")};`;</style>
-            <size width="const rw = [&quot;Property&quot;].flatMap(t =&gt; element.getChildren(t)).reduce((m, e) =&gt; {&#xA;    const isAttr = [&quot;Property&quot;].indexOf(e.specialization) &gt;= 0;&#xA;    const tr = e.typeReference;&#xA;    const rt = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;    const label = isAttr&#xA;        ? e.getName()&#xA;        : e.getName() + &quot;(&quot; + e.getChildren(&quot;Parameter&quot;).map(p =&gt; p.getName() + &quot;: &quot; + (p.typeReference?.display ?? &quot;&quot;)).join(&quot;, &quot;) + &quot;)&quot; + (e.specialization === &quot;Operation&quot; ? &quot;: &quot; + (rt || &quot;void&quot;) : &quot;&quot;);&#xA;    const t = isAttr ? rt : &quot;&quot;;&#xA;    return Math.max(m, Math.ceil(label.length * 6.5) + (t ? Math.ceil(t.length * 6.6) + 20 : 0) + 12);&#xA;}, 0);&#xA;return `${Math.max(w - 74, Math.min(380, Math.max(Math.ceil(element.getName().length * 7.4) + 28, rw)))}`;" height="17" />
+            <size width="const rw = [&quot;Property&quot;].flatMap(t =&gt; element.getChildren(t)).reduce((m, e) =&gt; {&#xA;    const isAttr = [&quot;Property&quot;].indexOf(e.specialization) &gt;= 0;&#xA;    const tr = e.typeReference;&#xA;    const rt = tr &amp;&amp; tr.typeId ? (tr.display ?? &quot;&quot;) : &quot;&quot;;&#xA;    const label = isAttr&#xA;        ? e.getName()&#xA;        : e.getName() + &quot;(&quot; + e.getChildren(&quot;Parameter&quot;).map(p =&gt; p.getName() + &quot;: &quot; + (p.typeReference?.display ?? &quot;&quot;)).join(&quot;, &quot;) + &quot;)&quot; + (e.specialization === &quot;Operation&quot; ? &quot;: &quot; + (rt || &quot;void&quot;) : &quot;&quot;);&#xA;    const t = isAttr ? rt : &quot;&quot;;&#xA;    return Math.max(m, Math.ceil(label.length * 6.5) + (t ? Math.ceil(t.length * 6.6) + 20 : 0) + 12 + (e.hasMetadata(&quot;interface-member-id&quot;) ? 12 : 0));&#xA;}, 0);&#xA;return `${Math.max(w - 74, Math.min(380, Math.max(Math.ceil(element.getName().length * 7.4) + 28, rw)))}`;" height="17" />
             <position x="${x + 46}" y="${y + 19}" />
           </drawText>
           <drawText>
@@ -810,9 +818,17 @@ return $index === 0 &amp;&amp; before &gt; 0;</condition>
                 <lineColor>return theme.isDark ? "rgba(201,209,217,0.14)" : "rgba(51,65,85,0.14)";</lineColor>
                 <lineWidth>1</lineWidth>
               </drawPath>
+              <drawPath>
+                <condition>return h &gt; 0 &amp;&amp; element.hasMetadata("interface-member-id");</condition>
+                <path>const cx = x + w - 17, m = y + 11;
+return `M${cx - 3},${m - 3} a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0 M${cx},${m} V${m + 5} M${cx - 3},${m + 5} H${cx + 3}`;</path>
+                <lineColor>return theme.isDark ? "#b8c0cc" : "#56606e";</lineColor>
+                <lineWidth>1.4</lineWidth>
+                <fillColor>return "none";</fillColor>
+              </drawPath>
               <drawText>
                 <style>return `font-size: 12px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; text-align: left; white-space: nowrap; line-height: 18px; color: ${theme.isDark ? "#c9d1d9" : "#334155"};`;</style>
-                <size width="${Math.max(w - 58, 24)}" height="18" />
+                <size width="${Math.max(w - (58 + (element.hasMetadata(&quot;interface-member-id&quot;) ? 12 : 0)), 24)}" height="18" />
                 <position x="${x + 46}" y="${y + 2}" />
               </drawText>
               <drawSvgResource>
@@ -822,7 +838,7 @@ return $index === 0 &amp;&amp; before &gt; 0;</condition>
               </drawSvgResource>
             </display>
             <stereotypesVisualSettings>
-              <size width="${w}" height="18" />
+              <size width="${w - (element.hasMetadata(&quot;interface-member-id&quot;) ? 18 : 0)}" height="18" />
               <position x="${x}" y="${y + 2}" />
             </stereotypesVisualSettings>
             <defaultSize width="${parent.w}" height="22" />

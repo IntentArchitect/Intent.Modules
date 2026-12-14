@@ -1,3 +1,8 @@
+### Version 4.1.1
+
+- Improvement: With `Intent.Modelers.Types` installed, `DTO` and `Service` cards show a lollipop on each field or operation copied from an interface.
+- Improvement: DTO cards have a rounded background in light and dark themes.
+
 ### Version 4.1.0
 
 - Improvement: Updated the element visuals on Services diagrams to the new card style. `Service`, `DTO` and `Enum` are drawn as cards, a `DTO` now lists its fields, a `Service` shows its route prefix, and association lines share one consistent style. Each Service `Operation` with `Http Settings` shows its verb and full route above its signature.

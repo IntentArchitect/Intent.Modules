@@ -654,9 +654,9 @@ return [{ text: label, cssClass: "function" }];</text>
                 <position x="${x + 54}" y="${y + 41}" />
               </drawText>
               <drawText>
-                <text>return getName() + element.getGenericTypesDisplay();</text>
+                <text>return getName() + element.getGenericTypesDisplay() + (element.typeReference?.typeId ? ": " + element.typeReference.display : "");</text>
                 <style>return `font-size: 13px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 700; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: ${theme.isDark ? "#e6edf3" : "#0f172a"};`;</style>
-                <size width="let n = 0;&#xA;try { n = element.getStereotypes().length; } catch (e) { }&#xA;const gutter = 28 + n * 18;&#xA;const want = Math.min(320, Math.ceil((element.getName() || &quot;&quot;).length * 7.4) + 10);&#xA;return `${Math.max(w - 54 - gutter, want + gutter, 24)}`;" height="17" />
+                <size width="let n = 0;&#xA;try { n = element.getStereotypes().length; } catch (e) { }&#xA;const gutter = 28 + n * 18;&#xA;const label = element.getName() + (element.getGenericTypesDisplay?.() ?? &quot;&quot;) + (element.typeReference?.typeId ? &quot;: &quot; + element.typeReference.display : &quot;&quot;);&#xA;const want = Math.min(320, Math.ceil(label.length * 7.4) + 10);&#xA;return `${Math.max(w - 54 - gutter, want + gutter, 24)}`;" height="17" />
                 <position x="${x + 54}" y="${y + 24}" />
               </drawText>
               <drawText>

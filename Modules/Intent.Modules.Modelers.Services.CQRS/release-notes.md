@@ -1,3 +1,7 @@
+### Version 6.1.1
+
+- Fixed: Command cards show their return type when one is set.
+
 ### Version 6.1.0
 
 - New Feature: Commands and Queries can be generic, abstract, and inherit a generic Command or Query with type arguments.

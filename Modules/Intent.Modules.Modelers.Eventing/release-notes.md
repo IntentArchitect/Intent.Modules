@@ -1,3 +1,7 @@
+### Version 6.2.1
+
+- Improvement: With `Intent.Modelers.Types` installed, `Message` and `Eventing DTO` cards show a lollipop on each property copied from an interface. Services diagram icons remain unchanged.
+
 ### Version 6.2.0
 
 - Improvement: Updated the element visuals for `Message`, `Integration Command` and `Eventing DTO` to a new card style, each with its own colour and a tree icon that matches its card.

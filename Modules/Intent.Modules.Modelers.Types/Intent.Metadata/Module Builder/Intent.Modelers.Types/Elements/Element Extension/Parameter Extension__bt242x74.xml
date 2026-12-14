@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<class id="3a68649c-2d65-41ad-b500-a42804e19994" type="Element Extension" typeId="e3c7b1ca-f080-45c1-b56f-8d44226c8e20">
+  <name>Parameter Extension</name>
+  <display>Parameter Extension: Parameter</display>
+  <typeReference id="e6e1ef15-f0e5-405b-8806-57db201e9cde">
+    <typeId>c26d8d0a-a26b-4b5f-b449-e9bdb60b3a4b</typeId>
+    <typeName>Parameter</typeName>
+    <typePackageName>Intent.Common.Types</typePackageName>
+    <typePackageId>870ad967-cbd4-4ea9-b86d-9c3a5d55ea67</typePackageId>
+  </typeReference>
+  <parentFolderId>cdaf69a0-6eda-4fae-a6ea-8a8175ecf23a</parentFolderId>
+  <packageId>617947ae-382d-45e7-aca7-de5468846119</packageId>
+  <packageName>Intent.Modelers.Types</packageName>
+  <stereotypes>
+    <stereotype stereotypeDefinitionId="159cbc8e-a910-40f7-8e45-3edadbb863c2" name="Type Reference Extension Settings">
+      <addedByDefault>true</addedByDefault>
+      <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+      <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+      <properties>
+        <property name="35226a83-3965-4224-8aef-20c68a0c5180" display="Mode" value="Required" />
+        <property name="7d3859d4-084d-4ff0-8b31-850b4a8f8cd0" display="Display Name" />
+        <property name="17223dbd-8df0-4700-8b81-02274ca3ed7f" display="Hint" />
+        <property name="b2cef034-5706-45d2-8554-f4dc582a18ff" display="Target Types" value="[&quot;41df2fbc-9dc3-46c4-a514-f9f3235385f4&quot;]" />
+        <property name="08ec0581-c90a-489b-858f-ee265327c948" display="Target Traits" />
+        <property name="93e4efa9-186d-4e88-ae0a-491bcd6e6f5e" display="Default Type Id" />
+        <property name="7a0c4185-1c08-4d3e-9185-14683d7a3bd0" display="Allow Collection" value="Inherit" />
+        <property name="e3dc90ec-4f5f-4f20-b271-e28a5094dc91" display="Allow Nullable" value="Inherit" />
+      </properties>
+    </stereotype>
+    <stereotype stereotypeDefinitionId="312eab00-f6db-492e-bbb4-e41383c8d3d8" name="Extension Settings">
+      <addedByDefault>true</addedByDefault>
+      <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+      <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+      <properties>
+        <property name="8c964307-9d03-4a14-9fd3-40ea2607955a" display="Display Text Function" />
+        <property name="996ed45f-2318-4587-9618-73db3d7cfed0" display="Validate Function" />
+      </properties>
+    </stereotype>
+  </stereotypes>
+</class>
