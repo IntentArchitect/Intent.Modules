@@ -4,11 +4,11 @@
     <file>
       <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#0fd0b03c-e636-4a6c-89d5-f59aa2b46a82</correlationId>
       <path>FactoryExtensions/DriftChecks.cs</path>
-      <count>15</count>
-      <updatedByAccountName>joel.turner@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>Joel Turner</updatedByDisplayName>
-      <updatedAt>2026-12-03T09:42:08.9874166Z</updatedAt>
-      <deviationsHash>49DA7CD999B9D428317B05A1FB30FD71F6A595203BF11D0B3DBC3E00323C6141</deviationsHash>
+      <count>16</count>
+      <updatedByAccountName>gareth.baars+alpha@intentarchitect.com</updatedByAccountName>
+      <updatedByDisplayName>Gareth Baars</updatedByDisplayName>
+      <updatedAt>2026-12-12T15:04:33.8473409Z</updatedAt>
+      <deviationsHash>629FCE38DD609A5794049B57FD383EB78B96FFE31DC720DBFEA1939E9DC50D9E</deviationsHash>
     </file>
     <file>
       <correlationId>Intent.ModuleBuilder.ProjectItemTemplate.Partial#afd47995-b5e0-4b99-967d-07c731e5a164</correlationId>

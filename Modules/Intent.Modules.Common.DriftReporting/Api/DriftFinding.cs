@@ -52,6 +52,18 @@ namespace Intent.Modules.Common.DriftReporting.Api
 
         /// <summary>An optional stable id for the kind of finding, e.g. <c>arch.layer-dependency</c>.</summary>
         public string Rule { get; set; }
+
+        /// <summary>The id of the rule it violates, as given to <see cref="IDriftContext.DeclareRule"/>; else a rule is made up from <see cref="Rule"/>.</summary>
+        public string RuleId { get; set; }
+
+        /// <summary>The text of the line of code it is at, where known.</summary>
+        public string CodeLine { get; set; }
+
+        /// <summary>The id of the code area it runs from, as given to <see cref="IDriftContext.DeclareCodeArea"/>.</summary>
+        public string FromArea { get; set; }
+
+        /// <summary>The id of the code area it runs to, as given to <see cref="IDriftContext.DeclareCodeArea"/>.</summary>
+        public string ToArea { get; set; }
     }
 
     public enum DriftAnchorKind

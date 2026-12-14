@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="4a7b588b-e9d1-4c76-a009-ded6b9e46921">
   <file path="../Intent.Modules.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
-  <file path="FactoryExtensions/DriftChecks.cs" deviationsHash="49DA7CD999B9D428317B05A1FB30FD71F6A595203BF11D0B3DBC3E00323C6141" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" />
+  <file path="FactoryExtensions/DriftChecks.cs" deviationsHash="629FCE38DD609A5794049B57FD383EB78B96FFE31DC720DBFEA1939E9DC50D9E" templateId="Intent.ModuleBuilder.Templates.FactoryExtension" elementId="0fd0b03c-e636-4a6c-89d5-f59aa2b46a82" />
   <file path="Intent.Common.DriftReporting.imodspec" templateId="Intent.ModuleBuilder.IModSpecFile" />
-  <file path="Intent.Modules.Common.DriftReporting.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Templates/DriftReportRule/DriftReportRuleTemplatePartial.cs" deviationsHash="A19BCE3F3C8B05342FDD4EFBCFF67DAAC20C79A62C94B8962BB564F81933188C" templateId="Intent.ModuleBuilder.ProjectItemTemplate.Partial" />
-  <file path="Templates/DriftReportRule/DriftReportRuleTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" />
+  <file path="Intent.Modules.Common.DriftReporting.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="ee02a36e-c005-4c75-a0cf-2b3c443d057a" />
+  <file path="Templates/DriftReportRule/DriftReportRuleTemplatePartial.cs" deviationsHash="A19BCE3F3C8B05342FDD4EFBCFF67DAAC20C79A62C94B8962BB564F81933188C" templateId="Intent.ModuleBuilder.ProjectItemTemplate.Partial" elementId="afd47995-b5e0-4b99-967d-07c731e5a164" />
+  <file path="Templates/DriftReportRule/DriftReportRuleTemplateRegistration.cs" templateId="Intent.ModuleBuilder.TemplateRegistration.SingleFileNoModel" elementId="afd47995-b5e0-4b99-967d-07c731e5a164" />
   <file path="release-notes.md" templateId="Intent.ModuleBuilder.Templates.ReleaseNotes" />
 </managedFiles>

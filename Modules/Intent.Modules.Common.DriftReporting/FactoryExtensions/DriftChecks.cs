@@ -85,8 +85,26 @@ namespace Intent.Modules.Common.DriftReporting.FactoryExtensions
             }
 
             var collector = Check(application, run.Reporters, Logging.Log);
+            ReportResult(application, collector, Logging.Log);
             Publish(application, collector, Logging.Log, writesReport: !onCi);
             FailOnCi(collector, onCi);
+        }
+
+        /// <summary>
+        /// Reports what the reporters checked through <c>ReportDrift()</c>, even when they found nothing, so a clean application
+        /// reads as holding rather than as having no drift checks. A failure is logged and never ends the run.
+        /// </summary>
+        [IntentManaged(Mode.Ignore)]
+        internal static void ReportResult(IApplication application, DriftCollector collector, ITracing log)
+        {
+            try
+            {
+                DriftResultMapper.Report(collector, application.OutputRootDirectory, application.ReportDrift(), log);
+            }
+            catch (Exception e)
+            {
+                log.Failure(new FriendlyException($"The drift checks couldn't report their result to the Drift tab: {e.GetType().Name}: {e.Message}"));
+            }
         }
 
         /// <summary>Whether this is a CI/CD run: the CLI's <see cref="CiParameter"/> is <c>true</c>.</summary>

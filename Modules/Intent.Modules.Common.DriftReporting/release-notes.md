@@ -1,3 +1,9 @@
+### Version 1.1.0
+
+- New Feature: Reporters can declare the rules they check (`DeclareRule`), the areas of code they know (`DeclareCodeArea`), the known violations, rule exceptions, approvals and warn-only rules they honoured (`Suppress`), read and save the application's Suppression Files through the Software Factory (`GetSuppressionFiles`, `SaveSuppressionFile`), the folders they left out (`LeaveOut`), the application's stack and architecture style (`Describe`) and their Themes' order (`ThemeOrder`). A finding can name its declared rule (`RuleId`), its line of code (`CodeLine`) and the code areas it runs from and to (`FromArea`, `ToArea`).
+- New Feature: After the reporters run, the module reports what they checked to the Software Factory through `ReportDrift()`, which feeds Intent Architect's Drift tab. A finding about a model element names that element as its violation's subject. A finding whose rule was never declared appears under a rule made up from its `Rule` or its report Area, with no Theme. An application whose reporters found nothing reports an empty result, so it reads as holding. The drift report and the CI/CD failure are unchanged.
+- Improvement: Requires Intent Architect 5.5.0 or later and Intent.SoftwareFactory.SDK 3.18.0, the first with `ReportDrift` and Suppression Files.
+
 ### Version 1.0.2
 
 - Fixed: A run with drift warnings but no errors logged a warning and wrote a drift report, so it listed a report as a change every run. Warnings are now reported only alongside an error.

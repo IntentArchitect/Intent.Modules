@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Intent.Engine;
 using Intent.Modules.Common.DriftReporting.Api;
+using Sdk = Intent.Engine.Drift;
 
 namespace Intent.Modules.Common.DriftReporting.Reporting
 {
@@ -10,10 +11,72 @@ namespace Intent.Modules.Common.DriftReporting.Reporting
     internal sealed class DriftCollector
     {
         private readonly List<DriftArea> _areas = new();
+        private readonly List<DriftRule> _rules = new();
+        private readonly List<DriftCodeArea> _codeAreas = new();
+        private readonly List<DriftSuppression> _suppressions = new();
+        private readonly List<(string Path, string Reason)> _leftOut = new();
+        private readonly List<string> _themes = new();
 
         public IReadOnlyList<DriftArea> Areas => _areas;
 
         public IEnumerable<DriftFinding> Findings => _areas.SelectMany(x => x.Findings);
+
+        public IReadOnlyList<DriftRule> Rules => _rules;
+        public IReadOnlyList<DriftCodeArea> CodeAreas => _codeAreas;
+        public IReadOnlyList<DriftSuppression> Suppressions => _suppressions;
+        public IReadOnlyList<(string Path, string Reason)> LeftOut => _leftOut;
+        public IReadOnlyList<string> Themes => _themes;
+        public string Stack { get; private set; }
+        public string Style { get; private set; }
+
+        public void DeclareRule(DriftRule rule)
+        {
+            if (rule != null && _rules.All(x => x.Id != rule.Id))
+            {
+                _rules.Add(rule);
+            }
+        }
+
+        public void DeclareCodeArea(DriftCodeArea area)
+        {
+            if (area != null && _codeAreas.All(x => x.Id != area.Id))
+            {
+                _codeAreas.Add(area);
+            }
+        }
+
+        public void Suppress(DriftSuppression suppression)
+        {
+            if (suppression != null)
+            {
+                _suppressions.Add(suppression);
+            }
+        }
+
+        public void LeaveOut(string path, string reason)
+        {
+            if (!string.IsNullOrWhiteSpace(path))
+            {
+                _leftOut.Add((path, string.IsNullOrWhiteSpace(reason) ? null : reason));
+            }
+        }
+
+        public void Describe(string stack, string style)
+        {
+            Stack ??= string.IsNullOrWhiteSpace(stack) ? null : stack;
+            Style ??= string.IsNullOrWhiteSpace(style) ? null : style;
+        }
+
+        public void ThemeOrder(IEnumerable<string> themes)
+        {
+            foreach (var theme in themes ?? Enumerable.Empty<string>())
+            {
+                if (!string.IsNullOrWhiteSpace(theme) && !_themes.Contains(theme))
+                {
+                    _themes.Add(theme);
+                }
+            }
+        }
 
         public DriftArea Area(string name, IEnumerable<DriftCategory> checks)
         {
@@ -75,5 +138,21 @@ namespace Intent.Modules.Common.DriftReporting.Reporting
         public IApplication Application { get; }
 
         public IDriftArea Area(string name, params DriftCategory[] checks) => _collector.Area(name, checks);
+
+        public void DeclareRule(DriftRule rule) => _collector.DeclareRule(rule);
+
+        public void DeclareCodeArea(DriftCodeArea area) => _collector.DeclareCodeArea(area);
+
+        public void Suppress(DriftSuppression suppression) => _collector.Suppress(suppression);
+
+        public IReadOnlyList<Sdk.DriftSuppressionFile> GetSuppressionFiles() => Application.ReportDrift().GetSuppressionFiles();
+
+        public void SaveSuppressionFile(string name, IReadOnlyList<Sdk.DriftSuppressionEntry> entries) => Application.ReportDrift().SaveSuppressionFile(name, entries);
+
+        public void LeaveOut(string path, string reason = null) => _collector.LeaveOut(path, reason);
+
+        public void Describe(string stack, string style) => _collector.Describe(stack, style);
+
+        public void ThemeOrder(params string[] themes) => _collector.ThemeOrder(themes);
     }
 }
