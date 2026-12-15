@@ -6,57 +6,57 @@
   <file path=".claude/skills/fluent-validation-custom-validation/SKILL.md" templateId="Intent.Application.FluentValidation.CustomValidationSkillTemplate" />
   <file path=".claude/skills/mediatr-command-handler/SKILL.md" templateId="Intent.Application.MediatR.CommandHandlerSkillTemplate" />
   <file path=".claude/skills/mediatr-query-handler/SKILL.md" templateId="Intent.Application.MediatR.QueryHandlerSkillTemplate" />
-  <file path=".gitignore" templateId="Intent.VisualStudio.Projects.GitIgnore" />
-  <file path="Accelerators.Api/Accelerators.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path=".gitignore" templateId="3fbe929f-d60b-4665-bad6-106939be41ab" />
+  <file path="Accelerators.Api/Accelerators.Api.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="a3f0139f-5c93-45c3-94ae-e2ad9bcef5e8" />
   <file path="Accelerators.Api/Configuration/ApiVersionSwaggerGenOptions.cs" templateId="Intent.AspNetCore.Versioning.ApiVersionSwaggerGenOptions" />
   <file path="Accelerators.Api/Configuration/ApiVersioningConfiguration.cs" templateId="Intent.AspNetCore.Versioning.ApiVersioningConfiguration" />
   <file path="Accelerators.Api/Configuration/ApplicationSecurityConfiguration.cs" templateId="Intent.Application.Identity.ApplicationSecurityConfiguration" />
   <file path="Accelerators.Api/Configuration/ProblemDetailsConfiguration.cs" templateId="Intent.AspNetCore.ProblemDetailsConfiguration" />
   <file path="Accelerators.Api/Configuration/SwashbuckleConfiguration.cs" templateId="Intent.AspNetCore.Swashbuckle.SwashbuckleConfiguration" />
-  <file path="Accelerators.Api/Controllers/Block2Level1sController.cs" templateId="Intent.AspNetCore.Controllers.Controller" />
+  <file path="Accelerators.Api/Controllers/Block2Level1sController.cs" templateId="Intent.AspNetCore.Controllers.Controller" elementId="51c78176-2df1-4711-b7d5-ae86bf996bd7" />
   <file path="Accelerators.Api/Filters/ExceptionFilter.cs" templateId="Intent.AspNetCore.Controllers.ExceptionFilter" />
   <file path="Accelerators.Api/Filters/HideRouteParametersFromBodyOperationFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.HideRouteParametersFromBodyOperationFilter" />
   <file path="Accelerators.Api/Filters/TypeSchemaFilter.cs" templateId="Intent.AspNetCore.Swashbuckle.TypeSchemaFilter" />
   <file path="Accelerators.Api/Program.cs" templateId="Intent.AspNetCore.Program" />
   <file path="Accelerators.Api/Properties/launchSettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.LaunchSettings" />
   <file path="Accelerators.Api/Services/CurrentUserService.cs" templateId="Intent.Application.Identity.CurrentUserService" />
-  <file path="Accelerators.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings-Default" />
-  <file path="Accelerators.Application/Accelerators.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="Accelerators.Application/Block1Level1s/Block1Level1Dto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Accelerators.Application/Block1Level1s/CreateBlock1Level1/CreateBlock1Level1Command.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Accelerators.Application/Block1Level1s/CreateBlock1Level1/CreateBlock1Level1CommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Accelerators.Application/Block1Level1s/CreateBlock1Level1/CreateBlock1Level1CommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Accelerators.Application/Block1Level1s/CreateBlock1Level1CommandBlock1Level2sDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Accelerators.Application/Block1Level1s/CreateBlock1Level1CommandBlock1Level2sDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="Accelerators.Application/Block1Level1s/CreateBlock1Level1CommandBlock1Level3Dto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Accelerators.Application/Block1Level1s/CreateBlock1Level1CommandBlock1Level3DtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="Accelerators.Application/Block1Level1s/CreateBlock1Level1CommandNewBlockForBlock1sDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Accelerators.Application/Block1Level1s/DeleteBlock1Level1/DeleteBlock1Level1Command.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Accelerators.Application/Block1Level1s/DeleteBlock1Level1/DeleteBlock1Level1CommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Accelerators.Application/Block1Level1s/DeleteBlock1Level1/DeleteBlock1Level1CommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Accelerators.Application/Block1Level1s/GetBlock1Level1ById/GetBlock1Level1ByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Accelerators.Application/Block1Level1s/GetBlock1Level1ById/GetBlock1Level1ByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Accelerators.Application/Block1Level1s/GetBlock1Level1ById/GetBlock1Level1ByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Accelerators.Application/Block1Level1s/GetBlock1Level1s/GetBlock1Level1sQuery.cs" templateId="Intent.Application.MediatR.QueryModels" />
-  <file path="Accelerators.Application/Block1Level1s/GetBlock1Level1s/GetBlock1Level1sQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" />
-  <file path="Accelerators.Application/Block1Level1s/GetBlock1Level1s/GetBlock1Level1sQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" />
-  <file path="Accelerators.Application/Block1Level1s/UpdateBlock1Level1/UpdateBlock1Level1Command.cs" templateId="Intent.Application.MediatR.CommandModels" />
-  <file path="Accelerators.Application/Block1Level1s/UpdateBlock1Level1/UpdateBlock1Level1CommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" />
-  <file path="Accelerators.Application/Block1Level1s/UpdateBlock1Level1/UpdateBlock1Level1CommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" />
-  <file path="Accelerators.Application/Block1Level1s/UpdateBlock1Level1CommandBlock1Level2sDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Accelerators.Application/Block1Level1s/UpdateBlock1Level1CommandBlock1Level2sDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="Accelerators.Application/Block1Level1s/UpdateBlock1Level1CommandBlock1Level3Dto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Accelerators.Application/Block1Level1s/UpdateBlock1Level1CommandBlock1Level3DtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="Accelerators.Application/Block1Level1s/UpdateBlock1Level1CommandMoneyDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Accelerators.Application/Block2Level1s/Block2Level1Dto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Accelerators.Application/Block2Level1s/CreateBlock2Level1Block2Level3Dto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Accelerators.Application/Block2Level1s/CreateBlock2Level1Block2Level3DtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="Accelerators.Application/Block2Level1s/CreateBlock2Level1Dto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Accelerators.Application/Block2Level1s/CreateBlock2Level1DtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="Accelerators.Application/Block2Level1s/UpdateBlock2Level1Block2Level3Dto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Accelerators.Application/Block2Level1s/UpdateBlock2Level1Block2Level3DtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="Accelerators.Application/Block2Level1s/UpdateBlock2Level1Dto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Accelerators.Application/Block2Level1s/UpdateBlock2Level1DtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
+  <file path="Accelerators.Api/appsettings.json" templateId="Intent.VisualStudio.Projects.CoreWeb.AppSettings" />
+  <file path="Accelerators.Application/Accelerators.Application.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="ad16478e-00db-49d5-abb1-975d6e6bf884" />
+  <file path="Accelerators.Application/Block1Level1s/Block1Level1Dto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="c4464a5d-cd35-4fc4-a6fa-a81c5d5b09f0" />
+  <file path="Accelerators.Application/Block1Level1s/CreateBlock1Level1/CreateBlock1Level1Command.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="79d46d31-82c7-4206-a745-14fa5a700a00" />
+  <file path="Accelerators.Application/Block1Level1s/CreateBlock1Level1/CreateBlock1Level1CommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="79d46d31-82c7-4206-a745-14fa5a700a00" />
+  <file path="Accelerators.Application/Block1Level1s/CreateBlock1Level1/CreateBlock1Level1CommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="79d46d31-82c7-4206-a745-14fa5a700a00" />
+  <file path="Accelerators.Application/Block1Level1s/CreateBlock1Level1CommandBlock1Level2sDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="54f5a37b-b3dc-47fe-84e2-9b09d6ab2d82" />
+  <file path="Accelerators.Application/Block1Level1s/CreateBlock1Level1CommandBlock1Level2sDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="54f5a37b-b3dc-47fe-84e2-9b09d6ab2d82" />
+  <file path="Accelerators.Application/Block1Level1s/CreateBlock1Level1CommandBlock1Level3Dto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="346cbcf6-f1a8-4fc4-8316-2f48c66da2bc" />
+  <file path="Accelerators.Application/Block1Level1s/CreateBlock1Level1CommandBlock1Level3DtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="346cbcf6-f1a8-4fc4-8316-2f48c66da2bc" />
+  <file path="Accelerators.Application/Block1Level1s/CreateBlock1Level1CommandNewBlockForBlock1sDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="05a2b9b3-000a-42a8-8776-473a9249e3c5" />
+  <file path="Accelerators.Application/Block1Level1s/DeleteBlock1Level1/DeleteBlock1Level1Command.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="45b668df-36b8-4d08-85af-83295ad7abd3" />
+  <file path="Accelerators.Application/Block1Level1s/DeleteBlock1Level1/DeleteBlock1Level1CommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="45b668df-36b8-4d08-85af-83295ad7abd3" />
+  <file path="Accelerators.Application/Block1Level1s/DeleteBlock1Level1/DeleteBlock1Level1CommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="45b668df-36b8-4d08-85af-83295ad7abd3" />
+  <file path="Accelerators.Application/Block1Level1s/GetBlock1Level1ById/GetBlock1Level1ByIdQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="42a32e82-c606-4d11-88a3-042bd44f790a" />
+  <file path="Accelerators.Application/Block1Level1s/GetBlock1Level1ById/GetBlock1Level1ByIdQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="42a32e82-c606-4d11-88a3-042bd44f790a" />
+  <file path="Accelerators.Application/Block1Level1s/GetBlock1Level1ById/GetBlock1Level1ByIdQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="42a32e82-c606-4d11-88a3-042bd44f790a" />
+  <file path="Accelerators.Application/Block1Level1s/GetBlock1Level1s/GetBlock1Level1sQuery.cs" templateId="Intent.Application.MediatR.QueryModels" elementId="0ad7f3c9-0f82-4f60-820c-f2f71c2e7a3e" />
+  <file path="Accelerators.Application/Block1Level1s/GetBlock1Level1s/GetBlock1Level1sQueryHandler.cs" templateId="Intent.Application.MediatR.QueryHandler" elementId="0ad7f3c9-0f82-4f60-820c-f2f71c2e7a3e" />
+  <file path="Accelerators.Application/Block1Level1s/GetBlock1Level1s/GetBlock1Level1sQueryValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.QueryValidator" elementId="0ad7f3c9-0f82-4f60-820c-f2f71c2e7a3e" />
+  <file path="Accelerators.Application/Block1Level1s/UpdateBlock1Level1/UpdateBlock1Level1Command.cs" templateId="Intent.Application.MediatR.CommandModels" elementId="b2cb134d-6395-4bda-bf52-e053029bdc43" />
+  <file path="Accelerators.Application/Block1Level1s/UpdateBlock1Level1/UpdateBlock1Level1CommandHandler.cs" templateId="Intent.Application.MediatR.CommandHandler" elementId="b2cb134d-6395-4bda-bf52-e053029bdc43" />
+  <file path="Accelerators.Application/Block1Level1s/UpdateBlock1Level1/UpdateBlock1Level1CommandValidator.cs" templateId="Intent.Application.MediatR.FluentValidation.CommandValidator" elementId="b2cb134d-6395-4bda-bf52-e053029bdc43" />
+  <file path="Accelerators.Application/Block1Level1s/UpdateBlock1Level1CommandBlock1Level2sDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="303a2d42-0129-4ea5-830f-fd3cb03ff3b9" />
+  <file path="Accelerators.Application/Block1Level1s/UpdateBlock1Level1CommandBlock1Level2sDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="303a2d42-0129-4ea5-830f-fd3cb03ff3b9" />
+  <file path="Accelerators.Application/Block1Level1s/UpdateBlock1Level1CommandBlock1Level3Dto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="071f7595-159b-4a6b-8c15-233308a87c7d" />
+  <file path="Accelerators.Application/Block1Level1s/UpdateBlock1Level1CommandBlock1Level3DtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="071f7595-159b-4a6b-8c15-233308a87c7d" />
+  <file path="Accelerators.Application/Block1Level1s/UpdateBlock1Level1CommandMoneyDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="7e6a95d3-b30e-43c3-9057-1263166a144a" />
+  <file path="Accelerators.Application/Block2Level1s/Block2Level1Dto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="daa77e26-54a5-4254-9544-ff46314421f0" />
+  <file path="Accelerators.Application/Block2Level1s/CreateBlock2Level1Block2Level3Dto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="24598b09-2ffa-4529-9832-5e722dce978e" />
+  <file path="Accelerators.Application/Block2Level1s/CreateBlock2Level1Block2Level3DtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="24598b09-2ffa-4529-9832-5e722dce978e" />
+  <file path="Accelerators.Application/Block2Level1s/CreateBlock2Level1Dto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="1fe99bdd-a83e-4fb8-a648-904edbb21a4a" />
+  <file path="Accelerators.Application/Block2Level1s/CreateBlock2Level1DtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="1fe99bdd-a83e-4fb8-a648-904edbb21a4a" />
+  <file path="Accelerators.Application/Block2Level1s/UpdateBlock2Level1Block2Level3Dto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="572c5fce-0f44-46f6-abb8-f8ea3b80dac1" />
+  <file path="Accelerators.Application/Block2Level1s/UpdateBlock2Level1Block2Level3DtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="572c5fce-0f44-46f6-abb8-f8ea3b80dac1" />
+  <file path="Accelerators.Application/Block2Level1s/UpdateBlock2Level1Dto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="8cf255f6-6831-45cd-8259-cb4c9ccce095" />
+  <file path="Accelerators.Application/Block2Level1s/UpdateBlock2Level1DtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="8cf255f6-6831-45cd-8259-cb4c9ccce095" />
   <file path="Accelerators.Application/Common/Behaviours/AuthorizationBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.AuthorizationBehaviour" />
   <file path="Accelerators.Application/Common/Behaviours/LoggingBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.LoggingBehaviour" />
   <file path="Accelerators.Application/Common/Behaviours/PerformanceBehaviour.cs" templateId="Intent.Application.MediatR.Behaviours.PerformanceBehaviour" />
@@ -78,49 +78,49 @@
   <file path="Accelerators.Application/Common/Validation/IValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProviderInterface" />
   <file path="Accelerators.Application/Common/Validation/ValidationService.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidationService" />
   <file path="Accelerators.Application/Common/Validation/ValidatorProvider.cs" templateId="Intent.Application.FluentValidation.Dtos.ValidatorProvider" />
-  <file path="Accelerators.Application/CreateBlock2Level1Block2Level2sDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Accelerators.Application/CreateBlock2Level1Block2Level2sDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
+  <file path="Accelerators.Application/CreateBlock2Level1Block2Level2sDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="813631e9-a659-42a9-9b5d-767df57032bf" />
+  <file path="Accelerators.Application/CreateBlock2Level1Block2Level2sDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="813631e9-a659-42a9-9b5d-767df57032bf" />
   <file path="Accelerators.Application/DependencyInjection.cs" templateId="Intent.Application.DependencyInjection.DependencyInjection" />
-  <file path="Accelerators.Application/Implementation/Block2Level1sService.cs" deviationsHash="355E5DE294326455E38067246EF5FCC88D75E8ACB3664C416F16580D3ABE514D" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" />
-  <file path="Accelerators.Application/Interfaces/IBlock2Level1sService.cs" templateId="Intent.Application.Contracts.ServiceContract" />
-  <file path="Accelerators.Application/Mappings/Block1Level1s/Block1Level1DtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="Accelerators.Application/Mappings/Block2Level1s/Block2Level1DtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" />
-  <file path="Accelerators.Application/UpdateBlock2Level1Block2Level2sDto.cs" templateId="Intent.Application.Dtos.DtoModel" />
-  <file path="Accelerators.Application/UpdateBlock2Level1Block2Level2sDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" />
-  <file path="Accelerators.Domain/Accelerators.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Accelerators.Application/Implementation/Block2Level1sService.cs" deviationsHash="355E5DE294326455E38067246EF5FCC88D75E8ACB3664C416F16580D3ABE514D" templateId="Intent.Application.ServiceImplementations.ServiceImplementation" elementId="51c78176-2df1-4711-b7d5-ae86bf996bd7" />
+  <file path="Accelerators.Application/Interfaces/IBlock2Level1sService.cs" templateId="Intent.Application.Contracts.ServiceContract" elementId="51c78176-2df1-4711-b7d5-ae86bf996bd7" />
+  <file path="Accelerators.Application/Mappings/Block1Level1s/Block1Level1DtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="c4464a5d-cd35-4fc4-a6fa-a81c5d5b09f0" />
+  <file path="Accelerators.Application/Mappings/Block2Level1s/Block2Level1DtoProfile.cs" templateId="Intent.Application.Dtos.AutoMapper.DtoMappingProfile" elementId="daa77e26-54a5-4254-9544-ff46314421f0" />
+  <file path="Accelerators.Application/UpdateBlock2Level1Block2Level2sDto.cs" templateId="Intent.Application.Dtos.DtoModel" elementId="600bcbe1-7ed2-422d-8ea8-2a5d1f6530f4" />
+  <file path="Accelerators.Application/UpdateBlock2Level1Block2Level2sDtoValidator.cs" templateId="Intent.Application.FluentValidation.Dtos.DTOValidator" elementId="600bcbe1-7ed2-422d-8ea8-2a5d1f6530f4" />
+  <file path="Accelerators.Domain/Accelerators.Domain.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="370114a1-1125-4d5a-92a7-f768c3e866f3" />
   <file path="Accelerators.Domain/Common/CollectionExtensions.cs" templateId="Intent.Entities.CollectionExtensions" />
   <file path="Accelerators.Domain/Common/Exceptions/NotFoundException.cs" templateId="Intent.Entities.NotFoundException" />
   <file path="Accelerators.Domain/Common/Interfaces/IUnitOfWork.cs" templateId="Intent.Entities.Repositories.Api.UnitOfWorkInterface" />
   <file path="Accelerators.Domain/Common/UpdateHelper.cs" templateId="Intent.Entities.UpdateHelper" />
-  <file path="Accelerators.Domain/Contracts/DiagramContract.cs" templateId="Intent.Entities.DataContract" />
-  <file path="Accelerators.Domain/DTO Field Sync/Money.cs" templateId="Intent.ValueObjects.ValueObject" />
-  <file path="Accelerators.Domain/DTO Field Sync/TestEnum.cs" templateId="Intent.Entities.DomainEnum" />
-  <file path="Accelerators.Domain/Entities/DTO Field Sync/Block1Level1.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Accelerators.Domain/Entities/DTO Field Sync/Block1Level2.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Accelerators.Domain/Entities/DTO Field Sync/Block1Level3.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Accelerators.Domain/Entities/DTO Field Sync/Block2Level1.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Accelerators.Domain/Entities/DTO Field Sync/Block2Level2.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Accelerators.Domain/Entities/DTO Field Sync/Block2Level3.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Accelerators.Domain/Entities/DTO Field Sync/NewBlockForBlock1.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Accelerators.Domain/Entities/DTO Field Sync/NewBlockForBlock2.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Accelerators.Domain/Entities/DTO Field Sync/ShouldNotSee.cs" templateId="Intent.Entities.DomainEntity" />
-  <file path="Accelerators.Domain/Repositories/DTO Field Sync/IBlock1Level1Repository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="Accelerators.Domain/Repositories/DTO Field Sync/IBlock2Level1Repository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
-  <file path="Accelerators.Domain/Repositories/DTO Field Sync/IShouldNotSeeRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" />
+  <file path="Accelerators.Domain/Contracts/DiagramContract.cs" templateId="Intent.Entities.DataContract" elementId="4c8703da-f361-4caf-8dcd-8c79251b2105" />
+  <file path="Accelerators.Domain/DTO Field Sync/Money.cs" templateId="Intent.ValueObjects.ValueObject" elementId="4b62b0b9-996f-418c-a3a3-e200ff278ac9" />
+  <file path="Accelerators.Domain/DTO Field Sync/TestEnum.cs" templateId="Intent.Entities.DomainEnum" elementId="5da6fa82-4b15-4542-966c-2e27464330b6" />
+  <file path="Accelerators.Domain/Entities/DTO Field Sync/Block1Level1.cs" templateId="Intent.Entities.DomainEntity" elementId="8d0dff37-d02f-40c4-9fc8-bd57ce3f4736" />
+  <file path="Accelerators.Domain/Entities/DTO Field Sync/Block1Level2.cs" templateId="Intent.Entities.DomainEntity" elementId="8ff0bc01-a40b-4edc-9917-e117afd61d8f" />
+  <file path="Accelerators.Domain/Entities/DTO Field Sync/Block1Level3.cs" templateId="Intent.Entities.DomainEntity" elementId="e04c5b0c-bfca-4a8f-b202-2db3277f0eee" />
+  <file path="Accelerators.Domain/Entities/DTO Field Sync/Block2Level1.cs" templateId="Intent.Entities.DomainEntity" elementId="04b13b75-3f89-488d-bee0-41f969878b30" />
+  <file path="Accelerators.Domain/Entities/DTO Field Sync/Block2Level2.cs" templateId="Intent.Entities.DomainEntity" elementId="bb212768-089a-4c08-8796-25cafa54d872" />
+  <file path="Accelerators.Domain/Entities/DTO Field Sync/Block2Level3.cs" templateId="Intent.Entities.DomainEntity" elementId="e2b97913-9dd3-401b-8b82-d11bb7cd61f3" />
+  <file path="Accelerators.Domain/Entities/DTO Field Sync/NewBlockForBlock1.cs" templateId="Intent.Entities.DomainEntity" elementId="684705ce-5c57-465d-ba79-e78f42454f45" />
+  <file path="Accelerators.Domain/Entities/DTO Field Sync/NewBlockForBlock2.cs" templateId="Intent.Entities.DomainEntity" elementId="0c0823ed-b37e-4deb-9c10-57e41f5dd219" />
+  <file path="Accelerators.Domain/Entities/DTO Field Sync/ShouldNotSee.cs" templateId="Intent.Entities.DomainEntity" elementId="ab82179d-220c-4bcd-84cf-a8d0fb48684b" />
+  <file path="Accelerators.Domain/Repositories/DTO Field Sync/IBlock1Level1Repository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="8d0dff37-d02f-40c4-9fc8-bd57ce3f4736" />
+  <file path="Accelerators.Domain/Repositories/DTO Field Sync/IBlock2Level1Repository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="04b13b75-3f89-488d-bee0-41f969878b30" />
+  <file path="Accelerators.Domain/Repositories/DTO Field Sync/IShouldNotSeeRepository.cs" templateId="Intent.Entities.Repositories.Api.EntityRepositoryInterface" elementId="ab82179d-220c-4bcd-84cf-a8d0fb48684b" />
   <file path="Accelerators.Domain/Repositories/IEFRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.EFRepositoryInterface" />
   <file path="Accelerators.Domain/Repositories/IPagedList.cs" templateId="Intent.Entities.Repositories.Api.PagedListInterface" />
   <file path="Accelerators.Domain/Repositories/IRepository.cs" templateId="Intent.Entities.Repositories.Api.RepositoryInterface" />
   <file path="Accelerators.Domain/ValueObject.cs" templateId="Intent.ValueObjects.ValueObjectBase" />
-  <file path="Accelerators.Infrastructure/Accelerators.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
+  <file path="Accelerators.Infrastructure/Accelerators.Infrastructure.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="7c47dfc0-4789-4d29-8a32-4d5f31070d4a" />
   <file path="Accelerators.Infrastructure/DependencyInjection.cs" templateId="Intent.Infrastructure.DependencyInjection.DependencyInjection" />
   <file path="Accelerators.Infrastructure/Migrations/README.md" templateId="Intent.EntityFrameworkCore.DbMigrationsReadMe" />
-  <file path="Accelerators.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" />
-  <file path="Accelerators.Infrastructure/Persistence/Configurations/DTO Field Sync/Block1Level1Configuration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="Accelerators.Infrastructure/Persistence/Configurations/DTO Field Sync/Block2Level1Configuration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="Accelerators.Infrastructure/Persistence/Configurations/DTO Field Sync/ShouldNotSeeConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" />
-  <file path="Accelerators.Infrastructure/Repositories/DTO Field Sync/Block1Level1Repository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="Accelerators.Infrastructure/Repositories/DTO Field Sync/Block2Level1Repository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
-  <file path="Accelerators.Infrastructure/Repositories/DTO Field Sync/ShouldNotSeeRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" />
+  <file path="Accelerators.Infrastructure/Persistence/ApplicationDbContext.cs" templateId="Intent.EntityFrameworkCore.DbContext" elementId="DefaultConnection" />
+  <file path="Accelerators.Infrastructure/Persistence/Configurations/DTO Field Sync/Block1Level1Configuration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="8d0dff37-d02f-40c4-9fc8-bd57ce3f4736" />
+  <file path="Accelerators.Infrastructure/Persistence/Configurations/DTO Field Sync/Block2Level1Configuration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="04b13b75-3f89-488d-bee0-41f969878b30" />
+  <file path="Accelerators.Infrastructure/Persistence/Configurations/DTO Field Sync/ShouldNotSeeConfiguration.cs" templateId="Intent.EntityFrameworkCore.EntityTypeConfiguration" elementId="ab82179d-220c-4bcd-84cf-a8d0fb48684b" />
+  <file path="Accelerators.Infrastructure/Repositories/DTO Field Sync/Block1Level1Repository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="8d0dff37-d02f-40c4-9fc8-bd57ce3f4736" />
+  <file path="Accelerators.Infrastructure/Repositories/DTO Field Sync/Block2Level1Repository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="04b13b75-3f89-488d-bee0-41f969878b30" />
+  <file path="Accelerators.Infrastructure/Repositories/DTO Field Sync/ShouldNotSeeRepository.cs" templateId="Intent.EntityFrameworkCore.Repositories.Repository" elementId="ab82179d-220c-4bcd-84cf-a8d0fb48684b" />
   <file path="Accelerators.Infrastructure/Repositories/RepositoryBase.cs" templateId="Intent.EntityFrameworkCore.Repositories.RepositoryBase" />
   <file path="Accelerators.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>

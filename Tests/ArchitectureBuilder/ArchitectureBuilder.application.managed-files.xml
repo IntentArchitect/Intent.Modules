@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <managedFiles version="1" applicationId="39af18aa-c4fc-463c-bbb0-cbee9de9b686">
-  <file path="ArchitectureBuilder/ArchitectureBuilder.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" />
-  <file path="ArchitectureBuilder/Test Architecture Template/metadata.iatspec" templateId="Intent.ApplicationTemplate.Builder.Templates.IatSpecFile" />
+  <file path="ArchitectureBuilder/ArchitectureBuilder.csproj" templateId="Intent.VisualStudio.Projects.CSharpProject" elementId="82a18390-e714-44d8-b14e-d59d85651ee8" />
+  <file path="ArchitectureBuilder/Test Architecture Template/metadata.iatspec" templateId="Intent.ApplicationTemplate.Builder.Templates.IatSpecFile" elementId="ef8e1212-e8cb-4303-81a0-07ce957f4684" />
   <file path="Intent.Modules.Tests.sln" templateId="Intent.VisualStudio.Projects.VisualStudioSolution" />
 </managedFiles>
