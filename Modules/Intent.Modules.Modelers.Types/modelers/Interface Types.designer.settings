@@ -1214,16 +1214,16 @@ function interfaceSyncAll() { var out = {};
       if (c.specialization === "Folder") walk(c, p); }); }
   getPackages().forEach(function (pk) { if (pk.isReference &amp;&amp; pk.isReference()) return; walk(pk, pk.getName()); });
   return out; }
-// Copies come first, in interface declaration order (like inherited members), then the implementer's own members in their existing order.
 // Places the copies this sync created, in interface declaration order, after the implementer's last existing copy (or
 // first, when it has none). Existing members never move: their order is the order of the generated constructor and factory
 // parameters, and moving two members of the same type would silently swap the arguments every caller passes.
+// Compares members by id: getChildren() returns a new handle per call, so identity (===, indexOf) never matches.
 function ifsOrder(impl, req, fresh) { if (!fresh || !fresh.length) return; var keys = Object.keys(req); var kids = ifsKids(impl);
   if (kids.some(function (x) { return typeof x.getOrder !== "function" || typeof x.setOrder !== "function"; })) return;
   var added = fresh.slice().sort(function (a, b) { return keys.indexOf(a.getMetadata(IFS_KEY)) - keys.indexOf(b.getMetadata(IFS_KEY)); });
-  var others = kids.filter(function (x) { return added.indexOf(x) &lt; 0; }); var last = -1;
+  var others = kids.filter(function (x) { return !added.some(function (a) { return a.id === x.id; }); }); var last = -1;
   others.forEach(function (x, j) { if (x.hasMetadata(IFS_KEY)) last = j; });
-  var want = others.slice(0, last + 1).concat(added).concat(others.slice(last + 1)); if (want.every(function (x, j) { return x === kids[j]; })) return;
+  var want = others.slice(0, last + 1).concat(added).concat(others.slice(last + 1)); if (want.every(function (x, j) { return x.id === kids[j].id; })) return;
   var slots = kids.map(function (x) { return x.getOrder(); }); for (var j = 0; j &lt; want.length; j++) { if (want[j].getOrder() !== slots[j]) want[j].setOrder(slots[j]); } }
 </script>
     </script>
