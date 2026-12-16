@@ -20,6 +20,29 @@
   `ModuleBuilder.Templates.Api.ApiModelExtensions` template id no longer generates. Renaming a `Template
   Settings` property therefore needs a manual edit there too.
 
+## Default package versions written into a scaffolded module (3.22.0)
+
+- **The defaults in `IntentNugetPackages.cs` / `IntentModule.cs` must track the packages the designer modules'
+  API assemblies reference.** They were `Intent.Modules.Common` 3.7.2 / `Intent.SoftwareFactory.SDK` 3.7.0, while
+  `Intent.Modules.Modelers.Domain` 3.14.0 (and the other designer packages) depend on Common 3.11.11, SDK
+  3.14.0-pre.0 and `Intent.Persistence.SDK` 1.0.3, so any new module using a designer API failed to restore with
+  `NU1605`. The SF only ever raises an existing reference, so a lower default can never fix that: the default has
+  to be the high-water mark. Reproduced in a scratch copy of `Tests/ModuleBuilders` (references stripped) before
+  the fix and built clean after.
+- **The user decided to raise the defaults even though new modules then need Intent Architect 5.1.0+** (SDK 3.14.0
+  needs 5.0.0; `Intent.Common.Types` 4.2.0 needs 5.1.0). Rejected: leaving the old defaults and documenting the
+  manual NU1605 fix. `IModSpecTemplate`'s scaffold range now starts at `5.1.0-a`, the end of the existing
+  replace chain, so a first run and a later run agree.
+- **Chosen versions:** Common 3.11.11 (current published), SDK 3.14.0 (the stable of what Common 3.11.11 asks for;
+  3.17.0 exists but was not needed and would raise the client floor), Persistence.SDK 1.0.3, Common.Types
+  nuget 4.2.0, Packager 3.6.2 (stable, was `3.6.2-pre.0`), module dependencies `Intent.Common` 3.11.11 and
+  `Intent.Common.Types` 4.2.0. `Intent.OutputManager.RoslynWeaver` 4.5.1 was left alone (5.1.1 needs 5.4.2).
+  A restore of all five packages together was checked for `NU1605`.
+- **Existing modules are raised on their next SF run** (same "only raise" rule) - observed in `Tests/ModuleBuilders`
+  (SDK 3.14.0-pre.0 to 3.14.0, `Intent.Common` 3.7.2 to 3.11.11). This is the intended side effect, not a bug.
+- Running `update-modules` over `Tests/Intent.Modules.Tests.isln` installs Module Builder into every app in the
+  solution, not only the ones that already had it. Run it for the one app (or revert the others).
+
 ## Element visual anchors (Anchor Segments / Anchor Spread)
 
 - **A point is a segment `[p, p]`, so 3.21.0 adds `Anchor Segments` and deprecates `Anchor Points`** (the user's

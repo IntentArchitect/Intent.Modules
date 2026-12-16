@@ -1,3 +1,9 @@
+### Version 3.22.0
+
+- Fixed: A newly scaffolded module failed to restore with `NU1605` ("Detected package downgrade") as soon as it used a designer module's API package, because Module Builder wrote old package versions (`Intent.Modules.Common` 3.7.2, `Intent.SoftwareFactory.SDK` 3.7.0) that current designer packages depend on at higher versions. It now writes `Intent.Modules.Common` 3.11.11, `Intent.SoftwareFactory.SDK` 3.14.0, `Intent.Persistence.SDK` 1.0.3, `Intent.Modules.Common.Types` 4.2.0 and `Intent.Packager` 3.6.2.
+- Improvement: The generated `.imodspec` now depends on `Intent.Common` 3.11.11 and `Intent.Common.Types` 4.2.0, and a new module's `supportedClientVersions` starts at `5.1.0-a` (was `4.1.0-beta.21`). Intent Architect 5.1.0 or later is needed to install a module scaffolded by this version, because `Intent.SoftwareFactory.SDK` 3.14.0 needs 5.0.0 and `Intent.Common.Types` 4.2.0 needs 5.1.0.
+- Improvement: An existing module keeps working as before, but the next Software Factory run raises its package references and `Intent.Common` / `Intent.Common.Types` dependencies to these versions if they are lower (Module Builder only ever raises them). Review the resulting `.csproj` and `.imodspec` changes, and the module's own `supportedClientVersions`.
+
 ### Version 3.21.1
 
 - Fixed: Updating to 3.21.0 failed with a `MissingMethodException`, because the `Anchor Points` migration was built against an older Intent Architect persistence model. The migration now uses the persistence SDK that Intent Architect provides to module migrations, and runs again for applications that took 3.21.0.
