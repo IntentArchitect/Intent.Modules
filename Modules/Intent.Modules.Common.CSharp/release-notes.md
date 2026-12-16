@@ -1,4 +1,8 @@
-﻿### Version 3.11.1
+﻿### Version 3.11.2
+
+- Fixed: A `C#` stereotype whose `Namespace` was typed with a trailing semicolon (for example `My.Namespace;`) or pasted as a whole using directive (`using My.Namespace;`) generated `using My.Namespace;;`, which left a stray `;` line below the `IntentTemplate` assembly attribute, and a later Software Factory run on an edited file failed with "migrating a file to/from using top-level statements is unsupported". The stereotype's `Namespace` is now cleaned up (surrounding whitespace, trailing semicolons and a leading `using` removed) wherever it is read: when resolving a type that uses the stereotype, when registering known types, and in `GetNamespace`. Files already generated with the stray `;` line are not repaired by the Software Factory, so remove that line from them by hand.
+
+### Version 3.11.1
 
 - Improvement: Removed the `csharp-guidelines` AI instruction. It only told coding agents not to add `using` directives that implicit or global usings already cover, which current agents handle without being told, and it took up context in every session. On the next Software Factory run, applications no longer get `.agents/instructions/csharp-guidelines.md` or its copy in each agent harness's rules folder. Upgrading also removes the template's leftover `Template Output` elements from the `Codebase Structure` and `Folder Structure` designers.
 

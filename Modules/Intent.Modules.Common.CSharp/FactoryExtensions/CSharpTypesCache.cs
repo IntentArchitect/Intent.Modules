@@ -9,6 +9,7 @@ using Intent.Engine;
 using Intent.Metadata.Models;
 using Intent.Modules.Common.CSharp.Templates;
 using Intent.Modules.Common.CSharp.TypeResolvers;
+using Intent.Modules.Common.CSharp.Utils;
 using Intent.Modules.Common.CSharp.VisualStudio;
 using Intent.Modules.Common.Plugins;
 using Intent.Modules.Common.Templates;
@@ -105,7 +106,7 @@ namespace Intent.Modules.Common.CSharp.FactoryExtensions
                 }
 
                 var typeProperty = cSharpStereotype.GetProperty<string>("Type");
-                var namespaceProperty = cSharpStereotype.GetProperty<string>("Namespace");
+                var namespaceProperty = CSharpStereotypeNamespace.Normalize(cSharpStereotype.GetProperty<string>("Namespace"));
                 var typeName = !string.IsNullOrEmpty(typeProperty)
                     ? typeProperty
                     : element.Name;
