@@ -78,6 +78,20 @@ C# module, so its public API is a contract with modules this repository cannot s
   migration covering both designers. Re-cleaning the Codebase Structure designer is a no-op. Any future migration that
   removes Template Outputs must cover both designers from the start.
 
+- **The `C#` stereotype's `Namespace` is normalised where it is read, not where it is emitted** (3.11.2). The
+  property is free text and developers paste `My.Namespace;` or `using My.Namespace;` into it. Raw, it reached
+  `AddUsing` and produced `using My.Namespace;;`, a stray `;` after the assembly attributes that made the next
+  merge fail with the "top-level statements" error. `Utils/CSharpStereotypeNamespace.Normalize` (trim, trailing
+  `;`, a leading `using` keyword) is applied at the three readers: `CSharpTypeResolver` (the stereotype branch),
+  `CSharpTypesCache.AddFromCSharpStereotypes` and `GetNamespace`. A value that normalises to blank counts as
+  blank (`GetNamespace` falls back to the output target). Rejected: making `CSharpUsing` / `CSharpFile.AddUsing`
+  strip `;` and `using` itself - it is public API used with arbitrary strings (including `using static` and
+  alias forms), and silently rewriting them would hide other callers' bugs while leaving the type cache and
+  resolver reading the raw value. Rejected for now: a validation on the `C#` stereotype in the Module Builder
+  designer; the designer model cannot be edited by hand, and the normalisation already makes the input harmless.
+  The Software Factory does not repair a merge-managed file that already contains the stray `;` line (it still
+  fails to merge); that line has to be removed by hand once.
+
 ## Invariants & Constraints
 - **Type declarations default to `public`.** `AccessModifier` starts as `"public "` on `CSharpClass`,
   `CSharpInterface` and `CSharpEnum`; templates across the module ecosystem rely on that without calling

@@ -4,6 +4,7 @@ using Intent.Modules.Common.Templates;
 using Intent.Modules.Common.Types.Api;
 using System.Linq;
 using Intent.Modules.Common.CSharp.Api;
+using Intent.Modules.Common.CSharp.Utils;
 
 namespace Intent.Modules.Common.CSharp.Templates
 {
@@ -21,11 +22,14 @@ namespace Intent.Modules.Common.CSharp.Templates
         /// </summary>
         public static string GetNamespace<TModel>(this IIntentTemplate<TModel> template, params string[] additionalFolders)
         {
-            if (template.Model is IHasStereotypes hasStereotypes &&
-                hasStereotypes.GetStereotypeProperty<string>("C#", "Namespace") is { } stereotypeNamespace &&
-                !string.IsNullOrWhiteSpace(stereotypeNamespace))
+            if (template.Model is IHasStereotypes hasStereotypes)
             {
-                return stereotypeNamespace.Trim();
+                var stereotypeNamespace = CSharpStereotypeNamespace.Normalize(
+                    hasStereotypes.GetStereotypeProperty<string>("C#", "Namespace"));
+                if (stereotypeNamespace.Length > 0)
+                {
+                    return stereotypeNamespace;
+                }
             }
 
             var parentFolders = template.Model is IHasFolder hasFolder

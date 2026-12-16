@@ -6,6 +6,7 @@ using Intent.Engine;
 using Intent.Metadata.Models;
 using Intent.Modules.Common.CSharp.Builder;
 using Intent.Modules.Common.CSharp.FactoryExtensions;
+using Intent.Modules.Common.CSharp.Utils;
 using Intent.Modules.Common.Templates;
 using Intent.Modules.Common.TypeResolution;
 
@@ -318,7 +319,8 @@ namespace Intent.Modules.Common.CSharp.TypeResolvers
                 if (typeReference.Element.Stereotypes.Any(x => x.Name == "C#"))
                 {
                     var name = typeReference.Element.GetStereotypeProperty("C#", "Type", typeReference.Element.Name);
-                    var @namespace = typeReference.Element.GetStereotypeProperty("C#", "Namespace", string.Empty);
+                    var @namespace = CSharpStereotypeNamespace.Normalize(
+                        typeReference.Element.GetStereotypeProperty("C#", "Namespace", string.Empty));
 
                     // Only search for an embedded namespace in the non-generic prefix.
                     // e.g. "Some.Namespace.Type<Arg.With.Dots>" → prefix = "Some.Namespace.Type"

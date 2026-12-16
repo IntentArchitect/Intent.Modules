@@ -40,6 +40,27 @@ namespace Intent.Modules.Common.CSharp.Tests.Templates
             template.GetNamespace().ShouldBe("Intent.Probe.Ns");
         }
 
+        [Theory]
+        [InlineData("Intent.Probe.Ns;")]
+        [InlineData("using Intent.Probe.Ns;")]
+        [InlineData("  Intent.Probe.Ns ; ")]
+        public void StereotypeNamespaceIsNormalized(string stereotypeNamespace)
+        {
+            var template = CreateTemplate(new TestModel(stereotypeNamespace));
+
+            template.GetNamespace().ShouldBe("Intent.Probe.Ns");
+        }
+
+        [Theory]
+        [InlineData(";")]
+        [InlineData("using ;")]
+        public void StereotypeNamespaceThatNormalizesToBlankUsesOutputTargetNamespace(string stereotypeNamespace)
+        {
+            var template = CreateTemplate(new TestModel(stereotypeNamespace));
+
+            template.GetNamespace().ShouldBe("My.Project");
+        }
+
         [Fact]
         public void StereotypeNamespaceIgnoresAdditionalFolders()
         {

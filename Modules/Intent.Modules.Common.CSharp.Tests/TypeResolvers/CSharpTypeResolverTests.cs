@@ -127,6 +127,12 @@ namespace Intent.Modules.Common.CSharp.Tests.TypeResolvers
         [InlineData("MyType",                                                          "My.Ns",                    "MyType",                                       "My.Ns")]
         [InlineData("A.B.C.MyType",                                                   "",                         "MyType",                                       "A.B.C")]
         [InlineData("Embedded.MyType",                                                 "Root.Ns",                  "MyType",                                       "Root.Ns.Embedded")]
+        // --- namespace pasted with a trailing semicolon and/or using keyword ---
+        [InlineData("MyType",                                                          "My.Ns;",                   "MyType",                                       "My.Ns")]
+        [InlineData("MyType",                                                          " using My.Ns; ",           "MyType",                                       "My.Ns")]
+        [InlineData("Embedded.MyType",                                                 "Root.Ns;",                 "MyType",                                       "Root.Ns.Embedded")]
+        [InlineData("MyGeneric<A.B.T1>",                                               "My.Ns;",                   "MyGeneric<A.B.T1>",                             "My.Ns")]
+        [InlineData("MyType",                                                          ";",                        "MyType",                                       "")]
         // --- generic, no embedded namespace in the prefix ---
         [InlineData("PagedResultDTO<CompanyDTO>",                                       "Inoxico.Common.Contracts", "PagedResultDTO<CompanyDTO>",                    "Inoxico.Common.Contracts")]
         [InlineData("PagedResultDTO<Inox.MasterData.Application.Contracts.CompanyDTO>", "Inoxico.Common.Contracts", "PagedResultDTO<Inox.MasterData.Application.Contracts.CompanyDTO>", "Inoxico.Common.Contracts")]
