@@ -57,7 +57,7 @@
       <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
       <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
       <properties>
-        <property name="17477a69-d9a5-4251-9329-0963e8121b5f" display="Rules" value="- A Component Operation is a named action (for example &quot;save&quot; or &quot;refresh&quot;). It may take Parameters and return a type; describe what it does in its comment.&#xA;- Never include `: void` in its name.&#xA;- Add Call Service Operation, Navigation or Show Dialog from it when the action calls a service, moves to a Page or opens a Dialog." isActive="true" />
+        <property name="17477a69-d9a5-4251-9329-0963e8121b5f" display="Rules" value="- A Component Operation is a named action (for example &quot;save&quot; or &quot;refresh&quot;). It may take Parameters and return a type; describe what it does in its comment.&#xA;- Never include `: void` in its name.&#xA;- Add Call Service Operation from it when the action calls a service. Draw a Navigation or Show Dialog it triggers from the Layout, Page, Dialog or Component that owns it instead: which of its operations does it rarely matters." isActive="true" />
       </properties>
     </stereotype>
     <stereotype stereotypeDefinitionId="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]">

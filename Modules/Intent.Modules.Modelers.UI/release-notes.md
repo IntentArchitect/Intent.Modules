@@ -1,7 +1,8 @@
 ### Version 2.0.1
 
 - Improvement: With `Intent.Modelers.Types` installed, `Component` and `Contract` cards show a lollipop on each property or operation copied from an interface.
-- Improvement: A View Model can open a Dialog. Show Dialog can now be drawn from a View Model whose own code opens the Dialog, such as a tree node's context-menu action, and is on the View Model's context menu.
+- Improvement: Show Dialog can now be drawn from a View Model, for one no screen uses, and is on the View Model's context menu.
+- Improvement: The AI rules draw Show Dialog and Navigation from the Layout, Page, Dialog or Component they happen in, whichever of its operations or View Models opens the Dialog or moves to the Page, so a screen's links show the scope of what it does. A Component Operation is no longer modelled just to hold one.
 
 ### Version 2.0.0
 

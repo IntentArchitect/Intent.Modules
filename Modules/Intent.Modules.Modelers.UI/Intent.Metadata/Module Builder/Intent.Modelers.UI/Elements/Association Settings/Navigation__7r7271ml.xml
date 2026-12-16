@@ -18,7 +18,7 @@
       <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
       <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
       <properties>
-        <property name="17477a69-d9a5-4251-9329-0963e8121b5f" display="Rules" value="- Navigation targets a Page. Create Navigations between Pages as bidirectional by default (Navigable on both ends); make one one-way only when the requirement says so.&#xA;- Navigation from a Layout to a Page is always one-way, from the Layout. State where the menu entry appears in the Navigation's comment." isActive="true" />
+        <property name="17477a69-d9a5-4251-9329-0963e8121b5f" display="Rules" value="- Navigation targets a Page. Create Navigations between Pages as bidirectional by default (Navigable on both ends); make one one-way only when the requirement says so.&#xA;- Navigation from a Layout to a Page is always one-way, from the Layout. State where the menu entry appears in the Navigation's comment.&#xA;- Draw it from the Layout, Page, Dialog or Component the user moves from, whichever part of that element navigates: its own code, one of its operations, or a View Model it uses. Don't model a Component Operation just to hold it." isActive="true" />
       </properties>
     </stereotype>
   </stereotypes>

@@ -176,22 +176,27 @@ longer models how a UI is built.
   `[Service Caller]`, `[Dependent]`, `[Usable]`, `[Implementable]`, `[Event Participant]`; same
   Properties-only children and diagram shape) so no association changed, and the creator reaches it with
   Uses, now described as including an instance it creates. It holds Properties only for state other
-  elements read; methods go in the comment. Named View Model, the user's choice. (Superseded in part by the decision
-  below: a View Model is now also a Show Dialog source.) Rejected: "UI Model",
+  elements read; methods go in the comment. Named View Model, the user's choice. (Extended by the decision below: a
+  View Model is now also a Show Dialog source.) Rejected: "UI Model",
   whose API class would be `UIModelModel`; Store, which says shared; UI Service, which says stateless;
   and a Type-Definition, which implements none of the traits. In ArchitectElectron's User Interface
   designer, the 129 former UI Models that had been modelled as UI Services were converted in place
   (`convertTo`, same ids); the 19 modelled as Stores and 12 as Utilities were left, as shared state and
   stateless helpers are what those types are for.
-- **A View Model can open a Dialog (2.0.1, 2026-12-16, the developer's request).** In ArchitectElectron 20 Dialogs are
-  opened by a View Model a screen creates, most often a tree node's context-menu action
-  (`AdvancedMappingDialog.instance.open(...)`). Show Dialog's source end allowed only `[UI Element]` and Component
-  Operation, so the model drew each from the screen, which its own code doesn't open, and the drift engine, reading a
-  Show Dialog in its source's code, reported every one. View Model is now a concrete source type beside Component
-  Operation, with a Show Dialog option on its context menu, and the Show Dialog, View Model and designer AI rules say to
-  draw it from the element whose own code opens the Dialog. Rejected: giving View Model the `[UI Element]` trait, which
-  would also make it a Navigation and Composition source and securable; and a new opener trait on the source end, which
-  every UI element type and every framework module's types would have to implement for no other gain.
+- **Show Dialog and Navigation are drawn from the screen whose scope does them (2.0.1, 2026-12-16, the developer's
+  direction).** In ArchitectElectron 20 Dialogs are opened by a View Model a screen creates, most often a tree node's
+  context-menu action (`AdvancedMappingDialog.instance.open(...)`). Which operation or View Model of a screen opens a
+  Dialog or moves to a Page is rarely what a reader wants; the screen's links should show the scope of what it does.
+  So the Show Dialog, Navigation, Composition, Component Operation, View Model and designer AI rules draw both from the
+  Layout, Page, Dialog or Component they happen in, whichever of its own code, its operations or the View Models it
+  uses does it, and say not to model a Component Operation just to hold one. The drift engine reads such a link across
+  that whole scope, the View Models reached through Uses and the classes each inherits from included. View Model is
+  also a concrete Show Dialog source type beside Component Operation, with a Show Dialog option on its context menu,
+  for a View Model no screen uses. Rejected: drawing it from the View Model whose own code opens the Dialog (this
+  version's first take), which took the dialogs off the screens that show them; giving View Model the `[UI Element]`
+  trait, which would also make it a Navigation and Composition source and securable; and a new opener trait on the
+  source end, which every UI element type and every framework module's types would have to implement for no other
+  gain.
 - **Implementation and Secured are trait-filtered stereotypes with hand-written accessors.** A
   stereotype's Elements of Type targets list concrete types only, so core couldn't name a framework type.
   Both use Target Mode Filter by Function with `element.hasTrait(...)`: Implementation on

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <class id="2a309fb2-c487-4c00-9462-16dac9824731" type="Association Settings" typeId="16d21684-d5ea-4fde-b648-f88d292fa272">
-  <comment>Opens a Dialog from a UI element, one of its operations, or a View Model whose code opens it.</comment>
+  <comment>Opens a Dialog from a screen or component, whichever part of it opens it, or from a View Model no screen uses.</comment>
   <name>Show Dialog</name>
   <display>Show Dialog</display>
   <isAbstract>false</isAbstract>
@@ -16,7 +16,7 @@
       <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
       <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
       <properties>
-        <property name="17477a69-d9a5-4251-9329-0963e8121b5f" display="Rules" value="- Show Dialog opens a Dialog from a Layout, Page, Dialog, Component, Component Operation or View Model. Use it for every modal or overlay; never use Navigation to a Dialog.&#xA;- Draw it from the element whose own code opens the Dialog. When a View Model a screen creates opens it (a tree node's context-menu action, a presenter's command), draw it from that View Model, not from the screen." isActive="true" />
+        <property name="17477a69-d9a5-4251-9329-0963e8121b5f" display="Rules" value="- Show Dialog opens a Dialog from a Layout, Page, Dialog, Component, Component Operation or View Model. Use it for every modal or overlay; never use Navigation to a Dialog.&#xA;- Draw it from the Layout, Page, Dialog or Component it is opened from, whichever part of that element opens it: its own code, one of its operations, or a View Model it uses (a tree node's context-menu action). Don't model a Component Operation just to hold it, and draw it from a View Model only when no screen uses that View Model." isActive="true" />
       </properties>
     </stereotype>
   </stereotypes>
