@@ -41,7 +41,7 @@ Every element type can be created directly under the package or in a folder. As 
 | --- | --- | --- |
 | **Navigation** | Layout, Page, Dialog, Component, Component Operation | Page |
 | **Composition** | Layout, Page, Dialog, Component, Region | Component or Dialog; Page only from a Region |
-| **Show Dialog** | Layout, Page, Dialog, Component, Component Operation | Dialog |
+| **Show Dialog** | Layout, Page, Dialog, Component, Component Operation, View Model | Dialog |
 | **Call Service Operation** | Layout, Page, Dialog, Component, Component Operation, Store, View Model, UI Service, Utility, Behaviour, Background Process, Proxy Operation | A backend operation in the Services designer, or a Proxy Operation |
 | **Uses** | Layout, Page, Dialog, Component, Store, View Model, UI Service, Utility, Behaviour, Background Process | Store, View Model, UI Service, Utility, Behaviour, Proxy |
 | **Publishes** | Layout, Page, Dialog, Component, Store, View Model, UI Service, Utility, Behaviour, Background Process | App Event |
@@ -49,7 +49,7 @@ Every element type can be created directly under the package or in a folder. As 
 
 A Behaviour is applied to the element it attaches to with a Uses from that element (the Layout, Page, Dialog or Component), the same association as for any other client module.
 
-A Dialog is always opened with a Show Dialog from the element or Component Operation that opens it. Compose it as well only when its host declares it in its own markup, for example React's `<Dialog open>`, Vue's `<v-dialog>` or an inline MudDialog, or from a Region that hosts overlays. A Dialog opened through a dialog service is not composed.
+A Dialog is always opened with a Show Dialog from the element, Component Operation or View Model whose code opens it: a Dialog a tree node's context-menu action opens is shown from that tree node's View Model, not from the screen that holds the tree. Compose it as well only when its host declares it in its own markup, for example React's `<Dialog open>`, Vue's `<v-dialog>` or an inline MudDialog, or from a Region that hosts overlays. A Dialog opened through a dialog service is not composed.
 
 An App Event is not an Event Emitter. An Event Emitter is an output of a Dialog or Component that only its parent binds to; an App Event is broadcast app-wide, and any element can publish or subscribe to it without knowing the others. Its payload, when it has one, is its Properties. Comment each App Event with when it is raised. On a diagram it is drawn as a card listing its payload. Publishes and Subscribes are both dotted rose lines: Publishes has its arrowhead at the event, and Subscribes has its arrowhead at the subscriber.
 

@@ -60,7 +60,7 @@
       <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
       <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
       <properties>
-        <property name="17477a69-d9a5-4251-9329-0963e8121b5f" display="Rules" value="- A View Model is a stateful class one element creates for its own use rather than injecting or sharing it: a view model, a presenter, a tree node, or the state behind a control. Shared state is a Store; stateless reusable logic is a UI Service.&#xA;- The elements that create or use it have a Uses association to it.&#xA;- Add a Property only for state other elements read, typed as a basic type, Enum, Contract or DTO. Don't model its methods; describe them in its comment.&#xA;- Add a Call Service Operation for each backend operation it calls.&#xA;- Describe in its comment what it represents, who creates it and how long it lives." isActive="true" />
+        <property name="17477a69-d9a5-4251-9329-0963e8121b5f" display="Rules" value="- A View Model is a stateful class one element creates for its own use rather than injecting or sharing it: a view model, a presenter, a tree node, or the state behind a control. Shared state is a Store; stateless reusable logic is a UI Service.&#xA;- The elements that create or use it have a Uses association to it.&#xA;- Add a Property only for state other elements read, typed as a basic type, Enum, Contract or DTO. Don't model its methods; describe them in its comment.&#xA;- Add a Call Service Operation for each backend operation it calls, and a Show Dialog for each Dialog its own code opens.&#xA;- Describe in its comment what it represents, who creates it and how long it lives." isActive="true" />
       </properties>
     </stereotype>
     <stereotype stereotypeDefinitionId="db466463-0be5-4f0c-a5c6-545150f817b2" name="[Service Caller]">
@@ -309,6 +309,47 @@
                 <property name="fdea9028-8611-4eb0-b1a5-4d54d267af41" display="Menu Group" isActive="true" />
                 <property name="aeaeff9b-f55b-4888-92e9-5317b5c14016" display="Top Divider" value="false" isActive="true" />
                 <property name="543cc5f5-0b0c-40cc-9df7-3ce45b555dd0" display="Bottom Divider" value="false" isActive="true" />
+              </properties>
+            </stereotype>
+          </stereotypes>
+          <metadata />
+          <childElements />
+        </childElement>
+        <childElement id="35464155-43ed-4e9b-8719-8e8cdb577f85" type="Association Creation Option" typeId="3dcfa78b-17ee-45b6-be03-8407d089ce76">
+          <name>Show Dialog</name>
+          <display>Show Dialog: Show Dialog</display>
+          <isAbstract>false</isAbstract>
+          <genericTypes />
+          <typeReference id="20b159c6-2327-458e-b645-119bbf7e3704">
+            <typeId>2a309fb2-c487-4c00-9462-16dac9824731</typeId>
+            <isNavigable>true</isNavigable>
+            <isNullable>false</isNullable>
+            <isCollection>false</isCollection>
+            <isRequired>true</isRequired>
+            <typePackageName>Intent.Modelers.UI</typePackageName>
+            <typePackageId>5c4628ec-679e-4f3d-afda-137c978deae0</typePackageId>
+            <stereotypes />
+            <genericTypeParameters />
+          </typeReference>
+          <isMapped>false</isMapped>
+          <parentFolderId>e813bad6-71f5-44ac-b65f-269a9eb4f1ac</parentFolderId>
+          <packageId>5c4628ec-679e-4f3d-afda-137c978deae0</packageId>
+          <packageName>Intent.Modelers.UI</packageName>
+          <stereotypes>
+            <stereotype stereotypeDefinitionId="9682fe8b-bf51-4c87-b198-5fcfe8983852" name="Option Settings">
+              <addedByDefault>true</addedByDefault>
+              <definitionPackageName>Intent.ModuleBuilder</definitionPackageName>
+              <definitionPackageId>9972b2a9-b749-4bba-b5c8-824bf694c6ef</definitionPackageId>
+              <properties>
+                <property name="46678a0e-dbb3-479a-a434-092390ec23ec" display="Shortcut" value="ctrl + shift + d" isActive="true" />
+                <property name="78e777be-eeac-4959-8196-8377fe677cc2" display="Shortcut (macOS)" isActive="true" />
+                <property name="10f05e81-2da2-403f-9c7d-b712c7d202ba" display="Default Name" isActive="true" />
+                <property name="aa9aed36-437b-4f74-896d-5cffef1817a2" display="Allow Multiple" value="true" isActive="true" />
+                <property name="f0268cd4-f075-4743-9d04-9dd4e7752c73" display="Is Option Visible Function" isActive="true" />
+                <property name="eb46bd10-e8b6-4852-8e6b-659f42c82797" display="Type Order" isActive="true" />
+                <property name="da4fd235-9d62-4c1d-afb7-17c856a14715" display="Menu Group" isActive="true" />
+                <property name="5ca38df4-1f60-4be6-a1f7-18935a05681a" display="Top Divider" value="false" isActive="true" />
+                <property name="cd37f0a2-3a8f-49f5-8b23-6a4544257935" display="Bottom Divider" value="false" isActive="true" />
               </properties>
             </stereotype>
           </stereotypes>

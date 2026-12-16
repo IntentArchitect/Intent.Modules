@@ -28,6 +28,15 @@ namespace Intent.Modelers.UI.Api
         }
 
         [IntentManaged(Mode.Fully)]
+        public static IList<ShowDialogTargetEndModel> ShowDialogTargets(this ViewModelModel model)
+        {
+            return model.InternalElement.AssociatedElements
+                .Where(x => x.Association.SpecializationType == ShowDialogModel.SpecializationType && x.IsTargetEnd())
+                .Select(x => ShowDialogModel.CreateFromEnd(x).TargetEnd)
+                .ToList();
+        }
+
+        [IntentManaged(Mode.Fully)]
         public static IList<ShowDialogSourceEndModel> ShowDialogSources(this DialogModel model)
         {
             return model.InternalElement.AssociatedElements
