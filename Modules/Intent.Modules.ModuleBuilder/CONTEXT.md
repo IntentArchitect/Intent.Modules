@@ -40,6 +40,12 @@
   A restore of all five packages together was checked for `NU1605`.
 - **Existing modules are raised on their next SF run** (same "only raise" rule) - observed in `Tests/ModuleBuilders`
   (SDK 3.14.0-pre.0 to 3.14.0, `Intent.Common` 3.7.2 to 3.11.11). This is the intended side effect, not a bug.
+  A consequence: a module whose range starts below 5.0.0 and is not caught by the replace chain in `IModSpecTemplate`
+  (the chain only matches exact prefixes such as `[4.4.0-a,`, not `[4.5.18-a,`) gets its SDK raised and then fails
+  `CheckSdkClientVersionRequirement` (a `FriendlyException`, it runs after template execution against the `.csproj` on
+  disk, so it trips on the following run). Rejected: adding more prefixes to the chain to lift those ranges silently,
+  because it rewrites consumers' client floors beyond what was decided; the error is actionable instead. Ten
+  `.imodspec` files in this repository start with `[4.5.`.
 - Running `update-modules` over `Tests/Intent.Modules.Tests.isln` installs Module Builder into every app in the
   solution, not only the ones that already had it. Run it for the one app (or revert the others).
 
