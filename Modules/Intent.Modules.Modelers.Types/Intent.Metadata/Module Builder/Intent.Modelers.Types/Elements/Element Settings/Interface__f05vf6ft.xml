@@ -117,7 +117,7 @@
                 <property name="ba8a3ecd-0f08-499e-bb5b-929d40f56a45" display="Default Name" />
                 <property name="8e092aa6-7d1a-4a06-af82-903e7642cef6" display="Allow Multiple" value="true" />
                 <property name="719e9dff-2b8d-407d-912d-fac99a158721" display="Api Model Name" />
-                <property name="77a9993c-40ba-47a9-a2a4-0974548a3f27" display="Is Option Visible Function" value="return element.getPackage().specialization == &quot;Services Package&quot;;" />
+                <property name="77a9993c-40ba-47a9-a2a4-0974548a3f27" display="Is Option Visible Function" value="return [&quot;Services Package&quot;, &quot;Eventing Package&quot;].includes(element.getPackage().specialization);" />
                 <property name="A43F388B-DAFF-422C-BD8D-FB433EFEC51B" display="Type Order" />
                 <property name="fdea9028-8611-4eb0-b1a5-4d54d267af41" display="Menu Group" />
                 <property name="aeaeff9b-f55b-4888-92e9-5317b5c14016" display="Top Divider" value="false" />

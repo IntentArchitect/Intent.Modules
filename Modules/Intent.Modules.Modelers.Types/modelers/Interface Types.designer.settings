@@ -43,6 +43,33 @@
         <type type="Interface" typeId="41df2fbc-9dc3-46c4-a514-f9f3235385f4" />
       </typeOrder>
     </packageExtension>
+    <packageExtension type="Eventing Package" typeId="df96d537-7bb5-4c49-811f-973fa6e95beb">
+      <requiredPackages />
+      <contextMenuOptions>
+        <createElement type="element">
+          <text>New Interface</text>
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjN2Q4ODk4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNTY2MDZlIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNiKSIvPjxnIHRyYW5zZm9ybT0icm90YXRlKDkwIDI1IDI1KSI+PGNpcmNsZSBjeD0iMTciIGN5PSIyNSIgcj0iNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjQiLz48cmVjdCB4PSIyMyIgeT0iMjMiIHdpZHRoPSI2IiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyOSIgeT0iMTUiIHdpZHRoPSI4IiBoZWlnaHQ9IjIwIiByeD0iMiIgZmlsbD0iI2ZmZiIvPjwvZz48L3N2Zz4=" />
+          <specializationType>Interface</specializationType>
+          <specializationTypeId>41df2fbc-9dc3-46c4-a514-f9f3235385f4</specializationTypeId>
+          <defaultName>NewInterface</defaultName>
+          <allowMultiple>true</allowMultiple>
+        </createElement>
+      </contextMenuOptions>
+      <creationOptions>
+        <option type="element">
+          <text>New Interface</text>
+          <icon type="UrlImagePath" source="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MCA1MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJiIiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjN2Q4ODk4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNTY2MDZlIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PGNpcmNsZSBjeD0iMjUiIGN5PSIyNSIgcj0iMjQuNCIgZmlsbD0idXJsKCNiKSIvPjxnIHRyYW5zZm9ybT0icm90YXRlKDkwIDI1IDI1KSI+PGNpcmNsZSBjeD0iMTciIGN5PSIyNSIgcj0iNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjQiLz48cmVjdCB4PSIyMyIgeT0iMjMiIHdpZHRoPSI2IiBoZWlnaHQ9IjQiIGZpbGw9IiNmZmYiLz48cmVjdCB4PSIyOSIgeT0iMTUiIHdpZHRoPSI4IiBoZWlnaHQ9IjIwIiByeD0iMiIgZmlsbD0iI2ZmZiIvPjwvZz48L3N2Zz4=" />
+          <specializationType>Interface</specializationType>
+          <specializationTypeId>41df2fbc-9dc3-46c4-a514-f9f3235385f4</specializationTypeId>
+          <defaultName>NewInterface</defaultName>
+          <allowMultiple>true</allowMultiple>
+        </option>
+      </creationOptions>
+      <scriptOptions />
+      <typeOrder>
+        <type type="Interface" typeId="41df2fbc-9dc3-46c4-a514-f9f3235385f4" />
+      </typeOrder>
+    </packageExtension>
     <packageExtension type="Services Package" typeId="df45eaf6-9202-4c25-8dd5-677e9ba1e906">
       <requiredPackages />
       <contextMenuOptions>
@@ -134,7 +161,7 @@
         <createElement type="element">
           <text>Add Field</text>
           <icon type="UrlImagePath" source="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAyOC4xLjAsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4NCjxzdmcgdmVyc2lvbj0iMS4xIiBpZD0iTGF5ZXJfMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeD0iMHB4IiB5PSIwcHgiDQoJIHZpZXdCb3g9IjAgMCA1MCA1MCIgZW5hYmxlLWJhY2tncm91bmQ9Im5ldyAwIDAgNTAgNTAiIHhtbDpzcGFjZT0icHJlc2VydmUiPg0KPGc+DQoJPGcgZGlzcGxheT0ibm9uZSI+DQoJCTxnIGRpc3BsYXk9ImlubGluZSI+DQoJCQkNCgkJCQk8bGluZWFyR3JhZGllbnQgaWQ9IlNWR0lEXzFfIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjQ1IiB5MT0iMTYuNjM5MSIgeDI9IjQ1IiB5Mj0iNi43MDgxIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDEgMCAwIC0xIDAgNTApIj4NCgkJCQk8c3RvcCAgb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjojMDA3MEMwIi8+DQoJCQkJPHN0b3AgIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6IzA5QzRGRiIvPg0KCQkJPC9saW5lYXJHcmFkaWVudD4NCgkJCTxwb2x5Z29uIGZpbGw9InVybCgjU1ZHSURfMV8pIiBwb2ludHM9IjUwLDQwLjQgNDcuMSw0My4zIDQ0LjcsNDAuOSA0NC4zLDQwLjQgNDIuMiwzOC40IDQyLjIsMzguNCA0MCwzNi4yIDQyLjksMzMuNCAJCQkiLz4NCgkJPC9nPg0KCQkNCgkJCTxsaW5lYXJHcmFkaWVudCBpZD0iU1ZHSURfMDAwMDAxNTcyNzM1NjE2MTMxNzM5MDg0MDAwMDAwMTEyNjczODM2MDY1OTUxMTg5ODBfIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjM1LjY2MDQiIHkxPSIxMi40Mzk1IiB4Mj0iNDQuMjcwNSIgeTI9IjMuODI5NiIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgxIDAgMCAtMSAwIDUwKSI+DQoJCQk8c3RvcCAgb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjojMTAyQjUxIi8+DQoJCQk8c3RvcCAgb2Zmc2V0PSIxIiBzdHlsZT0ic3RvcC1jb2xvcjojMTYzQjc0Ii8+DQoJCTwvbGluZWFyR3JhZGllbnQ+DQoJCTxwb2x5Z29uIGRpc3BsYXk9ImlubGluZSIgZmlsbD0idXJsKCNTVkdJRF8wMDAwMDE1NzI3MzU2MTYxMzE3MzkwODQwMDAwMDAxMTI2NzM4MzYwNjU5NTExODk4MF8pIiBwb2ludHM9IjQ3LjEsNDMuMyA0Mi45LDQ3LjUgDQoJCQk0Mi43LDQ3LjMgNDAuNSw0NS4xIDQwLjEsNDQuNiA0Mi4yLDQyLjUgMzQuOCw0Mi41IDM0LjgsMzguNCA0Mi4yLDM4LjQgNDQuMyw0MC40IDQ0LjcsNDAuOSAJCSIvPg0KCTwvZz4NCjwvZz4NCjxnPg0KCTxnIGRpc3BsYXk9Im5vbmUiPg0KCQk8ZyBkaXNwbGF5PSJpbmxpbmUiPg0KCQkJDQoJCQkJPGxpbmVhckdyYWRpZW50IGlkPSJTVkdJRF8wMDAwMDA1NDIyNTYyMjA5Nzc4MjQ5NzAyMDAwMDAxMDgzMTU5NzU5MjI2ODcwOTI1M18iIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iNDEuODUiIHkxPSI0MS43IiB4Mj0iNDEuODUiIHkyPSIzMS43NjkxIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDEgMCAwIC0xIDAgNTApIj4NCgkJCQk8c3RvcCAgb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjojMDA3MEMwIi8+DQoJCQkJPHN0b3AgIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6IzA5QzRGRiIvPg0KCQkJPC9saW5lYXJHcmFkaWVudD4NCgkJCTxwb2x5Z29uIGZpbGw9InVybCgjU1ZHSURfMDAwMDAwNTQyMjU2MjIwOTc3ODI0OTcwMjAwMDAwMTA4MzE1OTc1OTIyNjg3MDkyNTNfKSIgcG9pbnRzPSI0Ni44LDE1LjQgNDQsMTguMyA0MS41LDE1LjggDQoJCQkJNDEuMSwxNS40IDM5LDEzLjMgMzkuMSwxMy4zIDM2LjksMTEuMiAzOS44LDguMyAJCQkiLz4NCgkJPC9nPg0KCQkNCgkJCTxsaW5lYXJHcmFkaWVudCBpZD0iU1ZHSURfMDAwMDAwOTg5MTQyOTUwNjU0NzExNzY4NDAwMDAwMDI1ODM4MDI5NzkzNTQwNTM1NTdfIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjMyLjUiIHkxPSIzNy41IiB4Mj0iNDEuMTEiIHkyPSIyOC44OSIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgxIDAgMCAtMSAwIDUwKSI+DQoJCQk8c3RvcCAgb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjojMTAyQjUxIi8+DQoJCQk8c3RvcCAgb2Zmc2V0PSIxIiBzdHlsZT0ic3RvcC1jb2xvcjojMTYzQjc0Ii8+DQoJCTwvbGluZWFyR3JhZGllbnQ+DQoJCTxwb2x5Z29uIGRpc3BsYXk9ImlubGluZSIgZmlsbD0idXJsKCNTVkdJRF8wMDAwMDA5ODkxNDI5NTA2NTQ3MTE3Njg0MDAwMDAwMjU4MzgwMjk3OTM1NDA1MzU1N18pIiBwb2ludHM9IjQ0LDE4LjMgMzkuOCwyMi41IA0KCQkJMzkuNiwyMi4yIDM3LjMsMjAgMzYuOSwxOS42IDM5LjEsMTcuNCAzMS43LDE3LjQgMzEuNywxMy4zIDM5LDEzLjMgNDEuMSwxNS40IDQxLjUsMTUuOCAJCSIvPg0KCTwvZz4NCjwvZz4NCjxnPg0KCTxnIGRpc3BsYXk9Im5vbmUiPg0KCQk8ZyBkaXNwbGF5PSJpbmxpbmUiPg0KCQkJDQoJCQkJPGxpbmVhckdyYWRpZW50IGlkPSJTVkdJRF8wMDAwMDEwMDM4MDI3MTM5MTExNjU2NTQ4MDAwMDAxMzEzOTMzOTAwMTgwMDM1Mzk3OF8iIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iNDIuNyIgeTE9IjQwLjU2MzUiIHgyPSI0Mi43IiB5Mj0iMzAuNjMyNSIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgxIDAgMCAtMSAwIDUwKSI+DQoJCQkJPHN0b3AgIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6IzAwNzBDMCIvPg0KCQkJCTxzdG9wICBvZmZzZXQ9IjEiIHN0eWxlPSJzdG9wLWNvbG9yOiMwOUM0RkYiLz4NCgkJCTwvbGluZWFyR3JhZGllbnQ+DQoJCQk8cG9seWdvbiBmaWxsPSJ1cmwoI1NWR0lEXzAwMDAwMTAwMzgwMjcxMzkxMTE2NTY1NDgwMDAwMDEzMTM5MzM5MDAxODAwMzUzOTc4XykiIHBvaW50cz0iNDcuNywxNi41IDQ0LjgsMTkuNCA0Mi40LDE2LjkgDQoJCQkJNDEuOSwxNi41IDM5LjksMTQuNSAzOS45LDE0LjUgMzcuNywxMi4zIDQwLjYsOS40IAkJCSIvPg0KCQk8L2c+DQoJCQ0KCQkJPGxpbmVhckdyYWRpZW50IGlkPSJTVkdJRF8wMDAwMDEwMzIyMzMzNjI5MTQwODUyNzQyMDAwMDAwNTM4NTk4OTQ4OTEyMzQzNDExN18iIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIiB4MT0iMzMuMzc1IiB5MT0iMzYuMzc1IiB4Mj0iNDEuOTg1IiB5Mj0iMjcuNzY0OSIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgxIDAgMCAtMSAwIDUwKSI+DQoJCQk8c3RvcCAgb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjojMTAyQjUxIi8+DQoJCQk8c3RvcCAgb2Zmc2V0PSIxIiBzdHlsZT0ic3RvcC1jb2xvcjojMTYzQjc0Ii8+DQoJCTwvbGluZWFyR3JhZGllbnQ+DQoJCTxwb2x5Z29uIGRpc3BsYXk9ImlubGluZSIgZmlsbD0idXJsKCNTVkdJRF8wMDAwMDEwMzIyMzMzNjI5MTQwODUyNzQyMDAwMDAwNTM4NTk4OTQ4OTEyMzQzNDExN18pIiBwb2ludHM9IjQ0LjgsMTkuNCA0MC42LDIzLjYgDQoJCQk0MC40LDIzLjQgMzguMiwyMS4xIDM3LjcsMjAuNyAzOS45LDE4LjUgMzIuNSwxOC41IDMyLjUsMTQuNSAzOS45LDE0LjUgNDEuOSwxNi41IDQyLjQsMTYuOSAJCSIvPg0KCTwvZz4NCjwvZz4NCjxnPg0KCQ0KCQk8bGluZWFyR3JhZGllbnQgaWQ9IlNWR0lEXzAwMDAwMDQ4NDg1ODEzMDc1MDcwNTM0NzYwMDAwMDEwOTA0NDg0ODk1MDk2OTgyNDU0XyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIyLjUiIHkxPSIyNy44NSIgeDI9IjQ3LjYiIHkyPSIyNy44NSIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCgxIDAgMCAtMSAwIDUwKSI+DQoJCTxzdG9wICBvZmZzZXQ9IjAiIHN0eWxlPSJzdG9wLWNvbG9yOiMwMDU5OUMiLz4NCgkJPHN0b3AgIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6IzAwQzBGMiIvPg0KCTwvbGluZWFyR3JhZGllbnQ+DQoJPHBhdGggZGlzcGxheT0ibm9uZSIgZmlsbD0idXJsKCNTVkdJRF8wMDAwMDA0ODQ4NTgxMzA3NTA3MDUzNDc2MDAwMDAxMDkwNDQ4NDg5NTA5Njk4MjQ1NF8pIiBkPSJNMzguMywxOS45DQoJCWMtMC4zLDAtMC41LTAuMy0wLjQtMC41YzAtMC40LDAuMS0wLjgsMC4xLTEuMmMwLTUuOC00LjctMTAuNi0xMC42LTEwLjZjLTQuMywwLTgsMi42LTkuNyw2LjNjLTAuMSwwLjMtMC40LDAuNC0wLjcsMC4zDQoJCWMtMS4zLTAuNi0yLjktMC43LTQuNi0wLjFjLTIuNCwwLjgtMy45LDMuMS0zLjgsNS42YzAsMC4yLDAsMC4zLDAsMC41cy0wLjEsMC40LTAuMywwLjVjLTMuNCwxLjMtNS44LDQuMi01LjgsNy42DQoJCWMwLDQuNiw0LjUsOC40LDEwLjEsOC40SDM3YzUuOCwwLDEwLjYtMy44LDEwLjYtOC40QzQ3LjUsMjQsNDMuNSwyMC40LDM4LjMsMTkuOXogTTM4LjEsMzQuOEgxMS4zbDAsMGMtMi40LDAtNC41LTEuMi01LjYtMi45bDAsMA0KCQljLTAuOC0xLTEuMi0yLjItMS4yLTMuNmMwLTIuOCwxLjktNS4xLDQuNS01LjljMC41LTAuMSwxLjEtMC4yLDEuNy0wLjJjMC4xLDAsMC4zLDAsMC40LDBjLTAuNS0wLjYtMC44LTEuNC0wLjgtMi4yDQoJCWMwLTAuMSwwLTAuMSwwLTAuMmMwLTIuMywyLTQuMiw0LjQtNC4yYzAuOCwwLDEuNSwwLjIsMi4xLDAuNWMwLjgsMC40LDEuNCwxLDEuOCwxLjdjMC0wLjcsMC4xLTEuNSwwLjQtMi4xDQoJCWMxLjEtMy42LDQuMy02LjIsOC4zLTYuMmM0LjgsMCw4LjYsMy45LDguNiw4LjZjMCwwLjYtMC4xLDEuMS0wLjIsMS43Yy0wLjIsMC45LTAuNSwxLjgtMSwyLjZjMC43LTAuMywxLjUtMC41LDIuNC0wLjZsMCwwDQoJCWMwLjMsMCwwLjYsMCwwLjksMGM0LjIsMCw3LjYsMi45LDcuNiw2LjVDNDUuNywzMS45LDQyLjMsMzQuOCwzOC4xLDM0Ljh6Ii8+DQoJDQoJCTxsaW5lYXJHcmFkaWVudCBpZD0iU1ZHSURfMDAwMDAwNzY1NjYxNzc4MDkxNjEwNjQyMDAwMDAwMTU0OTU5MTUzNDA1NDQ1MjgwMzhfIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjMuNjEiIHkxPSIzMS43MzQzIiB4Mj0iNDguNjkiIHkyPSIzMS43MzQzIiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KDEgMCAwIC0xIDAgNTApIj4NCgkJPHN0b3AgIG9mZnNldD0iMCIgc3R5bGU9InN0b3AtY29sb3I6IzAwNTk5QyIvPg0KCQk8c3RvcCAgb2Zmc2V0PSIxIiBzdHlsZT0ic3RvcC1jb2xvcjojMDBDMEYyIi8+DQoJPC9saW5lYXJHcmFkaWVudD4NCgk8cGF0aCBkaXNwbGF5PSJub25lIiBmaWxsPSJ1cmwoI1NWR0lEXzAwMDAwMDc2NTY2MTc3ODA5MTYxMDY0MjAwMDAwMDE1NDk1OTE1MzQwNTQ0NTI4MDM4XykiIGQ9Ik00OC43LDI0LjVjMCwzLjYtMi45LDYuNy02LjksNy45DQoJCUM0MC45LDMyLjYsNDAsMzIsNDAsMzF2LTAuMmMwLTAuNiwwLjQtMSwwLjktMS4yYzIuNi0wLjgsNC40LTIuNyw0LjQtNC45YzAtMi45LTMuMi01LjMtNy4yLTUuM2MtMC40LDAtMC44LDAtMS4yLDAuMWwwLDANCgkJYy0wLjEsMC0wLjIsMC0wLjMsMGMtMC45LDAtMS43LTAuNy0xLjctMS43YzAtMC4yLDAtMC40LDAuMS0wLjV2LTAuMWMwLjMtMC44LDAuNC0xLjYsMC40LTIuNGMwLTQtMy4yLTcuMi03LjItNy4yDQoJCWMtMy40LDAtNi4yLDIuNC03LDUuNWwwLDBjLTAuMiwwLjgtMC44LDEuMy0xLjYsMS4zYy0wLjUsMC0wLjktMC4yLTEuMi0wLjVsMCwwYy0wLjYtMC42LTEuNS0xLTIuNS0xYy0xLjksMC0zLjUsMS41LTMuNSwzLjUNCgkJYzAsMC40LDAsMC42LDAuMSwwLjljMC4xLDAuMiwwLjIsMC42LDAuMiwwLjljMC4xLDAuOC0wLjYsMS41LTEuMywxLjZsMCwwYy0yLjcsMC40LTQuNSwyLjctNC41LDQuOWMwLDIuNSwyLjMsNC42LDUuNSw1LjINCgkJYzAuNywwLjEsMS4xLDAuNywxLjEsMS4zdjAuMWMwLDAuOS0wLjcsMS42LTEuNiwxLjRjLTQuOC0wLjYtOC41LTQuMS04LjUtOC4zYzAtMy4zLDIuMi02LDUuNS03LjRjMC4xLDAsMC4zLTAuMSwwLjQtMC4yDQoJCWMwLTAuMSwwLjEtMC4xLDAuMS0wLjNjMC0wLjEsMC0wLjQsMC0wLjVjLTAuMi0yLjcsMS43LTUuMiw0LjQtNS45YzEuNS0wLjMsMi44LTAuMiw0LDAuM2MwLjMsMC4xLDAuNSwwLDAuNy0wLjMNCgkJQzIwLjQsNS44LDI1LjEsMywzMC4zLDRjNS4xLDEsOC43LDUuNyw4LjUsMTAuOGMwLDAuMiwwLDAuNS0wLjEsMC43YzAsMC4zLDAuMiwwLjUsMC40LDAuNUM0NC42LDE2LjcsNDguNywyMC4yLDQ4LjcsMjQuNXoiLz4NCjwvZz4NCjxnPg0KCQ0KCQk8bGluZWFyR3JhZGllbnQgaWQ9IlNWR0lEXzAwMDAwMDk1MzM4OTI5MjA0OTc3NDYwNzMwMDAwMDE0NTUyNDQ1NzU1OTYzMjcyMDgwXyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIyNS4wMDY1IiB5MT0iMy4xODIzIiB4Mj0iMjUuMjk5OSIgeTI9IjQ4LjIzMDEiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMSAwIDAgLTEgMCA1MCkiPg0KCQk8c3RvcCAgb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjojMjY2NkM5Ii8+DQoJCTxzdG9wICBvZmZzZXQ9IjEiIHN0eWxlPSJzdG9wLWNvbG9yOiM3Nzk3QzkiLz4NCgk8L2xpbmVhckdyYWRpZW50Pg0KCTxwYXRoIGZpbGw9InVybCgjU1ZHSURfMDAwMDAwOTUzMzg5MjkyMDQ5Nzc0NjA3MzAwMDAwMTQ1NTI0NDU3NTU5NjMyNzIwODBfKSIgZD0iTTQ3LjcsMTQuOWMwLDctNS43LDEyLjctMTIuNywxMi43DQoJCWMtMS42LDAtMy0wLjMtNC40LTAuOEwyNS4zLDMyTDExLjYsNDUuOGwwLDBDMTAuMSw0Ny4zLDcuOSw0Ny43LDYsNDdjLTAuNy0wLjItMS4zLTAuNy0xLjktMS4yYy0xLjctMS43LTItNC4zLTAuOS02LjNsMCwwbDAsMA0KCQljMC4xLTAuMSwwLjEtMC4yLDAuMi0wLjNjMC4xLTAuMSwwLjItMC4zLDAuMy0wLjRsMCwwYzAtMC4xLDAuMS0wLjEsMC4xLTAuMmwwLDBDNCwzOC41LDQsMzguNCw0LDM4LjRsMC4xLTAuMWwwLDBMNSwzNy40bDAuMS0wLjENCgkJTDIzLDE5LjRjLTAuNS0xLjQtMC44LTIuOS0wLjgtNC41YzAtNyw1LjctMTIuNywxMi43LTEyLjdjMC4yLDAsMC41LDAsMC44LDBjMS43LDAuMSwzLjMsMC41LDQuOCwxLjJsLTYuNyw2LjdsMC43LDIuNmwwLjUsMg0KCQlsMiwwLjZsMi43LDAuN2w2LjctNi43YzAuNywxLjUsMS4yLDMuMSwxLjIsNC44QzQ3LjYsMTQuNCw0Ny43LDE0LjcsNDcuNywxNC45eiIvPg0KPC9nPg0KPC9zdmc+DQo=" />
-          <isOptionVisibleFunction>return element.getPackage().specialization == "Services Package";</isOptionVisibleFunction>
+          <isOptionVisibleFunction>return ["Services Package", "Eventing Package"].includes(element.getPackage().specialization);</isOptionVisibleFunction>
           <specializationType>DTO-Field</specializationType>
           <specializationTypeId>7baed1fd-469b-4980-8fd9-4cefb8331eb2</specializationTypeId>
           <defaultName>NewDTOField</defaultName>
@@ -180,7 +207,7 @@ return [
         <display>
           <drawPath>
             <condition>const __pk = element.getPackage()?.specialization ?? "";
-const home = __pk === "Services Package" ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
+const home = (__pk === "Services Package" || __pk === "Eventing Package") ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
 const steel = theme.isDark ? "#b8c0cc" : "#56606e";
 const srgb = theme.isDark ? "184,192,204" : "86,96,110";
 const hdr = home === "svc" ? 62 : home === "ui" ? 40 : 44;
@@ -188,7 +215,7 @@ const kids = ["Attribute","DTO-Field","Property","Operation"].some(t =&gt; eleme
 return home === "ui";</condition>
             <path>return `M${x + 6},${(y - 4)} h${w - 2 * 6} a${10},${10} 0 0 1 ${10},${10} v${(h + 8) - 2 * 10} a${10},${10} 0 0 1 -${10},${10} h-${w - 2 * 6} a${10},${10} 0 0 1 -${10},-${10} v-${(h + 8) - 2 * 10} a${10},${10} 0 0 1 ${10},-${10} z`;</path>
             <lineColor>const __pk = element.getPackage()?.specialization ?? "";
-const home = __pk === "Services Package" ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
+const home = (__pk === "Services Package" || __pk === "Eventing Package") ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
 const steel = theme.isDark ? "#b8c0cc" : "#56606e";
 const srgb = theme.isDark ? "184,192,204" : "86,96,110";
 const hdr = home === "svc" ? 62 : home === "ui" ? 40 : 44;
@@ -199,7 +226,7 @@ return `rgba(${srgb},${theme.isDark ? 0.12 : 0.11})`;</lineColor>
           </drawPath>
           <drawPath>
             <condition>const __pk = element.getPackage()?.specialization ?? "";
-const home = __pk === "Services Package" ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
+const home = (__pk === "Services Package" || __pk === "Eventing Package") ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
 const steel = theme.isDark ? "#b8c0cc" : "#56606e";
 const srgb = theme.isDark ? "184,192,204" : "86,96,110";
 const hdr = home === "svc" ? 62 : home === "ui" ? 40 : 44;
@@ -207,7 +234,7 @@ const kids = ["Attribute","DTO-Field","Property","Operation"].some(t =&gt; eleme
 return home === "ui";</condition>
             <path>return `M${x + 7.5},${(y - 1.5)} h${w - 2 * 7.5} a${7.5},${7.5} 0 0 1 ${7.5},${7.5} v${(h + 3) - 2 * 7.5} a${7.5},${7.5} 0 0 1 -${7.5},${7.5} h-${w - 2 * 7.5} a${7.5},${7.5} 0 0 1 -${7.5},-${7.5} v-${(h + 3) - 2 * 7.5} a${7.5},${7.5} 0 0 1 ${7.5},-${7.5} z`;</path>
             <lineColor>const __pk = element.getPackage()?.specialization ?? "";
-const home = __pk === "Services Package" ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
+const home = (__pk === "Services Package" || __pk === "Eventing Package") ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
 const steel = theme.isDark ? "#b8c0cc" : "#56606e";
 const srgb = theme.isDark ? "184,192,204" : "86,96,110";
 const hdr = home === "svc" ? 62 : home === "ui" ? 40 : 44;
@@ -218,21 +245,21 @@ return `rgba(${srgb},${theme.isDark ? 0.40 : 0.36})`;</lineColor>
           </drawPath>
           <drawPath>
             <path>const __pk = element.getPackage()?.specialization ?? "";
-const __r = __pk === "Services Package" || __pk === "User Interface Package" ? 6 : 10;
+const __r = (__pk === "Services Package" || __pk === "Eventing Package") || __pk === "User Interface Package" ? 6 : 10;
 return `M${x + __r},${y} h${w - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${h - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${h - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`;</path>
             <lineColor>return "none";</lineColor>
             <fillColor>return theme.isDark ? "#0d1117" : "#ffffff";</fillColor>
           </drawPath>
           <drawPath>
             <condition>const __pk = element.getPackage()?.specialization ?? "";
-const home = __pk === "Services Package" ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
+const home = (__pk === "Services Package" || __pk === "Eventing Package") ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
 const steel = theme.isDark ? "#b8c0cc" : "#56606e";
 const srgb = theme.isDark ? "184,192,204" : "86,96,110";
 const hdr = home === "svc" ? 62 : home === "ui" ? 40 : 44;
 const kids = ["Attribute","DTO-Field","Property","Operation"].some(t =&gt; element.getChildren(t).length &gt; 0);
 return home !== "ui";</condition>
             <path>const __pk = element.getPackage()?.specialization ?? "";
-const home = __pk === "Services Package" ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
+const home = (__pk === "Services Package" || __pk === "Eventing Package") ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
 const steel = theme.isDark ? "#b8c0cc" : "#56606e";
 const srgb = theme.isDark ? "184,192,204" : "86,96,110";
 const hdr = home === "svc" ? 62 : home === "ui" ? 40 : 44;
@@ -245,7 +272,7 @@ const __r = (home === "dom" ? 10 : 6) - __D;
 return `M${x + __D},${y + __D + __r} a${__r},${__r} 0 0 1 ${__r},-${__r} h${w - 2 * __D - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${__bh - __D - __r} h-${w - 2 * __D} z`;</path>
             <lineColor>return "none";</lineColor>
             <fillColor>const __pk = element.getPackage()?.specialization ?? "";
-const home = __pk === "Services Package" ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
+const home = (__pk === "Services Package" || __pk === "Eventing Package") ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
 const steel = theme.isDark ? "#b8c0cc" : "#56606e";
 const srgb = theme.isDark ? "184,192,204" : "86,96,110";
 const hdr = home === "svc" ? 62 : home === "ui" ? 40 : 44;
@@ -254,14 +281,14 @@ return `rgba(${srgb},${home === "svc" ? 0.09 : 0.10})`;</fillColor>
           </drawPath>
           <drawPath>
             <condition>const __pk = element.getPackage()?.specialization ?? "";
-const home = __pk === "Services Package" ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
+const home = (__pk === "Services Package" || __pk === "Eventing Package") ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
 const steel = theme.isDark ? "#b8c0cc" : "#56606e";
 const srgb = theme.isDark ? "184,192,204" : "86,96,110";
 const hdr = home === "svc" ? 62 : home === "ui" ? 40 : 44;
 const kids = ["Attribute","DTO-Field","Property","Operation"].some(t =&gt; element.getChildren(t).length &gt; 0);
 return home !== "ui";</condition>
             <path>const __pk = element.getPackage()?.specialization ?? "";
-const home = __pk === "Services Package" ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
+const home = (__pk === "Services Package" || __pk === "Eventing Package") ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
 const steel = theme.isDark ? "#b8c0cc" : "#56606e";
 const srgb = theme.isDark ? "184,192,204" : "86,96,110";
 const hdr = home === "svc" ? 62 : home === "ui" ? 40 : 44;
@@ -276,14 +303,14 @@ return `M${__L + rail},${__T + __o} A${__r},${__r} 0 0 0 ${__L},${__T + __r} V${
           </drawPath>
           <drawPath>
             <condition>const __pk = element.getPackage()?.specialization ?? "";
-const home = __pk === "Services Package" ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
+const home = (__pk === "Services Package" || __pk === "Eventing Package") ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
 const steel = theme.isDark ? "#b8c0cc" : "#56606e";
 const srgb = theme.isDark ? "184,192,204" : "86,96,110";
 const hdr = home === "svc" ? 62 : home === "ui" ? 40 : 44;
 const kids = ["Attribute","DTO-Field","Property","Operation"].some(t =&gt; element.getChildren(t).length &gt; 0);
 return kids &amp;&amp; h &gt; hdr + 2;</condition>
             <path>const __pk = element.getPackage()?.specialization ?? "";
-const home = __pk === "Services Package" ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
+const home = (__pk === "Services Package" || __pk === "Eventing Package") ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
 const steel = theme.isDark ? "#b8c0cc" : "#56606e";
 const srgb = theme.isDark ? "184,192,204" : "86,96,110";
 const hdr = home === "svc" ? 62 : home === "ui" ? 40 : 44;
@@ -292,7 +319,7 @@ if (home === "svc") { return `M${x + 6},${y + hdr} h${w - 6}`; }
 if (home === "ui") { return `M${x},${y + hdr} h${w}`; }
 return `M${x + 1.5 + 4},${y + hdr} h${w - 3 - 4}`;</path>
             <lineColor>const __pk = element.getPackage()?.specialization ?? "";
-const home = __pk === "Services Package" ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
+const home = (__pk === "Services Package" || __pk === "Eventing Package") ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
 const steel = theme.isDark ? "#b8c0cc" : "#56606e";
 const srgb = theme.isDark ? "184,192,204" : "86,96,110";
 const hdr = home === "svc" ? 62 : home === "ui" ? 40 : 44;
@@ -302,9 +329,9 @@ return `rgba(${srgb},${home === "ui" ? 0.3 : 0.35})`;</lineColor>
             <lineWidth>1</lineWidth>
           </drawPath>
           <drawPath>
-            <condition>return !element.isReference() &amp;&amp; !["Services Package","User Interface Package"].includes(element.getPackage()?.specialization ?? "");</condition>
+            <condition>return !element.isReference() &amp;&amp; !["Services Package","Eventing Package","User Interface Package"].includes(element.getPackage()?.specialization ?? "");</condition>
             <path>const __pk = element.getPackage()?.specialization ?? "";
-const home = __pk === "Services Package" ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
+const home = (__pk === "Services Package" || __pk === "Eventing Package") ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
 const steel = theme.isDark ? "#b8c0cc" : "#56606e";
 const srgb = theme.isDark ? "184,192,204" : "86,96,110";
 const hdr = home === "svc" ? 62 : home === "ui" ? 40 : 44;
@@ -312,7 +339,7 @@ const kids = ["Attribute","DTO-Field","Property","Operation"].some(t =&gt; eleme
 const __i = home === "dom" ? 0.75 : home === "svc" ? 0.5 : 0, __r = (home === "dom" ? 10 : 6) - __i;
 return `M${x + __i + __r},${y + __i} h${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`;</path>
             <lineColor>const __pk = element.getPackage()?.specialization ?? "";
-const home = __pk === "Services Package" ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
+const home = (__pk === "Services Package" || __pk === "Eventing Package") ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
 const steel = theme.isDark ? "#b8c0cc" : "#56606e";
 const srgb = theme.isDark ? "184,192,204" : "86,96,110";
 const hdr = home === "svc" ? 62 : home === "ui" ? 40 : 44;
@@ -322,9 +349,9 @@ return home === "dom" ? steel : `rgba(${srgb},${home === "svc" ? 0.7 : (theme.is
             <fillColor>return "none";</fillColor>
           </drawPath>
           <drawPath>
-            <condition>return element.isReference() &amp;&amp; !["Services Package","User Interface Package"].includes(element.getPackage()?.specialization ?? "");</condition>
+            <condition>return element.isReference() &amp;&amp; !["Services Package","Eventing Package","User Interface Package"].includes(element.getPackage()?.specialization ?? "");</condition>
             <path>const __pk = element.getPackage()?.specialization ?? "";
-const home = __pk === "Services Package" ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
+const home = (__pk === "Services Package" || __pk === "Eventing Package") ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
 const steel = theme.isDark ? "#b8c0cc" : "#56606e";
 const srgb = theme.isDark ? "184,192,204" : "86,96,110";
 const hdr = home === "svc" ? 62 : home === "ui" ? 40 : 44;
@@ -332,7 +359,7 @@ const kids = ["Attribute","DTO-Field","Property","Operation"].some(t =&gt; eleme
 const __i = home === "dom" ? 0.75 : home === "svc" ? 0.5 : 0, __r = (home === "dom" ? 10 : 6) - __i;
 return `M${x + __i + __r},${y + __i} h${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`;</path>
             <lineColor>const __pk = element.getPackage()?.specialization ?? "";
-const home = __pk === "Services Package" ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
+const home = (__pk === "Services Package" || __pk === "Eventing Package") ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
 const steel = theme.isDark ? "#b8c0cc" : "#56606e";
 const srgb = theme.isDark ? "184,192,204" : "86,96,110";
 const hdr = home === "svc" ? 62 : home === "ui" ? 40 : 44;
@@ -343,9 +370,9 @@ return home === "dom" ? steel : `rgba(${srgb},${home === "svc" ? 0.7 : (theme.is
             <fillColor>return "none";</fillColor>
           </drawPath>
           <drawPath>
-            <condition>return !element.isReference() &amp;&amp; !(!["Services Package","User Interface Package"].includes(element.getPackage()?.specialization ?? ""));</condition>
+            <condition>return !element.isReference() &amp;&amp; !(!["Services Package","Eventing Package","User Interface Package"].includes(element.getPackage()?.specialization ?? ""));</condition>
             <path>const __pk = element.getPackage()?.specialization ?? "";
-const home = __pk === "Services Package" ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
+const home = (__pk === "Services Package" || __pk === "Eventing Package") ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
 const steel = theme.isDark ? "#b8c0cc" : "#56606e";
 const srgb = theme.isDark ? "184,192,204" : "86,96,110";
 const hdr = home === "svc" ? 62 : home === "ui" ? 40 : 44;
@@ -353,7 +380,7 @@ const kids = ["Attribute","DTO-Field","Property","Operation"].some(t =&gt; eleme
 const __i = home === "dom" ? 0.75 : home === "svc" ? 0.5 : 0, __r = (home === "dom" ? 10 : 6) - __i;
 return `M${x + __i + __r},${y + __i} h${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`;</path>
             <lineColor>const __pk = element.getPackage()?.specialization ?? "";
-const home = __pk === "Services Package" ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
+const home = (__pk === "Services Package" || __pk === "Eventing Package") ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
 const steel = theme.isDark ? "#b8c0cc" : "#56606e";
 const srgb = theme.isDark ? "184,192,204" : "86,96,110";
 const hdr = home === "svc" ? 62 : home === "ui" ? 40 : 44;
@@ -363,9 +390,9 @@ return home === "dom" ? steel : `rgba(${srgb},${home === "svc" ? 0.7 : (theme.is
             <fillColor>return "none";</fillColor>
           </drawPath>
           <drawPath>
-            <condition>return element.isReference() &amp;&amp; !(!["Services Package","User Interface Package"].includes(element.getPackage()?.specialization ?? ""));</condition>
+            <condition>return element.isReference() &amp;&amp; !(!["Services Package","Eventing Package","User Interface Package"].includes(element.getPackage()?.specialization ?? ""));</condition>
             <path>const __pk = element.getPackage()?.specialization ?? "";
-const home = __pk === "Services Package" ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
+const home = (__pk === "Services Package" || __pk === "Eventing Package") ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
 const steel = theme.isDark ? "#b8c0cc" : "#56606e";
 const srgb = theme.isDark ? "184,192,204" : "86,96,110";
 const hdr = home === "svc" ? 62 : home === "ui" ? 40 : 44;
@@ -373,7 +400,7 @@ const kids = ["Attribute","DTO-Field","Property","Operation"].some(t =&gt; eleme
 const __i = home === "dom" ? 0.75 : home === "svc" ? 0.5 : 0, __r = (home === "dom" ? 10 : 6) - __i;
 return `M${x + __i + __r},${y + __i} h${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},${__r} v${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},${__r} h-${w - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 -${__r},-${__r} v-${h - 2 * __i - 2 * __r} a${__r},${__r} 0 0 1 ${__r},-${__r} z`;</path>
             <lineColor>const __pk = element.getPackage()?.specialization ?? "";
-const home = __pk === "Services Package" ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
+const home = (__pk === "Services Package" || __pk === "Eventing Package") ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
 const steel = theme.isDark ? "#b8c0cc" : "#56606e";
 const srgb = theme.isDark ? "184,192,204" : "86,96,110";
 const hdr = home === "svc" ? 62 : home === "ui" ? 40 : 44;
@@ -386,19 +413,19 @@ return home === "dom" ? steel : `rgba(${srgb},${home === "svc" ? 0.7 : (theme.is
           <drawText>
             <text>return getName();</text>
             <style>const __pk = element.getPackage()?.specialization ?? "";
-const home = __pk === "Services Package" ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
+const home = (__pk === "Services Package" || __pk === "Eventing Package") ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
 const steel = theme.isDark ? "#b8c0cc" : "#56606e";
 const srgb = theme.isDark ? "184,192,204" : "86,96,110";
 const hdr = home === "svc" ? 62 : home === "ui" ? 40 : 44;
 const kids = ["Attribute","DTO-Field","Property","Operation"].some(t =&gt; element.getChildren(t).length &gt; 0);
 return `font-size: ${home === "dom" ? 13.5 : 13}px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: ${home === "ui" ? 600 : 700}; font-style: italic; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: ${theme.isDark ? "#e6edf3" : "#0f172a"};`;</style>
-            <size width="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;const __ng = element.hasStereotype(&quot;C#&quot;) ? 66 : 0;&#xA;const left = home === &quot;svc&quot; ? 54 : 46;&#xA;const rw = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].flatMap(t =&gt; element.getChildren(t)).reduce((m, e) =&gt; Math.max(m, Math.ceil(e.getName().length * 6.5) + 40), 0);&#xA;return `${Math.max(w - left - 28 - __ng, Math.min(380 + __ng, Math.max(Math.ceil(element.getName().length * 7.6) + 28 + __ng, rw)))}`;" height="18" />
-            <position x="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${x + (home === &quot;svc&quot; ? 54 : 46)}`;" y="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${y + (home === &quot;svc&quot; ? 27 : home === &quot;ui&quot; ? 19 : 20)}`;" />
+            <size width="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = (__pk === &quot;Services Package&quot; || __pk === &quot;Eventing Package&quot;) ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;const __ng = element.hasStereotype(&quot;C#&quot;) ? 66 : 0;&#xA;const left = home === &quot;svc&quot; ? 54 : 46;&#xA;const rw = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].flatMap(t =&gt; element.getChildren(t)).reduce((m, e) =&gt; Math.max(m, Math.ceil(e.getName().length * 6.5) + 40), 0);&#xA;return `${Math.max(w - left - 28 - __ng, Math.min(380 + __ng, Math.max(Math.ceil(element.getName().length * 7.6) + 28 + __ng, rw)))}`;" height="18" />
+            <position x="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = (__pk === &quot;Services Package&quot; || __pk === &quot;Eventing Package&quot;) ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${x + (home === &quot;svc&quot; ? 54 : 46)}`;" y="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = (__pk === &quot;Services Package&quot; || __pk === &quot;Eventing Package&quot;) ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${y + (home === &quot;svc&quot; ? 27 : home === &quot;ui&quot; ? 19 : 20)}`;" />
           </drawText>
           <drawText>
             <text>return "\u00ABinterface\u00BB";</text>
             <style>const __pk = element.getPackage()?.specialization ?? "";
-const home = __pk === "Services Package" ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
+const home = (__pk === "Services Package" || __pk === "Eventing Package") ? "svc" : __pk === "User Interface Package" ? "ui" : "dom";
 const steel = theme.isDark ? "#b8c0cc" : "#56606e";
 const srgb = theme.isDark ? "184,192,204" : "86,96,110";
 const hdr = home === "svc" ? 62 : home === "ui" ? 40 : 44;
@@ -406,43 +433,43 @@ const kids = ["Attribute","DTO-Field","Property","Operation"].some(t =&gt; eleme
 if (home === "ui") { return `font-size: 10.5px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 500; text-align: left; white-space: nowrap; line-height: 15px; color: ${steel};`; }
 return `font-size: ${home === "svc" ? 9.5 : 10}px; font-family: 'Segoe UI', Inter, system-ui, sans-serif; font-weight: 600; letter-spacing: 0.06em; text-align: left; white-space: nowrap; line-height: 15px; color: ${steel};`;</style>
             <size width="${Math.ceil(11 * 6.6) + 8}" height="15" />
-            <position x="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${x + (home === &quot;svc&quot; ? 54 : 46)}`;" y="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${y + (home === &quot;svc&quot; ? 12 : home === &quot;ui&quot; ? 4 : 5)}`;" />
+            <position x="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = (__pk === &quot;Services Package&quot; || __pk === &quot;Eventing Package&quot;) ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${x + (home === &quot;svc&quot; ? 54 : 46)}`;" y="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = (__pk === &quot;Services Package&quot; || __pk === &quot;Eventing Package&quot;) ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${y + (home === &quot;svc&quot; ? 12 : home === &quot;ui&quot; ? 4 : 5)}`;" />
           </drawText>
           <drawSvgResource>
             <condition>return theme.isDark &amp;&amp; element.hasStereotype("C#");</condition>
             <path>external-tag-dark.svg</path>
             <size width="58" height="16" />
-            <position x="const __st = Math.max(0, element.getStereotypes().length - 1);&#xA;return `${x + w - 10 - 58 - __st * 18}`;" y="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;return `${y + (home === &quot;svc&quot; ? 23 : home === &quot;ui&quot; ? 12 : 14)}`;" />
+            <position x="const __st = Math.max(0, element.getStereotypes().length - 1);&#xA;return `${x + w - 10 - 58 - __st * 18}`;" y="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = (__pk === &quot;Services Package&quot; || __pk === &quot;Eventing Package&quot;) ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;return `${y + (home === &quot;svc&quot; ? 23 : home === &quot;ui&quot; ? 12 : 14)}`;" />
           </drawSvgResource>
           <drawSvgResource>
             <condition>return !theme.isDark &amp;&amp; element.hasStereotype("C#");</condition>
             <path>external-tag-light.svg</path>
             <size width="58" height="16" />
-            <position x="const __st = Math.max(0, element.getStereotypes().length - 1);&#xA;return `${x + w - 10 - 58 - __st * 18}`;" y="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;return `${y + (home === &quot;svc&quot; ? 23 : home === &quot;ui&quot; ? 12 : 14)}`;" />
+            <position x="const __st = Math.max(0, element.getStereotypes().length - 1);&#xA;return `${x + w - 10 - 58 - __st * 18}`;" y="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = (__pk === &quot;Services Package&quot; || __pk === &quot;Eventing Package&quot;) ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;return `${y + (home === &quot;svc&quot; ? 23 : home === &quot;ui&quot; ? 12 : 14)}`;" />
           </drawSvgResource>
           <drawSvgResource>
-            <condition>return theme.isDark &amp;&amp; (element.getPackage()?.specialization === "Services Package");</condition>
+            <condition>return theme.isDark &amp;&amp; (["Services Package","Eventing Package"].includes(element.getPackage()?.specialization));</condition>
             <path>interface-dark.svg</path>
             <size width="36" height="36" />
-            <position x="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${x + (home === &quot;dom&quot; ? 14 : 10)}`;" y="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${y + (home === &quot;svc&quot; ? 13 : home === &quot;ui&quot; ? 6 : 8)}`;" />
+            <position x="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = (__pk === &quot;Services Package&quot; || __pk === &quot;Eventing Package&quot;) ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${x + (home === &quot;dom&quot; ? 14 : 10)}`;" y="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = (__pk === &quot;Services Package&quot; || __pk === &quot;Eventing Package&quot;) ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${y + (home === &quot;svc&quot; ? 13 : home === &quot;ui&quot; ? 6 : 8)}`;" />
           </drawSvgResource>
           <drawSvgResource>
-            <condition>return theme.isDark &amp;&amp; !(element.getPackage()?.specialization === "Services Package");</condition>
+            <condition>return theme.isDark &amp;&amp; !(["Services Package","Eventing Package"].includes(element.getPackage()?.specialization));</condition>
             <path>interface-dark.svg</path>
             <size width="28" height="28" />
-            <position x="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${x + (home === &quot;dom&quot; ? 14 : 10)}`;" y="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${y + (home === &quot;svc&quot; ? 13 : home === &quot;ui&quot; ? 6 : 8)}`;" />
+            <position x="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = (__pk === &quot;Services Package&quot; || __pk === &quot;Eventing Package&quot;) ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${x + (home === &quot;dom&quot; ? 14 : 10)}`;" y="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = (__pk === &quot;Services Package&quot; || __pk === &quot;Eventing Package&quot;) ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${y + (home === &quot;svc&quot; ? 13 : home === &quot;ui&quot; ? 6 : 8)}`;" />
           </drawSvgResource>
           <drawSvgResource>
-            <condition>return !theme.isDark &amp;&amp; (element.getPackage()?.specialization === "Services Package");</condition>
+            <condition>return !theme.isDark &amp;&amp; (["Services Package","Eventing Package"].includes(element.getPackage()?.specialization));</condition>
             <path>interface-light.svg</path>
             <size width="36" height="36" />
-            <position x="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${x + (home === &quot;dom&quot; ? 14 : 10)}`;" y="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${y + (home === &quot;svc&quot; ? 13 : home === &quot;ui&quot; ? 6 : 8)}`;" />
+            <position x="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = (__pk === &quot;Services Package&quot; || __pk === &quot;Eventing Package&quot;) ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${x + (home === &quot;dom&quot; ? 14 : 10)}`;" y="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = (__pk === &quot;Services Package&quot; || __pk === &quot;Eventing Package&quot;) ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${y + (home === &quot;svc&quot; ? 13 : home === &quot;ui&quot; ? 6 : 8)}`;" />
           </drawSvgResource>
           <drawSvgResource>
-            <condition>return !theme.isDark &amp;&amp; !(element.getPackage()?.specialization === "Services Package");</condition>
+            <condition>return !theme.isDark &amp;&amp; !(["Services Package","Eventing Package"].includes(element.getPackage()?.specialization));</condition>
             <path>interface-light.svg</path>
             <size width="28" height="28" />
-            <position x="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${x + (home === &quot;dom&quot; ? 14 : 10)}`;" y="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = __pk === &quot;Services Package&quot; ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${y + (home === &quot;svc&quot; ? 13 : home === &quot;ui&quot; ? 6 : 8)}`;" />
+            <position x="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = (__pk === &quot;Services Package&quot; || __pk === &quot;Eventing Package&quot;) ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${x + (home === &quot;dom&quot; ? 14 : 10)}`;" y="const __pk = element.getPackage()?.specialization ?? &quot;&quot;;&#xA;const home = (__pk === &quot;Services Package&quot; || __pk === &quot;Eventing Package&quot;) ? &quot;svc&quot; : __pk === &quot;User Interface Package&quot; ? &quot;ui&quot; : &quot;dom&quot;;&#xA;const steel = theme.isDark ? &quot;#b8c0cc&quot; : &quot;#56606e&quot;;&#xA;const srgb = theme.isDark ? &quot;184,192,204&quot; : &quot;86,96,110&quot;;&#xA;const hdr = home === &quot;svc&quot; ? 62 : home === &quot;ui&quot; ? 40 : 44;&#xA;const kids = [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;].some(t =&gt; element.getChildren(t).length &gt; 0);&#xA;return `${y + (home === &quot;svc&quot; ? 13 : home === &quot;ui&quot; ? 6 : 8)}`;" />
           </drawSvgResource>
         </display>
         <stereotypesVisualSettings>
@@ -453,8 +480,8 @@ return `font-size: ${home === "svc" ? 9.5 : 10}px; font-family: 'Segoe UI', Inte
         <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
         <childElementVisualSettings>
           <childElementVisualSetting type="Attribute" typeId="0090fb93-483e-41af-a11d-5ad2dc796adf">
-            <size width="${parent.w}" height="const __pk = parent.element.getPackage()?.specialization ?? &quot;&quot;;&#xA;return __pk === &quot;Services Package&quot; || __pk === &quot;User Interface Package&quot; ? &quot;22&quot; : &quot;20&quot;;" />
-            <position x="${parent.x}" y="const e = parent.element;&#xA;const __pk = e.getPackage()?.specialization ?? &quot;&quot;;&#xA;const hdr = __pk === &quot;Services Package&quot; ? 62 : __pk === &quot;User Interface Package&quot; ? 40 : 44;&#xA;let before = 0;&#xA;for (const t of [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;const __dom = hdr === 44;&#xA;return `${parent.y + hdr + (__dom ? 4 : 6) + (before + $index) * (__dom ? 20 : 22)}`;" />
+            <size width="${parent.w}" height="const __pk = parent.element.getPackage()?.specialization ?? &quot;&quot;;&#xA;return (__pk === &quot;Services Package&quot; || __pk === &quot;Eventing Package&quot;) || __pk === &quot;User Interface Package&quot; ? &quot;22&quot; : &quot;20&quot;;" />
+            <position x="${parent.x}" y="const e = parent.element;&#xA;const __pk = e.getPackage()?.specialization ?? &quot;&quot;;&#xA;const hdr = (__pk === &quot;Services Package&quot; || __pk === &quot;Eventing Package&quot;) ? 62 : __pk === &quot;User Interface Package&quot; ? 40 : 44;&#xA;let before = 0;&#xA;for (const t of [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;const __dom = hdr === 44;&#xA;return `${parent.y + hdr + (__dom ? 4 : 6) + (before + $index) * (__dom ? 20 : 22)}`;" />
             <anchorPointsFunction>return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];</anchorPointsFunction>
             <anchorSegmentsFunction>const points = (() =&gt; {
 return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];
@@ -471,7 +498,7 @@ return (before + $index) % 2 === 1;</condition>
                 <path>return `M${x + 8},${y + 1} h${w - 16} a3,3 0 0 1 3,3 v${h - 8} a3,3 0 0 1 -3,3 h-${w - 16} a3,3 0 0 1 -3,-3 v-${h - 8} a3,3 0 0 1 3,-3 z`;</path>
                 <lineColor>return "none";</lineColor>
                 <fillColor>const __pk = parent.element.getPackage()?.specialization ?? "";
-const __dom = !(__pk === "Services Package" || __pk === "User Interface Package");
+const __dom = !((__pk === "Services Package" || __pk === "Eventing Package") || __pk === "User Interface Package");
 return theme.isDark ? (__dom ? "rgba(255,255,255,0.045)" : "rgba(255,255,255,0.035)") : (__dom ? "rgba(15,23,42,0.05)" : "rgba(15,23,42,0.035)");</fillColor>
               </drawPath>
               <drawPath>
@@ -513,13 +540,13 @@ return $index === 0 &amp;&amp; before &gt; 0;</condition>
               <size width="${w}" height="18" />
               <position x="${x}" y="${y + (h &lt; 21 ? 1 : 2)}" />
             </stereotypesVisualSettings>
-            <defaultSize width="${parent.w}" height="const __pk = parent.element.getPackage()?.specialization ?? &quot;&quot;;&#xA;return __pk === &quot;Services Package&quot; || __pk === &quot;User Interface Package&quot; ? &quot;22&quot; : &quot;20&quot;;" />
+            <defaultSize width="${parent.w}" height="const __pk = parent.element.getPackage()?.specialization ?? &quot;&quot;;&#xA;return (__pk === &quot;Services Package&quot; || __pk === &quot;Eventing Package&quot;) || __pk === &quot;User Interface Package&quot; ? &quot;22&quot; : &quot;20&quot;;" />
             <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
             <childElementVisualSettings />
           </childElementVisualSetting>
           <childElementVisualSetting type="DTO-Field" typeId="7baed1fd-469b-4980-8fd9-4cefb8331eb2">
-            <size width="${parent.w}" height="const __pk = parent.element.getPackage()?.specialization ?? &quot;&quot;;&#xA;return __pk === &quot;Services Package&quot; || __pk === &quot;User Interface Package&quot; ? &quot;22&quot; : &quot;20&quot;;" />
-            <position x="${parent.x}" y="const e = parent.element;&#xA;const __pk = e.getPackage()?.specialization ?? &quot;&quot;;&#xA;const hdr = __pk === &quot;Services Package&quot; ? 62 : __pk === &quot;User Interface Package&quot; ? 40 : 44;&#xA;let before = 0;&#xA;for (const t of [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;const __dom = hdr === 44;&#xA;return `${parent.y + hdr + (__dom ? 4 : 6) + (before + $index) * (__dom ? 20 : 22)}`;" />
+            <size width="${parent.w}" height="const __pk = parent.element.getPackage()?.specialization ?? &quot;&quot;;&#xA;return (__pk === &quot;Services Package&quot; || __pk === &quot;Eventing Package&quot;) || __pk === &quot;User Interface Package&quot; ? &quot;22&quot; : &quot;20&quot;;" />
+            <position x="${parent.x}" y="const e = parent.element;&#xA;const __pk = e.getPackage()?.specialization ?? &quot;&quot;;&#xA;const hdr = (__pk === &quot;Services Package&quot; || __pk === &quot;Eventing Package&quot;) ? 62 : __pk === &quot;User Interface Package&quot; ? 40 : 44;&#xA;let before = 0;&#xA;for (const t of [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;const __dom = hdr === 44;&#xA;return `${parent.y + hdr + (__dom ? 4 : 6) + (before + $index) * (__dom ? 20 : 22)}`;" />
             <anchorPointsFunction>return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];</anchorPointsFunction>
             <anchorSegmentsFunction>const points = (() =&gt; {
 return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];
@@ -536,7 +563,7 @@ return (before + $index) % 2 === 1;</condition>
                 <path>return `M${x + 8},${y + 1} h${w - 16} a3,3 0 0 1 3,3 v${h - 8} a3,3 0 0 1 -3,3 h-${w - 16} a3,3 0 0 1 -3,-3 v-${h - 8} a3,3 0 0 1 3,-3 z`;</path>
                 <lineColor>return "none";</lineColor>
                 <fillColor>const __pk = parent.element.getPackage()?.specialization ?? "";
-const __dom = !(__pk === "Services Package" || __pk === "User Interface Package");
+const __dom = !((__pk === "Services Package" || __pk === "Eventing Package") || __pk === "User Interface Package");
 return theme.isDark ? (__dom ? "rgba(255,255,255,0.045)" : "rgba(255,255,255,0.035)") : (__dom ? "rgba(15,23,42,0.05)" : "rgba(15,23,42,0.035)");</fillColor>
               </drawPath>
               <drawPath>
@@ -578,13 +605,13 @@ return $index === 0 &amp;&amp; before &gt; 0;</condition>
               <size width="${w}" height="18" />
               <position x="${x}" y="${y + (h &lt; 21 ? 1 : 2)}" />
             </stereotypesVisualSettings>
-            <defaultSize width="${parent.w}" height="const __pk = parent.element.getPackage()?.specialization ?? &quot;&quot;;&#xA;return __pk === &quot;Services Package&quot; || __pk === &quot;User Interface Package&quot; ? &quot;22&quot; : &quot;20&quot;;" />
+            <defaultSize width="${parent.w}" height="const __pk = parent.element.getPackage()?.specialization ?? &quot;&quot;;&#xA;return (__pk === &quot;Services Package&quot; || __pk === &quot;Eventing Package&quot;) || __pk === &quot;User Interface Package&quot; ? &quot;22&quot; : &quot;20&quot;;" />
             <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
             <childElementVisualSettings />
           </childElementVisualSetting>
           <childElementVisualSetting type="Operation" typeId="e042bb67-a1df-480c-9935-b26210f78591">
-            <size width="${parent.w}" height="const __pk = parent.element.getPackage()?.specialization ?? &quot;&quot;;&#xA;return __pk === &quot;Services Package&quot; || __pk === &quot;User Interface Package&quot; ? &quot;22&quot; : &quot;20&quot;;" />
-            <position x="${parent.x}" y="const e = parent.element;&#xA;const __pk = e.getPackage()?.specialization ?? &quot;&quot;;&#xA;const hdr = __pk === &quot;Services Package&quot; ? 62 : __pk === &quot;User Interface Package&quot; ? 40 : 44;&#xA;let before = 0;&#xA;for (const t of [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;const __dom = hdr === 44;&#xA;return `${parent.y + hdr + (__dom ? 4 : 6) + (before + $index) * (__dom ? 20 : 22)}`;" />
+            <size width="${parent.w}" height="const __pk = parent.element.getPackage()?.specialization ?? &quot;&quot;;&#xA;return (__pk === &quot;Services Package&quot; || __pk === &quot;Eventing Package&quot;) || __pk === &quot;User Interface Package&quot; ? &quot;22&quot; : &quot;20&quot;;" />
+            <position x="${parent.x}" y="const e = parent.element;&#xA;const __pk = e.getPackage()?.specialization ?? &quot;&quot;;&#xA;const hdr = (__pk === &quot;Services Package&quot; || __pk === &quot;Eventing Package&quot;) ? 62 : __pk === &quot;User Interface Package&quot; ? 40 : 44;&#xA;let before = 0;&#xA;for (const t of [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;const __dom = hdr === 44;&#xA;return `${parent.y + hdr + (__dom ? 4 : 6) + (before + $index) * (__dom ? 20 : 22)}`;" />
             <anchorPointsFunction>return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];</anchorPointsFunction>
             <anchorSegmentsFunction>const points = (() =&gt; {
 return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];
@@ -601,7 +628,7 @@ return (before + $index) % 2 === 1;</condition>
                 <path>return `M${x + 8},${y + 1} h${w - 16} a3,3 0 0 1 3,3 v${h - 8} a3,3 0 0 1 -3,3 h-${w - 16} a3,3 0 0 1 -3,-3 v-${h - 8} a3,3 0 0 1 3,-3 z`;</path>
                 <lineColor>return "none";</lineColor>
                 <fillColor>const __pk = parent.element.getPackage()?.specialization ?? "";
-const __dom = !(__pk === "Services Package" || __pk === "User Interface Package");
+const __dom = !((__pk === "Services Package" || __pk === "Eventing Package") || __pk === "User Interface Package");
 return theme.isDark ? (__dom ? "rgba(255,255,255,0.045)" : "rgba(255,255,255,0.035)") : (__dom ? "rgba(15,23,42,0.05)" : "rgba(15,23,42,0.035)");</fillColor>
               </drawPath>
               <drawPath>
@@ -643,13 +670,13 @@ return $index === 0 &amp;&amp; before &gt; 0;</condition>
               <size width="${w}" height="18" />
               <position x="${x}" y="${y + (h &lt; 21 ? 1 : 2)}" />
             </stereotypesVisualSettings>
-            <defaultSize width="${parent.w}" height="const __pk = parent.element.getPackage()?.specialization ?? &quot;&quot;;&#xA;return __pk === &quot;Services Package&quot; || __pk === &quot;User Interface Package&quot; ? &quot;22&quot; : &quot;20&quot;;" />
+            <defaultSize width="${parent.w}" height="const __pk = parent.element.getPackage()?.specialization ?? &quot;&quot;;&#xA;return (__pk === &quot;Services Package&quot; || __pk === &quot;Eventing Package&quot;) || __pk === &quot;User Interface Package&quot; ? &quot;22&quot; : &quot;20&quot;;" />
             <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
             <childElementVisualSettings />
           </childElementVisualSetting>
           <childElementVisualSetting type="Property" typeId="356fbe17-bc63-4e16-b915-feefbc063cbe">
-            <size width="${parent.w}" height="const __pk = parent.element.getPackage()?.specialization ?? &quot;&quot;;&#xA;return __pk === &quot;Services Package&quot; || __pk === &quot;User Interface Package&quot; ? &quot;22&quot; : &quot;20&quot;;" />
-            <position x="${parent.x}" y="const e = parent.element;&#xA;const __pk = e.getPackage()?.specialization ?? &quot;&quot;;&#xA;const hdr = __pk === &quot;Services Package&quot; ? 62 : __pk === &quot;User Interface Package&quot; ? 40 : 44;&#xA;let before = 0;&#xA;for (const t of [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;const __dom = hdr === 44;&#xA;return `${parent.y + hdr + (__dom ? 4 : 6) + (before + $index) * (__dom ? 20 : 22)}`;" />
+            <size width="${parent.w}" height="const __pk = parent.element.getPackage()?.specialization ?? &quot;&quot;;&#xA;return (__pk === &quot;Services Package&quot; || __pk === &quot;Eventing Package&quot;) || __pk === &quot;User Interface Package&quot; ? &quot;22&quot; : &quot;20&quot;;" />
+            <position x="${parent.x}" y="const e = parent.element;&#xA;const __pk = e.getPackage()?.specialization ?? &quot;&quot;;&#xA;const hdr = (__pk === &quot;Services Package&quot; || __pk === &quot;Eventing Package&quot;) ? 62 : __pk === &quot;User Interface Package&quot; ? 40 : 44;&#xA;let before = 0;&#xA;for (const t of [&quot;Attribute&quot;,&quot;DTO-Field&quot;,&quot;Property&quot;,&quot;Operation&quot;]) {&#xA;    if (t === element.specialization) break;&#xA;    before += e.getChildren(t).length;&#xA;}&#xA;const __dom = hdr === 44;&#xA;return `${parent.y + hdr + (__dom ? 4 : 6) + (before + $index) * (__dom ? 20 : 22)}`;" />
             <anchorPointsFunction>return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];</anchorPointsFunction>
             <anchorSegmentsFunction>const points = (() =&gt; {
 return [getDimensions().getCenterLeft(), getDimensions().getCenterRight()];
@@ -666,7 +693,7 @@ return (before + $index) % 2 === 1;</condition>
                 <path>return `M${x + 8},${y + 1} h${w - 16} a3,3 0 0 1 3,3 v${h - 8} a3,3 0 0 1 -3,3 h-${w - 16} a3,3 0 0 1 -3,-3 v-${h - 8} a3,3 0 0 1 3,-3 z`;</path>
                 <lineColor>return "none";</lineColor>
                 <fillColor>const __pk = parent.element.getPackage()?.specialization ?? "";
-const __dom = !(__pk === "Services Package" || __pk === "User Interface Package");
+const __dom = !((__pk === "Services Package" || __pk === "Eventing Package") || __pk === "User Interface Package");
 return theme.isDark ? (__dom ? "rgba(255,255,255,0.045)" : "rgba(255,255,255,0.035)") : (__dom ? "rgba(15,23,42,0.05)" : "rgba(15,23,42,0.035)");</fillColor>
               </drawPath>
               <drawPath>
@@ -708,7 +735,7 @@ return $index === 0 &amp;&amp; before &gt; 0;</condition>
               <size width="${w}" height="18" />
               <position x="${x}" y="${y + (h &lt; 21 ? 1 : 2)}" />
             </stereotypesVisualSettings>
-            <defaultSize width="${parent.w}" height="const __pk = parent.element.getPackage()?.specialization ?? &quot;&quot;;&#xA;return __pk === &quot;Services Package&quot; || __pk === &quot;User Interface Package&quot; ? &quot;22&quot; : &quot;20&quot;;" />
+            <defaultSize width="${parent.w}" height="const __pk = parent.element.getPackage()?.specialization ?? &quot;&quot;;&#xA;return (__pk === &quot;Services Package&quot; || __pk === &quot;Eventing Package&quot;) || __pk === &quot;User Interface Package&quot; ? &quot;22&quot; : &quot;20&quot;;" />
             <autoResizeEnabledByDefault>true</autoResizeEnabledByDefault>
             <childElementVisualSettings />
           </childElementVisualSetting>

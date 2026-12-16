@@ -21,7 +21,7 @@ Create an Interface from the package or folder context menu. What you can add to
 | Designer | Members |
 | --- | --- |
 | Domain | Attributes, Operations |
-| Services | Fields, Operations |
+| Services, including an Eventing Package | Fields, Operations |
 | User Interface | Properties, Operations |
 
 Use **Extend Interface** to make one interface inherit another.

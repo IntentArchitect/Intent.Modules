@@ -1,6 +1,6 @@
 ### Version 1.0.0
 
-- New Feature: Added an `Interface` element, with attributes and operations, to the Domain, Services and User Interface designers.
+- New Feature: Added an `Interface` element, with attributes and operations, to the Domain, Services and User Interface designers, including an Eventing Package in the Services designer.
 - New Feature: Added an `Implements` association from Classes, Data Contracts, DTOs, Commands, Queries, Services, Messages, Eventing DTOs, Components, Contracts and Interfaces to an `Interface`, including one modelled in another designer.
 - New Feature: Added a `Sync Members from Interfaces` suggestion on implementers. It copies the interface's members, updates earlier copies and removes copies of dropped members. A member several interfaces declare is copied once. Nothing syncs automatically.
 - New Feature: Added AI rules for the `Interface` element and the `Implements` association, so an AI agent models interfaces and copies their members onto implementers itself.

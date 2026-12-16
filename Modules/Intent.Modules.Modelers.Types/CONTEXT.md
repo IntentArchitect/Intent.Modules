@@ -88,15 +88,18 @@ scripts. The code an interface generates, and the designer validation, live in `
 - **Contract replaces Model Definition** as the UI implementer. The UI 2.0 designer's Contract is the
   type a Component's members are shaped by. It uses the member mapping
   `{ Property: Property, Attribute: Property, DTO-Field: Property }`.
-- **Message and Eventing DTO implement interfaces; interfaces don't live in an Eventing Package**
-  (user, 2026-12-09: "you add those things"). Eventing installs into the Services designer, so the
-  existing Services extension already reaches them; there is no separate Eventing designer to extend.
+- **Message and Eventing DTO implement interfaces** (user, 2026-12-09: "you add those things").
+  Eventing installs into the Services designer, so the Services designer extension already reaches
+  Messages and Eventing DTOs; there is no separate Eventing designer to extend. The one Eventing
+  addition is an Eventing Package extension that offers "New Interface" at the package root (below).
   - Message copies members as its `Property` and Eventing DTO as `Eventing DTO-Field`; operations are
     skipped. Message's `Property` shares its *name* with the UI `Property`, and the sync matches by
     specialization name, so `"Property"` covers both.
-  - We did not add "New Interface" to the Eventing Package. A message implements an interface from a
-    Services or Domain package. Allowing one in an Eventing Package would also need member options,
-    visuals and a home for code generation; add it only when someone asks.
+  - "New Interface" is offered on the Eventing Package as well as its folders (user, 2026-12-16,
+    full-test finding 1: folders already allowed it, the package root did not). An Interface in an
+    Eventing Package, at its root or in a folder, is treated as a Services one: it gets "Add Field"
+    and the Services look (header stripe), because the member options and visuals test the package
+    type. Intent.Types.Net generates it into the Application project, as it does a Services one.
 - **Look: steel, hollow, reads as "abstract" in every designer** (team decision, 2026-12-09). It uses
   `#b8c0cc` in the dark theme and `#56606e` in the light theme, with no colour wash. The name is
   italic, with an «interface» kicker and a lollipop icon. We rejected purple because it clashes with
