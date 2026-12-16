@@ -703,7 +703,7 @@ namespace Intent.Modules.ModuleBuilder.Templates.IModSpec
                 <package>
             {new XElement("id") { Value = ModuleModel.Name }}
             {new XElement("version") { Value = ModuleModel.GetModuleSettings().Version() }}
-                <supportedClientVersions>[4.1.0-beta.21,6.0.0)</supportedClientVersions>
+                <supportedClientVersions>[5.1.0-a,6.0.0)</supportedClientVersions>
             {new XElement("summary") { Value = ExecutionContext.GetApplicationConfig().Description ?? $"A custom module for {OutputTarget.Application.SolutionName}" }}
             {new XElement("description") { Value = ExecutionContext.GetApplicationConfig().Description ?? $"A custom module for {OutputTarget.Application.SolutionName}" }}
             {new XElement("authors") { Value = OutputTarget.Application.SolutionName }}
