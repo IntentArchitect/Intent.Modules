@@ -90,7 +90,8 @@ C# module, so its public API is a contract with modules this repository cannot s
   resolver reading the raw value. Rejected for now: a validation on the `C#` stereotype in the Module Builder
   designer; the designer model cannot be edited by hand, and the normalisation already makes the input harmless.
   The Software Factory does not repair a merge-managed file that already contains the stray `;` line (it still
-  fails to merge); that line has to be removed by hand once.
+  fails to merge); that line has to be removed by hand once. Known gap: `Intent.Modules.ModuleBuilder`'s
+  `Api/ModelerModelType.cs` reads the same stereotype property raw, outside this module, so it is not covered.
 
 ## Invariants & Constraints
 - **Type declarations default to `public`.** `AccessModifier` starts as `"public "` on `CSharpClass`,
