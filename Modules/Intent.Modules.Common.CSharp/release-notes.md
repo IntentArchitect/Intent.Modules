@@ -1,6 +1,7 @@
 ﻿### Version 3.11.2
 
 - Fixed: A `C#` stereotype whose `Namespace` was typed with a trailing semicolon (for example `My.Namespace;`) or pasted as a whole using directive (`using My.Namespace;`) generated `using My.Namespace;;`, which left a stray `;` line below the `IntentTemplate` assembly attribute, and a later Software Factory run on an edited file failed with "migrating a file to/from using top-level statements is unsupported". The stereotype's `Namespace` is now cleaned up (surrounding whitespace, trailing semicolons and a leading `using` removed) wherever it is read: when resolving a type that uses the stereotype, when registering known types, and in `GetNamespace`. Files already generated with the stray `;` line are not repaired by the Software Factory, so remove that line from them by hand.
+- Improvement: The Software Factory now logs a warning naming the element whose `C#` stereotype `Namespace` needed that clean-up, or is not a valid C# namespace at all (for example `My Types` or `My-Company.Types`), so bad input is found and fixed in the model before a change in generated output makes it break. The warning does not change what is generated.
 
 ### Version 3.11.1
 

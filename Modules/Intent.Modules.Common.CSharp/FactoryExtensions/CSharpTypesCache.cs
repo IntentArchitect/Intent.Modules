@@ -51,6 +51,7 @@ namespace Intent.Modules.Common.CSharp.FactoryExtensions
             ManuallyAddedKnownTypes.Clear();
             GlobalUsingsByProjectId.Clear();
             _typeDefinitionsByPackageIdAndName.Clear();
+            CSharpStereotypeNamespace.ResetWarnings();
             base.OnStart(application);
         }
 
@@ -106,7 +107,7 @@ namespace Intent.Modules.Common.CSharp.FactoryExtensions
                 }
 
                 var typeProperty = cSharpStereotype.GetProperty<string>("Type");
-                var namespaceProperty = CSharpStereotypeNamespace.Normalize(cSharpStereotype.GetProperty<string>("Namespace"));
+                var namespaceProperty = CSharpStereotypeNamespace.NormalizeAndWarn(cSharpStereotype.GetProperty<string>("Namespace"), element);
                 var typeName = !string.IsNullOrEmpty(typeProperty)
                     ? typeProperty
                     : element.Name;

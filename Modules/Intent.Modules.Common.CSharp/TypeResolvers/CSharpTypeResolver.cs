@@ -319,8 +319,9 @@ namespace Intent.Modules.Common.CSharp.TypeResolvers
                 if (typeReference.Element.Stereotypes.Any(x => x.Name == "C#"))
                 {
                     var name = typeReference.Element.GetStereotypeProperty("C#", "Type", typeReference.Element.Name);
-                    var @namespace = CSharpStereotypeNamespace.Normalize(
-                        typeReference.Element.GetStereotypeProperty("C#", "Namespace", string.Empty));
+                    var @namespace = CSharpStereotypeNamespace.NormalizeAndWarn(
+                        typeReference.Element.GetStereotypeProperty("C#", "Namespace", string.Empty),
+                        typeReference.Element);
 
                     // Only search for an embedded namespace in the non-generic prefix.
                     // e.g. "Some.Namespace.Type<Arg.With.Dots>" → prefix = "Some.Namespace.Type"
