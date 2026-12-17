@@ -24,8 +24,9 @@ namespace Intent.Modules.Common.CSharp.Templates
         {
             if (template.Model is IHasStereotypes hasStereotypes)
             {
-                var stereotypeNamespace = CSharpStereotypeNamespace.Normalize(
-                    hasStereotypes.GetStereotypeProperty<string>("C#", "Namespace"));
+                var stereotypeNamespace = CSharpStereotypeNamespace.NormalizeAndWarn(
+                    hasStereotypes.GetStereotypeProperty<string>("C#", "Namespace"),
+                    template.Model as IElement ?? (template.Model as Intent.Modules.Common.IElementWrapper)?.InternalElement);
                 if (stereotypeNamespace.Length > 0)
                 {
                     return stereotypeNamespace;

@@ -87,9 +87,21 @@ C# module, so its public API is a contract with modules this repository cannot s
   blank (`GetNamespace` falls back to the output target). Rejected: making `CSharpUsing` / `CSharpFile.AddUsing`
   strip `;` and `using` itself - it is public API used with arbitrary strings (including `using static` and
   alias forms), and silently rewriting them would hide other callers' bugs while leaving the type cache and
-  resolver reading the raw value. Rejected for now: a validation on the `C#` stereotype in the Module Builder
-  designer; the designer model cannot be edited by hand, and the normalisation already makes the input harmless.
-  The Software Factory does not repair a merge-managed file that already contains the stray `;` line (it still
+  resolver reading the raw value.
+- **Bad `C#` stereotype `Namespace` input also gets a Software Factory warning** (3.11.2, user decision
+  2026-12-17: bad input left in the model breaks things later "and they have no idea where or how or why", so
+  early validation is essential; start with a gentle warning). `CSharpStereotypeNamespace.NormalizeAndWarn` is what
+  the three readers call: it logs `Logging.Log.Warning` naming the element (specialization, name, package) when the
+  value needed cleaning up or is not a valid dotted C# namespace (optional `global::`, `@` identifiers allowed),
+  once per element per run (`ResetWarnings` in `CSharpTypesCache.OnStart`). It warns, never fails, and never
+  changes what is generated. Coverage is the Domain and Services designers up front (the type cache scan) plus any
+  element the type resolver or `GetNamespace` meets; the SF runtime API cannot list every designer, so a stereotyped
+  element in another designer that nothing references is not warned about. Not possible from a module: a designer
+  Validate Function on the stereotype. The `C#` stereotype definition is owned by Intent Architect itself (its
+  built-in `Intent.Common.Types` package; module packages only hold a cached copy), so designer-time validation
+  needs a platform change. If the warning proves too gentle, the next step is an `ElementException` for the
+  invalid-namespace case, not for the clean-up case.
+- The Software Factory does not repair a merge-managed file that already contains the stray `;` line (it still
   fails to merge); that line has to be removed by hand once. Known gap: `Intent.Modules.ModuleBuilder`'s
   `Api/ModelerModelType.cs` reads the same stereotype property raw, outside this module, so it is not covered.
 
