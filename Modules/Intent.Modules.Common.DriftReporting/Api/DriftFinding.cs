@@ -64,6 +64,12 @@ namespace Intent.Modules.Common.DriftReporting.Api
 
         /// <summary>The id of the code area it runs to, as given to <see cref="IDriftContext.DeclareCodeArea"/>.</summary>
         public string ToArea { get; set; }
+
+        /// <summary>The Suppression File entry that would accept it, as a known violation or an approval; null when it can't be accepted.</summary>
+        public Intent.Engine.Drift.DriftSuppressionEntry AcceptWith { get; set; }
+
+        /// <summary>The name of the Suppression File <see cref="AcceptWith"/> goes in, e.g. <c>No DateTime.Now__f2e42ef7.json</c>.</summary>
+        public string SuppressionFile { get; set; }
     }
 
     public enum DriftAnchorKind

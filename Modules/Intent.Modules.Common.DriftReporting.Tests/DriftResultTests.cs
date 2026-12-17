@@ -134,7 +134,7 @@ namespace Intent.Modules.Common.DriftReporting.Tests
             reporter.Saved.ShouldHaveSingleItem().ShouldBe((file.Name, (IReadOnlyList<Sdk.DriftSuppressionEntry>)entries));
         }
 
-        [Fact(DisplayName = "A finding maps to a Violation with its rule, line of code and areas")]
+        [Fact(DisplayName = "A finding maps to a Violation with its rule, line of code, areas and the entry that would accept it")]
         public void FindingMapsToViolation()
         {
             var collector = new DriftCollector();
@@ -143,7 +143,9 @@ namespace Intent.Modules.Common.DriftReporting.Tests
             context.Area("Architecture").Log(new DriftFinding(DriftCategory.CodeCode, DriftSeverity.Warning, "imports Infrastructure",
                 DriftAnchor.File(OutputRoot + "/src/Domain/Order.cs", 12))
             {
-                RuleId = "rule-1", CodeLine = "using Infrastructure;", FromArea = "domain", ToArea = "infrastructure"
+                RuleId = "rule-1", CodeLine = "using Infrastructure;", FromArea = "domain", ToArea = "infrastructure",
+                AcceptWith = new Sdk.DriftSuppressionEntry(Sdk.DriftSuppressionKind.KnownViolation, "layers/dependency", "src/Domain/Order.cs", "Infrastructure"),
+                SuppressionFile = "Domain may not use Infrastructure__rule1.json"
             });
             var reporter = new RecordingDriftReporter();
 
@@ -154,6 +156,8 @@ namespace Intent.Modules.Common.DriftReporting.Tests
             (violation.RuleId, violation.Severity, violation.Message, violation.Subject).ShouldBe(("rule-1", Sdk.DriftSeverity.Warning, "imports Infrastructure", "src/Domain/Order.cs"));
             (violation.Location.FilePath, violation.Location.Line, violation.Location.CodeLine).ShouldBe((OutputRoot + "/src/Domain/Order.cs", (int?)12, "using Infrastructure;"));
             (violation.FromAreaId, violation.ToAreaId).ShouldBe(("domain", "infrastructure"));
+            violation.AcceptWith.Key.ShouldBe("Infrastructure");
+            violation.SuppressionFile.ShouldBe("Domain may not use Infrastructure__rule1.json");
             violation.SubjectElement.ShouldBeNull();
         }
 

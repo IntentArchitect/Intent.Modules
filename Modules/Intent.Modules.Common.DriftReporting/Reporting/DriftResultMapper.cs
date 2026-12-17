@@ -63,7 +63,9 @@ namespace Intent.Modules.Common.DriftReporting.Reporting
                         Location = Location(file, finding.CodeLine),
                         SubjectElement = finding.Subject.Kind == DriftAnchorKind.Element ? Source(finding.Subject) : null,
                         FromAreaId = finding.FromArea,
-                        ToAreaId = finding.ToArea
+                        ToAreaId = finding.ToArea,
+                        AcceptWith = finding.AcceptWith,
+                        SuppressionFile = finding.SuppressionFile
                     });
                 }
             }

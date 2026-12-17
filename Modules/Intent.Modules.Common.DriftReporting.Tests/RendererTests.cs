@@ -66,6 +66,26 @@ namespace Intent.Modules.Common.DriftReporting.Tests
         }
 
         [Fact]
+        public void An_agent_reads_a_finding_with_its_rule_and_how_to_accept_it_asking_for_the_users_reason()
+        {
+            var collector = new DriftCollector();
+            collector.DeclareRule(new DriftRule("rule-1", "Must Be Modelled", "Must Be Modelled") { Reason = "Types are designed in Intent." });
+            var finding = new DriftFinding(DriftCategory.ModelCode, DriftSeverity.Error, "`Order` isn't in the model.", DriftAnchor.File("src/Order.cs", 3))
+            {
+                RuleId = "rule-1",
+                AcceptWith = new Intent.Engine.Drift.DriftSuppressionEntry(Intent.Engine.Drift.DriftSuppressionKind.KnownViolation, "optin/unmodelled.type", "src/Order.cs", "Order") { Member = "Order" },
+                SuppressionFile = "Must Be Modelled__rule1.json"
+            };
+
+            DriftAgentText.Of(finding, collector.Rules, "D:\\Repos\\Acme\\intent\\Acme\\Suppressions").ShouldBe(
+                "`Order` isn't in the model. Rule: `Must Be Modelled` (Types are designed in Intent). Only when asked to accept it as a known violation, add " +
+                "`{ \"kind\": \"knownViolation\", \"rule\": \"optin/unmodelled.type\", \"file\": \"src/Order.cs\", \"member\": \"Order\", \"key\": \"Order\", \"reason\": \"<why, in the user's words>\" }` " +
+                "to `D:/Repos/Acme/intent/Acme/Suppressions/Must Be Modelled__rule1.json`.");
+            // With no folder, as a report written without one, it still names the rule but not how to accept it.
+            DriftAgentText.Of(finding, collector.Rules, null).ShouldBe("`Order` isn't in the model. Rule: `Must Be Modelled` (Types are designed in Intent).");
+        }
+
+        [Fact]
         public void A_heading_links_by_its_slug()
         {
             DriftReportRenderer.Slug("Service Designer Drift").ShouldBe("service-designer-drift");
