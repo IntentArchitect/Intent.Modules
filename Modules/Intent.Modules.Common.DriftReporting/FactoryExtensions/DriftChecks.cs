@@ -161,13 +161,12 @@ namespace Intent.Modules.Common.DriftReporting.FactoryExtensions
             try
             {
                 var reportPath = writesReport ? DriftReports.RelativePath(application) : null;
-                var suppressionsFolder = Path.Combine(application.GetApplicationConfig().DirectoryPath, "Suppressions");
-                LogSummary(collector, log, application.OutputRootDirectory, reportPath, suppressionsFolder);
+                LogSummary(collector, log, application.OutputRootDirectory, reportPath, application.GetApplicationConfig().Name);
                 if (writesReport && collector.Areas.Any(x => x.Errors > 0))
                 {
                     application.ChangeManager.AddChange(
                         DriftReports.FullPath(application),
-                        DriftReportRenderer.Render(application.GetApplicationConfig().Name, application.OutputRootDirectory, collector, suppressionsFolder));
+                        DriftReportRenderer.Render(application.GetApplicationConfig().Name, application.OutputRootDirectory, collector));
                 }
             }
             catch (Exception e)
@@ -182,7 +181,7 @@ namespace Intent.Modules.Common.DriftReporting.FactoryExtensions
         /// logs nothing.
         /// </summary>
         [IntentManaged(Mode.Ignore)]
-        internal static void LogSummary(DriftCollector collector, ITracing log, string outputRoot, string reportPath, string suppressionsFolder = null)
+        internal static void LogSummary(DriftCollector collector, ITracing log, string outputRoot, string reportPath, string application)
         {
             var areas = collector.Areas.Where(x => x.Findings.Count > 0).ToList();
             var errors = areas.Sum(x => x.Errors);
@@ -210,7 +209,7 @@ namespace Intent.Modules.Common.DriftReporting.FactoryExtensions
                     foreach (var finding in area.Findings)
                     {
                         var where = new[] { finding.Subject }.Concat(finding.Against).Select(x => Describe(x, outputRoot)).Where(x => !string.IsNullOrWhiteSpace(x)).ToList();
-                        message.Append($"\n- {finding.Severity} [{area.Name}] {DriftAgentText.Of(finding, collector.Rules, suppressionsFolder)}{(where.Count == 0 ? string.Empty : $" ({string.Join(", ", where)})")}");
+                        message.Append($"\n- {finding.Severity} [{area.Name}] {DriftAgentText.Of(finding, collector.Rules, application)}{(where.Count == 0 ? string.Empty : $" ({string.Join(", ", where)})")}");
                     }
                 }
             }

@@ -66,7 +66,7 @@ namespace Intent.Modules.Common.DriftReporting.Tests
         }
 
         [Fact]
-        public void An_agent_reads_a_finding_with_its_rule_and_how_to_accept_it_asking_for_the_users_reason()
+        public void An_agent_reads_a_finding_with_its_rule_and_the_intent_drift_accept_call_that_accepts_it()
         {
             var collector = new DriftCollector();
             collector.DeclareRule(new DriftRule("rule-1", "Must Be Modelled", "Must Be Modelled") { Reason = "Types are designed in Intent." });
@@ -77,12 +77,54 @@ namespace Intent.Modules.Common.DriftReporting.Tests
                 SuppressionFile = "Must Be Modelled__rule1.json"
             };
 
-            DriftAgentText.Of(finding, collector.Rules, "D:\\Repos\\Acme\\intent\\Acme\\Suppressions").ShouldBe(
-                "`Order` isn't in the model. Rule: `Must Be Modelled` (Types are designed in Intent). Only when asked to accept it as a known violation, add " +
-                "`{ \"kind\": \"knownViolation\", \"rule\": \"optin/unmodelled.type\", \"file\": \"src/Order.cs\", \"member\": \"Order\", \"key\": \"Order\", \"reason\": \"<why, in the user's words>\" }` " +
-                "to `D:/Repos/Acme/intent/Acme/Suppressions/Must Be Modelled__rule1.json`.");
-            // With no folder, as a report written without one, it still names the rule but not how to accept it.
+            // ADO-2603: the call, never a Suppression File entry to write by hand, so the Decision Log names the agent and the request.
+            var text = DriftAgentText.Of(finding, collector.Rules, "Acme");
+            text.ShouldBe(
+                "`Order` isn't in the model. Rule: `Must Be Modelled` (Types are designed in Intent). Only when asked to accept it as a known violation, run " +
+                "`intent.drift.accept(\"Acme\", { rule: \"optin/unmodelled.type\", key: \"Order\", reason: \"<why, in the user's words>\", userAsked: \"<the user's request, in their words>\" })` " +
+                "with Intent Architect's `run_intent_script` tool.");
+            text.ShouldNotContain("Suppressions");
+            text.ShouldNotContain("\"kind\"");
+            // With no application, as a report written without one, it still names the rule but not how to accept it.
             DriftAgentText.Of(finding, collector.Rules, null).ShouldBe("`Order` isn't in the model. Rule: `Must Be Modelled` (Types are designed in Intent).");
+            // A finding with no Suppression File can't be accepted by the Drift tab or the call, so it says nothing of accepting.
+            DriftAgentText.Of(new DriftFinding(DriftCategory.ModelCode, DriftSeverity.Error, "`Order` isn't in the model.", DriftAnchor.File("src/Order.cs", 3))
+            {
+                RuleId = "rule-1",
+                AcceptWith = finding.AcceptWith
+            }, collector.Rules, "Acme").ShouldNotContain("intent.drift.accept");
+        }
+
+        [Fact]
+        public void An_approval_is_accepted_when_the_user_accepts_it_with_their_reason_not_the_modules_and_its_review_date_escaped_for_javascript()
+        {
+            var finding = new DriftFinding(DriftCategory.Code, DriftSeverity.Error, "`Billing` is a new package.", DriftAnchor.File("src/Billing/Billing.csproj", 1))
+            {
+                AcceptWith = new Intent.Engine.Drift.DriftSuppressionEntry(Intent.Engine.Drift.DriftSuppressionKind.Approval, "policy/new.package", "src/Billing/Billing.csproj", "Billing \"v2\"")
+                {
+                    Reason = "Agreed with the architects",
+                    ReviewBy = new System.DateTime(2027, 3, 17)
+                },
+                SuppressionFile = "New Packages__rule2.json"
+            };
+
+            DriftAgentText.Of(finding, [], "My App").ShouldBe(
+                "`Billing` is a new package. Only when the user accepts it, run " +
+                "`intent.drift.accept(\"My App\", { rule: \"policy/new.package\", key: \"Billing \\\"v2\\\"\", reason: \"<why, in the user's words>\", reviewBy: \"2027-03-17\", userAsked: \"<the user's request, in their words>\" })` " +
+                "with Intent Architect's `run_intent_script` tool.");
+        }
+
+        [Fact]
+        public void The_report_says_how_to_accept_a_finding()
+        {
+            var collector = new DriftCollector();
+            collector.Area("Domain", new[] { DriftCategory.ModelCode }).Log(new DriftFinding(DriftCategory.ModelCode, DriftSeverity.Error, "`Order` isn't in the model.", DriftAnchor.File("src/Order.cs", 3))
+            {
+                AcceptWith = new Intent.Engine.Drift.DriftSuppressionEntry(Intent.Engine.Drift.DriftSuppressionKind.KnownViolation, "optin/unmodelled.type", "src/Order.cs", "Order"),
+                SuppressionFile = "Must Be Modelled__rule1.json"
+            });
+
+            DriftReportRenderer.Render("Acme", "D:/Repos/Acme", collector).ShouldContain("intent.drift.accept(\"Acme\", { rule: \"optin/unmodelled.type\", key: \"Order\"");
         }
 
         [Fact]

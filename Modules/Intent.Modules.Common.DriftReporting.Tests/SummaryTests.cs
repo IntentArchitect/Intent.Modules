@@ -28,7 +28,7 @@ namespace Intent.Modules.Common.DriftReporting.Tests
             collector.Area("Services", new[] { DriftCategory.ModelCode });
             var tracing = new RecordingTracing();
 
-            DriftChecks.LogSummary(collector, tracing, "D:/Repos/Acme", Report);
+            DriftChecks.LogSummary(collector, tracing, "D:/Repos/Acme", Report, "Acme");
 
             tracing.Lines.ShouldBe(new[]
             {
@@ -43,8 +43,8 @@ namespace Intent.Modules.Common.DriftReporting.Tests
             collector.Area("Domain", new[] { DriftCategory.Code }).Log(new DriftFinding(DriftCategory.Code, DriftSeverity.Warning, "`Order.Legacy` matches nothing", DriftAnchor.Text("x")));
             var tracing = new RecordingTracing();
 
-            DriftChecks.LogSummary(collector, tracing, "D:/Repos/Acme", Report);
-            DriftChecks.LogSummary(collector, tracing, "D:/Repos/Acme", reportPath: null);
+            DriftChecks.LogSummary(collector, tracing, "D:/Repos/Acme", Report, "Acme");
+            DriftChecks.LogSummary(collector, tracing, "D:/Repos/Acme", reportPath: null, "Acme");
 
             tracing.Lines.ShouldBeEmpty();
         }
@@ -56,7 +56,7 @@ namespace Intent.Modules.Common.DriftReporting.Tests
             collector.Area("Domain", new[] { DriftCategory.ModelCode });
             var tracing = new RecordingTracing();
 
-            DriftChecks.LogSummary(collector, tracing, "D:/Repos/Acme", Report);
+            DriftChecks.LogSummary(collector, tracing, "D:/Repos/Acme", Report, "Acme");
 
             tracing.Lines.ShouldBeEmpty();
         }
@@ -72,7 +72,7 @@ namespace Intent.Modules.Common.DriftReporting.Tests
             area.Log(new DriftFinding(DriftCategory.ModelCode, DriftSeverity.Warning, "stale", DriftAnchor.Text("x")));
             var tracing = new RecordingTracing();
 
-            DriftChecks.LogSummary(collector, tracing, Path.Combine(root, "intent", "..", "..", "Acme"), reportPath: null);
+            DriftChecks.LogSummary(collector, tracing, Path.Combine(root, "intent", "..", "..", "Acme"), reportPath: null, "Acme");
 
             tracing.Lines.ShouldBe(new[]
             {
@@ -91,11 +91,28 @@ namespace Intent.Modules.Common.DriftReporting.Tests
             design.Log(new DriftFinding(DriftCategory.ModelCode, DriftSeverity.Error, "c", DriftAnchor.Text("z")));
             var tracing = new RecordingTracing();
 
-            DriftChecks.LogSummary(collector, tracing, "D:/Repos/Acme", Report);
+            DriftChecks.LogSummary(collector, tracing, "D:/Repos/Acme", Report, "Acme");
 
             tracing.Failures.Count.ShouldBe(1);
             HarnessDriftError.Matches(tracing.Lines.Single()).Select(m => $"{m.Groups[1].Value}={m.Groups[2].Value}")
                 .ShouldBe(new[] { "Domain=1", "Domain Design=2" });
+        }
+
+        [Fact]
+        public void A_CI_CD_runs_log_gives_each_finding_the_intent_drift_accept_call_that_accepts_it()
+        {
+            var collector = new DriftCollector();
+            collector.Area("Domain", new[] { DriftCategory.ModelCode }).Log(new DriftFinding(DriftCategory.ModelCode, DriftSeverity.Error, "`Order` isn't in the model.", DriftAnchor.Text("x"))
+            {
+                AcceptWith = new Intent.Engine.Drift.DriftSuppressionEntry(Intent.Engine.Drift.DriftSuppressionKind.KnownViolation, "optin/unmodelled.type", "src/Order.cs", "Order"),
+                SuppressionFile = "Must Be Modelled__rule1.json"
+            });
+            var tracing = new RecordingTracing();
+
+            DriftChecks.LogSummary(collector, tracing, "D:/Repos/Acme", reportPath: null, application: "Acme");
+
+            tracing.Lines.Single().ShouldContain("Only when asked to accept it as a known violation, run `intent.drift.accept(\"Acme\", { rule: \"optin/unmodelled.type\", key: \"Order\"");
+            tracing.Lines.Single().ShouldNotContain("Suppressions");
         }
     }
 }

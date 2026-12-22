@@ -2,15 +2,6 @@
 <deviationsLog>
   <files>
     <file>
-      <correlationId>Intent.ModuleBuilder.Templates.FactoryExtension#0fd0b03c-e636-4a6c-89d5-f59aa2b46a82</correlationId>
-      <path>FactoryExtensions/DriftChecks.cs</path>
-      <count>16</count>
-      <updatedByAccountName>gareth.baars+alpha@intentarchitect.com</updatedByAccountName>
-      <updatedByDisplayName>Gareth Baars</updatedByDisplayName>
-      <updatedAt>2026-12-17T15:37:46.867795Z</updatedAt>
-      <deviationsHash>BFF65C295962A3EB83DC56622D066BBAC2781E684A03C487C06D39488A8A7120</deviationsHash>
-    </file>
-    <file>
       <correlationId>Intent.ModuleBuilder.ProjectItemTemplate.Partial#afd47995-b5e0-4b99-967d-07c731e5a164</correlationId>
       <path>Templates/DriftReportRule/DriftReportRuleTemplatePartial.cs</path>
       <count>1</count>

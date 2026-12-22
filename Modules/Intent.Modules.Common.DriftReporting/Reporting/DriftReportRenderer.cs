@@ -14,8 +14,7 @@ namespace Intent.Modules.Common.DriftReporting.Reporting
     /// </summary>
     internal static class DriftReportRenderer
     {
-        /// <param name="suppressionsFolder">The application's Suppressions folder, so each finding says how to accept it.</param>
-        public static string Render(string application, string outputRoot, DriftCollector collector, string suppressionsFolder = null)
+        public static string Render(string application, string outputRoot, DriftCollector collector)
         {
             var text = new StringBuilder();
             var errors = collector.Areas.Sum(x => x.Errors);
@@ -65,7 +64,7 @@ namespace Intent.Modules.Common.DriftReporting.Reporting
                             text.Append(" | ").Append(finding.Against.Count == 0 ? "—" : string.Join(", ", finding.Against.Select(x => Anchor(x, application, outputRoot))));
                         }
 
-                        text.Append(" | ").Append(Text(DriftAgentText.Of(finding, collector.Rules, suppressionsFolder))).Append(" |\n");
+                        text.Append(" | ").Append(Text(DriftAgentText.Of(finding, collector.Rules, application))).Append(" |\n");
                     }
 
                     text.Append('\n');
