@@ -108,7 +108,11 @@ namespace Intent.Modules.ModuleBuilder.Templates.IModSpec
                     .Replace("[5.0.0-a,", "[5.0.2-a,")
                     .Replace("[5.0.2-a,", "[5.1.0-a,")
                     .Replace("4.0.0)", "5.0.0)")
-                    .Replace("5.0.0)", "6.0.0)"));
+                    // Declare the next major as the maximum, as v6 is also backward compatible
+                    .Replace("5.0.0)", "7.0.0-a)")
+                    .Replace("5.0.0-a)", "7.0.0-a)")
+                    .Replace("6.0.0)", "7.0.0-a)")
+                    .Replace("6.0.0-a)", "7.0.0-a)"));
             }
 
             if (ExecutionContext.GetApplicationConfig().Description != null)
@@ -703,7 +707,7 @@ namespace Intent.Modules.ModuleBuilder.Templates.IModSpec
                 <package>
             {new XElement("id") { Value = ModuleModel.Name }}
             {new XElement("version") { Value = ModuleModel.GetModuleSettings().Version() }}
-                <supportedClientVersions>[5.1.0-a,6.0.0)</supportedClientVersions>
+                <supportedClientVersions>[5.1.0-a,7.0.0-a)</supportedClientVersions>
             {new XElement("summary") { Value = ExecutionContext.GetApplicationConfig().Description ?? $"A custom module for {OutputTarget.Application.SolutionName}" }}
             {new XElement("description") { Value = ExecutionContext.GetApplicationConfig().Description ?? $"A custom module for {OutputTarget.Application.SolutionName}" }}
             {new XElement("authors") { Value = OutputTarget.Application.SolutionName }}

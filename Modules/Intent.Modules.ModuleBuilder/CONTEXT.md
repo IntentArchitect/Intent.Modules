@@ -49,6 +49,13 @@
 - Running `update-modules` over `Tests/Intent.Modules.Tests.isln` installs Module Builder into every app in the
   solution, not only the ones that already had it. Run it for the one app (or revert the others).
 
+## Maximum supported client version (3.22.0)
+
+- **The maximum written is the next major, `7.0.0-a`** (Intent Architect 5.5 is being released as 6.0). The module
+  server's searches compare the declared range as it is, so a module still declaring `6.0.0` is not found by a 6.x
+  client. That is why the replace chain raises `5.0.0[-a]` and `6.0.0[-a]` on existing modules.
+- **A module broken by a newer client declares something the chain doesn't match**, such as `5.999.999`.
+
 ## Element visual anchors (Anchor Segments / Anchor Spread)
 
 - **A point is a segment `[p, p]`, so 3.21.0 adds `Anchor Segments` and deprecates `Anchor Points`** (the user's
