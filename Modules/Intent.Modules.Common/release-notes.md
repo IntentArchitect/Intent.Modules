@@ -1,3 +1,11 @@
+### Version 3.11.12
+
+> ⚠️ **NOTE**
+>
+> If your own modules call `TryGetValue` or `Remove` on a data file object, or set a value on one by name, they may now produce different output. Remove any work-around that relied on the reversed result.
+
+- Fixed: `TryGetValue` and `Remove` on a data file object gave the opposite answer, so existing settings were reported missing and never removed, and adding a setting by name failed.
+
 ### Version 3.11.11
 
 - New: Added the `Data Transfer Type` trait (`IDataTransferTypeModel`) for elements that can be the type of a DTO field, a Command or Query property or return, or an integration message property. It is narrower than `Service Argument`, so a designer that targets it does not also offer Domain entities.

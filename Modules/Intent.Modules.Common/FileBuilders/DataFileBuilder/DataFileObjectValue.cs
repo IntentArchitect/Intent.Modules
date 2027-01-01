@@ -147,7 +147,7 @@ public class DataFileObjectValue : DataFileValue<IDataFileObjectValue>, IDataFil
 
     bool IDictionary<string, DataFileValue>.Remove(string key)
     {
-        if (_dictionary.Contains(key))
+        if (!_dictionary.Contains(key))
         {
             return false;
         }
@@ -161,7 +161,7 @@ public class DataFileObjectValue : DataFileValue<IDataFileObjectValue>, IDataFil
 
     bool IDictionary<string, DataFileValue>.TryGetValue(string key, out DataFileValue value)
     {
-        if (_dictionary.Contains(key))
+        if (!_dictionary.Contains(key))
         {
             value = default;
             return false;
