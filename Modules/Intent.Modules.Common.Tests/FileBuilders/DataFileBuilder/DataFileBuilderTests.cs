@@ -242,6 +242,101 @@ public class DataFileBuilderTests
         await Verifier.Verify(template.DataFile.ToString());
     }
 
+    [Fact]
+    public void TryGetValueForExistingKeyReturnsTheValue()
+    {
+        var root = CreateRootObject();
+        var existing = root["Name"];
+
+        var found = root.TryGetValue("Name", out var value);
+
+        Assert.True(found);
+        Assert.Same(existing, value);
+    }
+
+    [Fact]
+    public void TryGetValueForMissingKeyReturnsFalse()
+    {
+        var root = CreateRootObject();
+
+        var found = root.TryGetValue("Missing", out var value);
+
+        Assert.False(found);
+        Assert.Null(value);
+    }
+
+    [Fact]
+    public void SettingANewKeyAddsTheValue()
+    {
+        var root = CreateRootObject();
+        var added = new DataFileScalarValue("Added");
+
+        root["Other"] = added;
+
+        Assert.Same(added, root["Other"]);
+        Assert.Equal(new[] { "Name", "Other" }, root.Keys);
+        Assert.Same(root, added.Parent);
+        Assert.NotNull(added.Template);
+    }
+
+    [Fact]
+    public void SettingAnExistingKeyReplacesTheValueAndReleasesTheOldOne()
+    {
+        var root = CreateRootObject();
+        var old = root["Name"];
+        var replacement = new DataFileScalarValue("Replacement");
+
+        root["Name"] = replacement;
+
+        Assert.Same(replacement, root["Name"]);
+        Assert.Same(root, replacement.Parent);
+        Assert.Null(old.Parent);
+        Assert.Null(old.Template);
+    }
+
+    [Fact]
+    public void RemoveForExistingKeyRemovesAndReleasesTheValue()
+    {
+        var root = CreateRootObject();
+        var existing = root["Name"];
+
+        var removed = root.Remove("Name");
+
+        Assert.True(removed);
+        Assert.False(root.ContainsKey("Name"));
+        Assert.Null(existing.Parent);
+        Assert.Null(existing.Template);
+    }
+
+    [Fact]
+    public void RemoveForMissingKeyReturnsFalse()
+    {
+        var root = CreateRootObject();
+
+        var removed = root.Remove("Missing");
+
+        Assert.False(removed);
+        Assert.Single(root);
+    }
+
+    private static IDataFileObjectValue CreateRootObject()
+    {
+        var template = new TemplateMock();
+        IDataFileObjectValue rootObject = null;
+
+        template.DataFile = new DataFile("file")
+            .WithJsonWriter()
+            .WithRootObject(template, root =>
+            {
+                root.WithValue("Name", "Value");
+                rootObject = root;
+            });
+
+        template.DataFile.Build();
+
+        return rootObject;
+    }
+
     private class TemplateMock : IDataFileBuilderTemplate
     {
         public IDataFile DataFile { get; set; }
